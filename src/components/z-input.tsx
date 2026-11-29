@@ -61,6 +61,12 @@ const styles = css`
 	}
 
 	/* sizes */
+	.field.is-xs {
+		height: var(--control-height-xs);
+		padding-inline: var(--space-2);
+		border-radius: var(--radius-sm);
+		font-size: var(--font-size-xs);
+	}
 	.field.is-sm {
 		height: var(--control-height-sm);
 		padding-inline: var(--space-2-5);
@@ -75,6 +81,10 @@ const styles = css`
 		height: var(--control-height-lg);
 		padding-inline: var(--space-3-5);
 		font-size: var(--font-size-md);
+	}
+
+	.field.is-ghost {
+		border-color: transparent;
 	}
 
 	.field:hover {
@@ -145,6 +155,7 @@ const styles = css`
 `
 
 const resolveSizeClass = (props: any): string => {
+	if (props.size === 'xs') return 'is-xs'
 	if (props.size === 'sm') return 'is-sm'
 	if (props.size === 'lg') return 'is-lg'
 	return 'is-md'
@@ -171,6 +182,7 @@ export const ZInput = c(
 		const isDisabled = props.isDisabled || isFormDisabled
 
 		const fieldClass = ['field', resolveSizeClass(props)]
+			.concat(props.kind === 'ghost' ? ['is-ghost'] : [])
 			.concat(isFocused ? ['is-focused'] : [])
 			.concat(props.isInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -229,7 +241,8 @@ export const ZInput = c(
 			name: { type: String, reflect: true },
 			autocomplete: String,
 			inputmode: String,
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			kind: { type: oneOf('outline', 'ghost'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isFocused: { type: Boolean, reflect: true },
 			isInvalid: { type: Boolean, reflect: true },

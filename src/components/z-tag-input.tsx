@@ -67,6 +67,15 @@ const styles = css`
 	:host([tone='secondary']) .field { --tone: var(--accent-secondary); }
 	:host([tone='tertiary']) .field { --tone: var(--accent-tertiary); }
 
+	.field.is-xs {
+		--control-height: var(--control-height-xs);
+		--z-chip-height: calc(var(--control-height) - 4px);
+		--z-chip-padding: var(--space-1-5);
+		--z-chip-font-size: var(--font-size-xs);
+		--field-inset: var(--space-2);
+		border-radius: var(--radius-sm);
+		font-size: var(--font-size-xs);
+	}
 	.field.is-sm {
 		--control-height: var(--control-height-sm);
 		--z-chip-height: 1.375rem;
@@ -181,6 +190,7 @@ const styles = css`
 `
 
 const resolveSizeClass = (size?: string): string => {
+	if (size === 'xs') return 'is-xs'
 	if (size === 'sm') return 'is-sm'
 	if (size === 'lg') return 'is-lg'
 	return 'is-md'
@@ -513,7 +523,7 @@ export const ZTagInput = c(
 			placeholder: String,
 			delimiter: String,
 			max: { type: Number, reflect: true },
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			canDuplicate: { type: Boolean, reflect: true },
 			isDraftKeptOnBlur: { type: Boolean, reflect: true },

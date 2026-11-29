@@ -45,9 +45,10 @@ copy.
 - Misuse is reported, never guessed (Rule 21): `console.warn` in every
   build, through `reportMisuse` in `src/shared/misuse.ts`. The docs check
   fails on any warning.
-- Size and shape are one vocabulary (Rule 22): `size` is xs | sm | md | lg,
-  each from a `--control-height-*` token; `is-icon` is the square icon-only
-  shape, named with `aria-label`. Dense regions can apply `data-density="compact"`.
+- Size and shape are one vocabulary (Rule 22): button-like and single-line
+  form controls use xs | sm | md | lg from `--control-height-*` tokens.
+  `is-icon` is the square icon-only shape, named with `aria-label`. Dense
+  regions can apply `data-density="compact"`.
 - A group that acts as one control is one tab stop (Rule 23): roving
   tabindex, arrows move and never press; inside a toolbar the toolbar owns it.
 - Tints never rotate hue (Rule 24): mix against `transparent` in oklch, or

@@ -7,13 +7,24 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ## [Unreleased]
 
+## [1.2.0]
+
 ### Added
+
+- Use `kind="ghost"` on input and select for a quiet resting state. Select
+  also supports `kind="soft"` for a tinted surface. Both default to `outline`.
+- Use `size="xs"` on input, select, combobox, number input, number range input,
+  date input, and tag input to align with extra-small buttons. The shared
+  height is 28px by default and 24px at compact density at the default font
+  size. Tag inputs grow as tags wrap.
 
 - Apply data-density="compact" to give editor controls shared compact heights, type, and toolbar metrics.
 - Use kind="chip" on z-button for a compact settings trigger with a leading-icon slot, a chevron, and an expanded treatment.
 
 ### Fixed
 
+- Fields follow their extra-small control's height when sizing the control
+  band and horizontal label.
 - Menus and popovers set popup ARIA on the slotted trigger. Zest buttons forward it to their native control.
 
 ## [1.1.3] - 2026-11-23

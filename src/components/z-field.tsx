@@ -34,6 +34,9 @@ const styles = css`
 
 	:host([size='sm']) { --z-field-control-height: var(--control-height-sm); }
 	:host([size='lg']) { --z-field-control-height: var(--control-height-lg); }
+	.field.has-xs-control {
+		--z-field-control-height: var(--control-height-xs);
+	}
 
 	/* minmax(0, 1fr) rather than the implicit auto track: an auto track is
 	   floored at its content's min-content width, so a field in a narrow
@@ -83,6 +86,25 @@ export const ZField = c(
 		const slotRef = useRef<HTMLSlotElement>()
 		const [hasDescription, setHasDescription] = useState(false)
 		const [hasError, setHasError] = useState(false)
+		const [hasExtraSmallControl, setHasExtraSmallControl] = useState(false)
+		useEffect(() => {
+			const slot = slotRef.current
+			if (!slot) return
+			const syncSize = () => setHasExtraSmallControl(slot.assignedElements({ flatten: true })[0]?.getAttribute('size') === 'xs')
+			const observer = new MutationObserver(syncSize)
+			const observeControl = () => {
+				observer.disconnect()
+				const control = slot.assignedElements({ flatten: true })[0]
+				if (control) observer.observe(control, { attributes: true, attributeFilter: ['size'] })
+				syncSize()
+			}
+			observeControl()
+			slot.addEventListener('slotchange', observeControl)
+			return () => {
+				observer.disconnect()
+				slot.removeEventListener('slotchange', observeControl)
+			}
+		}, [])
 		type ControlT = HTMLElement & { label?: string; isRequired?: boolean; description?: string; error?: string; isInvalid?: boolean }
 		const forwarded = useRef<{ control: HTMLElement; label?: string; required?: boolean; description?: string; error?: string; invalid?: boolean }>()
 		const descriptionSlotRef = useRef<HTMLSlotElement>()
@@ -155,7 +177,7 @@ export const ZField = c(
 
 		return (
 			<host shadowDom>
-				<div class="field">
+				<div class={hasExtraSmallControl ? 'field has-xs-control' : 'field'}>
 					{props.label && <div class="header"><span class="label" onclick={focusControl}>{props.label}{props.isRequired && <span class="required" aria-hidden="true"> *</span>}</span></div>}
 					{shouldReserveLabel && <div class="header" aria-hidden="true" />}
 					<div class="control"><slot ref={slotRef} onslotchange={syncControl} /></div>

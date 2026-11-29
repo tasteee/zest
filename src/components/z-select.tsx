@@ -68,6 +68,12 @@ const styles = css`
 		transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter);
 	}
 
+	.trigger.is-xs {
+		height: var(--control-height-xs);
+		padding-inline: var(--space-2-5);
+		border-radius: var(--z-button-group-control-radius, var(--radius-sm));
+		font-size: var(--font-size-xs);
+	}
 	.trigger.is-sm {
 		height: var(--control-height-sm);
 		padding-inline: var(--space-3);
@@ -82,6 +88,14 @@ const styles = css`
 		height: var(--control-height-lg);
 		padding-inline: var(--space-4);
 		font-size: var(--font-size-md);
+	}
+
+	.trigger.is-ghost, .trigger.is-soft {
+		border-color: transparent;
+	}
+
+	.trigger.is-soft {
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
 	}
 
 	.trigger:hover {
@@ -242,6 +256,7 @@ const styles = css`
 `
 
 const resolveSizeClass = (props: any): string => {
+	if (props.size === 'xs') return 'is-xs'
 	if (props.size === 'sm') return 'is-sm'
 	if (props.size === 'lg') return 'is-lg'
 	return 'is-md'
@@ -510,6 +525,7 @@ export const ZSelect = c(
 		}
 
 		const triggerClass = ['trigger', resolveSizeClass(props)]
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isOpen ? ['is-open'] : [])
 			.concat(props.isInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -589,7 +605,8 @@ export const ZSelect = c(
 			// The options in the panel are not affected.
 			valuePrefix: String,
 			options: { type: Array },
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			kind: { type: oneOf('outline', 'soft', 'ghost'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isInvalid: { type: Boolean, reflect: true },

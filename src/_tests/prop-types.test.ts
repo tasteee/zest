@@ -29,7 +29,7 @@ describe('declared prop types are the documented unions', () => {
 	})
 
 	it('z-select', () => {
-		expectTypeOf<PropsOf<typeof ZSelect>['size']>().toEqualTypeOf<'sm' | 'md' | 'lg' | undefined>()
+		expectTypeOf<PropsOf<typeof ZSelect>['size']>().toEqualTypeOf<'xs' | 'sm' | 'md' | 'lg' | undefined>()
 	})
 
 	it('z-dialog has no size; width is set from outside', () => {

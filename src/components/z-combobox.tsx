@@ -54,6 +54,11 @@ const styles = css`
 
 	/* matches z-input's scale — a combobox is a text field first, and the two
 	   sit side by side in forms often enough that they must share a baseline. */
+	.field.is-xs {
+		height: var(--control-height-xs);
+		padding-inline: var(--space-2-5);
+		border-radius: var(--radius-sm);
+	}
 	.field.is-sm {
 		height: var(--control-height-sm);
 		padding-inline: var(--space-3);
@@ -67,6 +72,9 @@ const styles = css`
 		padding-inline: var(--space-4);
 	}
 
+	.field.is-xs input {
+		font-size: var(--font-size-xs);
+	}
 	.field.is-sm input {
 		font-size: var(--font-size-sm);
 	}
@@ -193,6 +201,7 @@ const styles = css`
 type OptionT = { value: string; label: string; isDisabled?: boolean }
 
 const resolveSizeClass = (props: any): string => {
+	if (props.size === 'xs') return 'is-xs'
 	if (props.size === 'sm') return 'is-sm'
 	if (props.size === 'lg') return 'is-lg'
 	return 'is-md'
@@ -378,7 +387,7 @@ export const ZCombobox = c(
 			label: String,
 			placeholder: String,
 			options: { type: Array },
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isInvalid: { type: Boolean, reflect: true },

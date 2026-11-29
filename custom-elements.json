@@ -5071,7 +5071,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Control height and text size."
             },
@@ -5185,7 +5185,7 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Control height and text size."
             },
@@ -5827,7 +5827,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Matches the size of `z-number-input` and `z-select`."
             },
@@ -6013,7 +6013,7 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Matches the size of `z-number-input` and `z-select`."
             },
@@ -8946,9 +8946,17 @@
             },
             {
               "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'ghost'"
+              },
+              "description": "Visual treatment. Ghost reveals the field border on hover and focus."
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Height and type size of the field."
             },
@@ -9091,10 +9099,18 @@
               "description": "Hint for the on-screen keyboard, such as `numeric` or `email`."
             },
             {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'ghost'"
+              },
+              "description": "Visual treatment. Ghost reveals the field border on hover and focus."
+            },
+            {
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Height and type size of the field."
             },
@@ -10887,7 +10903,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Matches the same size of `z-button` and `z-select`."
             },
@@ -11065,7 +11081,7 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Matches the same size of `z-button` and `z-select`."
             },
@@ -11286,7 +11302,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Matches the size of `z-number-input`."
             },
@@ -11456,7 +11472,7 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Matches the size of `z-number-input`."
             },
@@ -13483,9 +13499,17 @@
             },
             {
               "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'soft' | 'ghost'"
+              },
+              "description": "Visual treatment of the trigger. Soft adds a tone tint and ghost has a transparent resting surface."
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Height and type size of the control."
             },
@@ -13604,10 +13628,18 @@
               "description": "The options to choose from. Set it from JavaScript. An option with `children` is a branch that opens a cascading submenu and cannot itself be selected. Add `isGroup: true` to show its children inline under a non-selectable heading instead (its value is ignored, and it never appears in the change path). A group with no children reports a console warning. Values must be unique across the whole tree."
             },
             {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'soft' | 'ghost'"
+              },
+              "description": "Visual treatment of the trigger. Soft adds a tone tint and ghost has a transparent resting surface."
+            },
+            {
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Height and type size of the control."
             },
@@ -16275,7 +16307,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Height and type size, matching z-input."
             },
@@ -16421,7 +16453,7 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
               "description": "Height and type size, matching z-input."
             },

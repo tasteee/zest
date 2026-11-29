@@ -497,8 +497,8 @@ silently choosing.
 
 ### Rule 22 — Size and shape are one vocabulary
 
-Every button-like control speaks the same size and shape language, so a
-button, a toggle and a group item side by side always agree.
+Button-like controls and single-line form controls share the same height
+scale so buttons, inputs, and select triggers align in the same row.
 
 - `size` is `xs | sm | md | lg`, and each step reads one
   `--control-height-*` token. No control hardcodes a height.
@@ -693,6 +693,7 @@ component.
 | 21 Misuse is reported, never guessed | 2026-11-21 | V2 decision: `console.warn` in every build. |
 | §10 Process rules | 2026-11-21 | Record rules here; no shims before outside users. |
 | 22 Size and shape are one vocabulary | 2026-11-22 | Dense editor UI: `--control-height-xs`, `z-button` `xs` and `is-icon`. |
+| Rule 22 shared single-line control sizes | 2026-11-28 | Extend the shared height scale to single-line form controls, including text, select, combobox, number, date, and tag inputs. |
 | Rule 22 compact density preset | 2026-11-25 | Editor scale applied at the region. |
 | 23 A group that acts as one control is one tab stop | 2026-11-22 | `z-toggle-button-group` `columns` and roving focus. |
 | 24 Tints never rotate hue | 2026-11-22 | oklch mixes against neutrals turned tones grey-green. |
