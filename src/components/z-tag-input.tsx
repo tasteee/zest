@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useProp, useRef, useState } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -223,7 +226,6 @@ const isCaretAtStart = (input: HTMLInputElement): boolean => {
 export const ZTagInput = c(
 	(props) => {
 		const t = useLocale()
-		const accessibleName = useAccessibleName(props.label)
 		const inputRef = useRef<HTMLInputElement>()
 		const fieldRef = useRef<HTMLDivElement>()
 		const [value, setValue] = useProp<string[]>('value')
@@ -232,6 +234,8 @@ export const ZTagInput = c(
 		const [hasSuffix, setHasSuffix] = useState(false)
 		const initialTags = Array.isArray(value) ? value : []
 		const defaultValue = useRef<string[]>(initialTags)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const tags = Array.isArray(value) ? value : []
 		// Two commits can land before a render (Enter twice, fast), so
@@ -247,7 +251,7 @@ export const ZTagInput = c(
 
 		const formControl = useFormControl({
 			value: buildFormValue(formName, tags),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
 			control: inputRef,
 			onReset: () => {
@@ -260,8 +264,17 @@ export const ZTagInput = c(
 				setValue(state.getAll(formName).map(String))
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled) || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
 		const canEdit = !isDisabled && !props.isReadOnly
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		const commitTags = (nextTags: string[]) => {
 			latestTags.current = nextTags
@@ -432,9 +445,9 @@ export const ZTagInput = c(
 			setHasSuffix(slot.assignedNodes().length > 0)
 		}
 
-		const isInvalid = Boolean(props.isInvalid) || Boolean(props.error)
-		const fieldClass = ['field', resolveSizeClass(props.size)]
-			.concat(isInvalid ? ['is-invalid'] : [])
+		const isUserInvalid = formControl.isUserInvalid
+		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
+			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 		const prefixClass = hasPrefix ? 'adornment is-prefix' : 'adornment is-prefix is-empty'
@@ -490,8 +503,8 @@ export const ZTagInput = c(
 						autocomplete="off"
 						list={(hasSuggestions ? 'suggestions' : undefined) as any}
 						aria-label={accessibleName}
-						aria-describedby={describedBy(props.description, props.error)}
-						aria-invalid={isInvalid ? 'true' : undefined}
+						aria-describedby={describedBy(descriptionText, errorText)}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onkeydown={handleInputKeyDown}
 						oninput={handleInput}
 						onchange={(changeEvent: Event) => changeEvent.stopPropagation()}
@@ -509,17 +522,16 @@ export const ZTagInput = c(
 						<slot name="suffix" onslotchange={handleSuffixSlotChange} />
 					</span>
 				</div>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: listOf<string>() },
 			suggestions: { type: listOf<string>() },
 			name: { type: String, reflect: true },
-			label: String,
 			placeholder: String,
 			delimiter: String,
 			max: { type: Number, reflect: true },
@@ -527,7 +539,6 @@ export const ZTagInput = c(
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			canDuplicate: { type: Boolean, reflect: true },
 			isDraftKeptOnBlur: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
@@ -542,4 +553,5 @@ export const ZTagInput = c(
 	}
 )
 
+enableFieldLink(ZTagInput)
 defineFormElement('z-tag-input', ZTagInput)

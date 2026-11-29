@@ -25,7 +25,7 @@ const events = (host: HTMLElement, name: string) => {
 
 describe('<z-slider can-reset>', () => {
 	it('double clicking the thumb restores the starting value and announces it', async () => {
-		const wrapper = await mount('<z-slider can-reset label="Volume" min="0" max="100" value="30"></z-slider>')
+		const wrapper = await mount('<z-slider can-reset aria-label="Volume" min="0" max="100" value="30"></z-slider>')
 		const host = wrapper.querySelector<HostT>('z-slider')!
 		host.value = 80
 		await settle(wrapper)
@@ -38,18 +38,26 @@ describe('<z-slider can-reset>', () => {
 		expect(changes).toEqual([30])
 	})
 
-	it('double clicking the label restores the starting value', async () => {
-		const wrapper = await mount('<z-slider can-reset label="Volume" min="0" max="100" value="30"></z-slider>')
+	it('exposes a public reset() method a z-field header button can invoke', async () => {
+		const wrapper = await mount(
+			'<z-field label="Volume"><button slot="header" id="reset-btn" type="button">Reset</button><z-slider min="0" max="100" value="30"></z-slider></z-field>'
+		)
 		const host = wrapper.querySelector<HostT>('z-slider')!
+		const button = wrapper.querySelector<HTMLButtonElement>('#reset-btn')!
+		button.addEventListener('click', () => host.reset())
 		host.value = 55
 		await settle(wrapper)
-		await userEvent.dblClick(innerOf(host, '.label'))
+		const inputs = events(host, 'input')
+		const changes = events(host, 'change')
+		button.click()
 		await settle(wrapper)
 		expect(host.value).toBe(30)
+		expect(inputs).toEqual([30])
+		expect(changes).toEqual([30])
 	})
 
 	it('double clicking the empty track does not reset', async () => {
-		const wrapper = await mount('<z-slider can-reset label="Volume" min="0" max="100" value="10"></z-slider>')
+		const wrapper = await mount('<z-slider can-reset aria-label="Volume" min="0" max="100" value="10"></z-slider>')
 		const host = wrapper.querySelector<HostT>('z-slider')!
 		host.value = 20
 		await settle(wrapper)
@@ -58,39 +66,32 @@ describe('<z-slider can-reset>', () => {
 		expect(host.value).not.toBe(10)
 	})
 
-	it('does nothing without can-reset', async () => {
-		const wrapper = await mount('<z-slider label="Volume" min="0" max="100" value="30"></z-slider>')
+	it('does nothing on thumb double click without can-reset', async () => {
+		const wrapper = await mount('<z-slider aria-label="Volume" min="0" max="100" value="30"></z-slider>')
 		const host = wrapper.querySelector<HostT>('z-slider')!
-		host.value = 55
+		host.value = 80
 		await settle(wrapper)
-		await userEvent.dblClick(innerOf(host, '.label'))
+		await doubleClickAt(host, 0.8)
 		await settle(wrapper)
-		expect(host.value).toBe(55)
+		expect(host.value).toBe(80)
 	})
 })
 
-describe('<z-slider> header', () => {
-	it('shows the value on the right, after the label and the center slot', async () => {
+describe('<z-slider> presentation and z-field header composition', () => {
+	it('renders the formatted value pill when does-show-value is set and exposes aria-valuetext', async () => {
 		const wrapper = await mount(
-			'<z-slider label="Brightness" does-show-value value-suffix="%" value="64"><span slot="center" id="mid">auto</span></z-slider>'
+			'<z-field label="Brightness"><span slot="header" id="mid">auto</span><z-slider does-show-value value-suffix="%" value="64"></z-slider></z-field>'
 		)
+		const field = wrapper.querySelector<HostT>('z-field')!
 		const host = wrapper.querySelector<HostT>('z-slider')!
 		await settle(wrapper)
-		const label = innerOf(host, '.label').getBoundingClientRect()
-		const middle = host.querySelector('#mid')!.getBoundingClientRect()
-		const value = innerOf(host, '.value').getBoundingClientRect()
-		const hostBox = host.getBoundingClientRect()
-		expect(innerOf(host, '.value').textContent).toContain('64%')
-		expect(label.right).toBeLessThanOrEqual(middle.left + 1)
-		expect(middle.right).toBeLessThanOrEqual(value.left + 1)
-		expect(hostBox.right - value.right).toBeLessThan(2)
-	})
 
-	it('shows the header for slotted content alone', async () => {
-		const wrapper = await mount('<z-slider value="10"><span slot="center" id="mid">hint</span></z-slider>')
-		const host = wrapper.querySelector<HostT>('z-slider')!
-		await settle(wrapper)
-		await new Promise((resolve) => requestAnimationFrame(() => resolve(null)))
-		expect(host.querySelector('#mid')!.getBoundingClientRect().height).toBeGreaterThan(0)
+		expect(innerOf(host, '.value').textContent).toContain('64%')
+		expect(innerOf(host, 'input').getAttribute('aria-valuetext')).toBe('64%')
+		expect(innerOf(host, 'input').getAttribute('aria-label')).toBe('Brightness')
+		const label = innerOf(field, '.label').getBoundingClientRect()
+		const headerExtra = field.querySelector('#mid')!.getBoundingClientRect()
+		expect(label.right).toBeLessThanOrEqual(headerExtra.left + 1)
+		expect(headerExtra.height).toBeGreaterThan(0)
 	})
 })

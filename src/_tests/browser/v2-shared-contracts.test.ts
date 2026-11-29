@@ -392,3 +392,56 @@ describe('field-link and group-context across Shadow DOM in Chromium', () => {
 		warn.mockRestore()
 	})
 })
+
+describe('real z-field and migrated controls in Chromium (Phase 2)', () => {
+	it('focuses z-number-input through delegatesFocus, activates z-switch through activateFromLabel, and keeps header actions independent', async () => {
+		const wrapper = await mount(`
+			<z-field label="Seats">
+				<button slot="header" id="help-btn" type="button">Help</button>
+				<z-number-input min="1" value="1" has-stepper-buttons></z-number-input>
+			</z-field>
+			<z-field label="Alerts">
+				<z-switch></z-switch>
+			</z-field>
+		`)
+		const [seatsField, alertsField] = [...wrapper.querySelectorAll<HTMLElement>('z-field')]
+		const numberInput = seatsField.querySelector<HTMLElement>('z-number-input')!
+		const sw = alertsField.querySelector<HTMLElement & { isChecked?: boolean }>('z-switch')!
+		let helpClicks = 0
+		const helpBtn = seatsField.querySelector<HTMLButtonElement>('#help-btn')!
+		helpBtn.addEventListener('click', () => { helpClicks += 1 })
+
+		// Clicking an interactive action in the header slot must not focus the control (Rule 9).
+		helpBtn.click()
+		expect(helpClicks).toBe(1)
+		expect(deepActiveElement()).not.toBe(innerOf(numberInput, 'input'))
+
+		// Clicking the field label focuses the number input even with a disabled leading stepper.
+		seatsField.shadowRoot!.querySelector<HTMLElement>('.label')!.click()
+		expect(deepActiveElement()).toBe(innerOf(numberInput, 'input'))
+
+		// Clicking the field label around a toggle activates it through activateFromLabel().
+		expect(sw.isChecked).toBeFalsy()
+		alertsField.shadowRoot!.querySelector<HTMLElement>('.label')!.click()
+		await settle(wrapper)
+		expect(sw.isChecked).toBe(true)
+	})
+
+	it('exposes :state(focused) on z-input without an is-focused attribute', async () => {
+		const wrapper = await mount('<z-input aria-label="Search"></z-input><button id="out" type="button">Out</button>')
+		const host = wrapper.querySelector<HTMLElement>('z-input')!
+		const input = innerOf<HTMLInputElement>(host, 'input')
+
+		expect(host.hasAttribute('is-focused')).toBe(false)
+		expect(host.matches(':state(focused)')).toBe(false)
+
+		input.focus()
+		await settle(wrapper)
+		expect(host.hasAttribute('is-focused')).toBe(false)
+		expect(host.matches(':state(focused)')).toBe(true)
+
+		wrapper.querySelector<HTMLButtonElement>('#out')!.focus()
+		await settle(wrapper)
+		expect(host.matches(':state(focused)')).toBe(false)
+	})
+})

@@ -1,6 +1,8 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { c, css, event, useEffect, useHost, useListener, useProp, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -43,6 +45,13 @@ const styles = css`
 	:host([is-hidden]) {
 		display: none;
 	}
+
+	.group {
+		display: flex;
+		flex-direction: inherit;
+		gap: inherit;
+		width: 100%;
+	}
 `
 
 type SelectDetailT = { value?: string }
@@ -68,18 +77,18 @@ export const ZRadioGroup = c(
 		warnLegacyOrientation({ tag: 'z-radio-group', attribute: 'direction', value: props.direction, flag: 'is-horizontal', flagValue: 'horizontal' })
 		const t = useLocale()
 		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value)
+		const inherited = useGroupContext()
 		const hasValue = value != null && value !== ''
 		// The group has no native control of its own, so the browser's validation
 		// bubble (and the focus that comes with it) is anchored to the checked
 		// radio, or the first one that can be chosen.
 		const radios = readRadios(host.current)
 		const anchorRef = { current: findCheckedRadio(radios) ?? radios.find((radio) => !radio.isDisabled && !radio.hasAttribute('is-disabled')) }
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: hasValue ? value : null,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: anchorRef,
 			validity: props.isRequired && !hasValue
 				? { flags: { valueMissing: true }, message: t('selectOneOfTheseOptions') }
@@ -87,7 +96,14 @@ export const ZRadioGroup = c(
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => { if (typeof state === 'string') setValue(state) }
 		})
-		const isDisabled = Boolean(props.isDisabled) || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		// Disabling the group disables its radios, but only the ones it disabled
 		// get re-enabled, so an individually disabled radio stays that way.
@@ -179,25 +195,29 @@ export const ZRadioGroup = c(
 		return (
 			<host
 				shadowDom
-				role="radiogroup"
 				tabindex="-1"
 				onfocus={forwardFocus}
 				onkeydown={onKeyDown}
-				aria-label={accessibleName}
-				aria-description={[props.description, props.error].filter(Boolean).join(' ') || undefined}
-				aria-invalid={props.error ? 'true' : undefined}
-				aria-required={props.isRequired ? 'true' : undefined}
 			>
-				<slot onslotchange={onSlotChange} />
+				<div
+					class="group"
+					role="radiogroup"
+					aria-label={accessibleName}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={isUserInvalid ? 'true' : undefined}
+					aria-required={props.isRequired ? 'true' : undefined}
+				>
+					<slot onslotchange={onSlotChange} />
+				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
 			name: { type: String, reflect: true },
-			label: String,
 			isHorizontal: { type: Boolean, reflect: true },
 			/** @deprecated use is-horizontal */
 			direction: { type: oneOf('vertical', 'horizontal'), reflect: true },
@@ -207,9 +227,10 @@ export const ZRadioGroup = c(
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ value?: string }>({ bubbles: true, composed: true })
 		},
-		styles: [styles, interactionStyles],
+		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZRadioGroup)
 defineFormElement('z-radio-group', ZRadioGroup)

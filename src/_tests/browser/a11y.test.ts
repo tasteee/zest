@@ -11,14 +11,14 @@ import { expectNoA11yViolations } from './a11y-helpers'
 
 const controls: Array<[string, string]> = [
 	['z-button', '<z-button>Save</z-button>'],
-	['z-input', '<z-input name="email" label="Email"></z-input>'],
-	['z-textarea', '<z-textarea name="notes" label="Notes"></z-textarea>'],
-	['z-number-input', '<z-number-input name="qty" label="Quantity" value="1"></z-number-input>'],
+	['z-input', '<z-input name="email" aria-label="Email"></z-input>'],
+	['z-textarea', '<z-textarea name="notes" aria-label="Notes"></z-textarea>'],
+	['z-number-input', '<z-number-input name="qty" aria-label="Quantity" value="1"></z-number-input>'],
 	['z-checkbox', '<z-checkbox name="terms" value="yes">I agree</z-checkbox>'],
 	['z-switch', '<z-switch name="dark">Dark mode</z-switch>'],
-	['z-radio-group', '<z-radio-group name="plan" label="Plan"><z-radio value="a">Free</z-radio><z-radio value="b">Pro</z-radio></z-radio-group>'],
-	['z-select', '<z-select name="fruit" label="Fruit"></z-select>'],
-	['z-combobox', '<z-combobox name="city" label="City"></z-combobox>']
+	['z-radio-group', '<z-radio-group name="plan" aria-label="Plan"><z-radio value="a">Free</z-radio><z-radio value="b">Pro</z-radio></z-radio-group>'],
+	['z-select', '<z-select name="fruit" aria-label="Fruit"></z-select>'],
+	['z-combobox', '<z-combobox name="city" aria-label="City"></z-combobox>']
 ]
 
 describe('core controls pass axe at rest', () => {

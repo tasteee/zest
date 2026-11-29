@@ -1,7 +1,10 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
-import { c, css, event, useHost, useProp, useRef } from 'atomico'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
+import { c, css, event, useProp, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -128,32 +131,45 @@ const styles = css`
 
 `
 
-const resolveSizeClass = (props: any): string => {
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT): string => {
+	if (size === 'sm' || size === 'xs') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
 
 export const ZCheckbox = c(
 	(props) => {
-		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const inputRef = useRef<HTMLInputElement>()
 		const [isChecked, setIsChecked] = useProp<boolean>('isChecked')
 		const [isIndeterminate, setIsIndeterminate] = useProp<boolean>('isIndeterminate')
 		const defaultChecked = useRef(Boolean(isChecked))
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 		// A checkbox contributes `value` (or the platform's "on") only while
 		// checked; unchecked, it is absent from the FormData, as native.
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: isChecked ? (props.value ?? 'on') : null,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: inputRef,
 			onReset: () => setIsChecked(defaultChecked.current),
 			onRestore: (state) => setIsChecked(state != null && state !== '')
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage,
+			onActivateFromLabel: () => {
+				if (isDisabled) return
+				inputRef.current?.focus()
+				inputRef.current?.click()
+			}
+		})
 
-		const labelClass = ['label', resolveSizeClass(props)]
+		const labelClass = ['label', resolveSizeClass(effectiveSize)]
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
@@ -181,8 +197,8 @@ export const ZCheckbox = c(
 						disabled={isDisabled}
 						required={props.isRequired}
 						aria-label={accessibleName}
-						aria-describedby={describedBy(props.description, props.error)}
-						aria-invalid={props.error ? 'true' : undefined}
+						aria-describedby={describedBy(descriptionText, errorText)}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						indeterminate={Boolean(isIndeterminate)}
 						aria-checked={ariaChecked}
 						onchange={(changeEvent: Event) => {
@@ -199,13 +215,13 @@ export const ZCheckbox = c(
 					</span>
 					<slot>{props.label}</slot>
 				</label>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			isChecked: { type: Boolean, reflect: true },
 			isIndeterminate: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
@@ -223,4 +239,5 @@ export const ZCheckbox = c(
 	}
 )
 
+enableFieldLink(ZCheckbox)
 defineFormElement('z-checkbox', ZCheckbox)

@@ -1,5 +1,6 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useRef, useProp, useEffect, useHost } from 'atomico'
 import { floatingSurfaceStyles } from '../shared/overlay-styles'
 import {
@@ -126,12 +127,13 @@ export const ZPopover = c(
 			}
 		}, [isOpen, props.placement, props.offset])
 
+		const accessibleName = useAccessibleName()
 		return (
 			<host shadowDom>
 				<div class="trigger" onclick={() => !props.isDisabled && setIsOpen(!isOpen)}>
 					<slot ref={triggerSlotRef} name="trigger" onslotchange={syncTriggerAria} />
 				</div>
-				<div ref={floatRef} class="surface" popover="manual" role="dialog" tabindex="-1" aria-label={props.label}>
+				<div ref={floatRef} class="surface" popover="manual" role="dialog" tabindex="-1" aria-label={accessibleName}>
 					<slot ref={contentSlotRef} />
 				</div>
 			</host>
@@ -140,7 +142,6 @@ export const ZPopover = c(
 	{
 		props: {
 			...overlayPositionProps,
-			label: String,
 			isOpen: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			toggle: event<{ open: boolean }>({ bubbles: true, composed: true })

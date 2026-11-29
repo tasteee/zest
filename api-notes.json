@@ -1035,15 +1035,12 @@
 			"label": {
 				"description": "Text shown beside the checkbox."
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
-			},
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -1275,6 +1272,9 @@
 			},
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -1398,9 +1398,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"label": {
-				"description": "Accessible name for the trigger. The current value is spoken after it."
-			},
 			"presets": {
 				"description": "Deprecated. Use swatches.",
 				"type": "string[]"
@@ -1434,6 +1431,9 @@
 			"offset": {
 				"default": "6",
 				"description": "Gap from the trigger."
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -1609,9 +1609,6 @@
 				"description": "Value of the selected option. Reflected.",
 				"default": "none"
 			},
-			"label": {
-				"description": "Accessible name for compact contextual use. Prefer z-field for standalone comboboxes."
-			},
 			"placeholder": {
 				"default": "Search…",
 				"description": "Hint text shown while the control is empty."
@@ -1645,12 +1642,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
-			},
 			"size": {
 				"description": "Control height and text size.",
 				"values": [
@@ -1660,13 +1651,12 @@
 					"lg"
 				]
 			},
-			"is-invalid": {
-				"description": "Marks the control invalid and shows it in the error style.",
-				"default": "false"
-			},
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -1922,9 +1912,6 @@
 			"is-disabled": {
 				"description": "Prevent the trigger from opening.",
 				"default": "false"
-			},
-			"label": {
-				"description": "Accessible name for the dialog."
 			}
 		},
 		"events": {
@@ -2375,16 +2362,10 @@
 		"summary": "Adds a visible label, guidance and an error message around a form control.",
 		"props": {
 			"label": {
-				"description": "Visible field name; forwarded to the first slotted Zest control as its accessible name."
+				"description": "Visible field name; linked to the single slotted Zest control as its accessible name."
 			},
 			"description": {
 				"description": "Optional concise guidance below the control."
-			},
-			"error": {
-				"description": "Optional actionable validation message; replaces `description` when supplied."
-			},
-			"is-required": {
-				"description": "Shows a required marker beside the label. Add `is-required` to the control as well when native validation is required."
 			},
 			"is-label-hidden": {
 				"description": "Visually hides the label while retaining it as the control's accessible name."
@@ -2395,23 +2376,15 @@
 			"is-space-between": {
 				"description": "Aligns the slotted control to the end, creating space between the label and control."
 			},
-			"size": {
-				"description": "Size passed to the control inside the field.",
-				"values": [
-					"sm",
-					"md",
-					"lg"
-				]
-			},
 			"is-label-reserved": {
 				"description": "Keeps the height of the label row when there is no label, so fields in a row stay aligned.",
 				"default": "false"
 			}
 		},
 		"slots": {
-			"default": "The control being labelled.",
-			"description": "Guidance text, in place of the description prop.",
-			"error": "An error message, in place of the error prop."
+			"default": "The single form control being labelled.",
+			"header": "Optional content placed beside the label in the field header (for example a live value readout or help action).",
+			"description": "Guidance text, in place of the description prop."
 		},
 		"keyboard": [
 			{
@@ -2419,11 +2392,11 @@
 				"action": "Reaches the slotted control. The field itself is skipped, and clicking its label focuses the control."
 			}
 		],
-		"accessibility": "Adds a visible label, description and error text around a control, and links them with for and aria-describedby. Clicking the label focuses the control.",
+		"accessibility": "Links its visible label and description to the single slotted control through the public field-link contract (rendered into shadow-root nodes for aria-describedby), reflects the control required state and size, and presents the control validationMessage while it is user-invalid. Clicking the label activates or focuses the control through its public interface.",
 		"guidance": [
 			{
 				"title": "Accessibility rule",
-				"text": "Every interactive form control needs an accessible name. Prefer z-field; for compact contextual controls, pass label directly. Do not rely on placeholder text."
+				"text": "Every interactive form control needs an accessible name. Prefer z-field for visible labels; for standalone controls, pass aria-label or aria-labelledby. Do not rely on placeholder text."
 			}
 		]
 	},
@@ -2435,9 +2408,6 @@
 				"type": "{ value: string; label: string; isDisabled?: boolean; children?: unknown[] }[]",
 				"default": "[]",
 				"example": "filter.options = [\n  { value: 'all', label: 'All' },\n  {\n    value: 'type',\n    label: 'Type',\n    children: [{ value: 'image', label: 'Image' }]\n  }\n]"
-			},
-			"label": {
-				"description": "Accessible filter name and reset affordance text."
 			},
 			"reset-label": {
 				"description": "Accessible filter name and reset affordance text.",
@@ -2472,6 +2442,9 @@
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -2762,9 +2735,6 @@
 				"description": "Current text. Reflected, so it stays in sync with the attribute.",
 				"default": "empty"
 			},
-			"label": {
-				"description": "Accessible name for compact contextual input use. Prefer z-field for a visible standalone label."
-			},
 			"type": {
 				"default": "text",
 				"description": "Native input type.",
@@ -2811,10 +2781,6 @@
 				"default": "primary",
 				"description": "Accent color of the focus ring and border."
 			},
-			"is-invalid": {
-				"description": "Shows the error state. Pair it with a visible message, for example through `z-field`.",
-				"default": "false"
-			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
@@ -2834,16 +2800,6 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"is-focused": {
-				"description": "Whether the field has focus. Reflected, for styling a surrounding wrapper.",
-				"default": "false"
-			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
-			},
 			"kind": {
 				"default": "outline",
 				"description": "Visual treatment. Ghost uses a background tint on hover and focus.",
@@ -2851,6 +2807,9 @@
 					"outline",
 					"ghost"
 				]
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -2908,10 +2867,6 @@
 			"is-numeric": {
 				"description": "Restrict to digits + numeric keyboard."
 			},
-			"is-invalid": {
-				"description": "Shows the error state on every cell.",
-				"default": "false"
-			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
@@ -2920,15 +2875,15 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"label": {
-				"description": "Accessible name for the code input. Defaults to \"One-time code\"."
-			},
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -3413,9 +3368,6 @@
 				"default": "1",
 				"description": "Positive increment/decrement amount; decimal values are supported."
 			},
-			"label": {
-				"description": "Accessible name for compact contextual use. Prefer `z-field` for a visible label."
-			},
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
@@ -3464,10 +3416,6 @@
 				],
 				"default": "primary"
 			},
-			"is-invalid": {
-				"description": "Shows the error state.",
-				"default": "false"
-			},
 			"is-read-only": {
 				"description": "Shows the value but blocks editing.",
 				"default": "false"
@@ -3480,11 +3428,8 @@
 				"description": "Shrinks the field to fit its content instead of filling the row.",
 				"default": "false"
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -3538,9 +3483,6 @@
 				"default": "1",
 				"description": "Positive increment shared by both fields."
 			},
-			"label": {
-				"description": "Accessible name for the group. Prefer `z-field` for a visible label."
-			},
 			"name": {
 				"description": "Form field name. Both values submit under it; `FormData.getAll(name)` gives `[lower, upper]`."
 			},
@@ -3578,10 +3520,6 @@
 				],
 				"default": "primary"
 			},
-			"is-invalid": {
-				"description": "Shows the error state.",
-				"default": "false"
-			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
@@ -3601,11 +3539,8 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -3656,9 +3591,6 @@
 			},
 			"locale": {
 				"description": "BCP 47 language tag for month and weekday names, such as `de`. Defaults to the nearest `lang` on the page."
-			},
-			"label": {
-				"description": "Accessible name for the calendar."
 			},
 			"tone": {
 				"description": "Accent color of the selection and today marker.",
@@ -3734,12 +3666,6 @@
 	"z-date-input": {
 		"summary": "A text field for one date or a range of dates, with an optional calendar.",
 		"props": {
-			"description": {
-				"description": "Help text shown under the field and read with it. `z-field` sets this for you."
-			},
-			"error": {
-				"description": "Error message shown under the field. Setting it marks the field invalid."
-			},
 			"value": {
 				"description": "The date as an ISO string, `2026-11-20`. With `is-range`, an interval: `2026-11-02/2026-11-09`; either side may be empty.",
 				"default": "none"
@@ -3769,9 +3695,6 @@
 			},
 			"locale": {
 				"description": "BCP 47 language tag for the calendar's month and weekday names."
-			},
-			"label": {
-				"description": "Accessible name for the field. Prefer `z-field` for a visible label."
 			},
 			"name": {
 				"description": "Form field name. A range submits both dates under it; `FormData.getAll(name)` gives `[start, end]`."
@@ -3804,10 +3727,6 @@
 				],
 				"default": "primary"
 			},
-			"is-invalid": {
-				"description": "Shows the error state.",
-				"default": "false"
-			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
@@ -3827,6 +3746,9 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -3896,9 +3818,6 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
-			},
-			"label": {
-				"description": "Accessible name for the navigation landmark. Defaults to \"Pagination\" in the current language. Give each one a different name when a page has more than one."
 			}
 		},
 		"events": {
@@ -3994,9 +3913,6 @@
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
-			},
-			"label": {
-				"description": "Accessible name for the panel."
 			},
 			"is-open": {
 				"description": "Opens or closes the panel. It reflects the current state.",
@@ -4146,9 +4062,6 @@
 				"description": "Value of the selected radio. Reflected.",
 				"default": "none"
 			},
-			"label": {
-				"description": "Accessible group label (`aria-label`)."
-			},
 			"is-horizontal": {
 				"description": "Lays the radios in a row instead of the default column.",
 				"default": "false"
@@ -4168,12 +4081,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
-			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
@@ -4192,6 +4099,9 @@
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -4237,11 +4147,8 @@
 			"step": {
 				"description": "Domain and quantization for all handles."
 			},
-			"label": {
-				"description": "Accessible range name and an optional visible value summary."
-			},
 			"does-show-value": {
-				"description": "Accessible range name and an optional visible value summary."
+				"description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use z-field header slot."
 			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
@@ -4269,6 +4176,9 @@
 			},
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -4501,9 +4411,6 @@
 				"description": "Value of the selected option. Reflected.",
 				"default": "none"
 			},
-			"label": {
-				"description": "Accessible name for compact contextual use. Prefer z-field for standalone selects."
-			},
 			"placeholder": {
 				"default": "Select…",
 				"description": "Text shown when nothing is selected."
@@ -4536,10 +4443,6 @@
 					"tertiary"
 				]
 			},
-			"is-invalid": {
-				"description": "Shows the error state. Pair it with a visible message, for example through `z-field`.",
-				"default": "false"
-			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
 				"default": "false"
@@ -4554,12 +4457,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
-			},
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
@@ -4572,6 +4469,9 @@
 					"soft",
 					"ghost"
 				]
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -4852,14 +4752,11 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"label": {
-				"description": "Accessible label (`aria-label`); shown in the header when set."
-			},
 			"does-show-value": {
-				"description": "Show the live value as an accent-tinted pill, anchored to the right of the header row (in the same row as the label, if there is one)."
+				"description": "Shows the live value as an accent-tinted pill above the track. For custom placement beside a label, use z-field header slot."
 			},
 			"can-reset": {
-				"description": "Double clicking the thumb or the label restores the value the slider started with, and fires `input` and `change`.",
+				"description": "Double clicking the thumb restores the value the slider started with and fires input and change. Calling reset() does the same.",
 				"default": "false"
 			},
 			"value-prefix": {
@@ -4884,12 +4781,10 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
-		},
-		"slots": {
-			"start": "Custom content at the start of the header row, before the label.",
-			"center": "Custom content in the header row, after the label.",
-			"value": "Replaces the value pill. Read the number from the `input` event."
 		},
 		"events": {
 			"input": {
@@ -5244,10 +5139,6 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
-			},
-			"label": {
-				"description": "Accessible name of the toggle.",
-				"default": "none"
 			}
 		},
 		"events": {
@@ -5309,12 +5200,6 @@
 			"label": {
 				"description": "Text shown beside the switch."
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
-			},
 			"is-full-width": {
 				"description": "Fills the width of its container.",
 				"default": "false"
@@ -5322,6 +5207,9 @@
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -5440,9 +5328,6 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
-			},
-			"label": {
-				"description": "Accessible name for the tab list."
 			}
 		},
 		"events": {
@@ -5545,9 +5430,6 @@
 				"description": "Current text. Reflected.",
 				"default": "empty"
 			},
-			"label": {
-				"description": "Accessible name for compact contextual use. Prefer z-field for standalone prose fields."
-			},
 			"placeholder": {
 				"description": "Hint text shown while the control is empty."
 			},
@@ -5567,10 +5449,6 @@
 				],
 				"default": "primary",
 				"description": "Accent color of the focus ring and border."
-			},
-			"is-invalid": {
-				"description": "Shows the error state. Pair it with a visible message, for example through `z-field`.",
-				"default": "false"
 			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
@@ -5600,15 +5478,8 @@
 				],
 				"default": "md"
 			},
-			"is-focused": {
-				"description": "Whether the field has focus. Reflected, for styling a surrounding wrapper.",
-				"default": "false"
-			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -5864,6 +5735,9 @@
 			"is-multiple": {
 				"description": "Lets more than one button be on at once.",
 				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -6042,9 +5916,6 @@
 	"z-toolbar-group": {
 		"summary": "A labeled cluster of controls inside a toolbar.",
 		"props": {
-			"label": {
-				"description": "Accessible name for grouped controls. Keep it concise and specific."
-			},
 			"is-hidden": {
 				"description": "Removes the cluster from layout.",
 				"default": "false"
@@ -6232,10 +6103,6 @@
 				"default": "md",
 				"description": "Size of the indicator."
 			},
-			"label": {
-				"description": "Accessible status label.",
-				"default": "Loading"
-			},
 			"is-hidden": {
 				"description": "Hides the indicator.",
 				"default": "false"
@@ -6249,9 +6116,6 @@
 		"props": {
 			"value": {
 				"description": "The value to copy."
-			},
-			"label": {
-				"description": "Accessible name for the value."
 			},
 			"is-hidden": {
 				"description": "Hides the field.",
@@ -6526,9 +6390,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"label": {
-				"description": "Accessible group label (`aria-label`). In a z-field, the field's label is used."
-			},
 			"min": {
 				"description": "The fewest checked values a valid answer has. Checked only once something is chosen, unless `is-required`."
 			},
@@ -6580,11 +6441,8 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -6718,9 +6576,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"label": {
-				"description": "Accessible group label (`aria-label`). In a z-field, the field's label is used."
-			},
 			"tone": {
 				"values": [
 					"primary",
@@ -6766,11 +6621,8 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -6813,9 +6665,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"label": {
-				"description": "Accessible name for the text field. In a z-field, the field's label is used."
-			},
 			"placeholder": {
 				"description": "Shown while there are no tags."
 			},
@@ -6856,10 +6705,6 @@
 				"description": "Leaves typed text in the field on blur instead of adding it as a tag.",
 				"default": "false"
 			},
-			"is-invalid": {
-				"description": "Shows the error state. Pair it with a visible message, for example through `z-field`.",
-				"default": "false"
-			},
 			"is-required": {
 				"description": "At least one tag is needed for the form to submit.",
 				"default": "false"
@@ -6876,11 +6721,8 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -6956,9 +6798,6 @@
 			"name": {
 				"description": "Form field name, used when the control is submitted with a form."
 			},
-			"label": {
-				"description": "Accessible name. In a z-field, the field's label is used."
-			},
 			"shape": {
 				"values": [
 					"star",
@@ -7013,11 +6852,8 @@
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
-			"description": {
-				"description": "Helper text shown under the control and linked to it for screen readers."
-			},
-			"error": {
-				"description": "Error message shown under the control. Setting it marks the control invalid."
+			"custom-validity": {
+				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
 			}
 		},
 		"events": {
@@ -7166,10 +7002,6 @@
 				"description": "Index of the current step, from 0. Steps before it are complete; a value past the last step marks the flow finished.",
 				"default": "0"
 			},
-			"label": {
-				"description": "Accessible name for the list of steps.",
-				"default": "\"Steps\""
-			},
 			"size": {
 				"values": [
 					"sm",
@@ -7311,10 +7143,6 @@
 	"z-timeline": {
 		"summary": "Events in order down a rail, from z-timeline-item children: an activity feed, a release history, a delivery.",
 		"props": {
-			"label": {
-				"description": "Accessible name for the list.",
-				"default": "\"Timeline\""
-			},
 			"size": {
 				"values": [
 					"sm",

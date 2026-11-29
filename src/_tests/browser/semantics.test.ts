@@ -52,15 +52,15 @@ describe('<z-avatar>', () => {
 })
 
 describe('<z-pagination>', () => {
-	it('label names the navigation; without it the localised default is used', async () => {
-		const wrapper = await mount('<z-pagination label="Search results" page="1" total="5"></z-pagination><z-pagination page="1" total="5"></z-pagination>')
+	it('aria-label names the navigation; without it the localised default is used', async () => {
+		const wrapper = await mount('<z-pagination aria-label="Search results" page="1" total="5"></z-pagination><z-pagination page="1" total="5"></z-pagination>')
 		const [labelled, plain] = [...wrapper.querySelectorAll<HostT>('z-pagination')]
 		expect(innerOf(labelled, 'nav').getAttribute('aria-label')).toBe('Search results')
 		expect(innerOf(plain, 'nav').getAttribute('aria-label')).toBe('Pagination')
 	})
 
-	it('two paginations with different labels are distinct landmarks', async () => {
-		const wrapper = await mount('<z-pagination label="Search results" page="1" total="5"></z-pagination><z-pagination label="Archive" page="2" total="9"></z-pagination>')
+	it('two paginations with different aria-labels are distinct landmarks', async () => {
+		const wrapper = await mount('<z-pagination aria-label="Search results" page="1" total="5"></z-pagination><z-pagination aria-label="Archive" page="2" total="9"></z-pagination>')
 		await expectNoA11yViolations(wrapper)
 	})
 })

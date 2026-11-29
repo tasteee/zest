@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useHost, useProp, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -62,13 +65,14 @@ export const ZNumberRangeInput = c(
 	(props) => {
 		const host = useHost()
 		const t = useLocale()
-		const accessibleName = useAccessibleName(props.label)
 		const [requestedValue, setRequestedValue] = useProp<RangeValueT>('value')
 		const value = normalizeValue(requestedValue)
 		const lowerValue = value[0]
 		const upperValue = value[1]
 		const defaultValue = useRef<RangeValueT | null>(null)
 		const lowerRef = useRef<HTMLElement>()
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		if (defaultValue.current === null) defaultValue.current = value
 
@@ -90,15 +94,26 @@ export const ZNumberRangeInput = c(
 			setRequestedValue([toBound(restored[0]), toBound(restored[1])])
 		}
 
+		const isMissingUpper = Boolean(props.isRequired) && lowerValue !== null && upperValue === null
 		const formControl = useFormControl({
 			value: buildFormValue(),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
 			control: lowerRef,
+			validity: isMissingUpper ? { flags: { valueMissing: true }, message: t('invalidValue') } : undefined,
 			onReset: () => setRequestedValue(defaultValue.current as RangeValueT),
 			onRestore: restoreFromForm
 		})
-		const isDisabled = props.isDisabled || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		// Pins the edited bound to the other one so they never cross.
 		const buildNextValue = (which: 'lower' | 'upper', bound: BoundT): RangeValueT => {
@@ -121,31 +136,28 @@ export const ZNumberRangeInput = c(
 			props[kind]({ value: nextValue })
 		}
 
-		const isInvalid = Boolean(props.isInvalid) || Boolean(props.error)
-		const sizeName = props.size ?? 'md'
-		const sizeClass = `is-${sizeName}`
-		const invalidClass = isInvalid ? 'is-invalid' : ''
+		const sizeClass = `is-${effectiveSize}`
+		const invalidClass = formControl.isUserInvalid ? 'is-invalid' : ''
 		const disabledClass = isDisabled ? 'is-disabled' : ''
 		const rowClass = ['row', sizeClass, invalidClass, disabledClass].filter(Boolean).join(' ')
-		const describedById = describedBy(props.description, props.error)
+		const describedById = describedBy(descriptionText, errorText)
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class={rowClass} role="group" aria-label={accessibleName} aria-describedby={describedById}>
+				<div class={rowClass} role="group" aria-label={accessibleName} aria-describedby={describedById} aria-invalid={formControl.isUserInvalid ? 'true' : undefined}>
 					<z-number-input
 						ref={lowerRef}
-						label={t('lowerValue')}
+						aria-label={t('lowerValue')}
 						value={lowerValue}
 						min={props.min}
 						max={upperValue ?? props.max}
 						step={props.step}
-						size={props.size}
+						size={effectiveSize}
 						tone={props.tone}
 						placeholder={props.lowerPlaceholder}
 						valuePrefix={props.valuePrefix}
 						valueSuffix={props.valueSuffix}
 						isBorderless={true}
-						isInvalid={isInvalid}
 						isDisabled={isDisabled}
 						isReadOnly={props.isReadOnly}
 						isRequired={props.isRequired}
@@ -155,18 +167,17 @@ export const ZNumberRangeInput = c(
 					/>
 					<span class="separator" aria-hidden="true">{t('rangeSeparator')}</span>
 					<z-number-input
-						label={t('upperValue')}
+						aria-label={t('upperValue')}
 						value={upperValue}
 						min={lowerValue ?? props.min}
 						max={props.max}
 						step={props.step}
-						size={props.size}
+						size={effectiveSize}
 						tone={props.tone}
 						placeholder={props.upperPlaceholder}
 						valuePrefix={props.valuePrefix}
 						valueSuffix={props.valueSuffix}
 						isBorderless={true}
-						isInvalid={isInvalid}
 						isDisabled={isDisabled}
 						isReadOnly={props.isReadOnly}
 						isRequired={props.isRequired}
@@ -175,18 +186,17 @@ export const ZNumberRangeInput = c(
 						onchange={(boundEvent: any) => handleBoundEvent('upper', 'change', boundEvent)}
 					/>
 				</div>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: Array },
 			min: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			step: { type: Number, reflect: true },
-			label: String,
 			name: { type: String, reflect: true },
 			lowerPlaceholder: String,
 			upperPlaceholder: String,
@@ -194,7 +204,6 @@ export const ZNumberRangeInput = c(
 			valueSuffix: String,
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
@@ -209,4 +218,5 @@ export const ZNumberRangeInput = c(
 	}
 )
 
+enableFieldLink(ZNumberRangeInput)
 defineFormElement('z-number-range-input', ZNumberRangeInput)

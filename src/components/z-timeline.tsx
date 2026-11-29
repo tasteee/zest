@@ -1,5 +1,6 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -46,18 +47,20 @@ const styles = css`
 `
 
 export const ZTimeline = c(
-	(props) => {
+	() => {
 		const t = useLocale()
+		const accessibleName = useAccessibleName()
 
 		return (
-			<host shadowDom role="list" aria-label={props.label || t('timeline')}>
-				<slot />
+			<host shadowDom>
+				<div class="list" role="list" aria-label={accessibleName || t('timeline')} style="display: flex; flex-direction: column; width: 100%; min-width: 0;">
+					<slot />
+				</div>
 			</host>
 		)
 	},
 	{
 		props: {
-			label: String,
 			size: { type: oneOf('sm', 'md'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			isHidden: { type: Boolean, reflect: true }

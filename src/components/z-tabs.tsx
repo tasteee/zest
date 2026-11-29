@@ -1,4 +1,5 @@
 import { interactionStyles } from '../shared/interaction-styles'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useProp, useState, useHost, useRef, useEffect } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useChildItems, hasFlag } from '../shared/child-items'
@@ -178,11 +179,12 @@ export const ZTabs = c(
 			})
 		}
 
+		const accessibleName = useAccessibleName()
 		return (
 			<host shadowDom>
 				{/* keyed: the panels below are a keyed list, and Atomico rebuilds
 				    unkeyed siblings of one, which would drop focus from the tab */}
-				<div key="tablist" class="list" role="tablist" aria-label={props.label}>
+				<div key="tablist" class="list" role="tablist" aria-label={accessibleName}>
 					{tabs.map((tab, index) => {
 						const isActive = tab.value === active
 						return (
@@ -230,7 +232,6 @@ export const ZTabs = c(
 	{
 		props: {
 			value: { type: String, reflect: true },
-			label: String,
 			tabs: { type: Array },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isFitted: { type: Boolean, reflect: true },

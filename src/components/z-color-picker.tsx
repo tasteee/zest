@@ -1,5 +1,8 @@
 import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
-import { defineFormElement, useFormControl } from '../shared/form-control'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { interactionStyles } from '../shared/interaction-styles'
 import { useLocale } from '../shared/locale'
 import { oneOf } from '../shared/prop-types'
@@ -115,9 +118,10 @@ export const ZColorPicker = c(
 		const resolved = resolveColor(value, format, allowedFormats)
 		const displayValue = resolved.text
 
-		const { isFormDisabled } = useFormControl({
+		const inherited = useGroupContext()
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: displayValue,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: triggerRef,
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => {
@@ -125,7 +129,13 @@ export const ZColorPicker = c(
 				if (isRestorable) setValue(state as string)
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled || isFormDisabled)
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isDisabled,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		// `presets` was the name before swatches became opt-in.
 		const hasLegacyPresets = Array.isArray(props.presets)
@@ -176,8 +186,7 @@ export const ZColorPicker = c(
 		// The value is the trigger's only text, so a bare
 		// aria-label would hide it. Name what is colored, then
 		// say what it is now.
-		const providedLabel = props.label || host.current?.getAttribute('aria-label')
-		const triggerLabel = providedLabel ? `${providedLabel}, ${displayValue}` : undefined
+		const triggerLabel = accessibleName ? `${accessibleName}, ${displayValue}` : undefined
 		const triggerClass = isOpen ? 'color-picker-trigger isOpen' : 'color-picker-trigger'
 		const placement = props.placement || 'bottom-start'
 
@@ -186,14 +195,23 @@ export const ZColorPicker = c(
 				<z-popover
 					placement={placement}
 					offset={props.offset ?? 6}
-					label={translate('chooseColor')}
+					aria-label={translate('chooseColor')}
 					isOpen={Boolean(isOpen)}
 					isDisabled={isDisabled}
 					tone={props.tone}
 					ontoggle={handlePopoverToggle}
 				>
 					<slot name="trigger" slot="trigger">
-						<button ref={triggerRef} type="button" class={triggerClass} data-format={resolved.format} disabled={isDisabled} aria-label={triggerLabel}>
+						<button
+							ref={triggerRef}
+							type="button"
+							class={triggerClass}
+							data-format={resolved.format}
+							disabled={isDisabled}
+							aria-label={triggerLabel}
+							aria-describedby={describedBy(descriptionText, errorText)}
+							aria-invalid={isUserInvalid ? 'true' : undefined}
+						>
 							<z-color-swatch value={displayValue}></z-color-swatch>
 						</button>
 					</slot>
@@ -215,19 +233,20 @@ export const ZColorPicker = c(
 						oncopy={handlePanelCopy}
 					></z-color-panel>
 				</z-popover>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
 			...overlayPositionProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
 			format: { type: oneOf('hex', 'rgb', 'hsl', 'hsb', 'hwb', 'oklch', 'oklab', 'lch', 'lab', 'p3'), reflect: true },
 			formats: { type: Array },
 			swatches: { type: Array },
 			presets: { type: Array },
 			name: { type: String, reflect: true },
-			label: String,
 			hasAlpha: { type: Boolean, reflect: true },
 			hasEyedropper: { type: Boolean, reflect: true },
 			isChannelsHidden: { type: Boolean, reflect: true },
@@ -240,9 +259,10 @@ export const ZColorPicker = c(
 			copy: event<{ value: string }>({ bubbles: true, composed: true }),
 			toggle: event<{ open: boolean }>({ bubbles: true, composed: true })
 		},
-		styles: [styles, interactionStyles],
+		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZColorPicker)
 defineFormElement('z-color-picker', ZColorPicker)

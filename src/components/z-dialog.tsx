@@ -1,5 +1,6 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useRef, useProp, useState, useEffect } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
 import { openModal, closeModal, interceptCancel } from '../shared/modal'
@@ -63,6 +64,7 @@ export const ZDialog = c(
 			else if (!e.shiftKey && index === tabbables.length - 1) { e.preventDefault(); tabbables[0].focus() }
 		}
 
+		const accessibleName = useAccessibleName()
 		const onDialogClick = (e: MouseEvent) => {
 			if (props.isStatic) return
 			if (e.target === dialogRef.current) close()
@@ -81,7 +83,7 @@ export const ZDialog = c(
 					onkeydown={trapTab}
 					oncancel={(cancelEvent: Event) => interceptCancel(cancelEvent, close)}
 					aria-labelledby={props.heading ? 'dialog-title' : undefined}
-					aria-label={props.label}
+					aria-label={props.heading ? undefined : accessibleName}
 					aria-describedby={props.description ? 'dialog-description' : undefined}
 				>
 					<div class="body">
@@ -115,7 +117,6 @@ export const ZDialog = c(
 		props: {
 			isOpen: { type: Boolean, reflect: true },
 			heading: String,
-			label: String,
 			description: String,
 			isCloseHidden: { type: Boolean, reflect: true },
 			isStatic: { type: Boolean, reflect: true },

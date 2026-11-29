@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { floatingSurfaceStyles } from '../shared/overlay-styles'
 import { applyPosition, autoUpdate, computePosition, hideFloating, showFloating } from '../shared/overlay'
 import type { ValidityFlagsT } from '../shared/form-control'
@@ -124,7 +127,8 @@ export const ZDateInput = c(
 	(props) => {
 		const host = useHost()
 		const t = useLocale()
-		const accessibleName = useAccessibleName(props.label)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 		const rowRef = useRef<HTMLDivElement>()
 		const startRef = useRef<HTMLInputElement>()
 		const endRef = useRef<HTMLInputElement>()
@@ -207,7 +211,7 @@ export const ZDateInput = c(
 
 		const formControl = useFormControl({
 			value: buildFormValue(),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
 			control: startRef,
 			validity: buildValidity(),
@@ -218,9 +222,18 @@ export const ZDateInput = c(
 			},
 			onRestore: restoreFromForm
 		})
-		const isDisabled = props.isDisabled || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
 		const isReadOnly = Boolean(props.isReadOnly)
 		const isInert = isDisabled || isReadOnly
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		// A field shows the committed date unless it is being edited.
 		useEffect(() => {
@@ -422,11 +435,10 @@ export const ZDateInput = c(
 			}
 		}, [isOpen])
 
-		const isInvalid = Boolean(props.isInvalid) || Boolean(props.error) || isTypedOutside
-		const sizeName = props.size ?? 'md'
-		const rowClass = joinClasses(['row', `is-${sizeName}`, isRange && 'is-range', isInvalid && 'is-invalid', isDisabled && 'is-disabled', isOpen && 'is-open'])
+		const isUserInvalid = formControl.isUserInvalid
+		const rowClass = joinClasses(['row', `is-${effectiveSize}`, isRange && 'is-range', isUserInvalid && 'is-invalid', isDisabled && 'is-disabled', isOpen && 'is-open'])
 		const buttonClass = joinClasses(['calendar-button', isOpen && 'is-open'])
-		const describedById = describedBy(props.description, props.error)
+		const describedById = describedBy(descriptionText, errorText)
 		const startPlaceholder = (isRange ? props.startPlaceholder : props.placeholder) || format
 		const endPlaceholder = props.endPlaceholder || format
 		const startLabel = isRange ? t('startDate') : accessibleName
@@ -454,7 +466,7 @@ export const ZDateInput = c(
 						required={props.isRequired}
 						aria-label={startLabel}
 						aria-describedby={isRange ? undefined : describedById}
-						aria-invalid={isInvalid ? 'true' : undefined}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						oninput={(inputEvent: any) => handleFieldInput('start', inputEvent)}
 						onfocus={(focusEvent: any) => handleFieldFocus('start', focusEvent)}
 						onblur={() => handleFieldBlur('start')}
@@ -474,7 +486,7 @@ export const ZDateInput = c(
 							readonly={props.isReadOnly ? true : undefined}
 							required={props.isRequired}
 							aria-label={endLabel}
-							aria-invalid={isInvalid ? 'true' : undefined}
+							aria-invalid={isUserInvalid ? 'true' : undefined}
 							oninput={(inputEvent: any) => handleFieldInput('end', inputEvent)}
 							onfocus={(focusEvent: any) => handleFieldFocus('end', focusEvent)}
 							onblur={() => handleFieldBlur('end')}
@@ -513,26 +525,25 @@ export const ZDateInput = c(
 							tone={props.tone}
 							locale={props.locale}
 							firstDayOfWeek={props.firstDayOfWeek}
-							label={calendarLabel}
+							aria-label={calendarLabel}
 							oninput={handleCalendarInput}
 							onchange={handleCalendarChange}
 						/>
 					</div>
 				)}
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
 			format: { type: String, reflect: true },
 			min: { type: String, reflect: true },
 			max: { type: String, reflect: true },
 			firstDayOfWeek: { type: Number, reflect: true },
 			locale: String,
-			label: String,
 			name: { type: String, reflect: true },
 			placeholder: String,
 			startPlaceholder: String,
@@ -541,7 +552,6 @@ export const ZDateInput = c(
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRange: { type: Boolean, reflect: true },
 			hasCalendar: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
@@ -555,4 +565,5 @@ export const ZDateInput = c(
 	}
 )
 
+enableFieldLink(ZDateInput)
 defineFormElement('z-date-input', ZDateInput)

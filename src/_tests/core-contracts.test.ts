@@ -134,45 +134,65 @@ describe('core keyboard contracts', () => {
 })
 
 describe('field and native control contracts', () => {
- it('updates and clears only the label and required state it owns', async () => {
-  const field=await mount('z-field',{label:'Name',isRequired:true})
-  const input=document.createElement('z-input'); field.append(input)
+ it('links field label to the control and reflects control required state and size', async () => {
+  const field=document.createElement('z-field') as HTMLElement & { label?: string }
+  field.label='Name'
+  const input=document.createElement('z-input') as HTMLElement & { isRequired?: boolean; size?: string }
+  input.isRequired=true
+  input.size='sm'
+  field.append(input); document.body.append(field)
   await waitForRender(); await waitForRender()
   expect(getShadowRoot(input).querySelector('input')?.getAttribute('aria-label')).toBe('Name')
-  Object.assign(field,{label:'Project name',isRequired:false}); await waitForRender(); await waitForRender()
+  expect(getShadowRoot(field).querySelector('.required')).not.toBeNull()
+  expect(getShadowRoot(field).querySelector('.field')?.className).toContain('size-sm')
+  field.label='Project name'; input.isRequired=false; input.size='xs'
+  await waitForRender(); await waitForRender()
   expect(getShadowRoot(input).querySelector('input')?.getAttribute('aria-label')).toBe('Project name')
-  expect(getShadowRoot(input).querySelector('input')?.required).toBe(false)
-  Object.assign(field,{label:''}); await waitForRender(); await waitForRender()
+  expect(getShadowRoot(field).querySelector('.required')).toBeNull()
+  expect(getShadowRoot(field).querySelector('.field')?.className).toContain('size-xs')
+  field.label=''
+  await waitForRender(); await waitForRender()
   expect(getShadowRoot(input).querySelector('input')?.getAttribute('aria-label')).toBe(null)
  })
- it('preserves explicit control names and required state', async () => {
-  const field=await mount('z-field',{label:'Wrapper'})
-  const input=document.createElement('z-input'); Object.assign(input,{label:'Authored',isRequired:true}); field.append(input)
+ it('lets the field label win and reports misuse when the control has a conflicting aria-label', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const field=document.createElement('z-field') as HTMLElement & { label?: string }
+  field.label='Wrapper'
+  const input=document.createElement('z-input') as HTMLElement & { isRequired?: boolean }
+  input.setAttribute('aria-label', 'Authored')
+  input.isRequired=true
+  field.append(input); document.body.append(field)
   await waitForRender(); await waitForRender()
-  Object.assign(field,{label:'Changed',isRequired:false}); await waitForRender()
-  expect(getShadowRoot(input).querySelector('input')?.getAttribute('aria-label')).toBe('Authored')
+  expect(getShadowRoot(input).querySelector('input')?.getAttribute('aria-label')).toBe('Wrapper')
+  expect(warn).toHaveBeenCalled()
+  field.label='Changed'
+  await waitForRender(); await waitForRender()
+  expect(getShadowRoot(input).querySelector('input')?.getAttribute('aria-label')).toBe('Changed')
   expect(getShadowRoot(input).querySelector('input')?.required).toBe(true)
+  warn.mockRestore()
  })
- it('releases forwarded state when the slotted control is replaced', async () => {
-  const field=await mount('z-field',{label:'Name',isRequired:true})
-  const old=document.createElement('z-input'); field.append(old); await waitForRender(); await waitForRender()
+ it('unlinks the old control when the slotted control is replaced', async () => {
+  const field=document.createElement('z-field') as HTMLElement & { label?: string }
+  field.label='Name'
+  const old=document.createElement('z-input'); field.append(old); document.body.append(field)
+  await waitForRender(); await waitForRender()
   const next=document.createElement('z-input'); field.replaceChildren(next); await waitForRender(); await waitForRender()
-  expect((old as HTMLElement & {label?:string}).label).toBeUndefined()
+  expect(getShadowRoot(old).querySelector('input')?.getAttribute('aria-label')).toBe(null)
   expect(getShadowRoot(next).querySelector('input')?.getAttribute('aria-label')).toBe('Name')
  })
- it('switch native activation emits exactly one change', async () => {
+ it('switch native activation emits exactly one change and renders label visibly', async () => {
   const el=await mount('z-switch',{label:'Notifications'})
   const events:unknown[]=[]; el.addEventListener('change',e=>events.push((e as CustomEvent).detail))
-  const input=getShadowRoot(el).querySelector('input')!
+  const root=getShadowRoot(el), input=root.querySelector('input')!
   input.click(); await waitForRender()
   expect(events).toEqual([{checked:true,value:undefined}])
   expect(input.checked).toBe(true)
-  expect(input.getAttribute('aria-label')).toBe('Notifications')
+  expect(root.querySelector('label')?.textContent?.trim()).toBe('Notifications')
  })
- it('checkbox forwards field names and required state', async () => {
+ it('checkbox renders label visibly and forwards required state', async () => {
   const el=await mount('z-checkbox',{label:'Accept terms',isRequired:true})
-  const input=getShadowRoot(el).querySelector('input')!
-  expect(input.getAttribute('aria-label')).toBe('Accept terms')
+  const root=getShadowRoot(el), input=root.querySelector('input')!
+  expect(root.querySelector('label')?.textContent?.trim()).toBe('Accept terms')
   expect(input.required).toBe(true)
  })
  it('loading buttons expose busy state and prevent native activation', async () => {
@@ -225,29 +245,32 @@ describe('text change events',()=>{
  })
 })
 
-describe('field guidance slots',()=>{
- it('renders rich guidance without a string prop and gives errors priority',async()=>{
-  const field=await mount('z-field')
+describe('field guidance and header slots',()=>{
+ it('renders rich description and header slots without reaching into control internals',async()=>{
+  const field=document.createElement('z-field') as HTMLElement & { label?: string }
+  field.label='Plan'
+  const input=document.createElement('z-input')
   const guidance=document.createElement('span'); guidance.slot='description'; guidance.textContent='Helpful guidance'
-  field.append(guidance); await waitForRender(); await waitForRender()
+  const headerExtra=document.createElement('span'); headerExtra.slot='header'; headerExtra.textContent='Optional'
+  field.append(headerExtra, input, guidance); document.body.append(field)
+  await waitForRender(); await waitForRender()
   const root=getShadowRoot(field)
   expect(root.querySelector<HTMLElement>('.description')?.hidden).toBe(false)
-  const error=document.createElement('span'); error.slot='error'; error.textContent='Try again'
-  field.append(error); await waitForRender(); await waitForRender()
-  expect(root.querySelector<HTMLElement>('.error')?.hidden).toBe(false)
-  expect(root.querySelector<HTMLElement>('.description')?.hidden).toBe(true)
-  error.remove(); await waitForRender(); await waitForRender()
-  expect(root.querySelector<HTMLElement>('.description')?.hidden).toBe(false)
+  expect(root.querySelector<HTMLElement>('.header-extra')?.hidden).toBe(false)
+  expect(getShadowRoot(input).querySelector('#z-description')?.textContent).toBe('Helpful guidance')
  })
 })
 
 describe('focus and panel relationships',()=>{
- it('field labels focus the number input, even when the first stepper is disabled',async()=>{
-  const field=await mount('z-field',{label:'Seats'})
+ it('field labels activate the slotted control through its public focus method',async()=>{
+  const field=document.createElement('z-field') as HTMLElement & { label?: string }
+  field.label='Seats'
   const control=document.createElement('z-number-input'); Object.assign(control,{min:1,value:1,hasStepperButtons:true}); field.append(control)
+  document.body.append(field)
   await waitForRender(); await waitForRender()
+  const focusSpy = vi.spyOn(control, 'focus')
   getShadowRoot(field).querySelector<HTMLElement>('.label')!.click()
-  expect(getShadowRoot(control).activeElement?.tagName).toBe('INPUT')
+  expect(focusSpy).toHaveBeenCalledTimes(1)
  })
  it('tabs retain all panel references and click focus',async()=>{
   const el=await mount('z-tabs',{tabs:[{value:'a',label:'A'},{value:'b',label:'B'}]})

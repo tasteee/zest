@@ -1,4 +1,8 @@
-import { defineFormElement, useFormControl } from '../shared/form-control'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
@@ -235,15 +239,24 @@ export const ZFilter = c(
 	(props) => {
 		const t = useLocale()
 		const [path, setPath] = useState<string[]>([])
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 		// The chosen leaf is the value (its path is in the change event); with
 		// nothing chosen there is no entry, like an unchecked radio group.
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: path.length ? path[path.length - 1] : null,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			onReset: () => setPath([]),
 			onRestore: (state) => { if (typeof state === 'string') setPath(state ? [state] : []) }
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isDisabled,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		const options: FilterOptionT[] = Array.isArray(props.options) ? (props.options as FilterOptionT[]) : []
 		const collapseLeaf = !props.isDrilldown
@@ -260,11 +273,17 @@ export const ZFilter = c(
 			apply([...view.frontierParent, node.value])
 		}
 
-		const filterClass = ['filter', props.size === 'sm' ? 'is-sm' : 'is-md'].join(' ')
+		const filterClass = ['filter', effectiveSize === 'sm' || effectiveSize === 'xs' ? 'is-sm' : 'is-md'].join(' ')
 
 		return (
-			<host shadowDom role="group" aria-label={props.label}>
-				<div class={filterClass}>
+			<host shadowDom={{ delegatesFocus: true }}>
+				<div
+					class={filterClass}
+					role="group"
+					aria-label={accessibleName}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={isUserInvalid ? 'true' : undefined}
+				>
 					{path.length > 0 && (
 						<button type="button" class="reset" aria-label={props.resetLabel || t('clear')} onclick={() => apply([])}>
 							<svg viewBox="0 0 12 12">
@@ -311,25 +330,27 @@ export const ZFilter = c(
 						)
 					})}
 				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
+			...customValidityProp,
 			options: { type: Array },
 			name: { type: String, reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
-			label: String,
 			resetLabel: String,
 			isDrilldown: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ value?: string; path: string[] }>({ bubbles: true, composed: true })
 		},
-		styles,
+		styles: [styles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZFilter)
 defineFormElement('z-filter', ZFilter)

@@ -1,5 +1,8 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useEffect, useHost, useListener, useRef, useState } from 'atomico'
 import { toggleVariantProps } from '../shared/toggle-schema'
 import { oneOf } from '../shared/prop-types'
@@ -259,9 +262,11 @@ export const ZToggleButtonGroup = c(
 			for (const value of pressed) data.append(name, value)
 			return data
 		}
-		const { isFormDisabled } = useFormControl({
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
+		const { internals, isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: formValue(),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			onReset: () => {
 				const wanted = new Set(defaults.current ?? [])
 				for (const item of host.current.querySelectorAll<ToggleGroupItemElementT & { value?: string }>('z-toggle-button-group-item')) {
@@ -270,7 +275,22 @@ export const ZToggleButtonGroup = c(
 				syncPressed()
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled) || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isDisabled,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
+
+		useEffect(() => {
+			if (!internals) return
+			if ('ariaLabel' in internals) internals.ariaLabel = accessibleName ?? null
+			const description = [descriptionText, errorText].filter(Boolean).join(' ')
+			if ('ariaDescription' in internals) internals.ariaDescription = description || null
+			if ('ariaInvalid' in internals) internals.ariaInvalid = isUserInvalid ? 'true' : null
+		}, [internals, accessibleName, descriptionText, errorText, isUserInvalid])
 
 		useListener(
 			host,
@@ -325,6 +345,7 @@ export const ZToggleButtonGroup = c(
 	{
 		props: {
 			...toggleVariantProps,
+			...customValidityProp,
 			name: { type: String, reflect: true },
 			isVertical: { type: Boolean, reflect: true },
 			columns: { type: Number, reflect: true },
@@ -478,4 +499,5 @@ const getPressedValues = (root: HTMLElement): string[] => {
 	return pressedValues
 }
 
+enableFieldLink(ZToggleButtonGroup)
 defineFormElement('z-toggle-button-group', ZToggleButtonGroup)

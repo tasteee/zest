@@ -1,6 +1,7 @@
 import { c, css, event, useEffect, useRef, useState } from 'atomico'
 import { defineElement } from '../shared/define-element'
 import { interactionStyles } from '../shared/interaction-styles'
+import { useAccessibleName } from '../shared/accessible'
 import { useLocale } from '../shared/locale'
 
 const styles = css`
@@ -29,7 +30,7 @@ export const ZCopyField = c(
 		}, [wasCopied])
 
 		const copyLabel = wasCopied ? translate('copied') : translate('copy')
-		const accessibleLabel = props.label || translate('copyValue')
+		const accessibleLabel = useAccessibleName() || translate('copyValue')
 
 		const handleCopy = async () => {
 			const hasClipboard = Boolean(navigator.clipboard)
@@ -59,7 +60,6 @@ export const ZCopyField = c(
 	{
 		props: {
 			value: String,
-			label: String,
 			isHidden: { type: Boolean, reflect: true },
 			copy: event<{ value: string }>({ bubbles: true, composed: true })
 		},

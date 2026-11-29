@@ -1,4 +1,8 @@
-import { defineFormElement, useFormControl } from '../shared/form-control'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useProp, useHost, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
@@ -97,9 +101,9 @@ const styles = css`
 	}
 `
 
-const resolveSizeClass = (props: any): string => {
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT): string => {
+	if (size === 'sm' || size === 'xs') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return ''
 }
 
@@ -110,15 +114,17 @@ export const ZInputOtp = c(
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value ?? '')
 		const firstCellRef = useRef<HTMLInputElement>()
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const length = props.length || 6
 		const chars = (value || '').slice(0, length).split('')
 		// The code is one value split across cells: submitted whole, required
 		// means every cell filled, and the bubble anchors to the first cell.
 		const isComplete = chars.length === length && chars.every((char) => char !== '')
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: value ?? '',
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: firstCellRef,
 			validity: props.isRequired && !isComplete
 				? { flags: { valueMissing: true }, message: t('enterTheCode', { length }) }
@@ -126,8 +132,16 @@ export const ZInputOtp = c(
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => { if (typeof state === 'string') setValue(state) }
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
-		const sizeClass = resolveSizeClass(props)
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
+		const sizeClass = resolveSizeClass(effectiveSize)
 
 		const focusCell = (index: number) => {
 			const root = host.current.shadowRoot
@@ -207,11 +221,13 @@ export const ZInputOtp = c(
 		}
 
 		return (
-			<host shadowDom>
+			<host shadowDom={{ delegatesFocus: true }}>
 				<div
 					class="cells"
 					role="group"
-					aria-label={props.label || host.current?.getAttribute('aria-label') || 'One-time code'}
+					aria-label={accessibleName || 'One-time code'}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={isUserInvalid ? 'true' : undefined}
 					onpaste={onPaste}
 				>
 					{Array.from({ length }).map((_, index) => {
@@ -219,7 +235,7 @@ export const ZInputOtp = c(
 						const cellClass = ['cell', sizeClass]
 							.filter(Boolean)
 							.concat(ch ? ['is-filled'] : [])
-							.concat(props.isInvalid ? ['is-invalid'] : [])
+							.concat(isUserInvalid ? ['is-invalid'] : [])
 							.join(' ')
 						return (
 							<input
@@ -231,6 +247,7 @@ export const ZInputOtp = c(
 								value={ch}
 								ref={index === 0 ? firstCellRef : undefined}
 								disabled={isDisabled}
+								aria-invalid={isUserInvalid ? 'true' : undefined}
 								aria-label={t('digitOf', { index: index + 1, length })}
 								oninput={onInput(index)}
 								onkeydown={onKeyDown(index)}
@@ -239,28 +256,29 @@ export const ZInputOtp = c(
 						)
 					})}
 				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
+			...customValidityProp,
 			value: { type: String, reflect: true },
-			label: String,
 			length: { type: Number, reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isNumeric: { type: Boolean, reflect: true },
 			name: { type: String, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ value: string }>({ bubbles: true, composed: true }),
 			complete: event<{ value: string }>({ bubbles: true, composed: true })
 		},
-		styles,
+		styles: [styles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZInputOtp)
 defineFormElement('z-input-otp', ZInputOtp)

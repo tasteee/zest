@@ -1,6 +1,7 @@
 import { c, css } from 'atomico'
 import { defineElement } from '../shared/define-element'
 import { interactionStyles } from '../shared/interaction-styles'
+import { useAccessibleName } from '../shared/accessible'
 import { useLocale } from '../shared/locale'
 import { oneOf } from '../shared/prop-types'
 
@@ -83,12 +84,12 @@ const styles = css`
 `
 
 export const ZSpinner = c(
-	(props) => {
+	() => {
 		const translate = useLocale()
-		const label = props.label || translate('loading')
+		const accessibleName = useAccessibleName() || translate('loading')
 		return (
 			<host shadowDom>
-				<span class="spinner" role="status" aria-label={label}>
+				<span class="spinner" role="status" aria-label={accessibleName}>
 					<span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
 					<span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
 				</span>
@@ -98,7 +99,6 @@ export const ZSpinner = c(
 	{
 		props: {
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
-			label: String,
 			isHidden: { type: Boolean, reflect: true }
 		},
 		styles: [styles, interactionStyles]

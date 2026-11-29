@@ -128,7 +128,7 @@ describe.each([['z-checkbox', 'checked'], ['z-switch', 'on']])('<%s>', (tag) => 
 })
 
 describe('<z-radio-group>', () => {
-	const markup = `<z-radio-group name="p" label="Plan"><z-radio value="a">A</z-radio><z-radio value="b">B</z-radio><z-radio value="c" is-disabled>C</z-radio><z-radio value="d">D</z-radio></z-radio-group>`
+	const markup = `<z-radio-group name="p" aria-label="Plan"><z-radio value="a">A</z-radio><z-radio value="b">B</z-radio><z-radio value="c" is-disabled>C</z-radio><z-radio value="d">D</z-radio></z-radio-group>`
 	const valueOf = (wrapper: HTMLElement) => wrapper.querySelector<HTMLElement & { value?: string }>('z-radio-group')!.value
 
 	it('↓ / → — move selection and focus to the next enabled radio, wrapping', async () => {
@@ -169,7 +169,7 @@ describe('<z-radio-group>', () => {
 
 describe('<z-select>', () => {
 	const setup = async (value = '') => {
-		const wrapper = await mount(`<z-select name="f" label="Fruit" ${value ? `value="${value}"` : ''}></z-select>`)
+		const wrapper = await mount(`<z-select name="f" aria-label="Fruit" ${value ? `value="${value}"` : ''}></z-select>`)
 		const host = wrapper.querySelector<HTMLElement & { value?: string; options?: typeof options }>('z-select')!
 		host.options = options
 		await settle(wrapper)
@@ -229,7 +229,7 @@ describe('<z-select>', () => {
 	})
 
 	it('Tab — closes and moves on', async () => {
-		const wrapper = await mount('<z-select name="f" label="Fruit"></z-select><button id="after">After</button>')
+		const wrapper = await mount('<z-select name="f" aria-label="Fruit"></z-select><button id="after">After</button>')
 		const host = wrapper.querySelector<HTMLElement & { options?: typeof options }>('z-select')!
 		host.options = options
 		await settle(wrapper)
@@ -251,7 +251,7 @@ describe('<z-select>', () => {
 
 describe('<z-combobox>', () => {
 	const setup = async () => {
-		const wrapper = await mount('<z-combobox name="f" label="Fruit"></z-combobox>')
+		const wrapper = await mount('<z-combobox name="f" aria-label="Fruit"></z-combobox>')
 		const host = wrapper.querySelector<HTMLElement & { value?: string; options?: typeof options }>('z-combobox')!
 		host.options = options
 		await settle(wrapper)
@@ -298,7 +298,7 @@ describe('<z-combobox>', () => {
 	})
 
 	it('Esc / Tab — close the list and clear the search text', async () => {
-		const wrapper = await mount('<z-combobox name="f" label="Fruit"></z-combobox><button id="after">After</button>')
+		const wrapper = await mount('<z-combobox name="f" aria-label="Fruit"></z-combobox><button id="after">After</button>')
 		const host = wrapper.querySelector<HTMLElement & { options?: typeof options }>('z-combobox')!
 		host.options = options
 		await settle(wrapper)
@@ -371,7 +371,7 @@ describe('<z-dialog>', () => {
 })
 
 describe('<z-popover>', () => {
-	const markup = '<z-popover label="Details"><z-button slot="trigger">Open</z-button><p>Text</p><z-button>Inside</z-button></z-popover>'
+	const markup = '<z-popover aria-label="Details"><z-button slot="trigger">Open</z-button><p>Text</p><z-button>Inside</z-button></z-popover>'
 
 	it('Enter / Space on the trigger — opens and moves focus into the panel', async () => {
 		const wrapper = await mount(markup)
@@ -535,7 +535,7 @@ describe('<z-tabs>', () => {
 		{ value: 'c', label: 'Gamma' }
 	]
 	const setup = async (dir = 'ltr') => {
-		const wrapper = await mount(`<div dir="${dir}"><z-tabs label="Sections"><div slot="a">Alpha panel</div><div slot="b">Beta panel</div><div slot="c">Gamma panel</div></z-tabs></div>`)
+		const wrapper = await mount(`<div dir="${dir}"><z-tabs aria-label="Sections"><div slot="a">Alpha panel</div><div slot="b">Beta panel</div><div slot="c">Gamma panel</div></z-tabs></div>`)
 		const host = wrapper.querySelector<HTMLElement & { value?: string; tabs?: typeof tabs }>('z-tabs')!
 		host.tabs = tabs
 		await settle(wrapper)

@@ -1,26 +1,19 @@
 import { css, useEffect, useHost } from 'atomico'
 
 /*
- * The one rule for naming and describing the native control inside a Zest
- * element, shared by every form control so no two of them disagree.
+ * Cross-shadow accessible naming and description helpers shared by Zest
+ * controls and non-form elements.
  *
- * Accessible name, in order:
+ * Accessible name for standalone elements (Rule 3, Rule 17):
  *   1. `aria-labelledby` on the host — resolved to the text of the elements
  *      it points at (an idref cannot cross the shadow boundary, so the text
  *      is what gets forwarded);
  *   2. `aria-label` on the host;
- *   3. the `label` property — which is also what z-field forwards;
- *   4. a `<label for>` pointing at the host. The host is a form-associated
- *      element, so the platform gives it `labels`; the text is forwarded
- *      because the inner control cannot be the label's target itself.
+ *   3. a `<label for>` pointing at a form-associated host via `host.labels`.
  *
- * Description: z-field forwards its `description` and `error` text as
- * properties; the control renders them into visually hidden nodes inside its
- * own shadow root and points `aria-describedby` at those. That is the only
- * relationship a screen reader can follow across the boundary today —
- * `ariaDescribedByElements` (element reflection) only reaches elements in a
- * shadow-including *ancestor* scope, and a sibling element's shadow root is
- * not one.
+ * Form controls inside a `z-field` resolve their name and description through
+ * `src/shared/field-link.ts` (`useFieldLink`) and render visually hidden nodes
+ * inside their own shadow root for `aria-describedby` (Rule 11).
  */
 
 export const DESCRIPTION_ID = 'z-description'
@@ -63,18 +56,16 @@ export const resolveNativeLabels = (host: HTMLElement): string | undefined => {
 	return text || undefined
 }
 
-export const resolveAccessibleName = (host: HTMLElement, label?: string): string | undefined =>
-	resolveHostAriaName(host) ?? (label || undefined) ?? resolveNativeLabels(host)
+export const resolveAccessibleName = (host: HTMLElement): string | undefined =>
+	resolveHostAriaName(host) ?? resolveNativeLabels(host)
 
 const NAME_ATTRIBUTES = ['aria-label', 'aria-labelledby']
 
 /**
- * The accessible name for the inner control, kept current when the host's
- * aria-label / aria-labelledby change after mount (a framework re-render, a
- * translated label) — Atomico only re-renders on prop changes, so the
- * attributes are watched explicitly.
+ * The accessible name for an element's inner control, kept current when the
+ * host's aria-label / aria-labelledby change after mount.
  */
-export const useAccessibleName = (label?: string): string | undefined => {
+export const useAccessibleName = (): string | undefined => {
 	const host = useHost() as unknown as { current: HTMLElement & { update?: () => Promise<void> } }
 	useEffect(() => {
 		const element = host.current
@@ -83,7 +74,7 @@ export const useAccessibleName = (label?: string): string | undefined => {
 		observer.observe(element, { attributes: true, attributeFilter: NAME_ATTRIBUTES })
 		return () => observer.disconnect()
 	}, [])
-	return resolveAccessibleName(host.current, label)
+	return resolveAccessibleName(host.current)
 }
 
 /** The `aria-describedby` value for a control with the given description/error text, or undefined. */
@@ -99,9 +90,3 @@ export const renderDescriptions = (description?: string, error?: string) => (
 		{error && <span id={ERROR_ID} class="sr-only">{error}</span>}
 	</>
 )
-
-/** The props every describable control declares. */
-export const describableProps = {
-	description: String,
-	error: String
-} as const
