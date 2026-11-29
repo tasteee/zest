@@ -1999,14 +1999,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the calendar."
-            },
-            {
-              "kind": "field",
               "name": "tone",
               "type": {
                 "text": "'primary' | 'secondary' | 'tertiary'"
@@ -2102,14 +2094,6 @@
                 "text": "string"
               },
               "description": "BCP 47 language tag for month and weekday names, such as `de`. Defaults to the nearest `lang` on the page."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the calendar."
             },
             {
               "name": "tone",
@@ -2861,19 +2845,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -2958,20 +2934,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "is-checked",
@@ -3080,19 +3048,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -3109,14 +3069,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible group label (`aria-label`). In a z-field, the field's label is used."
             },
             {
               "kind": "field",
@@ -3201,20 +3153,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -3231,14 +3175,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible group label (`aria-label`). In a z-field, the field's label is used."
             },
             {
               "name": "min",
@@ -3536,19 +3472,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -3565,14 +3493,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible group label (`aria-label`). In a z-field, the field's label is used."
             },
             {
               "kind": "field",
@@ -3633,20 +3553,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -3663,14 +3575,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible group label (`aria-label`). In a z-field, the field's label is used."
             },
             {
               "name": "tone",
@@ -4127,6 +4031,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "value",
               "type": {
                 "text": "string"
@@ -4223,6 +4135,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
             {
               "name": "value",
               "fieldName": "value",
@@ -4396,6 +4316,14 @@
             },
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "value",
               "type": {
                 "text": "string"
@@ -4441,14 +4369,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the trigger. The current value is spoken after it."
             },
             {
               "kind": "field",
@@ -4533,6 +4453,14 @@
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             },
             {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
               "name": "value",
               "fieldName": "value",
               "type": {
@@ -4579,14 +4507,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the trigger. The current value is spoken after it."
             },
             {
               "name": "has-alpha",
@@ -5013,19 +4933,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -5042,14 +4954,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer z-field for standalone comboboxes."
             },
             {
               "kind": "field",
@@ -5093,14 +4997,6 @@
             },
             {
               "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control invalid and shows it in the error style."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -5126,20 +5022,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -5156,14 +5044,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer z-field for standalone comboboxes."
             },
             {
               "name": "placeholder",
@@ -5204,14 +5084,6 @@
                 "text": "boolean"
               },
               "description": "Marks the field as required for form validation."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control invalid and shows it in the error style."
             },
             {
               "name": "is-disabled",
@@ -5660,14 +5532,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the value."
-            },
-            {
-              "kind": "field",
               "name": "isHidden",
               "type": {
                 "text": "boolean"
@@ -5683,14 +5547,6 @@
                 "text": "string"
               },
               "description": "The value to copy."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the value."
             },
             {
               "name": "is-hidden",
@@ -5721,19 +5577,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Help text shown under the field and read with it. `z-field` sets this for you."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the field. Setting it marks the field invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -5782,14 +5630,6 @@
                 "text": "string"
               },
               "description": "BCP 47 language tag for the calendar's month and weekday names."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the field. Prefer `z-field` for a visible label."
             },
             {
               "kind": "field",
@@ -5857,14 +5697,6 @@
             },
             {
               "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -5906,20 +5738,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Help text shown under the field and read with it. `z-field` sets this for you."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the field. Setting it marks the field invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -5968,14 +5792,6 @@
                 "text": "string"
               },
               "description": "BCP 47 language tag for the calendar's month and weekday names."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the field. Prefer `z-field` for a visible label."
             },
             {
               "name": "name",
@@ -6040,14 +5856,6 @@
                 "text": "boolean"
               },
               "description": "Adds a calendar button that opens a calendar below the field."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state."
             },
             {
               "name": "is-disabled",
@@ -6134,14 +5942,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the dialog."
-            },
-            {
-              "kind": "field",
               "name": "description",
               "type": {
                 "text": "string"
@@ -6189,14 +5989,6 @@
                 "text": "string"
               },
               "description": "Title of the dialog. It is also the dialog's accessible name."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the dialog."
             },
             {
               "name": "description",
@@ -7285,7 +7077,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Visible field name; forwarded to the first slotted Zest control as its accessible name."
+              "description": "Visible field name; linked to the single slotted Zest control as its accessible name."
             },
             {
               "kind": "field",
@@ -7294,22 +7086,6 @@
                 "text": "string"
               },
               "description": "Optional concise guidance below the control."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional actionable validation message; replaces `description` when supplied."
-            },
-            {
-              "kind": "field",
-              "name": "isRequired",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a required marker beside the label. Add `is-required` to the control as well when native validation is required."
             },
             {
               "kind": "field",
@@ -7342,14 +7118,6 @@
                 "text": "boolean"
               },
               "description": "Aligns the slotted control to the end, creating space between the label and control."
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "description": "Size passed to the control inside the field."
             }
           ],
           "attributes": [
@@ -7359,7 +7127,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Visible field name; forwarded to the first slotted Zest control as its accessible name."
+              "description": "Visible field name; linked to the single slotted Zest control as its accessible name."
             },
             {
               "name": "description",
@@ -7368,22 +7136,6 @@
                 "text": "string"
               },
               "description": "Optional concise guidance below the control."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional actionable validation message; replaces `description` when supplied."
-            },
-            {
-              "name": "is-required",
-              "fieldName": "isRequired",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a required marker beside the label. Add `is-required` to the control as well when native validation is required."
             },
             {
               "name": "is-label-hidden",
@@ -7416,29 +7168,21 @@
                 "text": "boolean"
               },
               "description": "Aligns the slotted control to the end, creating space between the label and control."
-            },
-            {
-              "name": "size",
-              "fieldName": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "description": "Size passed to the control inside the field."
             }
           ],
           "events": [],
           "slots": [
             {
               "name": "",
-              "description": "The control being labelled."
+              "description": "The single form control being labelled."
+            },
+            {
+              "name": "header",
+              "description": "Optional content placed beside the label in the field header (for example a live value readout or help action)."
             },
             {
               "name": "description",
               "description": "Guidance text, in place of the description prop."
-            },
-            {
-              "name": "error",
-              "description": "An error message, in place of the error prop."
             }
           ]
         },
@@ -7666,6 +7410,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "options",
               "type": {
                 "text": "array"
@@ -7695,14 +7447,6 @@
                 "text": "'sm' | 'md' | 'lg'"
               },
               "description": "Size of the pills."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible filter name and reset affordance text."
             },
             {
               "kind": "field",
@@ -7739,6 +7483,14 @@
           ],
           "attributes": [
             {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
               "name": "options",
               "fieldName": "options",
               "type": {
@@ -7769,14 +7521,6 @@
                 "text": "'sm' | 'md' | 'lg'"
               },
               "description": "Size of the pills."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible filter name and reset affordance text."
             },
             {
               "name": "reset-label",
@@ -8874,19 +8618,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -8895,14 +8631,6 @@
                 "text": "string"
               },
               "description": "Current text. Reflected, so it stays in sync with the attribute."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual input use. Prefer z-field for a visible standalone label."
             },
             {
               "kind": "field",
@@ -8970,22 +8698,6 @@
             },
             {
               "kind": "field",
-              "name": "isFocused",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the field has focus. Reflected, for styling a surrounding wrapper."
-            },
-            {
-              "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -9027,20 +8739,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -9049,14 +8753,6 @@
                 "text": "string"
               },
               "description": "Current text. Reflected, so it stays in sync with the attribute."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual input use. Prefer z-field for a visible standalone label."
             },
             {
               "name": "type",
@@ -9121,22 +8817,6 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focus ring and border."
-            },
-            {
-              "name": "is-focused",
-              "fieldName": "isFocused",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the field has focus. Reflected, for styling a surrounding wrapper."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
             },
             {
               "name": "is-disabled",
@@ -9217,19 +8897,19 @@
           "members": [
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "value",
               "type": {
                 "text": "string"
               },
               "description": "Current code. Reflected."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the code input. Defaults to \"One-time code\"."
             },
             {
               "kind": "field",
@@ -9281,14 +8961,6 @@
             },
             {
               "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state on every cell."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -9306,20 +8978,20 @@
           ],
           "attributes": [
             {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
               "name": "value",
               "fieldName": "value",
               "type": {
                 "text": "string"
               },
               "description": "Current code. Reflected."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the code input. Defaults to \"One-time code\"."
             },
             {
               "name": "length",
@@ -9368,14 +9040,6 @@
                 "text": "boolean"
               },
               "description": "Marks the field as required for form validation."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state on every cell."
             },
             {
               "name": "is-disabled",
@@ -10813,19 +10477,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -10858,14 +10514,6 @@
                 "text": "number"
               },
               "description": "Positive increment/decrement amount; decimal values are supported."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer `z-field` for a visible label."
             },
             {
               "kind": "field",
@@ -10914,14 +10562,6 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focus ring."
-            },
-            {
-              "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state."
             },
             {
               "kind": "field",
@@ -10990,20 +10630,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -11036,14 +10668,6 @@
                 "text": "number"
               },
               "description": "Positive increment/decrement amount; decimal values are supported."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer `z-field` for a visible label."
             },
             {
               "name": "name",
@@ -11092,14 +10716,6 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focus ring."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state."
             },
             {
               "name": "is-disabled",
@@ -11204,19 +10820,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -11249,14 +10857,6 @@
                 "text": "number"
               },
               "description": "Positive increment shared by both fields."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the group. Prefer `z-field` for a visible label."
             },
             {
               "kind": "field",
@@ -11316,14 +10916,6 @@
             },
             {
               "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -11373,20 +10965,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -11419,14 +11003,6 @@
                 "text": "number"
               },
               "description": "Positive increment shared by both fields."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the group. Prefer `z-field` for a visible label."
             },
             {
               "name": "name",
@@ -11483,14 +11059,6 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focus ring."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state."
             },
             {
               "name": "is-disabled",
@@ -11569,14 +11137,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark. Defaults to \"Pagination\" in the current language. Give each one a different name when a page has more than one."
-            },
-            {
-              "kind": "field",
               "name": "page",
               "type": {
                 "text": "number"
@@ -11617,14 +11177,6 @@
             }
           ],
           "attributes": [
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark. Defaults to \"Pagination\" in the current language. Give each one a different name when a page has more than one."
-            },
             {
               "name": "page",
               "fieldName": "page",
@@ -11800,14 +11352,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the panel."
-            },
-            {
-              "kind": "field",
               "name": "isOpen",
               "type": {
                 "text": "boolean"
@@ -11855,14 +11399,6 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the panel."
             },
             {
               "name": "is-open",
@@ -12154,19 +11690,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -12183,14 +11711,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible group label (`aria-label`)."
             },
             {
               "kind": "field",
@@ -12243,20 +11763,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -12273,14 +11785,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible group label (`aria-label`)."
             },
             {
               "name": "is-horizontal",
@@ -12357,6 +11861,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "min",
               "type": {
                 "text": "number"
@@ -12405,19 +11917,11 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible range name and an optional visible value summary."
-            },
-            {
-              "kind": "field",
               "name": "doesShowValue",
               "type": {
                 "text": "boolean"
               },
-              "description": "Accessible range name and an optional visible value summary."
+              "description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use z-field header slot."
             },
             {
               "kind": "field",
@@ -12453,6 +11957,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
             {
               "name": "min",
               "fieldName": "min",
@@ -12502,20 +12014,12 @@
               "description": "Form field name, used when the control is submitted with a form."
             },
             {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible range name and an optional visible value summary."
-            },
-            {
               "name": "does-show-value",
               "fieldName": "doesShowValue",
               "type": {
                 "text": "boolean"
               },
-              "description": "Accessible range name and an optional visible value summary."
+              "description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use z-field header slot."
             },
             {
               "name": "value-prefix",
@@ -12578,19 +12082,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -12623,14 +12119,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. In a z-field, the field's label is used."
             },
             {
               "kind": "field",
@@ -12707,20 +12195,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -12753,14 +12233,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. In a z-field, the field's label is used."
             },
             {
               "name": "shape",
@@ -13435,19 +12907,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -13464,14 +12928,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer z-field for standalone selects."
             },
             {
               "kind": "field",
@@ -13531,14 +12987,6 @@
             },
             {
               "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -13564,20 +13012,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -13594,14 +13034,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer z-field for standalone selects."
             },
             {
               "name": "placeholder",
@@ -13658,14 +13090,6 @@
                 "text": "boolean"
               },
               "description": "Marks the field as required for form validation."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
             },
             {
               "name": "is-disabled",
@@ -14187,6 +13611,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "value",
               "type": {
                 "text": "number"
@@ -14227,19 +13659,11 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible label (`aria-label`); shown in the header when set."
-            },
-            {
-              "kind": "field",
               "name": "doesShowValue",
               "type": {
                 "text": "boolean"
               },
-              "description": "Show the live value as an accent-tinted pill, anchored to the right of the header row (in the same row as the label, if there is one)."
+              "description": "Shows the live value as an accent-tinted pill above the track. For custom placement beside a label, use z-field header slot."
             },
             {
               "kind": "field",
@@ -14247,7 +13671,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Double clicking the thumb or the label restores the value the slider started with, and fires `input` and `change`."
+              "description": "Double clicking the thumb restores the value the slider started with and fires input and change. Calling reset() does the same."
             },
             {
               "kind": "field",
@@ -14292,6 +13716,14 @@
           ],
           "attributes": [
             {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
               "name": "value",
               "fieldName": "value",
               "type": {
@@ -14332,20 +13764,12 @@
               "description": "Form field name, used when the control is submitted with a form."
             },
             {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible label (`aria-label`); shown in the header when set."
-            },
-            {
               "name": "does-show-value",
               "fieldName": "doesShowValue",
               "type": {
                 "text": "boolean"
               },
-              "description": "Show the live value as an accent-tinted pill, anchored to the right of the header row (in the same row as the label, if there is one)."
+              "description": "Shows the live value as an accent-tinted pill above the track. For custom placement beside a label, use z-field header slot."
             },
             {
               "name": "can-reset",
@@ -14353,7 +13777,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Double clicking the thumb or the label restores the value the slider started with, and fires `input` and `change`."
+              "description": "Double clicking the thumb restores the value the slider started with and fires input and change. Calling reset() does the same."
             },
             {
               "name": "value-prefix",
@@ -14412,20 +13836,6 @@
               },
               "detail": "{ value: number }",
               "description": "Fired when the thumb is released."
-            }
-          ],
-          "slots": [
-            {
-              "name": "start",
-              "description": "Custom content at the start of the header row, before the label."
-            },
-            {
-              "name": "center",
-              "description": "Custom content in the header row, after the label."
-            },
-            {
-              "name": "value",
-              "description": "Replaces the value pill. Read the number from the `input` event."
             }
           ]
         },
@@ -14597,14 +14007,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible status label."
-            },
-            {
-              "kind": "field",
               "name": "isHidden",
               "type": {
                 "text": "boolean"
@@ -14620,14 +14022,6 @@
                 "text": "'sm' | 'md' | 'lg'"
               },
               "description": "Size of the indicator."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible status label."
             },
             {
               "name": "is-hidden",
@@ -15116,14 +14510,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list of steps."
-            },
-            {
-              "kind": "field",
               "name": "size",
               "type": {
                 "text": "'sm' | 'md'"
@@ -15171,14 +14557,6 @@
                 "text": "number"
               },
               "description": "Index of the current step, from 0. Steps before it are complete; a value past the last step marks the flow finished."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list of steps."
             },
             {
               "name": "size",
@@ -15632,14 +15010,6 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name of the toggle."
             }
           ],
           "attributes": [
@@ -15690,14 +15060,6 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name of the toggle."
             }
           ],
           "events": [
@@ -15730,19 +15092,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -15827,20 +15181,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "is-checked",
@@ -16124,14 +15470,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list."
-            },
-            {
-              "kind": "field",
               "name": "tabs",
               "type": {
                 "text": "array"
@@ -16171,14 +15509,6 @@
                 "text": "string"
               },
               "description": "Value of the active tab. Reflected."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list."
             },
             {
               "name": "tabs",
@@ -16233,19 +15563,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -16270,14 +15592,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the text field. In a z-field, the field's label is used."
             },
             {
               "kind": "field",
@@ -16337,14 +15651,6 @@
             },
             {
               "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
-            },
-            {
-              "kind": "field",
               "name": "isRequired",
               "type": {
                 "text": "boolean"
@@ -16378,20 +15684,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -16416,14 +15714,6 @@
                 "text": "string"
               },
               "description": "Form field name, used when the control is submitted with a form."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the text field. In a z-field, the field's label is used."
             },
             {
               "name": "placeholder",
@@ -16480,14 +15770,6 @@
                 "text": "boolean"
               },
               "description": "Leaves typed text in the field on blur instead of adding it as a tag."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
             },
             {
               "name": "is-required",
@@ -17077,19 +16359,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "description",
+              "name": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -17098,14 +16372,6 @@
                 "text": "string"
               },
               "description": "Current text. Reflected."
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer z-field for standalone prose fields."
             },
             {
               "kind": "field",
@@ -17146,22 +16412,6 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focus ring and border."
-            },
-            {
-              "kind": "field",
-              "name": "isFocused",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the field has focus. Reflected, for styling a surrounding wrapper."
-            },
-            {
-              "kind": "field",
-              "name": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
             },
             {
               "kind": "field",
@@ -17206,20 +16456,12 @@
           ],
           "attributes": [
             {
-              "name": "description",
-              "fieldName": "description",
+              "name": "custom-validity",
+              "fieldName": "customValidity",
               "type": {
                 "text": "string"
               },
-              "description": "Helper text shown under the control and linked to it for screen readers."
-            },
-            {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown under the control. Setting it marks the control invalid."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -17228,14 +16470,6 @@
                 "text": "string"
               },
               "description": "Current text. Reflected."
-            },
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for compact contextual use. Prefer z-field for standalone prose fields."
             },
             {
               "name": "placeholder",
@@ -17276,22 +16510,6 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focus ring and border."
-            },
-            {
-              "name": "is-focused",
-              "fieldName": "isFocused",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the field has focus. Reflected, for styling a surrounding wrapper."
-            },
-            {
-              "name": "is-invalid",
-              "fieldName": "isInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the error state. Pair it with a visible message, for example through `z-field`."
             },
             {
               "name": "is-disabled",
@@ -17479,14 +16697,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list."
-            },
-            {
-              "kind": "field",
               "name": "size",
               "type": {
                 "text": "'sm' | 'md'"
@@ -17511,14 +16721,6 @@
             }
           ],
           "attributes": [
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list."
-            },
             {
               "name": "size",
               "fieldName": "size",
@@ -17907,6 +17109,14 @@
             },
             {
               "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string"
@@ -17994,6 +17204,14 @@
                 "text": "boolean"
               },
               "description": "Makes every item a square, icon-only button."
+            },
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
             },
             {
               "name": "name",
@@ -18342,14 +17560,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for grouped controls. Keep it concise and specific."
-            },
-            {
-              "kind": "field",
               "name": "isHidden",
               "type": {
                 "text": "boolean"
@@ -18358,14 +17568,6 @@
             }
           ],
           "attributes": [
-            {
-              "name": "label",
-              "fieldName": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for grouped controls. Keep it concise and specific."
-            },
             {
               "name": "is-hidden",
               "fieldName": "isHidden",

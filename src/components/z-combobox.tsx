@@ -1,7 +1,10 @@
 import { computePosition, autoUpdate, applyPosition, showFloating, hideFloating } from '../shared/overlay'
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useProp, useState, useHost, useEffect, useRef } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { oneOf } from '../shared/prop-types'
@@ -200,10 +203,10 @@ const styles = css`
 
 type OptionT = { value: string; label: string; isDisabled?: boolean }
 
-const resolveSizeClass = (props: any): string => {
-	if (props.size === 'xs') return 'is-xs'
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT): string => {
+	if (size === 'xs') return 'is-xs'
+	if (size === 'sm') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
 
@@ -211,7 +214,6 @@ export const ZCombobox = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const inputRef = useRef<HTMLInputElement>()
 		const panelRef = useRef<HTMLDivElement>()
 		const [value, setValue] = useProp<string>('value')
@@ -219,6 +221,8 @@ export const ZCombobox = c(
 		const [isOpen, setIsOpen] = useState(false)
 		const [query, setQuery] = useState('')
 		const [activeIndex, setActiveIndex] = useState(-1)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const options: OptionT[] = Array.isArray(props.options) ? (props.options as OptionT[]) : []
 		const selected = options.find((o) => o.value === value)
@@ -226,9 +230,9 @@ export const ZCombobox = c(
 		// The inner input holds the search text, not the selection, so its
 		// native validity is not what the form should see; `required` is decided
 		// here against the chosen option.
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: value ?? '',
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: inputRef,
 			validity: props.isRequired && !hasValue
 				? { flags: { valueMissing: true }, message: t('selectAnItemInTheList') }
@@ -236,7 +240,15 @@ export const ZCombobox = c(
 			onReset: () => { setValue(defaultValue.current); setQuery('') },
 			onRestore: (state) => { if (typeof state === 'string') setValue(state) }
 		})
-		const isDisabled = Boolean(props.isDisabled) || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		const filtered = query ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase())) : options
 
@@ -301,9 +313,9 @@ export const ZCombobox = c(
 			}
 		}
 
-		const fieldClass = ['field', resolveSizeClass(props)]
+		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(isOpen ? ['is-open'] : [])
-			.concat(props.isInvalid ? ['is-invalid'] : [])
+			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
@@ -321,8 +333,8 @@ export const ZCombobox = c(
 						role="combobox"
 						aria-required={props.isRequired ? 'true' : undefined}
 						aria-label={accessibleName}
-						aria-describedby={describedBy(props.description, props.error)}
-						aria-invalid={props.isInvalid || props.error ? 'true' : undefined}
+						aria-describedby={describedBy(descriptionText, errorText)}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						aria-expanded={isOpen ? 'true' : 'false'}
 						aria-autocomplete="list"
 						aria-controls="combobox-options"
@@ -350,8 +362,15 @@ export const ZCombobox = c(
 					</svg>
 				</div>
 
-				<div ref={panelRef} popover="manual" id="combobox-options" class="panel" role="listbox" aria-label={props.label || t('options')}>
-						{filtered.length === 0 && <div class="empty">{t('noMatches')}</div>}
+				<div
+					ref={panelRef}
+					popover="manual"
+					id="combobox-options"
+					class="panel"
+					role={filtered.length > 0 ? 'listbox' : undefined}
+					aria-label={filtered.length > 0 ? (accessibleName || t('options')) : undefined}
+				>
+						{filtered.length === 0 && <div class="empty" role="status">{t('noMatches')}</div>}
 						{filtered.map((opt, index) => {
 							const optClass = ['option']
 								.concat(index === activeIndex ? ['is-active'] : [])
@@ -375,22 +394,20 @@ export const ZCombobox = c(
 							)
 						})}
 					</div>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
 			name: { type: String, reflect: true },
-			label: String,
 			placeholder: String,
 			options: { type: Array },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
@@ -401,4 +418,5 @@ export const ZCombobox = c(
 	}
 )
 
+enableFieldLink(ZCombobox)
 defineFormElement('z-combobox', ZCombobox)

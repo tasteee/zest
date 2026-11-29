@@ -1,5 +1,8 @@
 import { c, css, event, useEffect, useHost, useProp, useRef, useState } from 'atomico'
-import { defineFormElement, useFormControl } from '../shared/form-control'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { interactionStyles } from '../shared/interaction-styles'
 import { useLocale, type LocaleKeyT } from '../shared/locale'
 import { oneOf } from '../shared/prop-types'
@@ -628,9 +631,10 @@ export const ZColorPanel = c(
 		const displayValue = resolved.text
 		latestStateRef.current = currentState
 
-		const { isFormDisabled } = useFormControl({
+		const inherited = useGroupContext()
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: displayValue,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: areaRef,
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => {
@@ -638,7 +642,13 @@ export const ZColorPanel = c(
 				if (isRestorable) setValue(state as string)
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled || isFormDisabled)
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isDisabled,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		// ── Committing a new color ──
 		const emitInput = (detail: ColorDetailT) => props.input(detail)
@@ -1137,7 +1147,13 @@ export const ZColorPanel = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class="color-panel">
+				<div
+					class="color-panel"
+					role={accessibleName ? 'group' : undefined}
+					aria-label={accessibleName}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={isUserInvalid ? 'true' : undefined}
+				>
 					<div
 						ref={areaRef}
 						class="color-area"
@@ -1266,11 +1282,13 @@ export const ZColorPanel = c(
 						</div>
 					)}
 				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
+			...customValidityProp,
 			value: { type: String, reflect: true },
 			format: { type: oneOf('hex', 'rgb', 'hsl', 'hsb', 'hwb', 'oklch', 'oklab', 'lch', 'lab', 'p3'), reflect: true },
 			formats: { type: Array },
@@ -1288,9 +1306,10 @@ export const ZColorPanel = c(
 			formatchange: event<{ value: string; format: ColorFormatT }>({ bubbles: true, composed: true }),
 			copy: event<{ value: string }>({ bubbles: true, composed: true })
 		},
-		styles: [styles, interactionStyles],
+		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZColorPanel)
 defineFormElement('z-color-panel', ZColorPanel)

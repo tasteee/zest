@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -196,11 +199,12 @@ const getKeyScore = (key: string, current: number, step: number, max: number): n
 export const ZRating = c(
 	(props) => {
 		const t = useLocale()
-		const accessibleName = useAccessibleName(props.label)
 		const iconsRef = useRef<HTMLDivElement>()
 		const [value, setValue] = useProp<number>('value')
 		const [previewScore, setPreviewScore] = useState<number | null>(null)
 		const defaultValue = useRef(value ?? 0)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const max = Math.max(1, Math.round(props.max ?? 5))
 		const step = props.step === 0.5 ? 0.5 : 1
@@ -214,7 +218,7 @@ export const ZRating = c(
 
 		const formControl = useFormControl({
 			value: hasScore ? String(score) : null,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly,
 			control: iconsRef,
 			validity: isMissing ? missingValidity : { flags: {} },
@@ -224,8 +228,17 @@ export const ZRating = c(
 				if (isText) setValue(Number(state))
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled) || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
 		const isInteractive = !isDisabled && !isReadOnly
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly,
+			size: effectiveSize,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		const commitScore = (nextScore: number) => {
 			const shouldClear = Boolean(props.canClear) && nextScore === score
@@ -286,8 +299,8 @@ export const ZRating = c(
 			'aria-valuetext': valueText,
 			'aria-disabled': isDisabled ? 'true' : undefined,
 			'aria-required': props.isRequired ? 'true' : undefined,
-			'aria-invalid': props.error ? 'true' : undefined,
-			'aria-describedby': describedBy(props.description, props.error)
+			'aria-invalid': formControl.isUserInvalid ? 'true' : undefined,
+			'aria-describedby': describedBy(descriptionText, errorText)
 		}
 		const readonlyAttributes = { role: 'img', 'aria-label': nameForReadonly }
 		const iconsAttributes = isReadOnly ? readonlyAttributes : interactiveAttributes
@@ -332,18 +345,17 @@ export const ZRating = c(
 						</span>
 					)}
 				</div>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			step: { type: Number, reflect: true },
 			name: { type: String, reflect: true },
-			label: String,
 			shape: { type: oneOf('star', 'heart', 'circle'), reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
@@ -360,4 +372,5 @@ export const ZRating = c(
 	}
 )
 
+enableFieldLink(ZRating)
 defineFormElement('z-rating', ZRating)

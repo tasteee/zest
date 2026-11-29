@@ -1,5 +1,6 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useEffect, useHost, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -485,7 +486,7 @@ export const ZCalendar = c(
 			setMonth(getMonthKey(selectionStart))
 		}, [selectionStart])
 
-		const accessibleName = props.label || t('calendar')
+		const accessibleName = useAccessibleName() || t('calendar')
 		const calendarClass = joinClasses(['calendar', isDisabled && 'is-disabled'])
 		const gridLabelId = 'z-calendar-title'
 
@@ -552,7 +553,6 @@ export const ZCalendar = c(
 			max: { type: String, reflect: true },
 			firstDayOfWeek: { type: Number, reflect: true },
 			locale: String,
-			label: String,
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRange: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

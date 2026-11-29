@@ -357,7 +357,7 @@ undo a control the consumer disabled.
 1. [x] **Shared modules.** `field-link`, `group-context`, `misuse`, and
    the D3 validity model in `form-control.ts`, with unit and browser
    contract tests.
-2. [ ] **Field and controls.** Rewrite `z-field`; move every control to the
+2. [x] **Field and controls.** Rewrite `z-field`; move every control to the
    field link and D3; drop `label` per D1; move the slider/range header.
 3. [ ] **Groups and triggers.** Fieldset, radio/chip/toggle groups, stepper,
    accordion, menu/popover triggers.

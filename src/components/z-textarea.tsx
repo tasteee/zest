@@ -1,7 +1,10 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
-import { c, css, event, useHost, useProp, useRef, useEffect } from 'atomico'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
+import { c, css, event, useEffect, useProp, useRef, useState } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { oneOf } from '../shared/prop-types'
 
@@ -112,36 +115,53 @@ const autoGrow = (el: HTMLTextAreaElement) => {
 	el.style.height = `${el.scrollHeight}px`
 }
 
-const resolveSizeClass = (props: any): string => {
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT): string => {
+	if (size === 'sm' || size === 'xs') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
 
 export const ZTextarea = c(
 	(props) => {
-		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const textareaRef = useRef<HTMLTextAreaElement>()
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value ?? '')
 		const committedValue = useRef(value ?? '')
-		const [isFocused, setIsFocused] = useProp<boolean>('isFocused')
-		const { isFormDisabled } = useFormControl({
+		const [isFocused, setIsFocused] = useState(false)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
+		const { internals, isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: value ?? '',
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
 			control: textareaRef,
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => { if (typeof state === 'string') setValue(state) }
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
+
+		useEffect(() => {
+			const states = internals?.states
+			if (!states) return
+			if (isFocused) states.add('focused')
+			else states.delete('focused')
+		}, [internals, isFocused])
+
 		useEffect(() => {
 			const textarea = textareaRef.current
 			if (!textarea) return
 			if (props.isAutoResize) autoGrow(textarea)
 			else textarea.style.removeProperty('height')
-		}, [value, props.isAutoResize, props.rows, props.size])
+		}, [value, props.isAutoResize, props.rows, effectiveSize])
 		useEffect(() => {
 			const textarea = textareaRef.current
 			if (!textarea || !props.isAutoResize || typeof ResizeObserver === 'undefined') return
@@ -155,9 +175,9 @@ export const ZTextarea = c(
 			return () => observer.disconnect()
 		}, [props.isAutoResize])
 
-		const fieldClass = ['field', resolveSizeClass(props)]
+		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(isFocused ? ['is-focused'] : [])
-			.concat(props.isInvalid ? ['is-invalid'] : [])
+			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
@@ -176,8 +196,8 @@ export const ZTextarea = c(
 						readonly={props.isReadOnly ? true : undefined}
 						required={props.isRequired}
 						aria-label={accessibleName}
-						aria-describedby={describedBy(props.description, props.error)}
-						aria-invalid={props.isInvalid || props.error ? 'true' : undefined}
+						aria-describedby={describedBy(descriptionText, errorText)}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onfocus={() => { committedValue.current = value ?? ''; setIsFocused(true) }}
 						onblur={(e: Event) => {
 							setIsFocused(false)
@@ -196,22 +216,19 @@ export const ZTextarea = c(
 						}}
 					/>
 				</div>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
-			label: String,
 			placeholder: String,
 			name: { type: String, reflect: true },
 			rows: Number,
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
-			isFocused: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
@@ -225,4 +242,5 @@ export const ZTextarea = c(
 	}
 )
 
+enableFieldLink(ZTextarea)
 defineFormElement('z-textarea', ZTextarea)

@@ -1,21 +1,21 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
+import type { FormControlHostT } from '../../shared/form-control'
 import { innerOf, mount, settle } from './form-helpers'
 import { expectNoA11yViolations } from './a11y-helpers'
 
 /*
- * The naming and description rule from src/shared/accessible.tsx, checked
- * the way a screen reader would see it: by accessible name and description
- * on the role-bearing element inside the shadow root. `page.getByRole`
- * resolves names through the accessibility tree, across shadow roots.
+ * V2 naming, description, and validity contracts (Rules 3-11, 17, 18), checked
+ * the way a screen reader sees them in real Chromium. `page.getByRole` resolves
+ * names through the accessibility tree, across shadow roots.
  */
 
-const controls: Array<{ tag: string; role: string; inner: string }> = [
+const controls: Array<{ tag: string; role: string; inner: string; hasVisibleLabel?: boolean }> = [
 	{ tag: 'z-input', role: 'textbox', inner: 'input' },
 	{ tag: 'z-textarea', role: 'textbox', inner: 'textarea' },
 	{ tag: 'z-number-input', role: 'spinbutton', inner: 'input' },
-	{ tag: 'z-checkbox', role: 'checkbox', inner: 'input' },
-	{ tag: 'z-switch', role: 'switch', inner: 'input' },
+	{ tag: 'z-checkbox', role: 'checkbox', inner: 'input', hasVisibleLabel: true },
+	{ tag: 'z-switch', role: 'switch', inner: 'input', hasVisibleLabel: true },
 	{ tag: 'z-select', role: 'combobox', inner: 'button.trigger' },
 	{ tag: 'z-combobox', role: 'combobox', inner: 'input' }
 ]
@@ -26,29 +26,39 @@ const describedText = (host: HTMLElement, inner: string): string => {
 	return ids.map((id) => host.shadowRoot!.getElementById(id)?.textContent?.trim() ?? '').join(' ')
 }
 
-describe.each(controls)('<$tag> accessible name', ({ tag, role, inner }) => {
+describe.each(controls)('<$tag> accessible name', ({ tag, role, inner, hasVisibleLabel }) => {
 	it('comes from aria-labelledby on the host first', async () => {
-		const wrapper = await mount(`<span id="heading">Shipping address</span><${tag} aria-label="Ignored" label="Ignored too" aria-labelledby="heading"></${tag}>`)
+		const wrapper = await mount(`<span id="heading">Shipping address</span><${tag} aria-label="Ignored" aria-labelledby="heading"></${tag}>`)
 		await expect.element(page.getByRole(role, { name: 'Shipping address' })).toBeInTheDocument()
 		expect(innerOf(wrapper.querySelector(tag)!, inner).getAttribute('aria-label')).toBe('Shipping address')
 	})
 
 	it('then from aria-label on the host', async () => {
-		await mount(`<${tag} aria-label="Search" label="Ignored"></${tag}>`)
+		await mount(`<${tag} aria-label="Search"></${tag}>`)
 		await expect.element(page.getByRole(role, { name: 'Search' })).toBeInTheDocument()
 	})
 
-	it('then from the label property', async () => {
-		await mount(`<${tag} label="Quantity"></${tag}>`)
-		await expect.element(page.getByRole(role, { name: 'Quantity' })).toBeInTheDocument()
-	})
+	if (hasVisibleLabel) {
+		it('renders its intrinsic label visibly and uses it as the accessible name', async () => {
+			await mount(`<${tag} label="Receive updates"></${tag}>`)
+			await expect.element(page.getByRole(role, { name: 'Receive updates' })).toBeInTheDocument()
+		})
+	}
 
-	it('and from a surrounding z-field, which forwards its label', async () => {
+	it('comes from a surrounding z-field via the field-link contract', async () => {
 		await mount(`<z-field label="Email address"><${tag}></${tag}></z-field>`)
 		await expect.element(page.getByRole(role, { name: 'Email address' })).toBeInTheDocument()
 	})
 
-	it('and last from a <label for> pointing at the host', async () => {
+	it('lets the z-field label win and warns when the control also has a differing aria-label', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+		await mount(`<z-field label="Email address"><${tag} aria-label="Other"></${tag}></z-field>`)
+		await expect.element(page.getByRole(role, { name: 'Email address' })).toBeInTheDocument()
+		expect(warn).toHaveBeenCalled()
+		warn.mockRestore()
+	})
+
+	it('and falls back to a <label for> pointing at the host', async () => {
 		await mount(`<label for="the-${tag}">Postcode</label><${tag} id="the-${tag}"></${tag}>`)
 		await expect.element(page.getByRole(role, { name: 'Postcode' })).toBeInTheDocument()
 	})
@@ -62,7 +72,7 @@ describe.each(controls)('<$tag> accessible name', ({ tag, role, inner }) => {
 	})
 })
 
-describe.each(controls)('<$tag> accessible description', ({ tag, inner }) => {
+describe.each(controls)('<$tag> accessible description and D3 validity', ({ tag, inner }) => {
 	it('takes the z-field description through aria-describedby inside its own shadow root', async () => {
 		const wrapper = await mount(`<z-field label="Name" description="As it appears on your card"><${tag}></${tag}></z-field>`)
 		const host = wrapper.querySelector<HTMLElement>(tag)!
@@ -70,35 +80,43 @@ describe.each(controls)('<$tag> accessible description', ({ tag, inner }) => {
 		await expectNoA11yViolations(wrapper)
 	})
 
-	it('takes the z-field error, flags aria-invalid, and clears both when the error goes', async () => {
+	it('shows the control validationMessage in z-field once user-invalid, flags aria-invalid, and clears both when valid', async () => {
 		const wrapper = await mount(`<z-field label="Name" description="Help"><${tag}></${tag}></z-field>`)
-		const field = wrapper.querySelector<HTMLElement & { error?: string }>('z-field')!
-		const host = wrapper.querySelector<HTMLElement>(tag)!
+		const field = wrapper.querySelector<HTMLElement>('z-field')!
+		const host = wrapper.querySelector<HTMLElement & FormControlHostT>(tag)!
 
-		field.error = 'Name is required'
+		host.setCustomValidity('Name is required')
 		await settle(wrapper)
+		// Invalid, but not user-invalid yet.
+		expect(host.validity.customError).toBe(true)
+		expect(host.isUserInvalid).toBe(false)
+		expect(innerOf(host, inner).getAttribute('aria-invalid')).toBeNull()
+		expect(field.shadowRoot!.querySelector<HTMLElement>('.error')?.hidden).toBe(true)
+
+		// Reporting validity marks it user-invalid: z-field displays the control's validationMessage.
+		expect(host.reportValidity()).toBe(false)
+		await settle(wrapper)
+		expect(host.isUserInvalid).toBe(true)
+		expect(field.shadowRoot!.querySelector<HTMLElement>('.error')?.textContent).toBe('Name is required')
 		expect(describedText(host, inner)).toContain('Name is required')
 		expect(innerOf(host, inner).getAttribute('aria-invalid')).toBe('true')
 		await expectNoA11yViolations(wrapper)
 
-		field.error = ''
+		host.setCustomValidity('')
 		await settle(wrapper)
+		expect(host.isUserInvalid).toBe(false)
 		expect(describedText(host, inner)).toBe('Help')
 		expect(innerOf(host, inner).getAttribute('aria-invalid')).toBeNull()
-	})
-
-	it('keeps a description the control was given directly', async () => {
-		const wrapper = await mount(`<z-field label="Name" description="From the field"><${tag} description="Its own"></${tag}></z-field>`)
-		expect(describedText(wrapper.querySelector(tag)!, inner)).toBe('Its own')
+		expect(field.shadowRoot!.querySelector<HTMLElement>('.error')?.hidden).toBe(true)
 	})
 })
 
 describe('<z-radio-group> naming and description', () => {
-	it('is a named radiogroup whose description rides on aria-description', async () => {
+	it('is a named radiogroup whose description is linked through aria-describedby inside its shadow root', async () => {
 		const wrapper = await mount(`<z-field label="Plan" description="Change any time"><z-radio-group><z-radio value="a">A</z-radio></z-radio-group></z-field>`)
 		const group = wrapper.querySelector<HTMLElement>('z-radio-group')!
 		await expect.element(page.getByRole('radiogroup', { name: 'Plan' })).toBeInTheDocument()
-		expect(group.getAttribute('aria-description')).toBe('Change any time')
+		expect(describedText(group, '[role="radiogroup"]')).toBe('Change any time')
 		await expectNoA11yViolations(wrapper)
 	})
 })

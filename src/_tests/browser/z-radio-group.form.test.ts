@@ -58,7 +58,8 @@ describe('<z-radio-group> in a form', () => {
 	it('exposes required to assistive technology on the group', async () => {
 		const form = await mountForm(`<z-radio-group name="choice" is-required>${radios}</z-radio-group>`)
 		const host = form.querySelector<FormHostT>('z-radio-group')!
-		expect(host.getAttribute('aria-required')).toBe('true')
-		expect(host.getAttribute('role')).toBe('radiogroup')
+		const group = innerOf(host, '[role="radiogroup"]')
+		expect(group.getAttribute('aria-required')).toBe('true')
+		expect(group.getAttribute('role')).toBe('radiogroup')
 	})
 })

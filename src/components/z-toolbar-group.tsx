@@ -6,7 +6,7 @@ import { c, css } from 'atomico'
  * Keeps its buttons visually tight and exposes an accessible group name.
  *
  *   <z-toolbar>
- *     <z-toolbar-group label="Text style">
+ *     <z-toolbar-group aria-label="Text style">
  *       <z-button kind="ghost">B</z-button>
  *       <z-button kind="ghost">I</z-button>
  *     </z-toolbar-group>
@@ -24,16 +24,15 @@ const styles = css`
 `
 
 export const ZToolbarGroup = c(
-	(props) => {
+	() => {
 		return (
-			<host shadowDom role='group' aria-label={props.label}>
+			<host shadowDom role='group'>
 				<slot />
 			</host>
 		)
 	},
 	{
 		props: {
-			label: { type: String, reflect: true },
 			isHidden: { type: Boolean, reflect: true }
 		},
 		styles

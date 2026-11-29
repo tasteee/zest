@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import type { ValidityFlagsT } from '../shared/form-control'
 import { c, css, event, useEffect, useHost, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
@@ -61,10 +64,10 @@ const styles = css`
 	.stepper:disabled { cursor: not-allowed; opacity: 0.35; }
 `
 
-const resolveSizeClass = (props: any) => {
-	if (props.size === 'xs') return 'is-xs'
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT) => {
+	if (size === 'xs') return 'is-xs'
+	if (size === 'sm') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
 const isNumberText = (value: string) => /^-?(?:\d+|\d*\.\d+)$/.test(value)
@@ -79,12 +82,13 @@ export const ZNumberInput = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const inputRef = useRef<HTMLInputElement>()
 		const [value, setValue] = useProp<number>('value')
 		const defaultValue = useRef(value)
 		const [rawValue, setRawValue] = useState(value == null ? '' : String(value))
 		const [isFocused, setIsFocused] = useState(false)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const requestedStep = Number(props.step)
 		const requestedMin = Number(props.min)
@@ -93,8 +97,6 @@ export const ZNumberInput = c(
 		const min = Number.isFinite(requestedMin) ? requestedMin : undefined
 		const max = Number.isFinite(requestedMax) ? requestedMax : undefined
 		const parsed = isNumberText(rawValue) ? Number(rawValue) : null
-		const isInRange = parsed != null && (min == null || parsed >= min) && (max == null || parsed <= max)
-		const isInvalid = Boolean(props.isInvalid) || (rawValue !== '' && !isInRange)
 
 		const formValidity = (): { flags: ValidityFlagsT; message?: string } => {
 			if (rawValue === '') return { flags: {} }
@@ -107,9 +109,9 @@ export const ZNumberInput = c(
 			if (!isOnStep) return { flags: { stepMismatch: true }, message: t('valueOnStep', { low: Number((Math.floor(offset) * step + (min ?? 0)).toFixed(precision)), high: Number((Math.ceil(offset) * step + (min ?? 0)).toFixed(precision)) }) }
 			return { flags: {} }
 		}
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: parsed != null ? String(parsed) : '',
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
 			control: inputRef,
 			validity: formValidity(),
@@ -121,7 +123,16 @@ export const ZNumberInput = c(
 				if (isNumberText(state)) setValue(Number(state))
 			}
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		useEffect(() => {
 			if (isFocused) inputRef.current?.select()
@@ -178,11 +189,11 @@ export const ZNumberInput = c(
 			if (hasDoubledSuffix) reportMisuse(host.current, 'double-suffix', 'z-number-input: both value-suffix and a suffix slot are set. Use one.')
 		}, [hasDoubledPrefix, hasDoubledSuffix])
 
-		const fieldClass = ['field', resolveSizeClass(props)]
+		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(hasPrefix ? ['has-prefix'] : [])
 			.concat(hasSuffix ? ['has-suffix'] : [])
 			.concat(isFocused ? ['is-focused'] : [])
-			.concat(isInvalid ? ['is-invalid'] : [])
+			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
@@ -205,8 +216,8 @@ export const ZNumberInput = c(
 				readonly={props.isReadOnly ? true : undefined}
 				required={props.isRequired}
 				aria-label={accessibleName}
-				aria-describedby={describedBy(props.description, props.error)}
-				aria-invalid={isInvalid || props.error ? 'true' : undefined}
+				aria-describedby={describedBy(descriptionText, errorText)}
+				aria-invalid={isUserInvalid ? 'true' : undefined}
 				onfocus={(e: any) => { setIsFocused(true); e.target.select() }}
 				onblur={correctOnBlur}
 				onkeydown={(e: KeyboardEvent) => { if (e.key === 'ArrowUp') { e.preventDefault(); stepValue(1) } if (e.key === 'ArrowDown') { e.preventDefault(); stepValue(-1) } }}
@@ -214,23 +225,21 @@ export const ZNumberInput = c(
 			/>
 			<span class={hasSuffix ? 'adornment is-suffix' : 'adornment is-suffix is-empty'}><slot name="suffix" onslotchange={(slotEvent: Event) => setHasSuffix(readSlotted(slotEvent))} /></span>
 			{props.hasStepperButtons && <button class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (max != null && (parsed ?? value ?? max) >= max)} aria-label={t('increaseValue')} onclick={() => stepValue(1)}>+</button>}
-		</div>{renderDescriptions(props.description, props.error)}</host>
+		</div>{renderDescriptions(descriptionText, errorText)}</host>
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: Number, reflect: true },
 			min: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			step: { type: Number, reflect: true },
-			label: String,
 			name: { type: String, reflect: true },
 			placeholder: String,
 			valuePrefix: String,
 			valueSuffix: String,
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
@@ -247,4 +256,5 @@ export const ZNumberInput = c(
 	}
 )
 
+enableFieldLink(ZNumberInput)
 defineFormElement('z-number-input', ZNumberInput)

@@ -1,5 +1,6 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useEffect, useHost, useListener, useProp } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -110,16 +111,18 @@ export const ZStepper = c(
 			props.change({ value: nextValue })
 		})
 
+		const accessibleName = useAccessibleName()
 		return (
-			<host shadowDom role="list" aria-label={props.label || t('steps')}>
-				<slot onslotchange={syncSteps} />
+			<host shadowDom>
+				<div class="list" role="list" aria-label={accessibleName || t('steps')} style="display: flex; flex-direction: inherit; align-items: inherit; width: 100%;">
+					<slot onslotchange={syncSteps} />
+				</div>
 			</host>
 		)
 	},
 	{
 		props: {
 			value: { type: Number, reflect: true },
-			label: String,
 			size: { type: oneOf('sm', 'md'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success'), reflect: true },
 			isVertical: { type: Boolean, reflect: true },

@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useEffect, useHost, useListener, useProp, useRef } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -62,6 +65,13 @@ const styles = css`
 	.select-all {
 		padding-bottom: var(--space-3);
 		border-bottom: 1px solid var(--border-default);
+	}
+
+	.group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		width: 100%;
 	}
 `
 
@@ -128,10 +138,11 @@ export const ZCheckboxGroup = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const [value, setValue] = useProp<string[]>('value')
 		const defaultValue = useRef<string[] | null>(null)
 		const disabledByGroup = useRef(new Set<CheckboxElementT>())
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const hasValue = Array.isArray(value)
 		const selectedValues = hasValue ? value : []
@@ -160,7 +171,7 @@ export const ZCheckboxGroup = c(
 
 		const formControl = useFormControl({
 			value: buildFormValue(formName, selectedValues),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: anchorRef,
 			validity: getValidity(),
 			onReset: () => setValue(defaultValue.current ?? []),
@@ -171,7 +182,15 @@ export const ZCheckboxGroup = c(
 				setValue(restored)
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled) || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			size: effectiveSize,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		// Disabling the group disables its checkboxes, but only the ones it
 		// disabled get re-enabled, so an individually disabled one stays so.
@@ -254,44 +273,46 @@ export const ZCheckboxGroup = c(
 
 		const selectAllState = getSelectAllState(checkboxes)
 		const selectAllLabel = props.selectAllLabel || t('selectAll')
-		const descriptionParts = [props.description, props.error].filter(Boolean)
-		const accessibleDescription = descriptionParts.join(' ') || undefined
 
 		return (
 			<host
 				shadowDom
-				role="group"
 				tabindex="-1"
 				onfocus={forwardFocus}
-				aria-label={accessibleName}
-				aria-description={accessibleDescription}
-				aria-invalid={props.error ? 'true' : undefined}
 			>
-				{props.hasSelectAll && (
-					<div class="select-all">
-						<z-checkbox
-							size={props.size}
-							isChecked={selectAllState.isChecked}
-							isIndeterminate={selectAllState.isIndeterminate}
-							isDisabled={isDisabled}
-							onchange={handleSelectAll}
-						>
-							{selectAllLabel}
-						</z-checkbox>
+				<div
+					class="group"
+					role="group"
+					aria-label={accessibleName}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={formControl.isUserInvalid ? 'true' : undefined}
+				>
+					{props.hasSelectAll && (
+						<div class="select-all">
+							<z-checkbox
+								size={effectiveSize === 'xs' ? 'sm' : effectiveSize}
+								isChecked={selectAllState.isChecked}
+								isIndeterminate={selectAllState.isIndeterminate}
+								isDisabled={isDisabled}
+								onchange={handleSelectAll}
+							>
+								{selectAllLabel}
+							</z-checkbox>
+						</div>
+					)}
+					<div class="items">
+						<slot onslotchange={onSlotChange} />
 					</div>
-				)}
-				<div class="items">
-					<slot onslotchange={onSlotChange} />
 				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: listOf<string>() },
 			name: { type: String, reflect: true },
-			label: String,
 			min: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
@@ -304,9 +325,10 @@ export const ZCheckboxGroup = c(
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ value: string[] }>({ bubbles: true, composed: true })
 		},
-		styles: [styles, interactionStyles],
+		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZCheckboxGroup)
 defineFormElement('z-checkbox-group', ZCheckboxGroup)

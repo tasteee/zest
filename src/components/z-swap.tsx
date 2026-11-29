@@ -1,4 +1,5 @@
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useProp } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
@@ -176,6 +177,7 @@ const resolveEffectClass = (props: any): string => {
 
 export const ZSwap = c(
 	(props) => {
+		const accessibleName = useAccessibleName()
 		const [isActive, setIsActive] = useProp<boolean>('isActive')
 
 		const labelClass = ['label'].concat(props.isDisabled ? ['is-disabled'] : []).join(' ')
@@ -186,15 +188,12 @@ export const ZSwap = c(
 
 		return (
 			<host shadowDom>
-				{/* The label names the checkbox for assistive tech; mirroring it into
-				    title gives pointer users the same word on hover, as the other
-				    icon-only controls do. Wrap in z-tooltip for the styled version. */}
-				<label class={labelClass} title={props.label}>
+				<label class={labelClass} title={accessibleName}>
 					<input
 						type="checkbox"
 						checked={isActive}
 						disabled={props.isDisabled}
-						aria-label={props.label}
+						aria-label={accessibleName}
 						onchange={() => {
 							const next = !isActive
 							setIsActive(next)
@@ -221,7 +220,6 @@ export const ZSwap = c(
 			isActive: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			label: String,
 			change: event<{ active: boolean }>({ bubbles: true, composed: true })
 		},
 		styles

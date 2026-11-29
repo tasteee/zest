@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useProp, useState, useHost, useEffect, useRef } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { computePosition, autoUpdate, applyPosition, showFloating, hideFloating } from '../shared/overlay'
@@ -274,10 +277,10 @@ const styles = css`
 	}
 `
 
-const resolveSizeClass = (props: any): string => {
-	if (props.size === 'xs') return 'is-xs'
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT): string => {
+	if (size === 'xs') return 'is-xs'
+	if (size === 'sm') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
 
@@ -287,12 +290,13 @@ export const ZSelect = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const panelRef = useRef<HTMLDivElement>()
 		const triggerRef = useRef<HTMLButtonElement>()
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value)
 		const [isOpen, setIsOpen] = useState(false)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 		// Index path to the highlighted option, one entry per open level. A
 		// branch's submenu is open when the path continues past it, or when
 		// `isSubOpen` says the branch itself was just opened (hover/click/→).
@@ -313,9 +317,9 @@ export const ZSelect = c(
 		const hasValue = value != null && value !== ''
 		// The trigger is a <button>, which has no validity of its own, so
 		// `required` is decided here and anchored to it for the browser's bubble.
-		const { isFormDisabled } = useFormControl({
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: value ?? '',
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: triggerRef,
 			validity: props.isRequired && !hasValue
 				? { flags: { valueMissing: true }, message: t('selectAnItemInTheList') }
@@ -323,7 +327,15 @@ export const ZSelect = c(
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => { if (typeof state === 'string') setValue(state) }
 		})
-		const isDisabled = Boolean(props.isDisabled) || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
 		useEffect(() => {
 			if (!isOpen) return
@@ -543,10 +555,10 @@ export const ZSelect = c(
 			)
 		}
 
-		const triggerClass = ['trigger', resolveSizeClass(props)]
+		const triggerClass = ['trigger', resolveSizeClass(effectiveSize)]
 			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isOpen ? ['is-open'] : [])
-			.concat(props.isInvalid ? ['is-invalid'] : [])
+			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
@@ -563,8 +575,8 @@ export const ZSelect = c(
 					aria-controls="select-options"
 					aria-activedescendant={isOpen && activeNode ? activeId : undefined}
 					aria-label={accessibleName}
-					aria-describedby={describedBy(props.description, props.error)}
-					aria-invalid={props.isInvalid || props.error ? 'true' : undefined}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={isUserInvalid ? 'true' : undefined}
 					aria-expanded={isOpen ? 'true' : 'false'}
 					onclick={() => isOpen ? setIsOpen(false) : open()}
 					onkeydown={onKeyDown}
@@ -589,7 +601,7 @@ export const ZSelect = c(
 							id={isRoot ? 'select-options' : `select-options-${level.parentPath.join('-')}`}
 							class={isRoot ? 'panel' : 'panel submenu'}
 							role="listbox"
-							aria-label={isRoot ? props.label || props.placeholder || t('options') : parentNode?.label}
+							aria-label={isRoot ? accessibleName || props.placeholder || t('options') : parentNode?.label}
 							data-parent={isRoot ? undefined : `option-${level.parentPath.join('-')}`}
 							popover="manual"
 						>
@@ -609,16 +621,15 @@ export const ZSelect = c(
 					)
 				})}
 				</div>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
 			name: { type: String, reflect: true },
-			label: String,
 			placeholder: String,
 			// Text shown before the selected label in the trigger, e.g. "Weight: ".
 			// The options in the panel are not affected.
@@ -628,7 +639,6 @@ export const ZSelect = c(
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
@@ -639,4 +649,5 @@ export const ZSelect = c(
 	}
 )
 
+enableFieldLink(ZSelect)
 defineFormElement('z-select', ZSelect)

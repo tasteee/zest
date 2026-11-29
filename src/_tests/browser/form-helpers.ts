@@ -167,7 +167,7 @@ export type FormContractT = {
 export const describeFormContract = (contract: FormContractT): void => {
 	const { tag, filled, expected, empty, emptyEntry, mutate, read } = contract
 	const children = contract.children ?? ''
-	const markup = (attrs: string) => `<${tag} name="field" label="Field" ${attrs}>${children}</${tag}>`
+	const markup = (attrs: string) => `<${tag} name="field" aria-label="Field" ${attrs}>${children}</${tag}>`
 	const inner = (host: HTMLElement): HTMLInputElement =>
 		typeof contract.inner === 'string' ? innerOf<HTMLInputElement>(host, contract.inner) : contract.inner(host)
 

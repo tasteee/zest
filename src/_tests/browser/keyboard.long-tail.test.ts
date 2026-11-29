@@ -100,7 +100,7 @@ describe('<z-accordion>', () => {
 
 describe('<z-slider>', () => {
 	it('→ / ← change the value by one step; Home and End jump to the ends; change fires', async () => {
-		const wrapper = await mount('<z-slider label="Volume" min="0" max="10" step="1" value="5"></z-slider>')
+		const wrapper = await mount('<z-slider aria-label="Volume" min="0" max="10" step="1" value="5"></z-slider>')
 		const host = wrapper.querySelector<HostT>('z-slider')!
 		const changes = recordEvents(host, 'change')
 		focus(innerOf<HTMLInputElement>(host, 'input'))
@@ -119,7 +119,7 @@ describe('<z-slider>', () => {
 
 describe('<z-range>', () => {
 	it('→ / ← move the focused handle; the handles do not cross', async () => {
-		const wrapper = await mount('<z-range label="Price" min="0" max="100" step="1"></z-range>')
+		const wrapper = await mount('<z-range aria-label="Price" min="0" max="100" step="1"></z-range>')
 		const host = wrapper.querySelector<HostT>('z-range')!
 		host.value = [20, 80]
 		await settle(wrapper)
@@ -241,7 +241,7 @@ describe('<z-toolbar>', () => {
 
 describe('<z-swap>', () => {
 	it('Space — flips the faces and fires change', async () => {
-		const wrapper = await mount('<z-swap label="Mute"><span slot="on">On</span><span slot="off">Off</span></z-swap>')
+		const wrapper = await mount('<z-swap aria-label="Mute"><span slot="on">On</span><span slot="off">Off</span></z-swap>')
 		const host = wrapper.querySelector<HostT>('z-swap')!
 		const changes = recordEvents(host, 'change')
 		focus(innerOf<HTMLInputElement>(host, 'input'))
@@ -279,7 +279,7 @@ describe('<z-pagination>', () => {
 
 describe('<z-input-otp>', () => {
 	it('typing fills the cells and advances; the last one fires complete', async () => {
-		const wrapper = await mount('<z-input-otp label="Code" length="4" is-numeric></z-input-otp>')
+		const wrapper = await mount('<z-input-otp aria-label="Code" length="4" is-numeric></z-input-otp>')
 		const host = wrapper.querySelector<HostT>('z-input-otp')!
 		const completes = recordEvents(host, 'complete')
 		const cells = host.shadowRoot!.querySelectorAll<HTMLInputElement>('input.cell')
@@ -291,7 +291,7 @@ describe('<z-input-otp>', () => {
 	})
 
 	it('Backspace — clears a cell and steps back', async () => {
-		const wrapper = await mount('<z-input-otp label="Code" length="4" is-numeric></z-input-otp>')
+		const wrapper = await mount('<z-input-otp aria-label="Code" length="4" is-numeric></z-input-otp>')
 		const host = wrapper.querySelector<HostT>('z-input-otp')!
 		const cells = host.shadowRoot!.querySelectorAll<HTMLInputElement>('input.cell')
 		focus(cells[0])
@@ -307,7 +307,7 @@ describe('<z-input-otp>', () => {
 
 describe('<z-color-picker>', () => {
 	it('Enter on the swatch opens the panel; Escape closes it and returns focus', async () => {
-		const wrapper = await mount('<z-color-picker label="Accent" value="#6d28d9"></z-color-picker>')
+		const wrapper = await mount('<z-color-picker aria-label="Accent" value="#6d28d9"></z-color-picker>')
 		const host = wrapper.querySelector<HostT>('z-color-picker')!
 		const trigger = focus(innerOf<HTMLButtonElement>(host, 'button.color-picker-trigger'))
 		await userEvent.keyboard('{Enter}')
@@ -484,7 +484,7 @@ describe('<z-sidebar>', () => {
 
 describe('<z-filter>', () => {
 	it('Enter on a pill picks that option and fires change', async () => {
-		const wrapper = await mount('<z-filter label="Status"></z-filter>')
+		const wrapper = await mount('<z-filter aria-label="Status"></z-filter>')
 		const host = wrapper.querySelector<HostT>('z-filter')!
 		host.options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]
 		await settle(wrapper)

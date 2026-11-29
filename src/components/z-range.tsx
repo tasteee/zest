@@ -1,5 +1,8 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useHost, useProp, useEffect, useRef } from 'atomico'
 
@@ -44,20 +47,12 @@ const styles = css`
 	}
 
 
-	/* Header row: label left, value pill right. The two numbers in the pill are
-	   tinted with their handle's tone, tying each bound to its thumb. */
-	.header {
+	/* Value pill row when does-show-value is set; visible labels belong to z-field. */
+	.value-row {
 		display: flex;
 		align-items: center;
-		gap: var(--space-2);
-		margin-bottom: var(--space-2);
-	}
-
-	.label {
-		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-medium);
-		color: var(--text-primary);
-		line-height: var(--line-height-tight);
+		justify-content: flex-end;
+		margin-bottom: var(--space-1-5);
 	}
 
 	.value {
@@ -346,14 +341,21 @@ export const ZRange = c(
 			setRequestedValue([restored[0], restored[1]])
 		}
 
+		const inherited = useGroupContext()
 		const formControl = useFormControl({
 			value: buildFormValue(),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: lowerInputRef,
 			onReset: () => setRequestedValue(defaultValue.current as RangeValueT),
 			onRestore: restoreFromForm
 		})
-		const isDisabled = props.isDisabled || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isDisabled,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		const span = config.domainMax - config.domainMin || 1
 		const toPct = (position: number) => ((position - config.domainMin) / span) * 100
@@ -363,8 +365,6 @@ export const ZRange = c(
 		const upperCapWidth = 100 - toPct(config.upper.max)
 		const lowerPct = toPct(lowerValue)
 		const upperPct = toPct(upperValue)
-
-		const hasHeader = Boolean(props.label) || props.doesShowValue
 
 		// Returns the clamped value so the native input's live value can
 		// be snapped at once; otherwise the browser keeps dragging the
@@ -384,16 +384,18 @@ export const ZRange = c(
 
 		return (
 			<host
-				shadowDom
-				role="group"
-				aria-label={props.label}
+				shadowDom={{ delegatesFocus: true }}
 				style={{ '--left-accent': config.lower.tone, '--right-accent': config.upper.tone }}
 			>
-				{hasHeader && (
-					<div class="header">
-						{props.label && <span class="label">{props.label}</span>}
-						{props.doesShowValue && (
-							<span class="value">
+				<div
+					role="group"
+					aria-label={accessibleName}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={formControl.isUserInvalid ? 'true' : undefined}
+				>
+					{props.doesShowValue && (
+						<div class="value-row">
+							<span class="value" part="value">
 								<span class="left">
 									{props.valuePrefix}
 									{lowerValue}
@@ -406,52 +408,53 @@ export const ZRange = c(
 									{props.valueSuffix}
 								</span>
 							</span>
-						)}
+						</div>
+					)}
+					<div class="rail">
+						<div class="track" />
+						<div class="cap" style={{ left: '0', width: `${lowerCapWidth}%` }} />
+						<div class="cap" style={{ right: '0', width: `${upperCapWidth}%` }} />
+						<div class="fill" style={{ left: `${lowerPct}%`, right: `${100 - upperPct}%` }} />
+						<input
+							ref={lowerInputRef}
+							class="left"
+							type="range"
+							min={config.domainMin}
+							max={config.domainMax}
+							step={config.lower.step}
+							value={lowerValue}
+							disabled={isDisabled}
+							aria-label={config.lower.label}
+							oninput={(inputEvent: any) => commit(inputEvent.target, 'lower', 'input')}
+							onchange={(changeEvent: any) => commit(changeEvent.target, 'lower', 'change')}
+						/>
+						<input
+							class="right"
+							type="range"
+							min={config.domainMin}
+							max={config.domainMax}
+							step={config.upper.step}
+							value={upperValue}
+							disabled={isDisabled}
+							aria-label={config.upper.label}
+							oninput={(inputEvent: any) => commit(inputEvent.target, 'upper', 'input')}
+							onchange={(changeEvent: any) => commit(changeEvent.target, 'upper', 'change')}
+						/>
 					</div>
-				)}
-				<div class="rail">
-					<div class="track" />
-					<div class="cap" style={{ left: '0', width: `${lowerCapWidth}%` }} />
-					<div class="cap" style={{ right: '0', width: `${upperCapWidth}%` }} />
-					<div class="fill" style={{ left: `${lowerPct}%`, right: `${100 - upperPct}%` }} />
-					<input
-						ref={lowerInputRef}
-						class="left"
-						type="range"
-						min={config.domainMin}
-						max={config.domainMax}
-						step={config.lower.step}
-						value={lowerValue}
-						disabled={isDisabled}
-						aria-label={config.lower.label}
-						oninput={(inputEvent: any) => commit(inputEvent.target, 'lower', 'input')}
-						onchange={(changeEvent: any) => commit(changeEvent.target, 'lower', 'change')}
-					/>
-					<input
-						class="right"
-						type="range"
-						min={config.domainMin}
-						max={config.domainMax}
-						step={config.upper.step}
-						value={upperValue}
-						disabled={isDisabled}
-						aria-label={config.upper.label}
-						oninput={(inputEvent: any) => commit(inputEvent.target, 'upper', 'input')}
-						onchange={(changeEvent: any) => commit(changeEvent.target, 'upper', 'change')}
-					/>
 				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
+			...customValidityProp,
 			min: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			step: { type: Number, reflect: true },
 			value: { type: Array },
 			handles: { type: Array },
 			name: { type: String, reflect: true },
-			label: String,
 			doesShowValue: { type: Boolean, reflect: true },
 			valuePrefix: String,
 			valueSuffix: String,
@@ -460,9 +463,10 @@ export const ZRange = c(
 			input: event<RangeDetailT>({ bubbles: true, composed: true }),
 			change: event<RangeDetailT>({ bubbles: true, composed: true })
 		},
-		styles: [styles, interactionStyles],
+		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZRange)
 defineFormElement('z-range', ZRange)

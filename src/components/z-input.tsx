@@ -1,7 +1,10 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, describedBy, renderDescriptions, srOnlyStyles, useAccessibleName } from '../shared/accessible'
-import { c, css, event, useHost, useProp, useRef } from 'atomico'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
+import { c, css, event, useEffect, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -170,37 +173,53 @@ const styles = css`
 	}
 `
 
-const resolveSizeClass = (props: any): string => {
-	if (props.size === 'xs') return 'is-xs'
-	if (props.size === 'sm') return 'is-sm'
-	if (props.size === 'lg') return 'is-lg'
+const resolveSizeClass = (size: ControlSizeT): string => {
+	if (size === 'xs') return 'is-xs'
+	if (size === 'sm') return 'is-sm'
+	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
 
 export const ZInput = c(
 	(props) => {
-		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const inputRef = useRef<HTMLInputElement>()
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value ?? '')
 		const committedValue = useRef(value ?? '')
-		const [isFocused, setIsFocused] = useProp<boolean>('isFocused')
-		const { isFormDisabled } = useFormControl({
+		const [isFocused, setIsFocused] = useState(false)
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
+		const { internals, isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: value ?? '',
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
 			control: inputRef,
 			submitsOnEnter: true,
 			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => { if (typeof state === 'string') setValue(state) }
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
 
-		const fieldClass = ['field', resolveSizeClass(props)]
+		useEffect(() => {
+			const states = internals?.states
+			if (!states) return
+			if (isFocused) states.add('focused')
+			else states.delete('focused')
+		}, [internals, isFocused])
+
+		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(props.kind === 'ghost' ? ['is-ghost'] : [])
 			.concat(isFocused ? ['is-focused'] : [])
-			.concat(props.isInvalid ? ['is-invalid'] : [])
+			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
@@ -221,8 +240,8 @@ export const ZInput = c(
 						autocomplete={props.autocomplete as any}
 						inputmode={props.inputmode}
 						aria-label={accessibleName}
-						aria-describedby={describedBy(props.description, props.error)}
-						aria-invalid={props.isInvalid || props.error ? 'true' : undefined}
+						aria-describedby={describedBy(descriptionText, errorText)}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onfocus={() => { committedValue.current = value ?? ''; setIsFocused(true) }}
 						onblur={(e: Event) => {
 							setIsFocused(false)
@@ -243,15 +262,14 @@ export const ZInput = c(
 						<slot name="suffix" />
 					</span>
 				</label>
-				{renderDescriptions(props.description, props.error)}
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: String, reflect: true },
-			label: String,
 			type: { type: oneOf('text', 'email', 'password', 'number', 'search', 'tel', 'url') },
 			placeholder: String,
 			name: { type: String, reflect: true },
@@ -260,8 +278,6 @@ export const ZInput = c(
 			kind: { type: oneOf('outline', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
-			isFocused: { type: Boolean, reflect: true },
-			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
@@ -275,4 +291,5 @@ export const ZInput = c(
 	}
 )
 
+enableFieldLink(ZInput)
 defineFormElement('z-input', ZInput)

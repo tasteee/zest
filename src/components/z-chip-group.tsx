@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { defineFormElement, useFormControl } from '../shared/form-control'
-import { describableProps, useAccessibleName } from '../shared/accessible'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import type { ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useEffect, useHost, useListener, useProp, useRef } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -34,6 +37,15 @@ const styles = css`
 
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	.group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: inherit;
+		min-width: 0;
+		width: 100%;
 	}
 
 	:host([tone='primary']) { --z-chip-accent: var(--accent-primary); }
@@ -115,10 +127,11 @@ export const ZChipGroup = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
-		const accessibleName = useAccessibleName(props.label)
 		const [value, setValue] = useProp<string[]>('value')
 		const defaultValue = useRef<string[] | null>(null)
 		const disabledByGroup = useRef(new Set<ChipElementT>())
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
 		const hasValue = Array.isArray(value)
 		const selectedValues = hasValue ? value : []
@@ -135,7 +148,7 @@ export const ZChipGroup = c(
 
 		const formControl = useFormControl({
 			value: buildFormValue(formName, selectedValues),
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: anchorRef,
 			validity: isMissing ? missingValidity : validValidity,
 			onReset: () => setValue(defaultValue.current ?? []),
@@ -145,7 +158,15 @@ export const ZChipGroup = c(
 				setValue(state.getAll(formName).map(String))
 			}
 		})
-		const isDisabled = Boolean(props.isDisabled) || formControl.isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			size: effectiveSize,
+			isInvalid: formControl.isInvalid,
+			isUserInvalid: formControl.isUserInvalid,
+			validationMessage: formControl.validationMessage
+		})
 
 		const syncDisabled = () => {
 			if (isDisabled) {
@@ -228,30 +249,31 @@ export const ZChipGroup = c(
 			syncDisabled()
 		}
 
-		const descriptionParts = [props.description, props.error].filter(Boolean)
-		const accessibleDescription = descriptionParts.join(' ') || undefined
-
 		return (
 			<host
 				shadowDom
-				role="group"
 				tabindex="-1"
 				onfocus={forwardFocus}
 				onkeydown={handleKeyDown}
-				aria-label={accessibleName}
-				aria-description={accessibleDescription}
-				aria-invalid={props.error ? 'true' : undefined}
 			>
-				<slot onslotchange={onSlotChange} />
+				<div
+					class="group"
+					role="group"
+					aria-label={accessibleName}
+					aria-describedby={describedBy(descriptionText, errorText)}
+					aria-invalid={formControl.isUserInvalid ? 'true' : undefined}
+				>
+					<slot onslotchange={onSlotChange} />
+				</div>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
 		props: {
-			...describableProps,
+			...customValidityProp,
 			value: { type: listOf<string>() },
 			name: { type: String, reflect: true },
-			label: String,
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
 			kind: { type: oneOf('outline', 'soft'), reflect: true },
@@ -261,9 +283,10 @@ export const ZChipGroup = c(
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ value: string[] }>({ bubbles: true, composed: true })
 		},
-		styles: [styles, interactionStyles],
+		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true
 	}
 )
 
+enableFieldLink(ZChipGroup)
 defineFormElement('z-chip-group', ZChipGroup)

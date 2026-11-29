@@ -32,7 +32,7 @@ describe('<z-input>', () => {
 
 	it('forwards required, readonly, disabled, and accessible label properties', async () => {
 		const element = document.createElement('z-input')
-		element.setAttribute('label', 'Email')
+		element.setAttribute('aria-label', 'Email')
 		element.setAttribute('is-required', '')
 		element.setAttribute('is-read-only', '')
 		element.setAttribute('is-disabled', '')

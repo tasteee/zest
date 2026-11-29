@@ -1,4 +1,5 @@
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useProp } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -145,11 +146,12 @@ export const ZPagination = c(
 			props.change({ page: next })
 		}
 
+		const accessibleName = useAccessibleName()
 		const pages = buildPages(current, total, siblings)
 
 		return (
 			<host shadowDom>
-				<nav aria-label={props.label || t('pagination')}>
+				<nav aria-label={accessibleName || t('pagination')}>
 					<button class="arrow" aria-label={t('previousPage')} disabled={current <= 1} onclick={() => go(current - 1)}>
 						<svg viewBox="0 0 24 24">
 							<polyline points="15 18 9 12 15 6" />
@@ -184,7 +186,6 @@ export const ZPagination = c(
 	},
 	{
 		props: {
-			label: { type: String, reflect: true },
 			page: { type: Number, reflect: true },
 			total: { type: Number, reflect: true },
 			siblingCount: { type: Number, reflect: true },
