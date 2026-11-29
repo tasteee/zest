@@ -534,6 +534,15 @@ hue, and Zest's neutrals carry a hue of their own, so mixing a tone into one
 in oklch turns violet or red grey-green. The token contract test enforces
 this.
 
+### Rule 25 — Ghost controls use fill for interaction
+
+A control with `kind="ghost"` has a transparent surface and border at rest.
+Hover, press, and open or focused editing states use a background fill and
+keep the border transparent. Preserve a visible focus indicator for
+keyboard navigation and make validation feedback visible.
+
+---
+
 ## 6. Accessibility is a system invariant
 
 Accessibility is not an optional feature belonging exclusively to consumers.
@@ -697,4 +706,5 @@ component.
 | Rule 22 compact density preset | 2026-11-25 | Editor scale applied at the region. |
 | 23 A group that acts as one control is one tab stop | 2026-11-22 | `z-toggle-button-group` `columns` and roving focus. |
 | 24 Tints never rotate hue | 2026-11-22 | oklch mixes against neutrals turned tones grey-green. |
+| 25 Ghost controls use fill for interaction | 2026-11-28 | Match ghost input and select interactions to ghost buttons. |
 | Rule 21 shared reporter and case list | 2026-11-22 | `src/shared/misuse.ts`; new reported cases. |

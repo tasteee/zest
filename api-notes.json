@@ -2846,7 +2846,7 @@
 			},
 			"kind": {
 				"default": "outline",
-				"description": "Visual treatment. Ghost reveals the field border on hover and focus.",
+				"description": "Visual treatment. Ghost uses a background tint on hover and focus.",
 				"values": [
 					"outline",
 					"ghost"
@@ -4566,7 +4566,7 @@
 			},
 			"kind": {
 				"default": "outline",
-				"description": "Visual treatment of the trigger. Soft adds a tone tint and ghost has a transparent resting surface.",
+				"description": "Visual treatment of the trigger. Soft adds a tone tint. Ghost uses a background tint on hover, press, and while open.",
 				"values": [
 					"outline",
 					"soft",
