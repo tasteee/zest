@@ -107,8 +107,23 @@ const styles = css`
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
 	}
 
-	.trigger.is-invalid {
+	.trigger.is-ghost:hover {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
+	}
+
+	.trigger.is-ghost.is-open,
+	.trigger.is-ghost:active {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
+	}
+
+	.trigger.is-invalid:not(.is-ghost) {
 		border-color: var(--status-danger);
+	}
+
+	.trigger.is-ghost.is-invalid {
+		background: color-mix(in oklch, var(--status-danger) 18%, transparent);
 	}
 
 	.trigger.is-disabled {

@@ -51,6 +51,8 @@ copy.
   regions can apply `data-density="compact"`.
 - A group that acts as one control is one tab stop (Rule 23): roving
   tabindex, arrows move and never press; inside a toolbar the toolbar owns it.
+- Ghost controls use fill for interaction (Rule 25): hover, press, and open
+  or focused editing states keep the border transparent.
 - Tints never rotate hue (Rule 24): mix against `transparent` in oklch, or
   against an opaque neutral in oklab.
 

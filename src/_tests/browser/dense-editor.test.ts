@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import '../../tokens.css'
 import { mount, settle } from './form-helpers'
 import { expectNoA11yViolations } from './a11y-helpers'
@@ -83,16 +83,24 @@ describe('extra-small controls', () => {
 })
 
 describe('input and select treatments', () => {
-	it('keeps the extra-small height and reveals a ghost input border when focused', async () => {
+	it('keeps the extra-small height and fills a ghost input when focused', async () => {
 		const wrapper = await mount('<z-input kind="ghost" size="xs" aria-label="Name"></z-input>')
 		const host = wrapper.querySelector('z-input')!
 		const field = host.shadowRoot!.querySelector('label')!
 		expect(getComputedStyle(field).borderTopColor).toBe('rgba(0, 0, 0, 0)')
 		expect(field.getBoundingClientRect().height).toBe(28)
 
+		const textbox = page.getByRole('textbox', { name: 'Name' })
+		await textbox.hover()
+		await settle(wrapper)
+		expect(getComputedStyle(field).borderTopColor).toBe('rgba(0, 0, 0, 0)')
+		expect(getComputedStyle(field).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+
+		await textbox.unhover()
 		host.shadowRoot!.querySelector('input')!.focus()
 		await settle(wrapper)
-		expect(getComputedStyle(field).borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+		expect(getComputedStyle(field).borderTopColor).toBe('rgba(0, 0, 0, 0)')
+		expect(getComputedStyle(field).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
 		expect(field.getBoundingClientRect().height).toBe(28)
 	})
 
@@ -110,11 +118,20 @@ describe('input and select treatments', () => {
 		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
 		expect([outline, soft, ghost].map((trigger) => trigger.getBoundingClientRect().height)).toEqual([28, 28, 28])
 
+		const combobox = page.getByRole('combobox', { name: 'Ghost' })
+		await combobox.hover()
+		await settle(wrapper)
+		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
+		expect(getComputedStyle(ghost).backgroundColor).not.toBe(transparent)
+
+		await combobox.unhover()
 		ghost.focus()
 		await userEvent.keyboard('{Enter}')
 		await settle(wrapper)
 		expect(ghost.getAttribute('aria-expanded')).toBe('true')
-		expect(getComputedStyle(ghost).borderTopColor).not.toBe(transparent)
+		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
+		expect(getComputedStyle(ghost).backgroundColor).not.toBe(transparent)
+		expect(getComputedStyle(ghost).outlineStyle).toBe('solid')
 	})
 })
 

@@ -96,9 +96,25 @@ const styles = css`
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
 	}
 
-	.field.is-invalid {
+	.field.is-ghost:hover {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
+	}
+
+	.field.is-ghost.is-focused,
+	.field.is-ghost:active {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
+	}
+
+	.field.is-invalid:not(.is-ghost) {
 		border-color: var(--status-danger);
 		--tone: var(--status-danger);
+	}
+
+	.field.is-ghost.is-invalid {
+		--tone: var(--status-danger);
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
 	}
 
 	.field.is-disabled {
