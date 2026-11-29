@@ -22,5 +22,10 @@ export const ZInputDoc = () => (
 			title="Choose a focus tone sparingly"
 			description="Tone supports a product context; neutral remains the default for ordinary data entry."
 		/>
+		<DocExample
+			demo="z-input/compare-sizes-and-kinds"
+			title="Compare sizes and kinds"
+			description="The first row shows xs, sm, md, and lg. The second shows outline and ghost at the default size."
+		/>
 	</ComponentDoc>
 )
