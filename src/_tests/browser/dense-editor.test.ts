@@ -60,6 +60,7 @@ describe('extra-small controls', () => {
 		const row = wrapper.firstElementChild as HTMLElement
 		row.style.display = 'flex'
 		row.style.alignItems = 'center'
+		row.style.width = '72rem'
 		const boxes = [...row.children].map((control) => control.getBoundingClientRect())
 		for (const box of boxes) {
 			expect(box.height).toBe(height)
