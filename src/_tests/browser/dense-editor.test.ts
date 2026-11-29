@@ -55,7 +55,7 @@ describe('extra-small controls', () => {
 				<z-number-input size="xs" is-borderless value="120" aria-label="Tempo"><span slot="suffix">BPM</span></z-number-input>
 				<z-number-range-input size="xs" aria-label="Range"></z-number-range-input>
 				<z-date-input size="xs" aria-label="Date"></z-date-input>
-				<z-tag-input size="xs" value="Draft" aria-label="Tags"></z-tag-input>
+				<z-tag-input size="xs" value='["Draft"]' aria-label="Tags"></z-tag-input>
 			</div>`)
 		const row = wrapper.firstElementChild as HTMLElement
 		row.style.display = 'flex'
