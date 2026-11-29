@@ -20,7 +20,7 @@ const handleGridSelect = (event: CustomEvent<{ value: string }>) => { grid.value
       <span slot="suffix">BPM</span>
     </z-number-input>
     <z-separator is-vertical></z-separator>
-    <z-menu @select="handleGridSelect" placement="bottom-start">
+    <z-menu @select="handleGridSelect">
       <z-button slot="trigger" size="xs" kind="chip">
         <svg slot="leading-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
           <path d="M2.5 2.5h11v11h-11zM8 2.5v11m-5.5-5.5h11"></path>
