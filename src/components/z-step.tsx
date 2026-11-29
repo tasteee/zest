@@ -1,15 +1,18 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { srOnlyStyles } from '../shared/accessible'
-import { c, css, event } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { resolveControlDisabled, resolveInheritedValue, useGroupContext } from '../shared/group-context'
+import { StepperContext } from '../shared/group-channels'
+import { c, css, event, useHost } from 'atomico'
 import { useLocale } from '../shared/locale'
 import type { LocaleKeyT } from '../shared/locale'
 
 /*
  * z-step, one stage in a z-stepper. Give it a `label` (and optionally a
- * `description`); the stepper sets everything else: its `state`, its
- * number, whether it is last, its layout, and whether it can be clicked.
+ * `description`, `is-error`, `is-optional`, `is-disabled`); progress, number,
+ * position, layout, navigability, size, and tone are derived from the enclosing
+ * z-stepper through StepperContext and GroupContext (Rule 20 / L7, L10) and
+ * exposed as read-only properties.
  *
  * The marker shows the number, a check once complete, or "!" with
  * `is-error`. The `icon` slot replaces the number. Horizontal steps run
@@ -18,37 +21,38 @@ import type { LocaleKeyT } from '../shared/locale'
  */
 const styles = css`
 	:host {
-		--tone: var(--z-step-accent, var(--accent-primary));
-		--z-step-marker: 1.75rem;
-		--z-step-line: var(--border-default);
 		display: flex;
 		flex: 1 1 auto;
 		min-width: 0;
-	}
-
-	:host([is-last]:not([is-vertical])) {
-		flex: 0 0 auto;
-	}
-
-	:host([size='sm']) {
-		--z-step-marker: 1.375rem;
 	}
 
 	:host([is-hidden]) {
 		display: none;
 	}
 
-	:host([is-error]) {
-		--tone: var(--status-danger);
-	}
-
 	.step {
+		--tone: var(--accent-primary);
+		--z-step-marker: 1.75rem;
+		--z-step-line: var(--border-default);
 		position: relative;
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
 		width: 100%;
 		min-width: 0;
+	}
+
+	.step.is-primary { --tone: var(--accent-primary); }
+	.step.is-secondary { --tone: var(--accent-secondary); }
+	.step.is-tertiary { --tone: var(--accent-tertiary); }
+	.step.is-success { --tone: var(--status-success); }
+
+	.step.is-sm {
+		--z-step-marker: 1.375rem;
+	}
+
+	.step.is-disabled {
+		opacity: var(--control-disabled-opacity);
 	}
 
 	.hit {
@@ -93,30 +97,26 @@ const styles = css`
 			color var(--motion-base) var(--ease-enter);
 	}
 
-	:host([size='sm']) .marker {
+	.step.is-sm .marker {
 		font-size: var(--font-size-2xs);
 	}
 
-	:host([state='current']) .marker {
+	.step.is-current .marker {
 		border: 1.5px solid var(--tone);
 		background: color-mix(in oklch, var(--tone) 14%, transparent);
 		color: color-mix(in oklab, var(--tone) 70%, var(--text-strong));
 	}
 
-	:host([state='complete']) .marker {
+	.step.is-complete .marker {
 		border-color: var(--tone);
 		background: var(--tone);
 		color: var(--on-accent);
 	}
 
-	:host([is-error]) .marker {
+	.step.is-error .marker {
 		border: 1.5px solid var(--status-danger);
 		background: color-mix(in oklch, var(--status-danger) 14%, transparent);
 		color: var(--status-danger);
-	}
-
-	:host([is-disabled]) {
-		opacity: var(--control-disabled-opacity);
 	}
 
 	.marker svg {
@@ -152,16 +152,16 @@ const styles = css`
 		transition: color var(--motion-fast) var(--ease-enter);
 	}
 
-	:host([state='current']) .label,
-	:host([state='complete']) .label {
+	.step.is-current .label,
+	.step.is-complete .label {
 		color: var(--text-primary);
 	}
 
-	:host([state='current']) .label {
+	.step.is-current .label {
 		font-weight: var(--font-weight-semibold);
 	}
 
-	:host([is-error]) .label {
+	.step.is-error .label {
 		color: var(--status-danger);
 	}
 
@@ -175,7 +175,7 @@ const styles = css`
 		display: none;
 	}
 
-	:host(:not([is-vertical])) .description {
+	.step:not(.is-vertical) .description {
 		white-space: nowrap;
 	}
 
@@ -190,11 +190,11 @@ const styles = css`
 
 	/* The line is progress, not status: an errored step still hands on
 	   in the stepper's accent. */
-	:host([state='complete']) .connector {
-		background: var(--z-step-accent, var(--accent-primary));
+	.step.is-complete .connector {
+		background: var(--tone);
 	}
 
-	:host([is-last]) .connector {
+	.step.is-last .connector {
 		display: none;
 	}
 
@@ -203,30 +203,30 @@ const styles = css`
 	}
 
 	/* Vertical: marker column on the start side, the line drops from it. */
-	:host([is-vertical]) .step {
+	.step.is-vertical {
 		display: grid;
 		grid-template-columns: var(--z-step-marker) minmax(0, 1fr);
 		column-gap: var(--space-3);
 		align-items: start;
 	}
 
-	:host([is-vertical]) .hit {
+	.step.is-vertical .hit {
 		grid-column: 1 / -1;
 		grid-row: 1;
 		align-items: flex-start;
 	}
 
-	:host([is-vertical]) .text {
+	.step.is-vertical .text {
 		padding-top: calc((var(--z-step-marker) - 1.2em) / 2);
 	}
 
-	:host([is-vertical]) .label {
+	.step.is-vertical .label {
 		white-space: normal;
 	}
 
 	/* The line runs from under this marker to the bottom of the step,
 	   so it meets the next marker whatever the step holds. */
-	:host([is-vertical]) .connector {
+	.step.is-vertical .connector {
 		position: absolute;
 		inset-inline-start: calc(var(--z-step-marker) / 2 - 0.5px);
 		top: calc(var(--z-step-marker) + var(--space-1-5));
@@ -236,7 +236,7 @@ const styles = css`
 		min-width: 0;
 	}
 
-	:host([is-vertical]) .body {
+	.step.is-vertical .body {
 		display: block;
 		grid-column: 2;
 		grid-row: 2;
@@ -245,10 +245,33 @@ const styles = css`
 		padding-bottom: var(--space-6);
 	}
 
-	:host([is-vertical][is-last]) .body {
+	.step.is-vertical.is-last .body {
 		padding-bottom: 0;
 	}
 `
+
+type StepStateT = 'upcoming' | 'current' | 'complete'
+
+type DerivedStepStateT = {
+	state: StepStateT
+	index: number
+	isLast: boolean
+	isVertical: boolean
+	isNavigable: boolean
+	size: 'sm' | 'md'
+}
+
+const DERIVED_STEP_STATE = Symbol.for('zest/step/derived')
+
+type StepHostT = HTMLElement & {
+	[DERIVED_STEP_STATE]?: DerivedStepStateT
+	readonly state: StepStateT
+	readonly index: number
+	readonly isLast: boolean
+	readonly isVertical: boolean
+	readonly isNavigable: boolean
+	readonly size: 'sm' | 'md'
+}
 
 const CheckMark = () => (
 	<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -256,25 +279,60 @@ const CheckMark = () => (
 	</svg>
 )
 
-const getStateText = (state: string | undefined, isError: boolean, t: (key: LocaleKeyT) => string): string => {
+const getStateText = (state: StepStateT, isError: boolean, t: (key: LocaleKeyT) => string): string => {
 	if (isError) return t('stepError')
 	if (state === 'complete') return t('stepComplete')
 	if (state === 'current') return t('stepCurrent')
 	return ''
 }
 
+const readStepPosition = (host: HTMLElement): { position: number; isLast: boolean } => {
+	const parent = host.parentElement
+	if (!parent) return { position: 0, isLast: true }
+	const siblings = [...parent.children].filter((child) => child.localName === 'z-step')
+	const position = siblings.indexOf(host)
+	if (position < 0) return { position: 0, isLast: true }
+	return { position, isLast: position === siblings.length - 1 }
+}
+
 export const ZStep = c(
 	(props) => {
 		const t = useLocale()
-		const index = props.index ?? 1
-		const isComplete = props.state === 'complete'
-		const isCurrent = props.state === 'current'
+		const host = useHost() as unknown as { current: StepHostT }
+		const inherited = useGroupContext()
+		const stepper = StepperContext.useConsumer()
+
+		const { position, isLast } = readStepPosition(host.current)
+		const index = position + 1
+		const state: StepStateT = !stepper.inGroup
+			? 'upcoming'
+			: position < stepper.current
+				? 'complete'
+				: position === stepper.current
+					? 'current'
+					: 'upcoming'
+		const isComplete = state === 'complete'
+		const isCurrent = state === 'current'
 		const isError = Boolean(props.isError)
-		const isNavigable = Boolean(props.isNavigable) && !props.isDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited)
+		const isVertical = stepper.isVertical
+		const isNavigable = stepper.isNavigable && isComplete && !isDisabled
+		const effectiveSize: 'sm' | 'md' = inherited.size === 'sm' ? 'sm' : 'md'
+		const effectiveTone = resolveInheritedValue(undefined, inherited.tone, 'primary')
+
+		host.current[DERIVED_STEP_STATE] = {
+			state,
+			index,
+			isLast,
+			isVertical,
+			isNavigable,
+			size: effectiveSize
+		}
+
 		const hasDescription = Boolean(props.description) || Boolean(props.isOptional)
 		const descriptionText = props.description || t('stepOptional')
 
-		const stateText = getStateText(props.state, isError, t)
+		const stateText = getStateText(state, isError, t)
 		const optionalText = props.isOptional ? t('stepOptional') : ''
 		const screenReaderParts = [stateText, optionalText].filter(Boolean)
 		const screenReaderText = screenReaderParts.join(', ')
@@ -286,6 +344,14 @@ export const ZStep = c(
 			if (!isNavigable) return
 			props.select({ index })
 		}
+
+		const stepClass = ['step', `is-${effectiveTone}`, `is-${state}`]
+			.concat(effectiveSize === 'sm' ? ['is-sm'] : [])
+			.concat(isLast ? ['is-last'] : [])
+			.concat(isVertical ? ['is-vertical'] : [])
+			.concat(isError ? ['is-error'] : [])
+			.concat(isDisabled ? ['is-disabled'] : [])
+			.join(' ')
 
 		const marker = (
 			<span class="marker" part="marker" aria-hidden="true">
@@ -319,7 +385,7 @@ export const ZStep = c(
 
 		return (
 			<host shadowDom role="listitem" aria-current={isCurrent ? 'step' : undefined}>
-				<div class="step">
+				<div class={stepClass}>
 					{hitArea}
 					<span class="connector" aria-hidden="true"></span>
 					<div class="body">
@@ -333,20 +399,23 @@ export const ZStep = c(
 		props: {
 			label: String,
 			description: String,
-			state: { type: oneOf('upcoming', 'current', 'complete'), reflect: true },
-			index: { type: Number, reflect: true },
-			size: { type: oneOf('sm', 'md'), reflect: true },
 			isError: { type: Boolean, reflect: true },
 			isOptional: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
-			isNavigable: { type: Boolean, reflect: true },
-			isVertical: { type: Boolean, reflect: true },
-			isLast: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			select: event<{ index: number }>({ bubbles: true, composed: true })
 		},
 		styles: [styles, interactionStyles, srOnlyStyles]
 	}
 )
+
+Object.defineProperties(ZStep.prototype, {
+	state: { get(this: StepHostT): StepStateT { return this[DERIVED_STEP_STATE]?.state ?? 'upcoming' }, configurable: true },
+	index: { get(this: StepHostT): number { return this[DERIVED_STEP_STATE]?.index ?? 1 }, configurable: true },
+	isLast: { get(this: StepHostT): boolean { return this[DERIVED_STEP_STATE]?.isLast ?? true }, configurable: true },
+	isVertical: { get(this: StepHostT): boolean { return this[DERIVED_STEP_STATE]?.isVertical ?? false }, configurable: true },
+	isNavigable: { get(this: StepHostT): boolean { return this[DERIVED_STEP_STATE]?.isNavigable ?? false }, configurable: true },
+	size: { get(this: StepHostT): 'sm' | 'md' { return this[DERIVED_STEP_STATE]?.size ?? 'md' }, configurable: true }
+})
 
 defineElement('z-step', ZStep)

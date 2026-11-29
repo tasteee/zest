@@ -3,8 +3,9 @@ import { customValidityProp, defineFormElement, useFormControl } from '../shared
 import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
-import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
-import { c, css, event, useEffect, useHost, useListener, useProp, useRef } from 'atomico'
+import { combineGroupState, GroupContext, resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
+import { CheckboxGroupContext, serializeGroupValues } from '../shared/group-channels'
+import { c, css, event, useHost, useListener, useProp, useRef } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import type { ValidityFlagsT } from '../shared/form-control'
@@ -15,14 +16,14 @@ import './z-checkbox'
  * items. The sibling of z-radio-group: same layout, same tone, same
  * `value` contract, except `value` is a string[].
  *
- * `value` is the single source of truth in both directions. Set it and
- * the matching children are checked for you; leave it unset and the
- * group adopts whichever children were seeded with `is-checked`.
+ * `value` is the single source of truth (Rule 1). The group publishes its
+ * selected values over CheckboxGroupContext and its `isDisabled`, `size`,
+ * and `tone` defaults over GroupContext (Rule 20 / L4, L10), never writing
+ * into a child checkbox's public props.
  *
  * The group, not the checkboxes, is the form participant. It submits one
- * entry per checked value under its `name`, is what `is-required`,
- * `min` and `max` validate, and forwards a form or fieldset disabling to
- * its children. Leave the children unnamed.
+ * entry per checked value under its `name`, and is what `is-required`,
+ * `min` and `max` validate.
  *
  * `has-select-all` adds a parent checkbox above the list. It is checked
  * when every enabled child is, mixed when some are, and toggles them all.
@@ -32,14 +33,7 @@ const styles = css`
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		--z-checkbox-group-accent: var(--accent-primary);
 	}
-
-	:host([tone='secondary']) { --z-checkbox-group-accent: var(--accent-secondary); }
-	:host([tone='tertiary']) { --z-checkbox-group-accent: var(--accent-tertiary); }
-	:host([tone='success']) { --z-checkbox-group-accent: var(--status-success); }
-	:host([tone='warning']) { --z-checkbox-group-accent: var(--status-warning); }
-	:host([tone='danger']) { --z-checkbox-group-accent: var(--status-danger); }
 
 	:host([is-hidden]) {
 		display: none;
@@ -75,7 +69,7 @@ const styles = css`
 	}
 `
 
-type CheckboxElementT = HTMLElement & { isChecked?: boolean; isIndeterminate?: boolean; isDisabled?: boolean; value?: string }
+type CheckboxElementT = HTMLElement & { isDisabled?: boolean; value?: string }
 type SelectAllStateT = { isChecked: boolean; isIndeterminate: boolean }
 type GroupValidityT = { flags: ValidityFlagsT; message?: string }
 
@@ -83,37 +77,18 @@ const readCheckboxes = (host: HTMLElement): CheckboxElementT[] => {
 	return [...host.querySelectorAll<CheckboxElementT>('z-checkbox')]
 }
 
-// A slotted child may not have upgraded yet when the group first reads
-// it, so the attribute is the reliable fallback for its state.
 const readCheckboxValue = (checkbox: CheckboxElementT): string => {
 	if (checkbox.value != null) return checkbox.value
 	return checkbox.getAttribute('value') ?? 'on'
 }
 
-// A property set this turn reflects to its attribute on the next render,
-// so the property wins whenever the element has upgraded and holds one.
-const readFlag = (element: HTMLElement, property: boolean | undefined, attribute: string): boolean => {
-	const hasProperty = typeof property === 'boolean'
-	if (hasProperty) return property as boolean
-	return element.hasAttribute(attribute)
+const isCheckboxOwnDisabled = (checkbox: CheckboxElementT): boolean => {
+	return Boolean(checkbox.isDisabled || checkbox.hasAttribute('is-disabled'))
 }
 
-const isCheckboxChecked = (checkbox: CheckboxElementT): boolean => {
-	return readFlag(checkbox, checkbox.isChecked, 'is-checked')
-}
-
-const isCheckboxDisabled = (checkbox: CheckboxElementT): boolean => {
-	return readFlag(checkbox, checkbox.isDisabled, 'is-disabled')
-}
-
-const readCheckedValues = (host: HTMLElement): string[] => {
-	const checkedBoxes = readCheckboxes(host).filter(isCheckboxChecked)
-	return checkedBoxes.map(readCheckboxValue)
-}
-
-const getSelectAllState = (checkboxes: CheckboxElementT[]): SelectAllStateT => {
-	const enabledBoxes = checkboxes.filter((checkbox) => !isCheckboxDisabled(checkbox))
-	const checkedCount = enabledBoxes.filter(isCheckboxChecked).length
+const getSelectAllState = (checkboxes: CheckboxElementT[], selectedSet: Set<string>): SelectAllStateT => {
+	const enabledBoxes = checkboxes.filter((checkbox) => !isCheckboxOwnDisabled(checkbox))
+	const checkedCount = enabledBoxes.filter((checkbox) => selectedSet.has(readCheckboxValue(checkbox))).length
 	const hasEnabled = enabledBoxes.length > 0
 	const isAllChecked = hasEnabled && checkedCount === enabledBoxes.length
 	const isSomeChecked = checkedCount > 0 && !isAllChecked
@@ -121,17 +96,27 @@ const getSelectAllState = (checkboxes: CheckboxElementT[]): SelectAllStateT => {
 }
 
 const buildFormValue = (name: string, values: string[]): FormData | null => {
-	const isEmpty = values.length === 0
-	if (isEmpty) return null
+	if (values.length === 0) return null
 	const formData = new FormData()
 	for (const value of values) formData.append(name, value)
 	return formData
 }
 
 const areSameValues = (first: string[], second: string[]): boolean => {
-	const isSameLength = first.length === second.length
-	if (!isSameLength) return false
+	if (first.length !== second.length) return false
 	return first.every((value, position) => value === second[position])
+}
+
+const orderValues = (host: HTMLElement, wanted: Set<string>): string[] => {
+	const ordered: string[] = []
+	for (const box of readCheckboxes(host)) {
+		const boxValue = readCheckboxValue(box)
+		if (wanted.has(boxValue) && !ordered.includes(boxValue)) ordered.push(boxValue)
+	}
+	for (const value of wanted) {
+		if (!ordered.includes(value)) ordered.push(value)
+	}
+	return ordered
 }
 
 export const ZCheckboxGroup = c(
@@ -139,14 +124,13 @@ export const ZCheckboxGroup = c(
 		const t = useLocale()
 		const host = useHost()
 		const [value, setValue] = useProp<string[]>('value')
-		const defaultValue = useRef<string[] | null>(null)
-		const disabledByGroup = useRef(new Set<CheckboxElementT>())
-		const inherited = useGroupContext()
-		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
+		const parentGroup = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, parentGroup)
 
-		const hasValue = Array.isArray(value)
-		const selectedValues = hasValue ? value : []
+		const selectedValues = Array.isArray(value) ? value : []
+		const defaultValue = useRef<string[]>(selectedValues)
 		const selectedCount = selectedValues.length
+		const selectedSet = new Set(selectedValues)
 
 		const getValidity = (): GroupValidityT => {
 			const isEmpty = selectedCount === 0
@@ -165,24 +149,33 @@ export const ZCheckboxGroup = c(
 		// The group has no native control of its own, so the validation
 		// bubble is anchored to the first checkbox that can be chosen.
 		const checkboxes = readCheckboxes(host.current)
-		const firstEnabledBox = checkboxes.find((checkbox) => !isCheckboxDisabled(checkbox))
+		const firstEnabledBox = checkboxes.find((checkbox) => !isCheckboxOwnDisabled(checkbox))
 		const anchorRef = { current: firstEnabledBox }
 		const formName = host.current.getAttribute('name') ?? ''
 
 		const formControl = useFormControl({
 			value: buildFormValue(formName, selectedValues),
-			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
+			isDisabled: resolveControlDisabled(props.isDisabled, parentGroup),
 			control: anchorRef,
 			validity: getValidity(),
-			onReset: () => setValue(defaultValue.current ?? []),
+			onReset: () => setValue(defaultValue.current),
 			onRestore: (state) => {
-				const isFormData = state instanceof FormData
-				if (!isFormData) return
-				const restored = state.getAll(formName).map(String)
-				setValue(restored)
+				if (!(state instanceof FormData)) return
+				setValue(state.getAll(formName).map(String))
 			}
 		})
-		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, formControl.isFormDisabled)
+		const isDisabled = resolveControlDisabled(props.isDisabled, parentGroup, formControl.isFormDisabled)
+		GroupContext.useProvider(combineGroupState(parentGroup, {
+			isDisabled,
+			size: props.size as ControlSizeT | undefined,
+			tone: props.tone
+		}))
+		CheckboxGroupContext.useProvider({
+			inGroup: true,
+			valuesKey: serializeGroupValues(selectedValues),
+			groupHost: host.current
+		})
+
 		const { accessibleName, descriptionText, errorText } = useFieldLink({
 			isRequired: props.isRequired,
 			isDisabled,
@@ -192,86 +185,52 @@ export const ZCheckboxGroup = c(
 			validationMessage: formControl.validationMessage
 		})
 
-		// Disabling the group disables its checkboxes, but only the ones it
-		// disabled get re-enabled, so an individually disabled one stays so.
-		const syncDisabled = () => {
-			if (isDisabled) {
-				for (const checkbox of readCheckboxes(host.current)) {
-					if (isCheckboxDisabled(checkbox)) continue
-					checkbox.isDisabled = true
-					disabledByGroup.current.add(checkbox)
-				}
-				return
-			}
-			for (const checkbox of disabledByGroup.current) checkbox.isDisabled = false
-			disabledByGroup.current.clear()
-		}
-
-		useEffect(syncDisabled, [isDisabled])
-
-		// Keep the children and `value` agreeing, whichever was set first.
-		// Assigning isChecked does not fire `change`, so this cannot loop.
-		const syncSelection = () => {
-			const boxes = readCheckboxes(host.current)
-			const hasBoxes = boxes.length > 0
-			if (!hasBoxes) return
-
-			if (!hasValue) {
-				const seededValues = readCheckedValues(host.current)
-				defaultValue.current = defaultValue.current ?? seededValues
-				setValue(seededValues)
-				return
-			}
-
-			defaultValue.current = defaultValue.current ?? selectedValues
-			const wanted = new Set(selectedValues)
-			for (const checkbox of boxes) checkbox.isChecked = wanted.has(readCheckboxValue(checkbox))
-		}
-
-		useEffect(syncSelection, [value])
-
 		const commitValues = (nextValues: string[]) => {
-			const isUnchanged = areSameValues(nextValues, selectedValues)
-			if (isUnchanged) return
+			if (areSameValues(nextValues, selectedValues)) return
 			setValue(nextValues)
 			props.change({ value: nextValues })
 		}
 
 		useListener(host, 'change', (rawEvent: unknown) => {
-			const childEvent = rawEvent as CustomEvent
-			const isOwnEvent = childEvent.target === host.current
-			if (isOwnEvent) return
-			const isFromCheckbox = (childEvent.target as Element).localName === 'z-checkbox'
-			if (!isFromCheckbox) return
+			const childEvent = rawEvent as CustomEvent<{ checked?: boolean; value?: string }>
+			if (childEvent.target === host.current) return
+			const target = childEvent.target as CheckboxElementT
+			if (target.localName !== 'z-checkbox') return
 			// The group speaks for its children: one `change`, with the whole value.
 			childEvent.stopPropagation()
-			commitValues(readCheckedValues(host.current))
+			if (isDisabled || isCheckboxOwnDisabled(target)) return
+
+			const boxValue = childEvent.detail?.value ?? readCheckboxValue(target)
+			const nextSet = new Set(selectedValues)
+			if (childEvent.detail?.checked) nextSet.add(boxValue)
+			else nextSet.delete(boxValue)
+			commitValues(orderValues(host.current, nextSet))
 		})
 
 		const handleSelectAll = (changeEvent: Event) => {
 			changeEvent.stopPropagation()
+			if (isDisabled) return
 			const boxes = readCheckboxes(host.current)
-			const enabledBoxes = boxes.filter((checkbox) => !isCheckboxDisabled(checkbox))
-			const selectAllState = getSelectAllState(boxes)
+			const enabledBoxes = boxes.filter((checkbox) => !isCheckboxOwnDisabled(checkbox))
+			const selectAllState = getSelectAllState(boxes, selectedSet)
 			const shouldCheckAll = !selectAllState.isChecked
-			for (const checkbox of enabledBoxes) checkbox.isChecked = shouldCheckAll
-			commitValues(readCheckedValues(host.current))
+			const nextSet = new Set(selectedValues)
+			for (const checkbox of enabledBoxes) {
+				const boxValue = readCheckboxValue(checkbox)
+				if (shouldCheckAll) nextSet.add(boxValue)
+				else nextSet.delete(boxValue)
+			}
+			commitValues(orderValues(host.current, nextSet))
 		}
 
 		// The checkboxes are light-DOM children, which delegatesFocus does
 		// not reach, so the host passes focus on to the first usable one.
 		const forwardFocus = (focusEvent: FocusEvent) => {
-			const isHostFocused = focusEvent.target === host.current
-			if (!isHostFocused) return
+			if (focusEvent.target !== host.current) return
 			anchorRef.current?.focus()
 		}
 
-		const onSlotChange = () => {
-			syncSelection()
-			syncDisabled()
-		}
-
-		const selectAllState = getSelectAllState(checkboxes)
+		const selectAllState = getSelectAllState(checkboxes, selectedSet)
 		const selectAllLabel = props.selectAllLabel || t('selectAll')
 
 		return (
@@ -301,7 +260,7 @@ export const ZCheckboxGroup = c(
 						</div>
 					)}
 					<div class="items">
-						<slot onslotchange={onSlotChange} />
+						<slot />
 					</div>
 				</div>
 				{renderDescriptions(descriptionText, errorText)}

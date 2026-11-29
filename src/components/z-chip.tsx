@@ -1,6 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
-import { c, css, event, useHost, useProp, useRef } from 'atomico'
+import { resolveControlDisabled, resolveInheritedValue, useGroupContext } from '../shared/group-context'
+import { ChipGroupContext, hasGroupValue } from '../shared/group-channels'
+import { reportMisuse } from '../shared/misuse'
+import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import { CheckIcon, RemoveIcon, chipStyles, resolveChipKindClass, resolveChipSizeClass, resolveChipToneClass } from '../shared/chip-styles'
@@ -8,7 +11,8 @@ import { CheckIcon, RemoveIcon, chipStyles, resolveChipKindClass, resolveChipSiz
 /*
  * z-chip, a compact toggle. Click it and it flips `is-selected`, grows
  * a check, and fires `select`. Put several in a z-chip-group for a
- * filter row or a single choice; the group owns the value then.
+ * filter row or a single choice; the group owns the value over
+ * ChipGroupContext (Rule 20 / L5).
  *
  * `is-removable` adds an × that fires `remove`. Delete or Backspace on
  * a focused chip does the same. The chip does not take itself out of
@@ -51,19 +55,39 @@ export const ZChip = c(
 		const t = useLocale()
 		const host = useHost()
 		const mainRef = useRef<HTMLButtonElement>()
-		const [isSelected, setIsSelected] = useProp<boolean>('isSelected')
+		const [ownSelected, setOwnSelected] = useProp<boolean>('isSelected')
+		const inherited = useGroupContext()
+		const chipGroup = ChipGroupContext.useConsumer()
 
-		const isDisabled = Boolean(props.isDisabled)
-		const isChecked = Boolean(isSelected)
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited)
+		const chipValue = props.value ?? host.current.getAttribute('value') ?? host.current.textContent?.trim() ?? ''
+		const isChecked = chipGroup.inGroup
+			? hasGroupValue(chipGroup.valuesKey, chipValue)
+			: Boolean(ownSelected)
+
+		useEffect(() => {
+			if (!chipGroup.inGroup || !props.isSelected) return
+			reportMisuse(
+				host.current,
+				'chip-selected-in-group',
+				'z-chip: is-selected is ignored inside z-chip-group; set value on z-chip-group instead.'
+			)
+		}, [chipGroup.inGroup, props.isSelected])
+
+		const inheritedSize = inherited.size === 'xs' ? 'sm' : inherited.size
+		const effectiveSize = resolveInheritedValue(props.size, inheritedSize, undefined)
+		const effectiveTone = resolveInheritedValue(props.tone, inherited.tone, undefined)
+		const effectiveKind = resolveInheritedValue(props.kind, inherited.kind, undefined)
+
 		const chipText = readChipText(host.current, props.label)
 		const removeLabel = t('removeItem', { label: chipText })
 
 		const chipClass = [
 			'chip',
 			'is-interactive',
-			resolveChipSizeClass(props.size),
-			resolveChipToneClass(props.tone),
-			resolveChipKindClass(props.kind)
+			resolveChipSizeClass(effectiveSize),
+			resolveChipToneClass(effectiveTone),
+			resolveChipKindClass(effectiveKind)
 		]
 			.concat(isChecked ? ['is-selected'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -73,7 +97,7 @@ export const ZChip = c(
 		const handleToggle = () => {
 			if (isDisabled) return
 			const nextSelected = !isChecked
-			setIsSelected(nextSelected)
+			if (!chipGroup.inGroup) setOwnSelected(nextSelected)
 			props.select({ value: props.value, selected: nextSelected })
 		}
 

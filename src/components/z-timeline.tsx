@@ -1,6 +1,8 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
+import type { ControlSizeT } from '../shared/field-link'
+import { useGroupProvider } from '../shared/group-context'
 import { c, css } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
@@ -14,7 +16,8 @@ import './z-timeline-item'
  * next; the last item's line is switched off from here, through the
  * --z-timeline-* properties, so items never need to know where they sit.
  *
- * `tone` sets the marker colour for every item; an item's own tone wins.
+ * `tone` and `size` defaults travel through GroupContext (Rule 20 / L10):
+ * an item's own tone wins over the timeline's default.
  */
 const styles = css`
 	:host {
@@ -22,22 +25,10 @@ const styles = css`
 		flex-direction: column;
 		width: 100%;
 		min-width: 0;
-		--z-timeline-accent: var(--text-tertiary);
 	}
 
 	:host([is-hidden]) {
 		display: none;
-	}
-
-	:host([tone='primary']) { --z-timeline-accent: var(--accent-primary); }
-	:host([tone='secondary']) { --z-timeline-accent: var(--accent-secondary); }
-	:host([tone='tertiary']) { --z-timeline-accent: var(--accent-tertiary); }
-	:host([tone='success']) { --z-timeline-accent: var(--status-success); }
-	:host([tone='warning']) { --z-timeline-accent: var(--status-warning); }
-	:host([tone='danger']) { --z-timeline-accent: var(--status-danger); }
-
-	:host([size='sm']) {
-		--z-timeline-gap: var(--space-4);
 	}
 
 	::slotted(:last-child) {
@@ -47,9 +38,13 @@ const styles = css`
 `
 
 export const ZTimeline = c(
-	() => {
+	(props) => {
 		const t = useLocale()
 		const accessibleName = useAccessibleName()
+		useGroupProvider({
+			size: props.size as ControlSizeT | undefined,
+			tone: props.tone
+		})
 
 		return (
 			<host shadowDom>

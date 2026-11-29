@@ -1,15 +1,16 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
-import { c, css, useHost, useEffect } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { AccordionContext, serializeGroupValues } from '../shared/group-channels'
+import { c, css, event, useHost, useListener, useProp } from 'atomico'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-accordion, wraps slotted <z-collapsible> items and draws hairline dividers
- * between them. type="single" (default) keeps at most one section open at a
- * time; type="multiple" lets several stay open. Coordination is done by
- * listening for the bubbling `toggle` event each z-collapsible fires, then
- * closing siblings as needed, the same parent/child pattern as
- * z-toggle-button-group / z-toggle-button-group-item.
+ * between them. `value` (open item ids) is the single source of truth (Rule 1 /
+ * L8): type="single" (default) keeps at most one section open at a time;
+ * type="multiple" lets several stay open. Open state is published to direct
+ * child z-collapsible items over AccordionContext (Rule 20) without ever
+ * writing a child's `isOpen` prop.
  */
 const styles = css`
 	:host {
@@ -28,26 +29,37 @@ const styles = css`
 	}
 `
 
+type ToggleDetailT = { value: string; open: boolean }
+
 export const ZAccordion = c(
 	(props) => {
 		const host = useHost()
+		const [value, setValue] = useProp<string[]>('value')
+		const rawValues = Array.isArray(value) ? value : []
+		const openValues = props.type === 'multiple' ? rawValues : rawValues.slice(0, 1)
 
-		useEffect(() => {
-			const el = host.current
-			const onToggle = (e: Event) => {
-				const detail = (e as CustomEvent).detail as { open: boolean }
-				if (props.type === 'multiple') return
-				if (!detail?.open) return
-				const opened = e.target as Element
-				if (opened.parentElement !== el || opened.localName !== 'z-collapsible') return
-				const items = el.querySelectorAll(':scope > z-collapsible')
-				items.forEach((item) => {
-					if (item !== opened) (item as any).isOpen = false
-				})
-			}
-			el.addEventListener('toggle', onToggle)
-			return () => el.removeEventListener('toggle', onToggle)
-		}, [props.type])
+		AccordionContext.useProvider({
+			inGroup: true,
+			openKey: serializeGroupValues(openValues),
+			accordionHost: host.current
+		})
+
+		useListener(host, 'toggle', (rawEvent: unknown) => {
+			const toggleEvent = rawEvent as CustomEvent<ToggleDetailT>
+			const target = toggleEvent.target as HTMLElement
+			if (target.parentElement !== host.current || target.localName !== 'z-collapsible') return
+			const detail = toggleEvent.detail
+			if (!detail || !detail.value) return
+
+			const nextValues = detail.open
+				? props.type === 'multiple'
+					? [...openValues.filter((item) => item !== detail.value), detail.value]
+					: [detail.value]
+				: openValues.filter((item) => item !== detail.value)
+
+			setValue(nextValues)
+			props.change({ value: nextValues })
+		})
 
 		return (
 			<host shadowDom>
@@ -57,8 +69,10 @@ export const ZAccordion = c(
 	},
 	{
 		props: {
+			value: { type: listOf<string>() },
 			type: { type: oneOf('single', 'multiple'), reflect: true },
-			isHidden: { type: Boolean, reflect: true }
+			isHidden: { type: Boolean, reflect: true },
+			change: event<{ value: string[] }>({ bubbles: true, composed: true })
 		},
 		styles: [styles, interactionStyles]
 	}

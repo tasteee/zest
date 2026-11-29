@@ -1,12 +1,17 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
-import { c, css, event, useProp, useHost } from 'atomico'
+import { resolveControlDisabled, resolveInheritedValue, useGroupContext } from '../shared/group-context'
+import { RadioGroupContext } from '../shared/group-channels'
+import { reportMisuse } from '../shared/misuse'
+import { c, css, event, useEffect, useHost, useProp } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
  * z-radio, a single radio option. Circular control: hairline ring when off,
  * accent ring with a filled dot when selected. Designed to live inside
- * z-radio-group, which coordinates single-selection across siblings.
+ * z-radio-group, which owns `value` and publishes it over RadioGroupContext
+ * (Rule 20 / L3). `label` renders visible text (Rule 17 / D1); the default
+ * slot overrides it.
  */
 const styles = css`
 	:host {
@@ -26,16 +31,15 @@ const styles = css`
 		font-size: var(--font-size-sm);
 		color: var(--text-primary);
 		user-select: none;
-		--tone: var(--z-radio-group-accent, var(--accent-primary));
+		--tone: var(--accent-primary);
 	}
 
-	:host([tone='secondary']) label {
-		--tone: var(--accent-secondary);
-	}
-
-	:host([tone='tertiary']) label {
-		--tone: var(--accent-tertiary);
-	}
+	label.is-primary { --tone: var(--accent-primary); }
+	label.is-secondary { --tone: var(--accent-secondary); }
+	label.is-tertiary { --tone: var(--accent-tertiary); }
+	label.is-success { --tone: var(--status-success); }
+	label.is-warning { --tone: var(--status-warning); }
+	label.is-danger { --tone: var(--status-danger); }
 
 	label.is-disabled {
 		opacity: 0.5;
@@ -94,31 +98,52 @@ const styles = css`
 export const ZRadio = c(
 	(props) => {
 		const host = useHost()
-		const [isChecked, setIsChecked] = useProp<boolean>('isChecked')
+		const [ownChecked, setOwnChecked] = useProp<boolean>('isChecked')
+		const inherited = useGroupContext()
+		const radioGroup = RadioGroupContext.useConsumer()
 
-		const labelClass = ['label'].concat(props.isDisabled ? ['is-disabled'] : []).join(' ')
-		const ringClass = ['ring'].concat(isChecked ? ['is-checked'] : []).join(' ')
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited)
+		const effectiveTone = resolveInheritedValue(props.tone, inherited.tone, 'primary')
+		const effectiveChecked = radioGroup.inGroup
+			? props.value != null && radioGroup.value === props.value
+			: Boolean(ownChecked)
+
+		useEffect(() => {
+			if (!radioGroup.inGroup || !props.isChecked) return
+			reportMisuse(
+				host.current,
+				'radio-checked-in-group',
+				'z-radio: is-checked is ignored inside z-radio-group; set value on z-radio-group instead.'
+			)
+		}, [radioGroup.inGroup, props.isChecked])
+
+		const labelClass = ['label', `is-${effectiveTone}`]
+			.concat(isDisabled ? ['is-disabled'] : [])
+			.join(' ')
+		const ringClass = ['ring'].concat(effectiveChecked ? ['is-checked'] : []).join(' ')
+		const ariaLabel = host.current?.getAttribute('aria-label') || undefined
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
 				<label class={labelClass}>
 					<input
 						type="radio"
-						checked={isChecked}
-						disabled={props.isDisabled}
+						checked={effectiveChecked}
+						disabled={isDisabled}
 						value={props.value}
-						aria-label={props.label || host.current?.getAttribute('aria-label') || undefined}
-						aria-checked={isChecked ? 'true' : 'false'}
+						aria-label={ariaLabel}
+						aria-checked={effectiveChecked ? 'true' : 'false'}
 						onchange={(changeEvent: Event) => {
 							changeEvent.stopPropagation()
-							setIsChecked(true)
+							if (isDisabled) return
+							if (!radioGroup.inGroup) setOwnChecked(true)
 							props.select({ value: props.value })
 						}}
 					/>
 					<span class={ringClass} aria-hidden="true">
 						<span class="dot"></span>
 					</span>
-					<slot />
+					<slot>{props.label}</slot>
 				</label>
 			</host>
 		)
@@ -128,7 +153,7 @@ export const ZRadio = c(
 			isChecked: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
+			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			value: String,
 			label: String,
 			select: event<{ value?: string }>({ bubbles: true, composed: true })

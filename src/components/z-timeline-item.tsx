@@ -1,5 +1,6 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { resolveInheritedValue, useGroupContext } from '../shared/group-context'
 import { c, css, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
@@ -12,10 +13,12 @@ import { oneOf } from '../shared/prop-types'
  * becomes a ringed badge instead. `is-pending` draws a hollow marker and
  * a dashed line, for what has not happened yet. The `time` slot takes
  * a z-relative-time when the label should keep itself current.
+ *
+ * Tone and size defaults inherit from z-timeline through GroupContext
+ * (Rule 20 / L10); an item's own `tone` wins.
  */
 const styles = css`
 	:host {
-		--tone: var(--z-timeline-accent, var(--text-tertiary));
 		--rail: 1.5rem;
 		display: block;
 		min-width: 0;
@@ -25,18 +28,24 @@ const styles = css`
 		display: none;
 	}
 
-	:host([tone='primary']) { --tone: var(--accent-primary); }
-	:host([tone='secondary']) { --tone: var(--accent-secondary); }
-	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
-	:host([tone='success']) { --tone: var(--status-success); }
-	:host([tone='warning']) { --tone: var(--status-warning); }
-	:host([tone='danger']) { --tone: var(--status-danger); }
-
 	.item {
+		--tone: var(--text-tertiary);
+		--item-gap: var(--space-6);
 		display: grid;
 		grid-template-columns: var(--rail) minmax(0, 1fr);
 		column-gap: var(--space-3);
 	}
+
+	.item.is-sm {
+		--item-gap: var(--space-4);
+	}
+
+	.item.is-primary { --tone: var(--accent-primary); }
+	.item.is-secondary { --tone: var(--accent-secondary); }
+	.item.is-tertiary { --tone: var(--accent-tertiary); }
+	.item.is-success { --tone: var(--status-success); }
+	.item.is-warning { --tone: var(--status-warning); }
+	.item.is-danger { --tone: var(--status-danger); }
 
 	.rail {
 		position: relative;
@@ -118,7 +127,7 @@ const styles = css`
 		flex-direction: column;
 		gap: var(--space-1);
 		min-width: 0;
-		padding-bottom: var(--z-timeline-gap, var(--space-6));
+		padding-bottom: var(--z-timeline-gap, var(--item-gap));
 	}
 
 	.header {
@@ -184,13 +193,20 @@ const hasAssignedNodes = (slotEvent: Event): boolean => {
 
 export const ZTimelineItem = c(
 	(props) => {
+		const inherited = useGroupContext()
 		const [hasIcon, setHasIcon] = useState(false)
 		const [hasTimeSlot, setHasTimeSlot] = useState(false)
 		const [hasBody, setHasBody] = useState(false)
 
+		const effectiveTone = resolveInheritedValue(props.tone, inherited.tone, undefined)
+		const effectiveSize = inherited.size === 'sm' ? 'sm' : 'md'
 		const hasTime = Boolean(props.time) || hasTimeSlot
 		const hasDescription = Boolean(props.description)
-		const itemClass = hasIcon ? 'item has-icon' : 'item'
+		const itemClass = ['item']
+			.concat(hasIcon ? ['has-icon'] : [])
+			.concat(effectiveSize === 'sm' ? ['is-sm'] : [])
+			.concat(effectiveTone ? [`is-${effectiveTone}`] : [])
+			.join(' ')
 
 		return (
 			<host shadowDom role="listitem">

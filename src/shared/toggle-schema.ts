@@ -28,9 +28,9 @@ type ToggleVariantPropsT = {
 }
 
 const TONE_CLASSES: Record<string, string> = {
-	primary: 'is-secondary',
-	secondary: 'is-tertiary',
-	neutral: 'is-primary',
+	primary: 'is-primary',
+	secondary: 'is-secondary',
+	tertiary: 'is-tertiary',
 	success: 'is-success',
 	warning: 'is-warning',
 	danger: 'is-danger'

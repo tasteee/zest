@@ -1,5 +1,7 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
+import { isFieldLinkedControl, readFieldControlState } from '../shared/field-link'
+import { useGroupProvider } from '../shared/group-context'
 import { c, css, useEffect, useHost, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
@@ -8,12 +10,14 @@ import { oneOf } from '../shared/prop-types'
  * group, an optional description sits under it, the controls stack in
  * the body, and a group-level error closes it.
  *
- * `is-disabled` disables every control inside, the way a native
- * <fieldset disabled> does. The platform cannot do it for us: slotted
- * children are not tree descendants of a fieldset inside a shadow root.
- * So the fieldset sets `isDisabled` on each z control (and `disabled` on
- * each native one) and remembers which it touched, so a control that was
- * disabled on its own stays disabled when the group is enabled again.
+ * `is-disabled` disables every Zest control inside through the inherited
+ * group channel (Rule 20) without ever writing a child's `isDisabled` prop.
+ * Native HTML controls (<button>, <input>, <select>, <textarea>) cannot
+ * subscribe to the channel, so the fieldset tracks only those native controls
+ * and restores only the ones it disabled.
+ *
+ * The required marker on the legend is derived from required descendant
+ * controls (Rule 1 / L2); z-fieldset has no `is-required` prop of its own.
  */
 const styles = css`
 	:host {
@@ -136,36 +140,21 @@ const styles = css`
 	}
 `
 
-type DisableableT = HTMLElement & { isDisabled?: boolean; disabled?: boolean }
+type NativeControlT = HTMLButtonElement | HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 
 const NATIVE_CONTROL_SELECTOR = 'button, input, select, textarea'
+const NATIVE_REQUIRED_SELECTOR = 'input[required], select[required], textarea[required]'
 
-const isZControl = (element: Element): boolean => {
-	return 'isDisabled' in element
+const readNativeControls = (host: HTMLElement): NativeControlT[] => {
+	return [...host.querySelectorAll<NativeControlT>(NATIVE_CONTROL_SELECTOR)]
 }
 
-const isNativeControl = (element: Element): boolean => {
-	return element.matches(NATIVE_CONTROL_SELECTOR)
-}
-
-const isAlreadyDisabled = (element: DisableableT): boolean => {
-	const hasProperty = typeof element.isDisabled === 'boolean'
-	const isZDisabled = hasProperty ? Boolean(element.isDisabled) : element.hasAttribute('is-disabled')
-	if (isZControl(element)) return isZDisabled
-	return Boolean(element.disabled)
-}
-
-const setControlDisabled = (element: DisableableT, isDisabled: boolean): void => {
-	if (isZControl(element)) {
-		element.isDisabled = isDisabled
-		return
+const hasRequiredDescendant = (host: HTMLElement): boolean => {
+	for (const element of host.querySelectorAll<HTMLElement>('*')) {
+		if (isFieldLinkedControl(element) && readFieldControlState(element).isRequired) return true
+		if (element.matches(NATIVE_REQUIRED_SELECTOR)) return true
 	}
-	element.disabled = isDisabled
-}
-
-const readControls = (host: HTMLElement): DisableableT[] => {
-	const descendants = [...host.querySelectorAll<DisableableT>('*')]
-	return descendants.filter((element) => isZControl(element) || isNativeControl(element))
+	return false
 }
 
 const readSlotText = (slot: HTMLSlotElement | undefined): string => {
@@ -185,48 +174,71 @@ export const ZFieldset = c(
 	(props) => {
 		const host = useHost()
 		const legendSlotRef = useRef<HTMLSlotElement>()
-		const disabledByFieldset = useRef(new Set<DisableableT>())
+		const descriptionSlotRef = useRef<HTMLSlotElement>()
+		const errorSlotRef = useRef<HTMLSlotElement>()
+		const actionsSlotRef = useRef<HTMLSlotElement>()
+		const disabledNativeControls = useRef(new Set<NativeControlT>())
 		const [slottedLegend, setSlottedLegend] = useState('')
 		const [hasSlottedDescription, setHasSlottedDescription] = useState(false)
 		const [hasSlottedError, setHasSlottedError] = useState(false)
 		const [hasActions, setHasActions] = useState(false)
+		const [isRequired, setIsRequired] = useState(false)
 
-		const isDisabled = Boolean(props.isDisabled)
+		const groupState = useGroupProvider({ isDisabled: Boolean(props.isDisabled) })
+		const isDisabled = groupState.isDisabled
 
-		const disableControls = () => {
-			for (const control of readControls(host.current)) {
-				const isTracked = disabledByFieldset.current.has(control)
-				if (isTracked) continue
-				if (isAlreadyDisabled(control)) continue
-				setControlDisabled(control, true)
-				disabledByFieldset.current.add(control)
+		const disableNativeControls = () => {
+			for (const control of readNativeControls(host.current)) {
+				if (disabledNativeControls.current.has(control)) continue
+				if (control.disabled) continue
+				control.disabled = true
+				disabledNativeControls.current.add(control)
 			}
 		}
 
-		const enableControls = () => {
-			for (const control of disabledByFieldset.current) setControlDisabled(control, false)
-			disabledByFieldset.current.clear()
+		const enableNativeControls = () => {
+			for (const control of disabledNativeControls.current) control.disabled = false
+			disabledNativeControls.current.clear()
 		}
 
-		const syncDisabled = () => {
+		const syncNativeDisabled = () => {
 			if (isDisabled) {
-				disableControls()
+				disableNativeControls()
 				return
 			}
-			enableControls()
+			enableNativeControls()
 		}
 
-		useEffect(syncDisabled, [isDisabled])
+		const syncRequired = () => {
+			const next = hasRequiredDescendant(host.current)
+			setIsRequired((prev) => (prev === next ? prev : next))
+		}
 
-		// Controls added while the group is disabled arrive disabled too.
+		useEffect(syncNativeDisabled, [isDisabled])
+
 		useEffect(() => {
-			if (!isDisabled) return
+			syncRequired()
 			const canObserve = typeof MutationObserver !== 'undefined'
 			if (!canObserve) return
-			const observer = new MutationObserver(disableControls)
-			observer.observe(host.current, { childList: true, subtree: true })
+			const observer = new MutationObserver(() => {
+				if (isDisabled) disableNativeControls()
+				syncRequired()
+			})
+			observer.observe(host.current, {
+				childList: true,
+				subtree: true,
+				attributes: true,
+				attributeFilter: ['is-required', 'required']
+			})
 			return () => observer.disconnect()
 		}, [isDisabled])
+
+		useEffect(() => {
+			setSlottedLegend(readSlotText(legendSlotRef.current))
+			setHasSlottedDescription((descriptionSlotRef.current?.assignedNodes().length ?? 0) > 0)
+			setHasSlottedError((errorSlotRef.current?.assignedNodes().length ?? 0) > 0)
+			setHasActions((actionsSlotRef.current?.assignedNodes().length ?? 0) > 0)
+		}, [])
 
 		const handleLegendSlotChange = () => setSlottedLegend(readSlotText(legendSlotRef.current))
 
@@ -243,6 +255,11 @@ export const ZFieldset = c(
 		const handleActionsSlotChange = (slotEvent: Event) => {
 			const slot = slotEvent.target as HTMLSlotElement
 			setHasActions(slot.assignedNodes().length > 0)
+		}
+
+		const handleContentSlotChange = () => {
+			syncNativeDisabled()
+			syncRequired()
 		}
 
 		const legendText = props.legend || slottedLegend
@@ -276,27 +293,27 @@ export const ZFieldset = c(
 								<slot ref={legendSlotRef} name="legend" onslotchange={handleLegendSlotChange}>
 									{props.legend}
 								</slot>
-								{props.isRequired && (
+								{isRequired && (
 									<span class="required" aria-hidden="true">
 										{' *'}
 									</span>
 								)}
 							</span>
 							<span class="actions">
-								<slot name="actions" onslotchange={handleActionsSlotChange} />
+								<slot ref={actionsSlotRef} name="actions" onslotchange={handleActionsSlotChange} />
 							</span>
 						</div>
 						<div class="description" hidden={!hasDescription}>
-							<slot name="description" onslotchange={handleDescriptionSlotChange}>
+							<slot ref={descriptionSlotRef} name="description" onslotchange={handleDescriptionSlotChange}>
 								{props.description}
 							</slot>
 						</div>
 					</div>
 					<div class="content" part="content">
-						<slot onslotchange={syncDisabled} />
+						<slot onslotchange={handleContentSlotChange} />
 					</div>
 					<div class="error" role="alert" hidden={!hasError}>
-						<slot name="error" onslotchange={handleErrorSlotChange}>
+						<slot ref={errorSlotRef} name="error" onslotchange={handleErrorSlotChange}>
 							{props.error}
 						</slot>
 					</div>
@@ -311,7 +328,6 @@ export const ZFieldset = c(
 			error: String,
 			kind: { type: oneOf('plain', 'outline', 'soft'), reflect: true },
 			size: { type: oneOf('md', 'lg'), reflect: true },
-			isRequired: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isHorizontal: { type: Boolean, reflect: true },
 			isLegendHidden: { type: Boolean, reflect: true },

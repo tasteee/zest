@@ -291,17 +291,24 @@ describe('focus and panel relationships',()=>{
 
 describe('nested disclosures and textarea sizing',()=>{
  it('nested accordion changes do not close their outer section',async()=>{
-  const outer=await mount('z-accordion')
+  const outer=await mount('z-accordion') as HTMLElement & { value?: string[] }
   const parent=document.createElement('z-collapsible'), sibling=document.createElement('z-collapsible')
-  Object.assign(parent,{isOpen:true}); outer.append(parent,sibling)
-  const inner=document.createElement('z-accordion'), child=document.createElement('z-collapsible')
-  inner.append(child); parent.append(inner); await waitForRender()
+  parent.setAttribute('value','parent'); sibling.setAttribute('value','sibling')
+  outer.append(parent,sibling); outer.value=['parent']
+  const inner=document.createElement('z-accordion') as HTMLElement & { value?: string[] }
+  const child=document.createElement('z-collapsible'); child.setAttribute('value','child')
+  inner.append(child); parent.append(inner); await waitForRender(); await waitForRender()
   getShadowRoot(child).querySelector<HTMLButtonElement>('button')!.click(); await waitForRender()
-  expect(parent.hasAttribute('is-open')).toBe(true)
-  expect(child.hasAttribute('is-open')).toBe(true)
-  getShadowRoot(sibling).querySelector<HTMLButtonElement>('button')!.click(); await waitForRender()
+  expect(outer.value).toEqual(['parent'])
+  expect(inner.value).toEqual(['child'])
+  expect(getShadowRoot(parent).querySelector('button')?.getAttribute('aria-expanded')).toBe('true')
+  expect(getShadowRoot(child).querySelector('button')?.getAttribute('aria-expanded')).toBe('true')
   expect(parent.hasAttribute('is-open')).toBe(false)
-  expect(child.hasAttribute('is-open')).toBe(true)
+  getShadowRoot(sibling).querySelector<HTMLButtonElement>('button')!.click(); await waitForRender()
+  expect(outer.value).toEqual(['sibling'])
+  expect(inner.value).toEqual(['child'])
+  expect(getShadowRoot(parent).querySelector('button')?.getAttribute('aria-expanded')).toBe('false')
+  expect(getShadowRoot(child).querySelector('button')?.getAttribute('aria-expanded')).toBe('true')
  })
  it('textarea auto-resize responds to property changes and can be turned off',async()=>{
   const el=await mount('z-textarea',{value:'Short'})
