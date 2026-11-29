@@ -13503,7 +13503,7 @@
               "type": {
                 "text": "'outline' | 'soft' | 'ghost'"
               },
-              "description": "Visual treatment of the trigger. Soft adds a tone tint. Ghost uses a background tint on hover, press, and while open."
+              "description": "Visual treatment of the trigger. Soft adds a tone tint. Ghost uses a background tint on hover, press, and while open. Its chevron appears on hover, visible keyboard focus, or while open."
             },
             {
               "kind": "field",
@@ -13633,7 +13633,7 @@
               "type": {
                 "text": "'outline' | 'soft' | 'ghost'"
               },
-              "description": "Visual treatment of the trigger. Soft adds a tone tint. Ghost uses a background tint on hover, press, and while open."
+              "description": "Visual treatment of the trigger. Soft adds a tone tint. Ghost uses a background tint on hover, press, and while open. Its chevron appears on hover, visible keyboard focus, or while open."
             },
             {
               "name": "size",

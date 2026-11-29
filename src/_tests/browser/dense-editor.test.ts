@@ -118,17 +118,27 @@ describe('input and select treatments', () => {
 		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
 		expect([outline, soft, ghost].map((trigger) => trigger.getBoundingClientRect().height)).toEqual([28, 28, 28])
 
+		const chevron = ghost.querySelector('.chevron')!
+		expect(getComputedStyle(chevron).visibility).toBe('hidden')
+		expect(getComputedStyle(outline.querySelector('.chevron')!).visibility).toBe('visible')
+		expect(getComputedStyle(soft.querySelector('.chevron')!).visibility).toBe('visible')
+
 		const combobox = page.getByRole('combobox', { name: 'Ghost' })
 		await combobox.hover()
 		await settle(wrapper)
 		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
 		expect(getComputedStyle(ghost).backgroundColor).not.toBe(transparent)
 
+		expect(getComputedStyle(chevron).visibility).toBe('visible')
+
 		await combobox.unhover()
+		expect(getComputedStyle(chevron).visibility).toBe('hidden')
 		ghost.focus()
+		expect(getComputedStyle(chevron).visibility).toBe('visible')
 		await userEvent.keyboard('{Enter}')
 		await settle(wrapper)
 		expect(ghost.getAttribute('aria-expanded')).toBe('true')
+		expect(getComputedStyle(chevron).visibility).toBe('visible')
 		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
 		expect(getComputedStyle(ghost).backgroundColor).not.toBe(transparent)
 		expect(getComputedStyle(ghost).outlineStyle).toBe('solid')
