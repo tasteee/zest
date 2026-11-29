@@ -40,7 +40,7 @@ export const srOnlyStyles = css`
 	}
 `
 
-export const resolveAccessibleName = (host: HTMLElement, label?: string): string | undefined => {
+export const resolveHostAriaName = (host: HTMLElement): string | undefined => {
 	const labelledBy = host.getAttribute('aria-labelledby')
 	if (labelledBy) {
 		const root = host.getRootNode() as Document | ShadowRoot
@@ -51,15 +51,20 @@ export const resolveAccessibleName = (host: HTMLElement, label?: string): string
 			.join(' ')
 		if (text) return text
 	}
-	if (host.getAttribute('aria-label')) return host.getAttribute('aria-label') || undefined
-	if (label) return label
-	const labels = (host as HTMLElement & { labels?: NodeList }).labels
-	if (labels && labels.length) {
-		const text = [...labels].map((node) => node.textContent?.trim()).filter(Boolean).join(' ')
-		if (text) return text
-	}
+	const ariaLabel = host.getAttribute('aria-label')?.trim()
+	if (ariaLabel) return ariaLabel
 	return undefined
 }
+
+export const resolveNativeLabels = (host: HTMLElement): string | undefined => {
+	const labels = (host as HTMLElement & { labels?: NodeList }).labels
+	if (!labels || !labels.length) return undefined
+	const text = [...labels].map((node) => node.textContent?.trim()).filter(Boolean).join(' ')
+	return text || undefined
+}
+
+export const resolveAccessibleName = (host: HTMLElement, label?: string): string | undefined =>
+	resolveHostAriaName(host) ?? (label || undefined) ?? resolveNativeLabels(host)
 
 const NAME_ATTRIBUTES = ['aria-label', 'aria-labelledby']
 

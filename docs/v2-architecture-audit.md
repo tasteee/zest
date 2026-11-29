@@ -222,7 +222,7 @@ type FieldLinkedControlT = {
 	readonly isRequired: boolean
 	readonly isDisabled: boolean
 	readonly isReadOnly: boolean
-	readonly size: 'sm' | 'md' | 'lg'
+	readonly size: 'xs' | 'sm' | 'md' | 'lg'
 	readonly validity: ValidityState
 	readonly validationMessage: string
 	readonly isUserInvalid: boolean
@@ -267,22 +267,24 @@ Held-back elements with the same pattern (`z-message-group`,
 
 ### The inherited-state channel
 
-Atomico ships a context API (`createContext` / `useContext`; confirm
-against the installed version). One shared context carries the defaults a
-group sets, and children combine it with their own props:
+A Symbol-keyed, Shadow-DOM-crossing context channel (`src/shared/group-context.ts`)
+carries the defaults a group sets (avoiding Atomico's `useProvider`, which
+writes directly to `host.value` and collides with group `value` props).
+Children combine it with their own props:
 
 ```ts
 // src/shared/group-context.ts
-type InheritedStateT = {
+type GroupStateT = {
 	isDisabled: boolean
-	size?: 'sm' | 'md' | 'lg'
+	size?: 'xs' | 'sm' | 'md' | 'lg'
 	tone?: string
+	kind?: string
 }
 
 // inside a control
-const inherited = useContext(GroupContext)
-const isDisabled = props.isDisabled || inherited.isDisabled || isFormDisabled
-const size = props.size ?? inherited.size ?? 'md'
+const inherited = useGroupContext()
+const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+const size = resolveControlSize(props.size, inherited)
 ```
 
 The child's own prop is never overwritten, so re-enabling a group cannot
@@ -352,15 +354,16 @@ undo a control the consumer disabled.
 
 ## 7. Phases
 
-1. **Shared modules.** `field-link`, `group-context`, `report-misuse`, and
-   the D3 validity model in `form-control.ts`, with contract tests.
-2. **Field and controls.** Rewrite `z-field`; move every control to the
+1. [x] **Shared modules.** `field-link`, `group-context`, `misuse`, and
+   the D3 validity model in `form-control.ts`, with unit and browser
+   contract tests.
+2. [ ] **Field and controls.** Rewrite `z-field`; move every control to the
    field link and D3; drop `label` per D1; move the slider/range header.
-3. **Groups and triggers.** Fieldset, radio/chip/toggle groups, stepper,
+3. [ ] **Groups and triggers.** Fieldset, radio/chip/toggle groups, stepper,
    accordion, menu/popover triggers.
-4. **Docs and notes.** Update demos and `api-notes.json`. `check:docs`
+4. [ ] **Docs and notes.** Update demos and `api-notes.json`. `check:docs`
    catches any misuse left in a demo.
-5. **Release 2.0.0** with a short "what changed" list (§6).
+5. [ ] **Release 2.0.0** with a short "what changed" list (§6).
 
 ---
 
