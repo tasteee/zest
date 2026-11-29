@@ -85,16 +85,19 @@ describe('<z-collapsible>', () => {
 describe('<z-accordion>', () => {
 	it('Enter on a section — opens it, and in single mode closes the other', async () => {
 		const wrapper = await mount('<z-accordion><z-collapsible label="First" value="a">One</z-collapsible><z-collapsible label="Second" value="b">Two</z-collapsible></z-accordion>')
+		const accordion = wrapper.querySelector<HostT>('z-accordion')!
 		const sections = [...wrapper.querySelectorAll<HostT>('z-collapsible')]
 		focus(innerOf<HTMLButtonElement>(sections[0], 'button.trigger'))
 		await userEvent.keyboard('{Enter}')
 		await settle(wrapper)
-		expect(sections[0].isOpen).toBe(true)
+		expect(accordion.value).toEqual(['a'])
+		expect(innerOf<HTMLButtonElement>(sections[0], 'button.trigger').getAttribute('aria-expanded')).toBe('true')
 		focus(innerOf<HTMLButtonElement>(sections[1], 'button.trigger'))
 		await userEvent.keyboard('{Enter}')
 		await settle(wrapper)
-		expect(sections[1].isOpen).toBe(true)
-		expect(sections[0].isOpen).toBe(false)
+		expect(accordion.value).toEqual(['b'])
+		expect(innerOf<HTMLButtonElement>(sections[1], 'button.trigger').getAttribute('aria-expanded')).toBe('true')
+		expect(innerOf<HTMLButtonElement>(sections[0], 'button.trigger').getAttribute('aria-expanded')).toBe('false')
 	})
 })
 

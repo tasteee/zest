@@ -1,6 +1,7 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineFormElement, useFormControl } from '../shared/form-control'
 import { resolveAccessibleName, useAccessibleName } from '../shared/accessible'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { reportMisuse } from '../shared/misuse'
 import { c, css, useEffect, useHost, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
@@ -377,12 +378,13 @@ export const ZButton = c(
 		// submit or reset is relayed to the owning form through ElementInternals.
 		// A named submit button contributes its name/value for the duration of
 		// the submission, as the native submitter would.
+		const inherited = useGroupContext()
 		const { internals, isFormDisabled } = useFormControl({
 			value: null,
-			isDisabled: props.isDisabled,
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			onReset: () => {}
 		})
-		const isDisabled = props.isDisabled || isFormDisabled
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
 		const relayToForm = () => {
 			const form = internals?.form
 			if (!form) return

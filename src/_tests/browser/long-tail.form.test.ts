@@ -106,10 +106,10 @@ describe('<z-filter> in a form', () => {
 })
 
 describe('<z-toggle-button-group> in a form', () => {
-	const items = '<z-toggle-button-group-item value="bold" is-pressed>B</z-toggle-button-group-item><z-toggle-button-group-item value="italic">I</z-toggle-button-group-item>'
+	const items = '<z-toggle-button-group-item value="bold">B</z-toggle-button-group-item><z-toggle-button-group-item value="italic">I</z-toggle-button-group-item>'
 
 	it('single: submits the pressed value and resets to the initial one', async () => {
-		const form = await mountForm(`<z-toggle-button-group name="style">${items}</z-toggle-button-group>`)
+		const form = await mountForm(`<z-toggle-button-group name="style" value='["bold"]'>${items}</z-toggle-button-group>`)
 		await settle(form)
 		expect(entriesOf(form)).toEqual([['style', 'bold']])
 
@@ -123,7 +123,7 @@ describe('<z-toggle-button-group> in a form', () => {
 	})
 
 	it('multiple: submits every pressed value under the name', async () => {
-		const form = await mountForm(`<z-toggle-button-group name="style" is-multiple>${items}</z-toggle-button-group>`)
+		const form = await mountForm(`<z-toggle-button-group name="style" is-multiple value='["bold"]'>${items}</z-toggle-button-group>`)
 		await settle(form)
 		innerOf<HTMLButtonElement>(form.querySelectorAll('z-toggle-button-group-item')[1] as HTMLElement, 'button').click()
 		await settle(form)

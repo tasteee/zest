@@ -43,11 +43,11 @@ afterEach(() => {
 })
 
 describe('<z-fieldset>', () => {
-	it('disables every control inside and restores only the ones it disabled', async () => {
+	it('disables every control inside through the inherited channel and keeps consumer-disabled controls disabled', async () => {
 		const wrapper = await mount(`
 			<z-fieldset legend="Address">
-				<z-input label="Street"></z-input>
-				<z-input label="City" is-disabled></z-input>
+				<z-input aria-label="Street"></z-input>
+				<z-input aria-label="City" is-disabled></z-input>
 				<button type="button">Native</button>
 			</z-fieldset>
 		`)
@@ -57,18 +57,21 @@ describe('<z-fieldset>', () => {
 
 		fieldset.isDisabled = true
 		await settle(wrapper)
-		expect(inputs[0].isDisabled).toBe(true)
+		expect(innerOf<HTMLInputElement>(inputs[0], 'input').disabled).toBe(true)
+		expect(Boolean(inputs[0].isDisabled)).toBe(false)
+		expect(innerOf<HTMLInputElement>(inputs[1], 'input').disabled).toBe(true)
 		expect(nativeButton.disabled).toBe(true)
 
 		fieldset.isDisabled = false
 		await settle(wrapper)
-		expect(inputs[0].isDisabled).toBe(false)
+		expect(innerOf<HTMLInputElement>(inputs[0], 'input').disabled).toBe(false)
+		expect(innerOf<HTMLInputElement>(inputs[1], 'input').disabled).toBe(true)
 		expect(inputs[1].isDisabled).toBe(true)
 		expect(nativeButton.disabled).toBe(false)
 	})
 
 	it('is a group named by its legend', async () => {
-		const wrapper = await mount('<z-fieldset legend="Shipping"><z-input label="Street"></z-input></z-fieldset>')
+		const wrapper = await mount('<z-fieldset legend="Shipping"><z-input aria-label="Street"></z-input></z-fieldset>')
 		const fieldset = wrapper.querySelector('z-fieldset') as HostT
 		expect(fieldset.getAttribute('role')).toBe('group')
 		expect(fieldset.getAttribute('aria-label')).toBe('Shipping')
@@ -77,30 +80,32 @@ describe('<z-fieldset>', () => {
 
 describe('<z-checkbox-group>', () => {
 	const boxes = `
-		<z-checkbox value="a" is-checked>A</z-checkbox>
+		<z-checkbox value="a">A</z-checkbox>
 		<z-checkbox value="b">B</z-checkbox>
 		<z-checkbox value="c">C</z-checkbox>
 	`
 
-	it('adopts the seeded children and submits one entry per checked value', async () => {
-		const form = await mountForm(`<z-checkbox-group name="pick">${boxes}</z-checkbox-group>`)
+	it('submits one entry per selected value from its own value prop', async () => {
+		const form = await mountForm(`<z-checkbox-group name="pick" value='["a"]'>${boxes}</z-checkbox-group>`)
 		const group = form.querySelector('z-checkbox-group') as HostT
 		expect(group.value).toEqual(['a'])
 		expect(entriesOf(form)).toEqual([['pick', 'a']])
 	})
 
-	it('checks the children when value is set', async () => {
-		const form = await mountForm(`<z-checkbox-group name="pick">${boxes}</z-checkbox-group>`)
+	it('checks the children through the channel when value is set without writing child isChecked', async () => {
+		const form = await mountForm(`<z-checkbox-group name="pick" value='["a"]'>${boxes}</z-checkbox-group>`)
 		const group = form.querySelector('z-checkbox-group') as HostT
 		group.value = ['b', 'c']
 		await settle(form)
-		const checkedStates = [...form.querySelectorAll<HostT>('z-checkbox')].map((box) => box.isChecked)
+		const boxesList = [...form.querySelectorAll<HostT>('z-checkbox')]
+		const checkedStates = boxesList.map((box) => innerOf<HTMLInputElement>(box, 'input').checked)
 		expect(checkedStates).toEqual([false, true, true])
+		expect(boxesList.map((box) => Boolean(box.isChecked))).toEqual([false, false, false])
 		expect(entriesOf(form)).toEqual([['pick', 'b'], ['pick', 'c']])
 	})
 
 	it('fires one change with the whole value and stops the child change', async () => {
-		const wrapper = await mount(`<z-checkbox-group label="Pick">${boxes}</z-checkbox-group>`)
+		const wrapper = await mount(`<z-checkbox-group aria-label="Pick" value='["a"]'>${boxes}</z-checkbox-group>`)
 		const group = wrapper.querySelector('z-checkbox-group') as HostT
 		const outerEvents = recordEvents(wrapper, 'change')
 		const second = wrapper.querySelectorAll<HostT>('z-checkbox')[1]
@@ -112,7 +117,7 @@ describe('<z-checkbox-group>', () => {
 	})
 
 	it('select-all checks every enabled child', async () => {
-		const wrapper = await mount(`<z-checkbox-group label="Pick" has-select-all>${boxes}<z-checkbox value="d" is-disabled>D</z-checkbox></z-checkbox-group>`)
+		const wrapper = await mount(`<z-checkbox-group aria-label="Pick" value='["a"]' has-select-all>${boxes}<z-checkbox value="d" is-disabled>D</z-checkbox></z-checkbox-group>`)
 		const group = wrapper.querySelector('z-checkbox-group') as HostT
 		const selectAll = group.shadowRoot?.querySelector('z-checkbox') as HostT
 		expect(selectAll.isIndeterminate).toBe(true)
@@ -122,7 +127,7 @@ describe('<z-checkbox-group>', () => {
 	})
 
 	it('blocks a submit past max', async () => {
-		const form = await mountForm(`<z-checkbox-group name="pick" max="1">${boxes}</z-checkbox-group>`)
+		const form = await mountForm(`<z-checkbox-group name="pick" max="1" value='["a"]'>${boxes}</z-checkbox-group>`)
 		const group = form.querySelector('z-checkbox-group') as HostT
 		group.value = ['a', 'b']
 		await settle(form)
@@ -146,12 +151,14 @@ describe('<z-chip-group>', () => {
 		await userEvent.click(innerOf(allChips[2], '.main'))
 		await settle(form)
 		expect(group.value).toEqual(['c'])
-		expect(allChips[0].isSelected).toBe(false)
+		expect(innerOf(allChips[0], '.main').getAttribute('aria-pressed')).toBe('false')
+		expect(innerOf(allChips[2], '.main').getAttribute('aria-pressed')).toBe('true')
+		expect(Boolean(allChips[2].isSelected)).toBe(false)
 		expect(entriesOf(form)).toEqual([['pick', 'c']])
 	})
 
 	it('keeps several selected with is-multiple', async () => {
-		const wrapper = await mount(`<z-chip-group label="Pick" is-multiple>${chips}</z-chip-group>`)
+		const wrapper = await mount(`<z-chip-group aria-label="Pick" is-multiple>${chips}</z-chip-group>`)
 		const group = wrapper.querySelector('z-chip-group') as HostT
 		const allChips = wrapper.querySelectorAll<HostT>('z-chip')
 		const changes = recordEvents(wrapper, 'change')
@@ -163,7 +170,7 @@ describe('<z-chip-group>', () => {
 	})
 
 	it('moves focus with the arrow keys', async () => {
-		const wrapper = await mount(`<z-chip-group label="Pick">${chips}</z-chip-group>`)
+		const wrapper = await mount(`<z-chip-group aria-label="Pick">${chips}</z-chip-group>`)
 		const allChips = wrapper.querySelectorAll<HostT>('z-chip')
 		allChips[0].focus()
 		await userEvent.keyboard('{ArrowRight}')

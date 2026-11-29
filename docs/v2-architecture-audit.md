@@ -359,7 +359,7 @@ undo a control the consumer disabled.
    contract tests.
 2. [x] **Field and controls.** Rewrite `z-field`; move every control to the
    field link and D3; drop `label` per D1; move the slider/range header.
-3. [ ] **Groups and triggers.** Fieldset, radio/chip/toggle groups, stepper,
+3. [x] **Groups and triggers.** Fieldset, radio/chip/toggle groups, stepper,
    accordion, menu/popover triggers.
 4. [ ] **Docs and notes.** Update demos and `api-notes.json`. `check:docs`
    catches any misuse left in a demo.

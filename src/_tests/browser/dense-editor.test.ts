@@ -249,8 +249,8 @@ describe('<z-toggle-button-group columns>', () => {
 
 	it('is one tab stop, landing on the pressed item', async () => {
 		const wrapper = await mount(rootPickerMarkup())
-		const items = [...wrapper.querySelectorAll<HTMLElement & { isPressed?: boolean }>('z-toggle-button-group-item')]
-		items[3].isPressed = true
+		const group = wrapper.querySelector<HTMLElement & { value?: string[] }>('z-toggle-button-group')!
+		group.value = ['E♭']
 		await settle(wrapper)
 		wrapper.querySelector<HTMLButtonElement>('#before')!.focus()
 		await userEvent.keyboard('{Tab}')

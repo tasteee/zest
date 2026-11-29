@@ -445,3 +445,140 @@ describe('real z-field and migrated controls in Chromium (Phase 2)', () => {
 		expect(host.matches(':state(focused)')).toBe(false)
 	})
 })
+
+describe('Phase 3 group & coordinator ownership in Chromium', () => {
+	it('z-fieldset derives its required legend marker from descendant controls and inherits disabled without writing child props (L1, L2)', async () => {
+		const wrapper = await mount(`
+			<z-fieldset legend="Account">
+				<z-field label="Email"><z-input name="email"></z-input></z-field>
+				<z-button>Save</z-button>
+			</z-fieldset>
+		`)
+		const fieldset = wrapper.querySelector<HTMLElement & { isDisabled?: boolean }>('z-fieldset')!
+		const input = wrapper.querySelector<HTMLElement & { isRequired?: boolean; isDisabled?: boolean }>('z-input')!
+		const button = wrapper.querySelector<HTMLElement & { isDisabled?: boolean }>('z-button')!
+
+		expect(fieldset.shadowRoot!.querySelector('.required')).toBeNull()
+		input.isRequired = true
+		await settle(wrapper)
+		expect(fieldset.shadowRoot!.querySelector('.required')).not.toBeNull()
+
+		fieldset.isDisabled = true
+		await settle(wrapper)
+		expect(innerOf<HTMLInputElement>(input, 'input').disabled).toBe(true)
+		expect(innerOf<HTMLButtonElement>(button, 'button').disabled).toBe(true)
+		expect(Boolean(input.isDisabled)).toBe(false)
+		expect(Boolean(button.isDisabled)).toBe(false)
+
+		input.isRequired = false
+		fieldset.isDisabled = false
+		await settle(wrapper)
+		expect(fieldset.shadowRoot!.querySelector('.required')).toBeNull()
+		expect(innerOf<HTMLInputElement>(input, 'input').disabled).toBe(false)
+		expect(innerOf<HTMLButtonElement>(button, 'button').disabled).toBe(false)
+	})
+
+	it('z-radio renders visible label text and inherits tone with child-wins precedence (D1, L10)', async () => {
+		const wrapper = await mount(`
+			<z-radio-group tone="success" value="a" aria-label="Tier">
+				<z-radio value="a" label="Starter"></z-radio>
+				<z-radio value="b" tone="danger" label="Enterprise"></z-radio>
+			</z-radio-group>
+		`)
+		const [a, b] = [...wrapper.querySelectorAll<HTMLElement>('z-radio')]
+		expect(a.shadowRoot!.querySelector('slot')?.textContent).toBe('Starter')
+		expect(a.shadowRoot!.querySelector('label')?.classList.contains('is-success')).toBe(true)
+		expect(b.shadowRoot!.querySelector('label')?.classList.contains('is-danger')).toBe(true)
+	})
+
+	it('z-chip-group and z-timeline inherit presentation defaults with child-wins precedence (L5, L10)', async () => {
+		const wrapper = await mount(`
+			<z-chip-group tone="warning" size="lg" kind="soft" value='["a"]' aria-label="Filters">
+				<z-chip value="a">Inherited</z-chip>
+				<z-chip value="b" tone="danger" size="sm" kind="outline">Own</z-chip>
+			</z-chip-group>
+			<z-timeline tone="success" size="sm">
+				<z-timeline-item heading="Default"></z-timeline-item>
+				<z-timeline-item heading="Override" tone="danger"></z-timeline-item>
+			</z-timeline>
+		`)
+		const [chipA, chipB] = [...wrapper.querySelectorAll<HTMLElement>('z-chip')]
+		expect(chipA.shadowRoot!.querySelector('.chip')?.className).toContain('is-warning')
+		expect(chipA.shadowRoot!.querySelector('.chip')?.className).toContain('is-lg')
+		expect(chipA.shadowRoot!.querySelector('.chip')?.className).toContain('is-soft')
+		expect(chipB.shadowRoot!.querySelector('.chip')?.className).toContain('is-danger')
+		expect(chipB.shadowRoot!.querySelector('.chip')?.className).toContain('is-sm')
+		expect(chipB.shadowRoot!.querySelector('.chip')?.className).toContain('is-outline')
+
+		const [itemA, itemB] = [...wrapper.querySelectorAll<HTMLElement>('z-timeline-item')]
+		expect(itemA.shadowRoot!.querySelector('.item')?.className).toContain('is-success')
+		expect(itemA.shadowRoot!.querySelector('.item')?.className).toContain('is-sm')
+		expect(itemB.shadowRoot!.querySelector('.item')?.className).toContain('is-danger')
+	})
+
+	it('z-toggle-button-group owns pressed state via value and exposes read-only item.isPressed (L6)', async () => {
+		const wrapper = await mount(`
+			<z-toggle-button-group value='["a"]' is-disabled aria-label="Align">
+				<z-toggle-button-group-item value="a">Left</z-toggle-button-group-item>
+				<z-toggle-button-group-item value="b">Right</z-toggle-button-group-item>
+			</z-toggle-button-group>
+		`)
+		const group = wrapper.querySelector<HTMLElement & { value?: string[]; isDisabled?: boolean }>('z-toggle-button-group')!
+		const [a, b] = [...wrapper.querySelectorAll<HTMLElement & { isPressed: boolean; isDisabled?: boolean }>('z-toggle-button-group-item')]
+
+		expect(a.isPressed).toBe(true)
+		expect(b.isPressed).toBe(false)
+		expect(innerOf<HTMLButtonElement>(a, 'button').disabled).toBe(true)
+		expect(Boolean(a.isDisabled)).toBe(false)
+
+		group.isDisabled = false
+		group.value = ['b']
+		await settle(wrapper)
+		expect(a.isPressed).toBe(false)
+		expect(b.isPressed).toBe(true)
+		expect(innerOf<HTMLButtonElement>(b, 'button').getAttribute('aria-pressed')).toBe('true')
+	})
+
+	it('z-stepper derives read-only step state, index, isLast, and size without writing child props (L7)', async () => {
+		const wrapper = await mount(`
+			<z-stepper value="1" size="sm" is-vertical is-navigable>
+				<z-step label="One"></z-step>
+				<z-step label="Two"></z-step>
+				<z-step label="Three"></z-step>
+			</z-stepper>
+		`)
+		const steps = [...wrapper.querySelectorAll<HTMLElement & { state: string; index: number; isLast: boolean; isVertical: boolean; isNavigable: boolean; size: string }>('z-step')]
+		expect(steps.map((s) => s.state)).toEqual(['complete', 'current', 'upcoming'])
+		expect(steps.map((s) => s.index)).toEqual([1, 2, 3])
+		expect(steps.map((s) => s.isLast)).toEqual([false, false, true])
+		expect(steps.map((s) => s.isVertical)).toEqual([true, true, true])
+		expect(steps.map((s) => s.isNavigable)).toEqual([true, false, false])
+		expect(steps.map((s) => s.size)).toEqual(['sm', 'sm', 'sm'])
+		// None of these are reflected consumer attributes on z-step.
+		expect(steps[0].hasAttribute('state')).toBe(false)
+		expect(steps[0].hasAttribute('index')).toBe(false)
+		expect(steps[2].hasAttribute('is-last')).toBe(false)
+	})
+
+	it('z-accordion owns open items via value in single and multiple modes and warns on child is-open (L8)', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+		const wrapper = await mount(`
+			<z-accordion type="multiple" value='["a"]'>
+				<z-collapsible value="a" label="First">One</z-collapsible>
+				<z-collapsible value="b" label="Second" is-open>Two</z-collapsible>
+			</z-accordion>
+		`)
+		const accordion = wrapper.querySelector<HTMLElement & { value?: string[] }>('z-accordion')!
+		const [a, b] = [...wrapper.querySelectorAll<HTMLElement>('z-collapsible')]
+		expect(innerOf<HTMLButtonElement>(a, 'button').getAttribute('aria-expanded')).toBe('true')
+		expect(innerOf<HTMLButtonElement>(b, 'button').getAttribute('aria-expanded')).toBe('false')
+		expect(warn.mock.calls.some(([msg]) => String(msg).includes('is-open is ignored inside z-accordion'))).toBe(true)
+		warn.mockRestore()
+
+		innerOf<HTMLButtonElement>(b, 'button').click()
+		await settle(wrapper)
+		expect(accordion.value).toEqual(['a', 'b'])
+		expect(innerOf<HTMLButtonElement>(a, 'button').getAttribute('aria-expanded')).toBe('true')
+		expect(innerOf<HTMLButtonElement>(b, 'button').getAttribute('aria-expanded')).toBe('true')
+	})
+})

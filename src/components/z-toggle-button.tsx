@@ -1,6 +1,7 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { c, css, event, useProp } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
@@ -185,6 +186,8 @@ const resolveAccentClass = (props: any): string => {
 export const ZToggleButton = c(
 	(props) => {
 		const [isPressed, setIsPressed] = useProp<boolean>('isPressed')
+		const inherited = useGroupContext()
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited)
 		// An icon-only toggle is named by aria-label / aria-labelledby on the
 		// host; the inner button is what a screen reader reads, so it goes there.
 		const accessibleName = useAccessibleName()
@@ -203,8 +206,9 @@ export const ZToggleButton = c(
 					data-state={isPressed ? 'on' : 'off'}
 					aria-pressed={isPressed ? 'true' : 'false'}
 					aria-label={accessibleName}
-					disabled={props.isDisabled}
+					disabled={isDisabled}
 					onclick={() => {
+						if (isDisabled) return
 						const nextPressed = !isPressed
 						setIsPressed(nextPressed)
 						props.press({ pressed: nextPressed })

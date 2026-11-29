@@ -15,6 +15,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Open section `value` ids as a string[]. `type=\"single\"` keeps at most one open; `type=\"multiple\"` allows several."
+            },
+            {
+              "kind": "field",
               "name": "type",
               "type": {
                 "text": "'single' | 'multiple'"
@@ -32,6 +40,14 @@
           ],
           "attributes": [
             {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Open section `value` ids as a string[]. `type=\"single\"` keeps at most one open; `type=\"multiple\"` allows several."
+            },
+            {
               "name": "type",
               "fieldName": "type",
               "type": {
@@ -48,7 +64,16 @@
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string[] }>"
+              },
+              "detail": "{ value: string[] }",
+              "description": "Fired when the set of open sections changes."
+            }
+          ],
           "slots": [
             {
               "name": "",
@@ -2857,7 +2882,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the box is checked. Reflected, so it can be set or read from markup or script."
+              "description": "Whether a standalone checkbox is checked. Ignored inside z-checkbox-group; set `value` on z-checkbox-group instead."
             },
             {
               "kind": "field",
@@ -2903,9 +2928,9 @@
               "kind": "field",
               "name": "tone",
               "type": {
-                "text": "'primary' | 'secondary' | 'tertiary'"
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
-              "description": "Accent color of the checked state."
+              "description": "Accent color of the checked state. Inherits the group tone when unset; the checkbox’s own tone wins."
             },
             {
               "kind": "field",
@@ -2947,7 +2972,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the box is checked. Reflected, so it can be set or read from markup or script."
+              "description": "Whether a standalone checkbox is checked. Ignored inside z-checkbox-group; set `value` on z-checkbox-group instead."
             },
             {
               "name": "is-indeterminate",
@@ -2993,9 +3018,9 @@
               "name": "tone",
               "fieldName": "tone",
               "type": {
-                "text": "'primary' | 'secondary' | 'tertiary'"
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
-              "description": "Accent color of the checked state."
+              "description": "Accent color of the checked state. Inherits the group tone when unset; the checkbox’s own tone wins."
             },
             {
               "name": "name",
@@ -3327,7 +3352,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the chip is on. Reflected; clicking toggles it."
+              "description": "Whether a standalone chip is on. Ignored inside z-chip-group; set `value` on z-chip-group instead."
             },
             {
               "kind": "field",
@@ -3401,7 +3426,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the chip is on. Reflected; clicking toggles it."
+              "description": "Whether a standalone chip is on. Ignored inside z-chip-group; set `value` on z-chip-group instead."
             },
             {
               "name": "is-removable",
@@ -3932,7 +3957,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
+              "description": "Whether a standalone section is open. Ignored on direct children of z-accordion; set `value` on z-accordion instead."
             },
             {
               "kind": "field",
@@ -3982,7 +4007,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
+              "description": "Whether a standalone section is open. Ignored on direct children of z-accordion; set `value` on z-accordion instead."
             },
             {
               "name": "is-disabled",
@@ -7235,19 +7260,11 @@
             },
             {
               "kind": "field",
-              "name": "isRequired",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Adds a required marker to the legend. Mark each required control too; this is the visual cue for the group."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables every control inside, as `<fieldset disabled>` does. Controls disabled on their own stay disabled when it is turned off."
+              "description": "Disables every control inside through the inherited group channel without mutating child props. Controls disabled on their own stay disabled when it is turned off."
             },
             {
               "kind": "field",
@@ -7316,20 +7333,12 @@
               "description": "Size of the legend. Use `lg` when the fieldset heads a page section."
             },
             {
-              "name": "is-required",
-              "fieldName": "isRequired",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Adds a required marker to the legend. Mark each required control too; this is the visual cue for the group."
-            },
-            {
               "name": "is-disabled",
               "fieldName": "isDisabled",
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables every control inside, as `<fieldset disabled>` does. Controls disabled on their own stay disabled when it is turned off."
+              "description": "Disables every control inside through the inherited group channel without mutating child props. Controls disabled on their own stay disabled when it is turned off."
             },
             {
               "name": "is-horizontal",
@@ -11571,7 +11580,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Selected state (reflected; usually managed by the group)."
+              "description": "Selected state for a standalone radio. Ignored inside z-radio-group; set `value` on z-radio-group instead."
             },
             {
               "kind": "field",
@@ -11593,9 +11602,9 @@
               "kind": "field",
               "name": "tone",
               "type": {
-                "text": "'primary' | 'secondary' | 'tertiary'"
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
-              "description": "Accent color of the selected state."
+              "description": "Accent color of the selected state. Inherits the group tone when unset; the radio’s own tone wins."
             },
             {
               "kind": "field",
@@ -11611,7 +11620,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Text shown beside the radio."
+              "description": "Visible text shown beside the radio. The default slot overrides it."
             }
           ],
           "attributes": [
@@ -11621,7 +11630,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Selected state (reflected; usually managed by the group)."
+              "description": "Selected state for a standalone radio. Ignored inside z-radio-group; set `value` on z-radio-group instead."
             },
             {
               "name": "is-disabled",
@@ -11643,9 +11652,9 @@
               "name": "tone",
               "fieldName": "tone",
               "type": {
-                "text": "'primary' | 'secondary' | 'tertiary'"
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
-              "description": "Accent color of the selected state."
+              "description": "Accent color of the selected state. Inherits the group tone when unset; the radio’s own tone wins."
             },
             {
               "name": "value",
@@ -11661,7 +11670,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Text shown beside the radio."
+              "description": "Visible text shown beside the radio. The default slot overrides it."
             }
           ],
           "events": [
@@ -14285,30 +14294,6 @@
             },
             {
               "kind": "field",
-              "name": "state",
-              "type": {
-                "text": "'upcoming' | 'current' | 'complete'"
-              },
-              "description": "Set by z-stepper from its value. Set it yourself only on a step used alone."
-            },
-            {
-              "kind": "field",
-              "name": "index",
-              "type": {
-                "text": "number"
-              },
-              "description": "The number in the marker, from 1. Set by z-stepper."
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md'"
-              },
-              "description": "Marker size. Set by z-stepper."
-            },
-            {
-              "kind": "field",
               "name": "isError",
               "type": {
                 "text": "boolean"
@@ -14330,30 +14315,6 @@
                 "text": "boolean"
               },
               "description": "The step cannot be clicked, even when completed in a navigable stepper."
-            },
-            {
-              "kind": "field",
-              "name": "isNavigable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "The step is a button that fires `select`. Set by z-stepper for completed steps."
-            },
-            {
-              "kind": "field",
-              "name": "isVertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Vertical layout. Set by z-stepper."
-            },
-            {
-              "kind": "field",
-              "name": "isLast",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the connector after the step. Set by z-stepper."
             },
             {
               "kind": "field",
@@ -14382,30 +14343,6 @@
               "description": "A short line under the label."
             },
             {
-              "name": "state",
-              "fieldName": "state",
-              "type": {
-                "text": "'upcoming' | 'current' | 'complete'"
-              },
-              "description": "Set by z-stepper from its value. Set it yourself only on a step used alone."
-            },
-            {
-              "name": "index",
-              "fieldName": "index",
-              "type": {
-                "text": "number"
-              },
-              "description": "The number in the marker, from 1. Set by z-stepper."
-            },
-            {
-              "name": "size",
-              "fieldName": "size",
-              "type": {
-                "text": "'sm' | 'md'"
-              },
-              "description": "Marker size. Set by z-stepper."
-            },
-            {
               "name": "is-error",
               "fieldName": "isError",
               "type": {
@@ -14428,30 +14365,6 @@
                 "text": "boolean"
               },
               "description": "The step cannot be clicked, even when completed in a navigable stepper."
-            },
-            {
-              "name": "is-navigable",
-              "fieldName": "isNavigable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "The step is a button that fires `select`. Set by z-stepper for completed steps."
-            },
-            {
-              "name": "is-vertical",
-              "fieldName": "isVertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Vertical layout. Set by z-stepper."
-            },
-            {
-              "name": "is-last",
-              "fieldName": "isLast",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the connector after the step. Set by z-stepper."
             },
             {
               "name": "is-hidden",
@@ -17117,6 +17030,14 @@
             },
             {
               "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected item values as a string[]. Single mode keeps at most one; `is-multiple` allows several."
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string"
@@ -17212,6 +17133,14 @@
                 "text": "string"
               },
               "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected item values as a string[]. Single mode keeps at most one; `is-multiple` allows several."
             },
             {
               "name": "name",
@@ -17328,14 +17257,6 @@
             },
             {
               "kind": "field",
-              "name": "isPressed",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether this item is on. The group coordinates it, so set it for the starting state."
-            },
-            {
-              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -17391,14 +17312,6 @@
                 "text": "boolean"
               },
               "description": "Makes this item a square, icon-only button."
-            },
-            {
-              "name": "is-pressed",
-              "fieldName": "isPressed",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether this item is on. The group coordinates it, so set it for the starting state."
             },
             {
               "name": "is-disabled",

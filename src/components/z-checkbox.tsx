@@ -3,14 +3,20 @@ import { customValidityProp, defineFormElement, useFormControl } from '../shared
 import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
-import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
-import { c, css, event, useProp, useRef } from 'atomico'
+import { resolveControlDisabled, resolveControlSize, resolveInheritedValue, useGroupContext } from '../shared/group-context'
+import { CheckboxGroupContext, hasGroupValue } from '../shared/group-channels'
+import { reportMisuse } from '../shared/misuse'
+import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
  * z-checkbox, square control. Unchecked is a hairline outline; checked fills
  * with the accent and reveals a stroked checkmark.
  * Optional slotted label sits to the right and is fully clickable.
+ *
+ * Inside a z-checkbox-group, checked state is owned by the group's `value`
+ * over CheckboxGroupContext (Rule 20). Disabled, size, and tone inherit from
+ * GroupContext with child-wins precedence for presentation defaults.
  */
 const styles = css`
 	:host {
@@ -32,20 +38,19 @@ const styles = css`
 		color: var(--text-primary);
 		user-select: none;
 		-webkit-user-select: none;
-		--tone: var(--z-checkbox-group-accent, var(--accent-primary));
+		--tone: var(--accent-primary);
 	}
 
 	label.is-sm { min-height: var(--control-height-sm); font-size: var(--font-size-xs); }
 	label.is-md { font-size: var(--font-size-sm); }
 	label.is-lg { min-height: var(--control-height-lg); font-size: var(--font-size-md); }
 
-	:host([tone='secondary']) label {
-		--tone: var(--accent-secondary);
-	}
-
-	:host([tone='tertiary']) label {
-		--tone: var(--accent-tertiary);
-	}
+	label.is-primary { --tone: var(--accent-primary); }
+	label.is-secondary { --tone: var(--accent-secondary); }
+	label.is-tertiary { --tone: var(--accent-tertiary); }
+	label.is-success { --tone: var(--status-success); }
+	label.is-warning { --tone: var(--status-warning); }
+	label.is-danger { --tone: var(--status-danger); }
 
 	label.is-disabled {
 		opacity: 0.5;
@@ -128,7 +133,6 @@ const styles = css`
 		opacity: 1;
 		transform: scale(1);
 	}
-
 `
 
 const resolveSizeClass = (size: ControlSizeT): string => {
@@ -139,20 +143,42 @@ const resolveSizeClass = (size: ControlSizeT): string => {
 
 export const ZCheckbox = c(
 	(props) => {
+		const host = useHost()
 		const inputRef = useRef<HTMLInputElement>()
-		const [isChecked, setIsChecked] = useProp<boolean>('isChecked')
+		const [ownChecked, setOwnChecked] = useProp<boolean>('isChecked')
 		const [isIndeterminate, setIsIndeterminate] = useProp<boolean>('isIndeterminate')
-		const defaultChecked = useRef(Boolean(isChecked))
+		const defaultChecked = useRef(Boolean(ownChecked))
 		const inherited = useGroupContext()
+		const checkboxGroup = CheckboxGroupContext.useConsumer()
+		const inGroup = Boolean(
+			checkboxGroup.inGroup &&
+			host.current.getRootNode() !== checkboxGroup.groupHost?.shadowRoot
+		)
+
 		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
-		// A checkbox contributes `value` (or the platform's "on") only while
-		// checked; unchecked, it is absent from the FormData, as native.
+		const effectiveTone = resolveInheritedValue(props.tone, inherited.tone, 'primary')
+		const boxValue = props.value ?? 'on'
+		const effectiveChecked = inGroup
+			? hasGroupValue(checkboxGroup.valuesKey, boxValue)
+			: Boolean(ownChecked)
+
+		useEffect(() => {
+			if (!inGroup || !props.isChecked) return
+			reportMisuse(
+				host.current,
+				'checkbox-checked-in-group',
+				'z-checkbox: is-checked is ignored inside z-checkbox-group; set value on z-checkbox-group instead.'
+			)
+		}, [inGroup, props.isChecked])
+
+		// A standalone checkbox contributes `value` (or "on") only while checked;
+		// inside a z-checkbox-group, the group submits values on its behalf.
 		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
-			value: isChecked ? (props.value ?? 'on') : null,
+			value: inGroup ? null : effectiveChecked ? boxValue : null,
 			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			control: inputRef,
-			onReset: () => setIsChecked(defaultChecked.current),
-			onRestore: (state) => setIsChecked(state != null && state !== '')
+			onReset: () => { if (!inGroup) setOwnChecked(defaultChecked.current) },
+			onRestore: (state) => { if (!inGroup) setOwnChecked(state != null && state !== '') }
 		})
 		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
 		const { accessibleName, descriptionText, errorText } = useFieldLink({
@@ -169,15 +195,15 @@ export const ZCheckbox = c(
 			}
 		})
 
-		const labelClass = ['label', resolveSizeClass(effectiveSize)]
+		const labelClass = ['label', resolveSizeClass(effectiveSize), `is-${effectiveTone}`]
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
 		// Mixed wins over checked, as on a native checkbox.
-		const isShownChecked = isChecked && !isIndeterminate
+		const isShownChecked = effectiveChecked && !isIndeterminate
 		const boxStateClass = isIndeterminate ? 'is-indeterminate' : isShownChecked ? 'is-checked' : ''
 		const boxClass = ['box', boxStateClass].join(' ').trim()
-		const ariaChecked = isIndeterminate ? 'mixed' : isChecked ? 'true' : 'false'
+		const ariaChecked = isIndeterminate ? 'mixed' : effectiveChecked ? 'true' : 'false'
 		const boxMark = isIndeterminate ? (
 			<span class="dash"></span>
 		) : (
@@ -192,7 +218,7 @@ export const ZCheckbox = c(
 					<input
 						ref={inputRef}
 						type="checkbox"
-						checked={isChecked}
+						checked={effectiveChecked}
 						value={props.value}
 						disabled={isDisabled}
 						required={props.isRequired}
@@ -203,10 +229,11 @@ export const ZCheckbox = c(
 						aria-checked={ariaChecked}
 						onchange={(changeEvent: Event) => {
 							changeEvent.stopPropagation()
-							const next = !isChecked
+							if (isDisabled) return
+							const next = !effectiveChecked
 							// A click resolves the mixed state, as the platform does.
 							setIsIndeterminate(false)
-							setIsChecked(next)
+							if (!inGroup) setOwnChecked(next)
 							props.change({ checked: next, value: props.value })
 						}}
 					/>
@@ -228,7 +255,7 @@ export const ZCheckbox = c(
 			isDisabled: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
-			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
+			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			name: { type: String, reflect: true },
 			value: String,
 			label: String,

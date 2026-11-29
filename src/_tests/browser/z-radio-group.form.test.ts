@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { describeFormContract, entriesOf, innerOf, mountForm, settle } from './form-helpers'
 import type { FormHostT } from './form-helpers'
 
@@ -29,10 +29,16 @@ describe('<z-radio-group> in a form', () => {
 		expect(form.querySelectorAll('z-radio')).toHaveLength(3)
 	})
 
-	it('adopts a radio seeded with is-checked as its value', async () => {
-		const form = await mountForm(`<z-radio-group name="choice"><z-radio value="x" is-checked>X</z-radio><z-radio value="y">Y</z-radio></z-radio-group>`)
+	it('owns selection through value and reports misuse if a child sets is-checked', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+		const form = await mountForm(`<z-radio-group name="choice" value="y"><z-radio value="x" is-checked>X</z-radio><z-radio value="y">Y</z-radio></z-radio-group>`)
 		await settle(form)
-		expect(entriesOf(form)).toEqual([['choice', 'x']])
+		const [x, y] = [...form.querySelectorAll<HTMLElement>('z-radio')]
+		expect(entriesOf(form)).toEqual([['choice', 'y']])
+		expect(innerOf<HTMLInputElement>(x, 'input').checked).toBe(false)
+		expect(innerOf<HTMLInputElement>(y, 'input').checked).toBe(true)
+		expect(warn.mock.calls.some(([msg]) => String(msg).includes('is-checked is ignored inside z-radio-group'))).toBe(true)
+		warn.mockRestore()
 	})
 
 	it('submits the radio the user picked', async () => {
@@ -43,16 +49,18 @@ describe('<z-radio-group> in a form', () => {
 		expect(entriesOf(form)).toEqual([['choice', 'b']])
 	})
 
-	it('re-enables only the radios it disabled', async () => {
+	it('disables radios through the inherited channel without mutating child isDisabled', async () => {
 		const form = await mountForm(`<fieldset disabled><z-radio-group name="choice">${radios}</z-radio-group></fieldset>`)
 		const fieldset = form.querySelector('fieldset')!
 		const [a, b, c] = [...form.querySelectorAll<HTMLElement & { isDisabled?: boolean }>('z-radio')]
 		await settle(form)
-		expect([a.isDisabled, b.isDisabled, c.isDisabled]).toEqual([true, true, true])
+		expect([innerOf<HTMLInputElement>(a, 'input').disabled, innerOf<HTMLInputElement>(b, 'input').disabled, innerOf<HTMLInputElement>(c, 'input').disabled]).toEqual([true, true, true])
+		// Child own props are never overwritten by the group.
+		expect([Boolean(a.isDisabled), Boolean(b.isDisabled), Boolean(c.isDisabled)]).toEqual([false, false, true])
 
 		fieldset.disabled = false
 		await settle(form)
-		expect([a.isDisabled, b.isDisabled, c.isDisabled]).toEqual([false, false, true])
+		expect([innerOf<HTMLInputElement>(a, 'input').disabled, innerOf<HTMLInputElement>(b, 'input').disabled, innerOf<HTMLInputElement>(c, 'input').disabled]).toEqual([false, false, true])
 	})
 
 	it('exposes required to assistive technology on the group', async () => {

@@ -2,10 +2,11 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
-import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
-import { c, css, event, useEffect, useHost, useListener, useRef, useState } from 'atomico'
+import { combineGroupState, GroupContext, resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
+import { serializeGroupValues, ToggleButtonGroupContext } from '../shared/group-channels'
+import { c, css, event, useEffect, useHost, useListener, useProp, useRef } from 'atomico'
 import { toggleVariantProps } from '../shared/toggle-schema'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { warnLegacyOrientation } from '../shared/deprecate'
 import { reportMisuse } from '../shared/misuse'
 
@@ -100,122 +101,9 @@ const styles = css`
 		z-index: 2;
 	}
 	::slotted(:hover),
-	::slotted([data-state='on']),
+	::slotted(:state(pressed)),
 	::slotted(:focus-visible) {
 		z-index: 20;
-	}
-
-	/* Group-level variants work by inheritance: these custom properties cross
-	   into the slotted items and their shadow buttons, and an item that sets
-	   its own accent/size/kind overrides them locally. That only holds because
-	   an unset variant resolves to no class at all — see toggle-schema.ts. */
-	:host([tone='secondary']) {
-		--z-toggle-button-color: var(--accent-secondary);
-		--z-toggle-button-accent: var(--accent-secondary);
-		--z-toggle-button-accent-foreground: var(--on-accent);
-	}
-
-	:host([tone='tertiary']) {
-		--z-toggle-button-color: var(--accent-tertiary);
-		--z-toggle-button-accent: var(--accent-tertiary);
-		--z-toggle-button-accent-foreground: var(--on-accent);
-	}
-
-	:host([tone='primary']) {
-		--z-toggle-button-color: var(--text-primary);
-		--z-toggle-button-accent: var(--accent-primary);
-		--z-toggle-button-accent-foreground: var(--on-accent);
-	}
-
-	:host([tone='success']) {
-		--z-toggle-button-color: var(--status-success);
-		--z-toggle-button-accent: var(--status-success);
-		--z-toggle-button-accent-foreground: var(--on-accent);
-	}
-
-	:host([tone='warning']) {
-		--z-toggle-button-color: var(--status-warning);
-		--z-toggle-button-accent: var(--status-warning);
-		--z-toggle-button-accent-foreground: var(--on-accent);
-	}
-
-	:host([tone='danger']) {
-		--z-toggle-button-color: var(--status-danger);
-		--z-toggle-button-accent: var(--status-danger);
-		--z-toggle-button-accent-foreground: var(--on-accent);
-	}
-
-
-	:host([size='xs']) {
-		--z-toggle-button-height: var(--control-height-xs);
-		--z-toggle-button-padding-inline: 0.625rem;
-		--z-toggle-button-min-width: var(--control-height-xs);
-		--z-toggle-button-font-size: var(--font-size-xs);
-		--z-toggle-button-icon-size: 0.75rem;
-	}
-
-	:host([size='sm']) {
-		--z-toggle-button-height: var(--control-height-sm);
-		--z-toggle-button-padding-inline: 0.75rem;
-		--z-toggle-button-min-width: var(--control-height-sm);
-		--z-toggle-button-font-size: var(--font-size-sm);
-		--z-toggle-button-icon-size: 0.875rem;
-	}
-
-	:host([size='lg']) {
-		--z-toggle-button-height: var(--control-height-lg);
-		--z-toggle-button-padding-inline: 1.25rem;
-		--z-toggle-button-min-width: var(--control-height-lg);
-		--z-toggle-button-font-size: var(--font-size-md);
-		--z-toggle-button-icon-size: 1.125rem;
-	}
-
-	:host([kind='ghost']) {
-		--z-toggle-button-border: transparent;
-		--z-toggle-button-hover-bg: color-mix(in oklch, var(--z-toggle-button-accent, var(--text-primary)) 10%, transparent);
-		--z-toggle-button-on-bg: var(--z-toggle-button-accent, var(--text-primary));
-		--z-toggle-button-on-color: var(--z-toggle-button-accent-foreground, var(--on-accent));
-		--z-toggle-button-on-border: transparent;
-	}
-
-	/* off: tone-colored text + a dimmed tone border (mixed toward transparent so
-	   the hue never rotates). on: solid tone fill with dark on-foreground text. */
-	:host([kind='outline']) {
-		--z-toggle-button-border: color-mix(in oklch, var(--z-toggle-button-accent, var(--text-primary)) 50%, transparent);
-		--z-toggle-button-hover-bg: color-mix(in oklch, var(--z-toggle-button-accent, var(--text-primary)) 10%, transparent);
-		--z-toggle-button-on-bg: var(--z-toggle-button-accent, var(--text-primary));
-		--z-toggle-button-on-color: var(--z-toggle-button-accent-foreground, var(--on-accent));
-		--z-toggle-button-on-border: var(--z-toggle-button-accent, var(--text-primary));
-	}
-
-	/* solid: filled at rest, not just on press, so the segment reads as an
-	   object even before it is selected. */
-	:host([kind='solid']) {
-		--z-toggle-button-border: transparent;
-		--z-toggle-button-bg: color-mix(in oklab, var(--z-toggle-button-accent, var(--text-primary)) 12%, var(--z-toggle-button-surface, transparent));
-		--z-toggle-button-hover-bg: color-mix(in oklab, var(--z-toggle-button-accent, var(--text-primary)) 20%, var(--z-toggle-button-surface, transparent));
-		--z-toggle-button-on-bg: var(--z-toggle-button-accent, var(--text-primary));
-		--z-toggle-button-on-color: var(--z-toggle-button-accent-foreground, var(--on-accent));
-		--z-toggle-button-on-border: transparent;
-	}
-
-	:host([kind='soft']) {
-		--z-toggle-button-border: transparent;
-		--z-toggle-button-bg: color-mix(in oklch, var(--z-toggle-button-accent, var(--text-primary)) 15%, transparent);
-		--z-toggle-button-color: var(--z-toggle-button-accent, var(--text-primary));
-		--z-toggle-button-hover-bg: color-mix(in oklch, var(--z-toggle-button-accent, var(--text-primary)) 24%, transparent);
-		--z-toggle-button-on-bg: var(--z-toggle-button-accent, var(--text-primary));
-		--z-toggle-button-on-color: var(--z-toggle-button-accent-foreground, var(--on-accent));
-		--z-toggle-button-on-border: transparent;
-	}
-
-	/* plain: text only at rest, underline is the only affordance until pressed. */
-	:host([kind='plain']) {
-		--z-toggle-button-border: transparent;
-		--z-toggle-button-hover-bg: transparent;
-		--z-toggle-button-on-bg: var(--z-toggle-button-accent, var(--text-primary));
-		--z-toggle-button-on-color: var(--z-toggle-button-accent-foreground, var(--on-accent));
-		--z-toggle-button-on-border: transparent;
 	}
 
 	/* columns: a grid of separate items instead of one joined strip. Seams
@@ -239,43 +127,73 @@ const styles = css`
 `
 
 type PressDetailT = { pressed: boolean; value?: string }
-type ToggleGroupItemElementT = HTMLElement & { isPressed?: boolean }
+type ToggleGroupItemElementT = HTMLElement & { isDisabled?: boolean; value?: string }
+
+const ITEM_SELECTOR = 'z-toggle-button-group-item'
+
+const readItems = (root: HTMLElement): ToggleGroupItemElementT[] => {
+	return [...root.querySelectorAll<ToggleGroupItemElementT>(ITEM_SELECTOR)]
+}
+
+const readItemValue = (item: ToggleGroupItemElementT): string => {
+	return item.value ?? item.getAttribute('value') ?? ''
+}
+
+const orderValues = (root: HTMLElement, wanted: Set<string>): string[] => {
+	const ordered: string[] = []
+	for (const item of readItems(root)) {
+		const itemValue = readItemValue(item)
+		if (itemValue && wanted.has(itemValue) && !ordered.includes(itemValue)) ordered.push(itemValue)
+	}
+	for (const value of wanted) {
+		if (value && !ordered.includes(value)) ordered.push(value)
+	}
+	return ordered
+}
 
 export const ZToggleButtonGroup = c(
 	(props) => {
 		warnLegacyOrientation({ tag: 'z-toggle-button-group', attribute: 'direction', value: props.direction, flag: 'is-vertical', flagValue: 'vertical' })
 		const host = useHost()
-		// The pressed values live on the children; a copy in state is what the
-		// form reads, refreshed on every press and slot change.
-		const [pressed, setPressed] = useState<string[]>([])
-		const defaults = useRef<string[] | null>(null)
-		const syncPressed = () => {
-			const values = getPressedValues(host.current)
-			if (defaults.current === null && host.current.querySelector('z-toggle-button-group-item')) defaults.current = values
-			setPressed(values)
-		}
+		const [value, setValue] = useProp<string[]>('value')
+		const rawValues = Array.isArray(value) ? value : []
+		const pressed = props.isMultiple ? rawValues : rawValues.slice(0, 1)
+		const defaults = useRef<string[]>(pressed)
+
 		const formValue = () => {
 			if (pressed.length === 0) return null
 			if (!props.isMultiple) return pressed[0]
 			const data = new FormData()
 			const name = host.current.getAttribute('name') ?? ''
-			for (const value of pressed) data.append(name, value)
+			for (const entry of pressed) data.append(name, entry)
 			return data
 		}
-		const inherited = useGroupContext()
-		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
+		const parentGroup = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, parentGroup)
 		const { internals, isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: formValue(),
-			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
-			onReset: () => {
-				const wanted = new Set(defaults.current ?? [])
-				for (const item of host.current.querySelectorAll<ToggleGroupItemElementT & { value?: string }>('z-toggle-button-group-item')) {
-					item.isPressed = wanted.has(item.value ?? '')
+			isDisabled: resolveControlDisabled(props.isDisabled, parentGroup),
+			onReset: () => setValue(defaults.current),
+			onRestore: (state) => {
+				if (typeof state === 'string') { setValue(state ? [state] : []); return }
+				if (state instanceof FormData) {
+					const name = host.current.getAttribute('name') ?? ''
+					setValue(state.getAll(name).map(String))
 				}
-				syncPressed()
 			}
 		})
-		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const isDisabled = resolveControlDisabled(props.isDisabled, parentGroup, isFormDisabled)
+		GroupContext.useProvider(combineGroupState(parentGroup, {
+			isDisabled,
+			size: props.size as ControlSizeT | undefined,
+			tone: props.tone,
+			kind: props.kind
+		}))
+		ToggleButtonGroupContext.useProvider({
+			inGroup: true,
+			valuesKey: serializeGroupValues(pressed)
+		})
+
 		const { accessibleName, descriptionText, errorText } = useFieldLink({
 			isDisabled,
 			size: effectiveSize,
@@ -297,21 +215,26 @@ export const ZToggleButtonGroup = c(
 			'press',
 			(rawEvent: unknown) => {
 				const zEvent = rawEvent as CustomEvent<PressDetailT>
+				const target = zEvent.target as ToggleGroupItemElementT
+				if (target.localName !== ITEM_SELECTOR) return
+				if (isDisabled || target.isDisabled || target.hasAttribute('is-disabled')) return
+
+				const itemValue = zEvent.detail.value ?? readItemValue(target)
+				if (!itemValue) return
 
 				if (props.isMultiple) {
-					props.change({ value: getPressedValues(host.current) })
-					syncPressed()
+					const nextSet = new Set(pressed)
+					if (zEvent.detail.pressed) nextSet.add(itemValue)
+					else nextSet.delete(itemValue)
+					const nextValues = orderValues(host.current, nextSet)
+					setValue(nextValues)
+					props.change({ value: nextValues })
 					return
 				}
 
-				const target = zEvent.target as ToggleGroupItemElementT
-
-				for (const item of host.current.querySelectorAll<ToggleGroupItemElementT>('z-toggle-button-group-item')) {
-					if (item !== target) item.isPressed = false
-				}
-
-				props.change({ value: zEvent.detail.pressed ? zEvent.detail.value : undefined })
-				syncPressed()
+				const nextValues = zEvent.detail.pressed ? [itemValue] : []
+				setValue(nextValues)
+				props.change({ value: nextValues[0] })
 			},
 			{ passive: true }
 		)
@@ -326,7 +249,7 @@ export const ZToggleButtonGroup = c(
 			reportMisuse(host.current, 'columns-vertical', 'z-toggle-button-group: columns and is-vertical are both set. columns wins; remove one.')
 		}, [hasColumns, isVertical])
 
-		useRovingFocus(host, { columns, isVertical, pressed })
+		useRovingFocus(host, { columns, isVertical, pressed, isDisabled })
 
 		// The column count reaches the grid through a custom property set on
 		// the host directly, so a consumer's own inline style is left alone.
@@ -338,7 +261,7 @@ export const ZToggleButtonGroup = c(
 
 		return (
 			<host shadowDom role="group" aria-disabled={isDisabled ? 'true' : undefined}>
-				<slot onslotchange={syncPressed} />
+				<slot />
 			</host>
 		)
 	},
@@ -346,6 +269,7 @@ export const ZToggleButtonGroup = c(
 		props: {
 			...toggleVariantProps,
 			...customValidityProp,
+			value: { type: listOf<string>() },
 			name: { type: String, reflect: true },
 			isVertical: { type: Boolean, reflect: true },
 			columns: { type: Number, reflect: true },
@@ -368,10 +292,8 @@ const resolveColumns = (value: unknown): number => {
 	return isUsable ? count : 0
 }
 
-type RovingOptionsT = { columns: number; isVertical: boolean; pressed: string[] }
-type RovingItemT = HTMLElement & { isDisabled?: boolean; isPressed?: boolean }
-
-const ITEM_SELECTOR = 'z-toggle-button-group-item'
+type RovingOptionsT = { columns: number; isVertical: boolean; pressed: string[]; isDisabled: boolean }
+type RovingItemT = HTMLElement & { isDisabled?: boolean; value?: string }
 
 /*
  * One tab stop for the whole group (roving tabindex on the item hosts). The
@@ -390,7 +312,8 @@ const useRovingFocus = (host: { current: HTMLElement }, options: RovingOptionsT)
 		if (isInsideToolbar) return
 
 		const getItems = () => [...element.querySelectorAll<RovingItemT>(ITEM_SELECTOR)]
-		const isEnabled = (item: RovingItemT) => !item.isDisabled && !item.hasAttribute('is-hidden')
+		const isEnabled = (item: RovingItemT) =>
+			!options.isDisabled && !item.isDisabled && !item.hasAttribute('is-disabled') && !item.hasAttribute('is-hidden')
 
 		const setStop = (stopItem: RovingItemT | undefined) => {
 			for (const item of getItems()) item.tabIndex = item === stopItem ? 0 : -1
@@ -398,7 +321,8 @@ const useRovingFocus = (host: { current: HTMLElement }, options: RovingOptionsT)
 
 		const findDefaultStop = () => {
 			const items = getItems()
-			const pressedItem = items.find((item) => item.isPressed && isEnabled(item))
+			const pressedSet = new Set(options.pressed)
+			const pressedItem = items.find((item) => pressedSet.has(readItemValue(item)) && isEnabled(item))
 			const firstEnabled = items.find(isEnabled)
 			return pressedItem ?? firstEnabled
 		}
@@ -477,7 +401,7 @@ const useRovingFocus = (host: { current: HTMLElement }, options: RovingOptionsT)
 			const isFocusInside = element.contains(document.activeElement)
 			if (!isFocusInside) setStop(findDefaultStop())
 		})
-		observer.observe(element, { childList: true, subtree: true, attributes: true, attributeFilter: ['is-disabled', 'is-hidden', 'is-pressed'] })
+		observer.observe(element, { childList: true, subtree: true, attributes: true, attributeFilter: ['is-disabled', 'is-hidden'] })
 
 		return () => {
 			element.removeEventListener('keydown', onKeyDown)
@@ -485,18 +409,7 @@ const useRovingFocus = (host: { current: HTMLElement }, options: RovingOptionsT)
 			element.removeEventListener('focusout', onFocusOut)
 			observer.disconnect()
 		}
-	}, [options.columns, options.isVertical, options.pressed.join('\u0000')])
-}
-
-const getPressedValues = (root: HTMLElement): string[] => {
-	const items = root.querySelectorAll<ToggleGroupItemElementT & { value?: string }>('z-toggle-button-group-item')
-	const pressedValues: string[] = []
-
-	for (const item of items) {
-		if (item.isPressed && item.value) pressedValues.push(item.value)
-	}
-
-	return pressedValues
+	}, [options.columns, options.isVertical, options.isDisabled, options.pressed.join('\u0000')])
 }
 
 enableFieldLink(ZToggleButtonGroup)
