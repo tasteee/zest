@@ -27,5 +27,10 @@ export const ZSelectDoc = () => (
 			title="Group options under headings"
 			description="Add isGroup to an option with children to show them inline under a heading instead of in a submenu: one flat, scrollable list, every option one click away. A group is never selected and never part of the change path. Mix plain options and groups freely."
 		/>
+		<DocExample
+			demo="z-select/compare-sizes-and-kinds"
+			title="Compare sizes and kinds"
+			description="The first row shows xs, sm, md, and lg. The second shows outline, soft, and ghost at the default size."
+		/>
 	</ComponentDoc>
 )
