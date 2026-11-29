@@ -1,0 +1,394 @@
+import { c, h, useEffect, useHost, useProp, useRef, useState } from 'atomico'
+import { describe, expect, it, vi } from 'vitest'
+import { page } from 'vitest/browser'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../../shared/accessible'
+import { defineElement } from '../../shared/define-element'
+import {
+	activateFieldControl,
+	enableFieldLink,
+	FIELD_STATE_CHANGE_EVENT,
+	readFieldControlState,
+	resolveFieldControl,
+	useFieldLink
+} from '../../shared/field-link'
+import type { ControlSizeT, FieldControlStateT, FieldLinkedControlT } from '../../shared/field-link'
+import { customValidityProp, defineFormElement, useFormControl } from '../../shared/form-control'
+import type { FormControlHostT } from '../../shared/form-control'
+import {
+	resolveControlDisabled,
+	resolveControlSize,
+	useGroupContext,
+	useGroupProvider
+} from '../../shared/group-context'
+import { expectNoA11yViolations } from './a11y-helpers'
+import { deepActiveElement, entriesOf, innerOf, mount, mountForm, settle, trySubmit } from './form-helpers'
+
+/*
+ * Browser contract tests for the V2 shared modules (Phase 1 of
+ * docs/v2-architecture-audit.md):
+ *   - Rule 18 / D3 single validity model (`custom-validity`, `customValidity`,
+ *     `setCustomValidity()`, `:state(invalid)`, `:state(user-invalid)`, reset)
+ *   - Field <-> control contract across real Shadow DOM boundaries (Rules 3-11, 19)
+ *   - Inherited group-context channel across Shadow DOM & slots (Rule 20)
+ */
+
+const ContractInput = c(
+	(props) => {
+		const inputRef = useRef<HTMLInputElement>()
+		const [value, setValue] = useProp<string>('value')
+		const defaultValue = useRef(value ?? '')
+		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
+			value: value ?? '',
+			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
+			isReadOnly: props.isReadOnly,
+			control: inputRef,
+			submitsOnEnter: true,
+			onReset: () => setValue(defaultValue.current)
+		})
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isReadOnly: props.isReadOnly,
+			size: effectiveSize,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
+
+		return h('host', {
+			shadowDom: { delegatesFocus: true },
+			'data-effective-size': effectiveSize,
+			children: [
+				h('input', {
+					ref: inputRef,
+					type: props.type || 'text',
+					value: value ?? '',
+					required: props.isRequired,
+					disabled: isDisabled,
+					readonly: props.isReadOnly ? true : undefined,
+					'aria-label': accessibleName,
+					'aria-describedby': describedBy(descriptionText, errorText),
+					'aria-invalid': isUserInvalid ? 'true' : undefined,
+					oninput: (event: Event) => {
+						event.stopPropagation()
+						setValue((event.target as HTMLInputElement).value)
+					}
+				}),
+				renderDescriptions(descriptionText, errorText)
+			]
+		})
+	},
+	{
+		form: true,
+		styles: srOnlyStyles,
+		props: {
+			name: { type: String, reflect: true },
+			value: { type: String, reflect: true },
+			type: String,
+			size: { type: String, reflect: true },
+			isRequired: { type: Boolean, reflect: true },
+			isDisabled: { type: Boolean, reflect: true },
+			isReadOnly: { type: Boolean, reflect: true },
+			...customValidityProp
+		}
+	}
+)
+enableFieldLink(ContractInput)
+defineFormElement('z-contract-input', ContractInput)
+
+const ContractField = c(
+	(props) => {
+		const host = useHost()
+		const slotRef = useRef<HTMLSlotElement>()
+		const controlRef = useRef<FieldLinkedControlT | null>(null)
+		const [controlState, setControlState] = useState<FieldControlStateT | null>(null)
+
+		const syncSlot = () => {
+			const assigned = slotRef.current?.assignedElements({ flatten: true }) ?? []
+			const next = resolveFieldControl(host.current, assigned)
+			if (controlRef.current && controlRef.current !== next) {
+				controlRef.current.unlinkField()
+			}
+			controlRef.current = next
+			if (next) {
+				next.linkField({ labelText: props.label, descriptionText: props.description })
+				setControlState(readFieldControlState(next))
+			} else {
+				setControlState(null)
+			}
+		}
+
+		useEffect(() => {
+			syncSlot()
+			const control = controlRef.current
+			if (!control) return
+			const onStateChange = () => setControlState(readFieldControlState(control))
+			control.addEventListener(FIELD_STATE_CHANGE_EVENT, onStateChange)
+			return () => {
+				control.removeEventListener(FIELD_STATE_CHANGE_EVENT, onStateChange)
+			}
+		}, [props.label, props.description])
+
+		useEffect(() => () => { controlRef.current?.unlinkField() }, [])
+
+		const shownError = controlState?.isUserInvalid ? controlState.validationMessage : ''
+
+		return h('host', {
+			shadowDom: true,
+			'data-size': controlState?.size ?? 'md',
+			'data-required': String(Boolean(controlState?.isRequired)),
+			children: h('div', {
+				class: 'field',
+				children: [
+					props.label
+						? h('span', {
+							class: 'label',
+							onclick: () => { if (controlRef.current) activateFieldControl(controlRef.current) },
+							children: [
+								props.label,
+								controlState?.isRequired ? h('span', { class: 'req', 'aria-hidden': 'true', children: ' *' }) : null
+							]
+						})
+						: null,
+					h('slot', { ref: slotRef, onslotchange: syncSlot }),
+					shownError
+						? h('p', { class: 'error', role: 'alert', children: shownError })
+						: (props.description ? h('p', { class: 'description', children: props.description }) : null)
+				]
+			})
+		})
+	},
+	{
+		props: {
+			label: String,
+			description: String
+		}
+	}
+)
+defineElement('z-contract-field', ContractField)
+
+const ContractGroup = c(
+	(props) => {
+		useGroupProvider({
+			isDisabled: props.isDisabled,
+			size: props.size as ControlSizeT | undefined
+		})
+		return h('host', { shadowDom: true, children: h('slot', null) })
+	},
+	{
+		props: {
+			isDisabled: { type: Boolean, reflect: true },
+			size: { type: String, reflect: true }
+		}
+	}
+)
+defineElement('z-contract-group', ContractGroup)
+
+const describedText = (host: HTMLElement, selector: string): string => {
+	const inner = innerOf(host, selector)
+	const ids = (inner.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean)
+	return ids.map((id) => host.shadowRoot!.getElementById(id)?.textContent?.trim() ?? '').join(' ')
+}
+
+describe('D3 / Rule 18 single validity model in Chromium', () => {
+	it('keeps a required empty control invalid on load, but not user-invalid until touched or submitted', async () => {
+		const form = await mountForm(`
+			<z-contract-field label="Email" description="Work address">
+				<z-contract-input name="email" is-required></z-contract-input>
+			</z-contract-field>
+			<button type="button" id="outside">Outside</button>
+		`)
+		const field = form.querySelector<HTMLElement>('z-contract-field')!
+		const host = form.querySelector<HTMLElement & FormControlHostT>('z-contract-input')!
+		const input = innerOf<HTMLInputElement>(host, 'input')
+
+		// Invalid on load, but NOT user-invalid yet.
+		expect(host.validity.valueMissing).toBe(true)
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+		expect(host.isUserInvalid).toBe(false)
+		expect(input.getAttribute('aria-invalid')).toBeNull()
+		expect(field.shadowRoot!.querySelector('.error')).toBeNull()
+
+		// Silent checkValidity() does not flip user-invalid.
+		expect(host.checkValidity()).toBe(false)
+		await settle(form)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+
+		// Focusing and blurring out ("touched") flips user-invalid and shows the control's validationMessage.
+		input.focus()
+		form.querySelector<HTMLButtonElement>('#outside')!.focus()
+		await settle(form)
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(true)
+		expect(host.isUserInvalid).toBe(true)
+		expect(input.getAttribute('aria-invalid')).toBe('true')
+		expect(field.shadowRoot!.querySelector('.error')?.textContent).toBe(host.validationMessage)
+		expect(describedText(host, 'input')).toContain(host.validationMessage)
+
+		// Typing a valid value clears both states and the error.
+		input.value = 'hi@zest.dev'
+		input.dispatchEvent(new Event('input', { bubbles: true, composed: true }))
+		await settle(form)
+		expect(host.validity.valid).toBe(true)
+		expect(host.matches(':state(invalid)')).toBe(false)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+		expect(input.getAttribute('aria-invalid')).toBeNull()
+		expect(field.shadowRoot!.querySelector('.error')).toBeNull()
+		await expectNoA11yViolations(form)
+	})
+
+	it('flips user-invalid on form submit attempt and clears user-invalid on form.reset()', async () => {
+		const form = await mountForm(`
+			<z-contract-field label="Username">
+				<z-contract-input name="user" is-required></z-contract-input>
+			</z-contract-field>
+		`)
+		const host = form.querySelector<HTMLElement & FormControlHostT>('z-contract-input')!
+
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+		expect(trySubmit(form)).toBe(false)
+		await settle(form)
+
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(true)
+
+		form.reset()
+		await settle(form)
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+		expect(host.isUserInvalid).toBe(false)
+	})
+
+	it('treats custom-validity, customValidity, and setCustomValidity() as one slot', async () => {
+		const form = await mountForm(`
+			<z-contract-field label="Email">
+				<z-contract-input name="email" value="taken@zest.dev" custom-validity="That email is taken"></z-contract-input>
+			</z-contract-field>
+		`)
+		const field = form.querySelector<HTMLElement>('z-contract-field')!
+		const host = form.querySelector<HTMLElement & FormControlHostT>('z-contract-input')!
+
+		expect(host.customValidity).toBe('That email is taken')
+		expect(host.validity.customError).toBe(true)
+		expect(host.validationMessage).toBe('That email is taken')
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+
+		expect(host.reportValidity()).toBe(false)
+		await settle(form)
+		expect(host.matches(':state(user-invalid)')).toBe(true)
+		expect(field.shadowRoot!.querySelector('.error')?.textContent).toBe('That email is taken')
+
+		// Clearing via setCustomValidity('') removes the attribute and restores validity.
+		host.setCustomValidity('')
+		await settle(form)
+		expect(host.customValidity).toBe('')
+		expect(host.hasAttribute('custom-validity')).toBe(false)
+		expect(host.validity.valid).toBe(true)
+		expect(host.matches(':state(invalid)')).toBe(false)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+		expect(field.shadowRoot!.querySelector('.error')).toBeNull()
+	})
+
+	it('clears invalid and user-invalid states when disabled or read-only', async () => {
+		const form = await mountForm('<z-contract-input name="q" is-required></z-contract-input>')
+		const host = form.querySelector<HTMLElement & FormControlHostT & { isReadOnly: boolean }>('z-contract-input')!
+
+		host.reportValidity()
+		await settle(form)
+		expect(host.matches(':state(user-invalid)')).toBe(true)
+
+		host.isReadOnly = true
+		await settle(form)
+		expect(host.validity.valid).toBe(true)
+		expect(host.matches(':state(invalid)')).toBe(false)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+	})
+
+	it('keeps custom-validity, customValidity, and setCustomValidity() unified on existing 1.x controls too', async () => {
+		const form = await mountForm('<z-input name="email" value="a@b.co" custom-validity="Already registered"></z-input>')
+		const host = form.querySelector<HTMLElement & FormControlHostT>('z-input')!
+
+		expect(host.customValidity).toBe('Already registered')
+		expect(host.validity.customError).toBe(true)
+		expect(host.validationMessage).toBe('Already registered')
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+
+		host.setCustomValidity('')
+		await settle(form)
+		expect(host.customValidity).toBe('')
+		expect(host.hasAttribute('custom-validity')).toBe(false)
+		expect(host.validity.valid).toBe(true)
+		expect(host.matches(':state(invalid)')).toBe(false)
+	})
+})
+
+describe('field-link and group-context across Shadow DOM in Chromium', () => {
+	it('establishes cross-shadow accessible name, description, label focus, and control->field state flow', async () => {
+		const wrapper = await mount(`
+			<z-contract-field label="API key" description="Rotate monthly">
+				<z-contract-input name="key" size="sm" is-required></z-contract-input>
+			</z-contract-field>
+		`)
+		const field = wrapper.querySelector<HTMLElement>('z-contract-field')!
+		const host = wrapper.querySelector<HTMLElement>('z-contract-input')!
+
+		await expect.element(page.getByRole('textbox', { name: 'API key' })).toBeInTheDocument()
+		expect(describedText(host, 'input')).toBe('Rotate monthly')
+		expect(field.getAttribute('data-size')).toBe('sm')
+		expect(field.getAttribute('data-required')).toBe('true')
+
+		// Clicking the field label focuses the inner input via delegatesFocus (no shadowRoot.querySelector).
+		field.shadowRoot!.querySelector<HTMLElement>('.label')!.click()
+		expect(deepActiveElement()).toBe(innerOf(host, 'input'))
+		await expectNoA11yViolations(wrapper)
+	})
+
+	it('flows inherited group disabled and size through z-contract-field to z-contract-input without mutating child props', async () => {
+		const form = await mountForm(`
+			<z-contract-group is-disabled size="xs">
+				<z-contract-field label="Inherited">
+					<z-contract-input name="a" value="1"></z-contract-input>
+				</z-contract-field>
+				<z-contract-field label="Own disabled">
+					<z-contract-input name="b" value="2" size="lg" is-disabled></z-contract-input>
+				</z-contract-field>
+			</z-contract-group>
+		`)
+		const group = form.querySelector<HTMLElement & { isDisabled: boolean }>('z-contract-group')!
+		const [fieldA, fieldB] = [...form.querySelectorAll<HTMLElement>('z-contract-field')]
+		const [inputA, inputB] = [...form.querySelectorAll<HTMLElement & { isDisabled?: boolean }>('z-contract-input')]
+
+		expect(fieldA.getAttribute('data-size')).toBe('xs')
+		expect(fieldB.getAttribute('data-size')).toBe('lg')
+		expect(innerOf<HTMLInputElement>(inputA, 'input').disabled).toBe(true)
+		expect(innerOf<HTMLInputElement>(inputB, 'input').disabled).toBe(true)
+		expect(inputA.hasAttribute('is-disabled')).toBe(false)
+		expect(entriesOf(form)).toEqual([])
+
+		// Re-enabling the group enables A while keeping consumer-disabled B disabled.
+		group.isDisabled = false
+		await settle(form)
+		expect(innerOf<HTMLInputElement>(inputA, 'input').disabled).toBe(false)
+		expect(innerOf<HTMLInputElement>(inputB, 'input').disabled).toBe(true)
+		expect(entriesOf(form)).toEqual([['a', '1']])
+	})
+
+	it('reports misuse when a field wraps zero or multiple linkable controls', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+		await mount(`
+			<z-contract-field label="Ambiguous">
+				<z-contract-input name="one"></z-contract-input>
+				<z-contract-input name="two"></z-contract-input>
+			</z-contract-field>
+		`)
+		expect(warn).toHaveBeenCalled()
+		expect(warn.mock.calls.some(([msg]) => String(msg).includes('expected one control, found multiple'))).toBe(true)
+		warn.mockRestore()
+	})
+})
