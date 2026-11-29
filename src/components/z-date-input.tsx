@@ -63,6 +63,7 @@ const styles = css`
 	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
 
 	.row { display: flex; align-items: stretch; box-sizing: border-box; width: 100%; background: transparent; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.row.is-xs { height: var(--control-height-xs); border-radius: var(--radius-sm); font-size: var(--font-size-xs); }
 	.row.is-sm { height: var(--control-height-sm); font-size: var(--font-size-sm); }
 	.row.is-md { height: var(--control-height-md); font-size: var(--font-size-sm); }
 	.row.is-lg { height: var(--control-height-lg); font-size: var(--font-size-md); }
@@ -82,6 +83,9 @@ const styles = css`
 	.calendar-button:active:not(:disabled), .calendar-button.is-open { color: var(--tone); background: color-mix(in oklch, var(--tone) 12%, transparent); }
 	.calendar-button:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--border-focus); outline-offset: -2px; }
 	.calendar-button:disabled { cursor: not-allowed; opacity: 0.35; }
+	.row.is-xs:not(.is-range) input { padding-inline: var(--space-2-5); }
+	.row.is-xs .calendar-button { width: var(--control-height-xs); }
+	.row.is-xs .calendar-button svg { width: 1rem; height: 1rem; }
 	.calendar-button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 	.surface { width: fit-content; max-width: none; padding: var(--space-3); border-radius: var(--radius-lg); }
@@ -533,7 +537,7 @@ export const ZDateInput = c(
 			placeholder: String,
 			startPlaceholder: String,
 			endPlaceholder: String,
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRange: { type: Boolean, reflect: true },
 			hasCalendar: { type: Boolean, reflect: true },

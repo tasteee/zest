@@ -40,6 +40,47 @@ describe('<z-button is-icon>', () => {
 	})
 })
 
+describe('extra-small controls', () => {
+	it.each([
+		['', 28],
+		['data-density="compact"', 24],
+		['data-zest-scope style="--control-height-xs: 26px"', 26]
+	])('aligns a mixed row with density settings %s', async (density, height) => {
+		const wrapper = await mount(`
+			<div ${density}>
+				<z-button size="xs">Apply</z-button><z-button size="xs" kind="chip">Grid</z-button>
+				<z-input size="xs" aria-label="Name"></z-input>
+				<z-select size="xs" aria-label="Output"></z-select>
+				<z-combobox size="xs" aria-label="Preset"></z-combobox>
+				<z-number-input size="xs" is-borderless value="120" aria-label="Tempo"><span slot="suffix">BPM</span></z-number-input>
+				<z-number-range-input size="xs" aria-label="Range"></z-number-range-input>
+				<z-date-input size="xs" aria-label="Date"></z-date-input>
+				<z-tag-input size="xs" value="Draft" aria-label="Tags"></z-tag-input>
+			</div>`)
+		const row = wrapper.firstElementChild as HTMLElement
+		row.style.display = 'flex'
+		row.style.alignItems = 'center'
+		const boxes = [...row.children].map((control) => control.getBoundingClientRect())
+		for (const box of boxes) {
+			expect(box.height).toBe(height)
+			expect(box.top).toBe(boxes[0].top)
+		}
+	})
+
+	it('sizes a horizontal field from its control and follows size changes', async () => {
+		const wrapper = await mount(`
+			<z-field data-density="compact" is-horizontal label="Name">
+				<z-input size="xs"></z-input>
+			</z-field>`)
+		const field = wrapper.querySelector('z-field')!
+		const header = field.shadowRoot!.querySelector('.header')!
+		expect(header.getBoundingClientRect().height).toBe(24)
+		wrapper.querySelector('z-input')!.setAttribute('size', 'md')
+		await settle(wrapper)
+		expect(header.getBoundingClientRect().height).toBe(30)
+	})
+})
+
 describe('dense region', () => {
 	it('applies the compact preset only inside the region and respects consumer overrides', async () => {
 		const wrapper = await mount(

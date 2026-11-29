@@ -26,6 +26,7 @@ const styles = css`
 	:host([tone='secondary']) { --tone: var(--accent-secondary); }
 	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
 	.row { display: flex; align-items: stretch; box-sizing: border-box; width: 100%; background: transparent; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.row.is-xs { height: var(--control-height-xs); border-radius: var(--radius-sm); font-size: var(--font-size-xs); }
 	.row.is-sm { height: var(--control-height-sm); font-size: var(--font-size-sm); }
 	.row.is-md { height: var(--control-height-md); font-size: var(--font-size-sm); }
 	.row.is-lg { height: var(--control-height-lg); font-size: var(--font-size-md); }
@@ -191,7 +192,7 @@ export const ZNumberRangeInput = c(
 			upperPlaceholder: String,
 			valuePrefix: String,
 			valueSuffix: String,
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

@@ -190,7 +190,7 @@ apply here.
 | F6 | 5 | `z-field.tsx:104` | Field silently takes the first slotted element as the control. | Exactly one linkable control. Otherwise `reportMisuse()` (D4). Extra content goes in the header slot. |
 | F7 | 4 | `z-field.tsx:109` | If the control has its own `aria-label`, the field silently skips naming. | Field label wins; conflict is reported (D4). |
 | F8 | 1 | `z-field.tsx:103–140` | Label, description, error are forwarded by writing the control's public props, with heuristics to guess who set them. | Field-link channel (§4), separate from consumer props. No guessing. |
-| F9 | 1 | `z-field.tsx:178`, `api-notes.json` | Field `size` sets band height; the note says it is "passed to the control" (it is not). | Remove field `size`; field reads the control's size (D2). |
+| F9 | 1 | `z-field.tsx:178`, `api-notes.json` | Field `size` sets band height; the note says it is "passed to the control" (it is not). | Remove field `size`; field reads the control's size (D2). The field already follows the slotted control for the `xs` band. |
 | F10 | — | `api-notes.json` (`z-field.accessibility`) | Says the field links label "with `for`". It does not. | Describe the real mechanism. |
 | F11 | 2 | `z-slider.tsx:236`, `z-range.tsx:394` | Slider and range render their own visible label. | Visible label moves to `z-field`; `label` dropped (D1). |
 | F12 | 13, 16 | `z-slider.tsx:231–246` | Slider owns `start`, `center`, `value` header slots and a value pill. That header is a field region. | `z-field` gets a header slot. Slider keeps value *presentation* (format, prefix, suffix); placement moves to the field. |

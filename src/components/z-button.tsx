@@ -99,6 +99,10 @@ const styles = css`
 		font-size: calc(var(--font-size-md) * 25 / 28);
 	}
 
+	button.is-chip.is-xs {
+		font-size: var(--font-size-xs);
+	}
+
 	button.is-chip:hover,
 	button.is-chip[aria-expanded='true'] {
 		border-color: var(--border-strong);

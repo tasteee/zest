@@ -1654,6 +1654,7 @@
 			"size": {
 				"description": "Control height and text size.",
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -2793,6 +2794,7 @@
 			},
 			"size": {
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -3416,6 +3418,7 @@
 				"default": "md",
 				"description": "Matches the same size of `z-button` and `z-select`.",
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -3537,6 +3540,7 @@
 				"default": "md",
 				"description": "Matches the size of `z-number-input`.",
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -3777,6 +3781,7 @@
 				"default": "md",
 				"description": "Matches the size of `z-number-input` and `z-select`.",
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -4508,6 +4513,7 @@
 				"default": "md",
 				"description": "Height and type size of the control.",
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -6805,6 +6811,7 @@
 			},
 			"size": {
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"

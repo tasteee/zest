@@ -27,6 +27,7 @@ const styles = css`
 	:host([tone='secondary']) { --tone: var(--accent-secondary); }
 	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
 	.field { display: inline-flex; align-items: stretch; width: 100%; box-sizing: border-box; min-width: 0; background: transparent; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); font-family: inherit; overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.field.is-xs { height: var(--control-height-xs); border-radius: var(--radius-sm); font-size: var(--font-size-xs); }
 	.field.is-sm { height: var(--control-height-sm); font-size: var(--font-size-sm); }
 	.field.is-md { height: var(--control-height-md); font-size: var(--font-size-sm); }
 	.field.is-lg { height: var(--control-height-lg); font-size: var(--font-size-md); }
@@ -37,7 +38,8 @@ const styles = css`
 	input { flex: 1 1 auto; min-width: 0; width: calc(5ch + var(--affix-length, 0) * 1ch); appearance: textfield; background: transparent; border: 0; outline: none; color: inherit; font: inherit; text-align: center; }
 	input::placeholder { color: var(--text-secondary); user-select: none; -webkit-user-select: none; }
 	input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
-	:host([is-borderless]) .field { height: auto; border: 0; border-radius: 0; background: transparent; outline: none; }
+	:host([is-borderless]) .field:not(.is-xs) { height: auto; }
+	:host([is-borderless]) .field { border: 0; border-radius: 0; background: transparent; outline: none; }
 	:host([is-borderless]) .field:hover, :host([is-borderless]) .field.is-focused { background: transparent; }
 	/* prefix / suffix slots: visual adornments inside the field box, outside
 	   the value (a unit such as BPM, a currency sign, an icon). They stay
@@ -52,13 +54,19 @@ const styles = css`
 	.field.has-prefix:not(.has-suffix) input { text-align: start; }
 	::slotted(svg) { width: 1.125em; height: 1.125em; }
 	.stepper { display: grid; place-items: center; flex: 0 0 auto; width: 2rem; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 1.125em; line-height: var(--line-height-none); cursor: pointer; user-select: none; -webkit-user-select: none; transition: color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.field.is-xs .stepper { width: var(--control-height-xs); padding: 0; }
 	.stepper:hover:not(:disabled) { color: var(--text-primary); background: color-mix(in oklch, var(--text-primary) 6%, transparent); }
 	.stepper:active:not(:disabled) { background: color-mix(in oklch, var(--tone) 12%, transparent); color: var(--tone); }
 	.stepper:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--border-focus); outline-offset: -2px; }
 	.stepper:disabled { cursor: not-allowed; opacity: 0.35; }
 `
 
-const resolveSizeClass = (props: any) => props.size === 'sm' ? 'is-sm' : props.size === 'lg' ? 'is-lg' : 'is-md'
+const resolveSizeClass = (props: any) => {
+	if (props.size === 'xs') return 'is-xs'
+	if (props.size === 'sm') return 'is-sm'
+	if (props.size === 'lg') return 'is-lg'
+	return 'is-md'
+}
 const isNumberText = (value: string) => /^-?(?:\d+|\d*\.\d+)$/.test(value)
 const decimalPlaces = (value: number) => {
 	const text = String(value).toLowerCase()
@@ -220,7 +228,7 @@ export const ZNumberInput = c(
 			placeholder: String,
 			valuePrefix: String,
 			valueSuffix: String,
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isInvalid: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

@@ -61,6 +61,10 @@ export const Theming = () => (
 			The surrounding page keeps its default density. To tune the scale further, override the control heights or base type
 			size on the compact region.
 		</p>
+		<p>
+			Use <code>size="xs"</code> on buttons and single-line form controls in the same row to give
+			all of them the same height within the region. A tag input can grow when its tags wrap.
+		</p>
 		<DocExample
 			demo="theming/compact-editor-toolbar"
 			title="Compact editor toolbar"

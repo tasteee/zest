@@ -68,6 +68,12 @@ const styles = css`
 		transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter);
 	}
 
+	.trigger.is-xs {
+		height: var(--control-height-xs);
+		padding-inline: var(--space-2-5);
+		border-radius: var(--z-button-group-control-radius, var(--radius-sm));
+		font-size: var(--font-size-xs);
+	}
 	.trigger.is-sm {
 		height: var(--control-height-sm);
 		padding-inline: var(--space-3);
@@ -242,6 +248,7 @@ const styles = css`
 `
 
 const resolveSizeClass = (props: any): string => {
+	if (props.size === 'xs') return 'is-xs'
 	if (props.size === 'sm') return 'is-sm'
 	if (props.size === 'lg') return 'is-lg'
 	return 'is-md'
@@ -589,7 +596,7 @@ export const ZSelect = c(
 			// The options in the panel are not affected.
 			valuePrefix: String,
 			options: { type: Array },
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isInvalid: { type: Boolean, reflect: true },
