@@ -2843,6 +2843,14 @@
 			},
 			"error": {
 				"description": "Error message shown under the control. Setting it marks the control invalid."
+			},
+			"kind": {
+				"default": "outline",
+				"description": "Visual treatment. Ghost reveals the field border on hover and focus.",
+				"values": [
+					"outline",
+					"ghost"
+				]
 			}
 		},
 		"events": {
@@ -4555,6 +4563,15 @@
 			"is-required": {
 				"description": "Marks the field as required for form validation.",
 				"default": "false"
+			},
+			"kind": {
+				"default": "outline",
+				"description": "Visual treatment of the trigger. Soft adds a tone tint and ghost has a transparent resting surface.",
+				"values": [
+					"outline",
+					"soft",
+					"ghost"
+				]
 			}
 		},
 		"events": {

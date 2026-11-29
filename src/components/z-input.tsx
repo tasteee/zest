@@ -83,6 +83,10 @@ const styles = css`
 		font-size: var(--font-size-md);
 	}
 
+	.field.is-ghost {
+		border-color: transparent;
+	}
+
 	.field:hover {
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
 	}
@@ -178,6 +182,7 @@ export const ZInput = c(
 		const isDisabled = props.isDisabled || isFormDisabled
 
 		const fieldClass = ['field', resolveSizeClass(props)]
+			.concat(props.kind === 'ghost' ? ['is-ghost'] : [])
 			.concat(isFocused ? ['is-focused'] : [])
 			.concat(props.isInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -236,6 +241,7 @@ export const ZInput = c(
 			name: { type: String, reflect: true },
 			autocomplete: String,
 			inputmode: String,
+			kind: { type: oneOf('outline', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isFocused: { type: Boolean, reflect: true },

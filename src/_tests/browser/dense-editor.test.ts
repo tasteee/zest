@@ -82,6 +82,42 @@ describe('extra-small controls', () => {
 	})
 })
 
+describe('input and select treatments', () => {
+	it('keeps the extra-small height and reveals a ghost input border when focused', async () => {
+		const wrapper = await mount('<z-input kind="ghost" size="xs" aria-label="Name"></z-input>')
+		const host = wrapper.querySelector('z-input')!
+		const field = host.shadowRoot!.querySelector('label')!
+		expect(getComputedStyle(field).borderTopColor).toBe('rgba(0, 0, 0, 0)')
+		expect(field.getBoundingClientRect().height).toBe(28)
+
+		host.shadowRoot!.querySelector('input')!.focus()
+		await settle(wrapper)
+		expect(getComputedStyle(field).borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+		expect(field.getBoundingClientRect().height).toBe(28)
+	})
+
+	it('distinguishes select treatments and preserves keyboard disclosure', async () => {
+		const wrapper = await mount(`
+			<z-select size="xs" aria-label="Outline"></z-select>
+			<z-select kind="soft" size="xs" aria-label="Soft"></z-select>
+			<z-select kind="ghost" size="xs" aria-label="Ghost"></z-select>`)
+		const [outline, soft, ghost] = [...wrapper.querySelectorAll('z-select')]
+			.map((host) => host.shadowRoot!.querySelector<HTMLButtonElement>('.trigger')!)
+		const transparent = 'rgba(0, 0, 0, 0)'
+		expect(getComputedStyle(outline).borderTopColor).not.toBe(transparent)
+		expect(getComputedStyle(soft).backgroundColor).not.toBe(transparent)
+		expect(getComputedStyle(ghost).backgroundColor).toBe(transparent)
+		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
+		expect([outline, soft, ghost].map((trigger) => trigger.getBoundingClientRect().height)).toEqual([28, 28, 28])
+
+		ghost.focus()
+		await userEvent.keyboard('{Enter}')
+		await settle(wrapper)
+		expect(ghost.getAttribute('aria-expanded')).toBe('true')
+		expect(getComputedStyle(ghost).borderTopColor).not.toBe(transparent)
+	})
+})
+
 describe('dense region', () => {
 	it('applies the compact preset only inside the region and respects consumer overrides', async () => {
 		const wrapper = await mount(

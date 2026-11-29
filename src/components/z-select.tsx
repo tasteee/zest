@@ -90,6 +90,14 @@ const styles = css`
 		font-size: var(--font-size-md);
 	}
 
+	.trigger.is-ghost, .trigger.is-soft {
+		border-color: transparent;
+	}
+
+	.trigger.is-soft {
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
+	}
+
 	.trigger:hover {
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
 	}
@@ -517,6 +525,7 @@ export const ZSelect = c(
 		}
 
 		const triggerClass = ['trigger', resolveSizeClass(props)]
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isOpen ? ['is-open'] : [])
 			.concat(props.isInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -596,6 +605,7 @@ export const ZSelect = c(
 			// The options in the panel are not affected.
 			valuePrefix: String,
 			options: { type: Array },
+			kind: { type: oneOf('outline', 'soft', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },

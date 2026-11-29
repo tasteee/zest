@@ -11,6 +11,8 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ### Added
 
+- Use `kind="ghost"` on input and select for a quiet resting state. Select
+  also supports `kind="soft"` for a tinted surface. Both default to `outline`.
 - Use `size="xs"` on input, select, combobox, number input, number range input,
   date input, and tag input to align with extra-small buttons. The shared
   height is 28px by default and 24px at compact density at the default font
