@@ -34,11 +34,11 @@ export const Layout = () => (
 				<code>stack-below</code> a breakpoint to become a column on small screens.
 			</p>
 
-			<z-grid minColumnWidth="22rem" gap="md">
+			<z-grid minColumnWidth="22rem" gap="4">
 				<div className="panel">
 					<div className="micro">z-column</div>
 					<div className="stage">
-						<z-column gap="sm">
+						<z-column gap="3">
 							<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 								one
 							</z-surface>
@@ -51,14 +51,14 @@ export const Layout = () => (
 						</z-column>
 					</div>
 					<p className="cap">
-						<span className="el">&lt;z-column</span> <CaptionAttribute name="gap" />="sm"<span className="el">&gt;</span>
+						<span className="el">&lt;z-column</span> <CaptionAttribute name="gap" />="3"<span className="el">&gt;</span>
 					</p>
 				</div>
 
 				<div className="panel">
 					<div className="micro">z-row</div>
 					<div className="stage">
-						<z-row gap="sm">
+						<z-row gap="3">
 							<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 								one
 							</z-surface>
@@ -71,7 +71,7 @@ export const Layout = () => (
 						</z-row>
 					</div>
 					<p className="cap">
-						<span className="el">&lt;z-row</span> <CaptionAttribute name="gap" />="sm"<span className="el">&gt;</span>
+						<span className="el">&lt;z-row</span> <CaptionAttribute name="gap" />="3"<span className="el">&gt;</span>
 					</p>
 				</div>
 			</z-grid>
@@ -123,7 +123,7 @@ export const Layout = () => (
 				</div>
 				<div className="panel">
 					<div className="stage">
-						<z-grid columns="4" gap="sm">
+						<z-grid columns="4" gap="3">
 							<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 								1
 							</z-surface>
@@ -151,7 +151,7 @@ export const Layout = () => (
 						</z-grid>
 					</div>
 					<p className="cap">
-						<span className="el">&lt;z-grid</span> <CaptionAttribute name="columns" />="4" <CaptionAttribute name="gap" />="sm"<span className="el">&gt;</span>
+						<span className="el">&lt;z-grid</span> <CaptionAttribute name="columns" />="4" <CaptionAttribute name="gap" />="3"<span className="el">&gt;</span>
 					</p>
 				</div>
 			</div>
@@ -163,7 +163,7 @@ export const Layout = () => (
 				</div>
 				<div className="panel">
 					<div className="stage">
-						<z-grid minColumnWidth="14rem" gap="sm">
+						<z-grid minColumnWidth="14rem" gap="3">
 							<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 								auto-fit
 							</z-surface>
@@ -182,7 +182,7 @@ export const Layout = () => (
 						</z-grid>
 					</div>
 					<p className="cap">
-						<span className="el">&lt;z-grid</span> <CaptionAttribute name="min-column-width" />="14rem" <CaptionAttribute name="gap" />="sm"
+						<span className="el">&lt;z-grid</span> <CaptionAttribute name="min-column-width" />="14rem" <CaptionAttribute name="gap" />="3"
 						<span className="el">&gt;</span>
 					</p>
 				</div>
@@ -204,7 +204,7 @@ export const Layout = () => (
 			<div className="panel">
 				<div className="micro">tags & actions · wraps onto new lines</div>
 				<div className="stage">
-					<z-row does-wrap gap="sm" alignsY="center">
+					<z-row does-wrap gap="3" alignsY="center">
 						<z-badge kind="outline">Design systems</z-badge>
 						<z-badge kind="outline">Web platform</z-badge>
 						<z-badge kind="outline">OKLCH</z-badge>
@@ -217,7 +217,7 @@ export const Layout = () => (
 					</z-row>
 				</div>
 				<p className="cap">
-					<span className="el">&lt;z-row</span> <CaptionAttribute name="does-wrap" /> <CaptionAttribute name="gap" />="sm" <CaptionAttribute name="aligns-y" />="center"
+					<span className="el">&lt;z-row</span> <CaptionAttribute name="does-wrap" /> <CaptionAttribute name="gap" />="3" <CaptionAttribute name="aligns-y" />="center"
 					<span className="el">&gt;</span>
 				</p>
 			</div>
@@ -229,7 +229,7 @@ export const Layout = () => (
 				</div>
 				<div className="panel">
 					<div className="stage">
-						<z-row does-wrap gap="sm" alignsX="end" alignsY="center" isFullWidth>
+						<z-row does-wrap gap="3" alignsX="end" alignsY="center" isFullWidth>
 							<z-button kind="outline" size="sm">
 								Cancel
 							</z-button>
@@ -239,7 +239,7 @@ export const Layout = () => (
 						</z-row>
 					</div>
 					<p className="cap">
-						<span className="el">&lt;z-row</span> <CaptionAttribute name="does-wrap" /> <CaptionAttribute name="aligns-x" />="end" <CaptionAttribute name="gap" />="sm" <CaptionAttribute name="is-full-width" />
+						<span className="el">&lt;z-row</span> <CaptionAttribute name="does-wrap" /> <CaptionAttribute name="aligns-x" />="end" <CaptionAttribute name="gap" />="3" <CaptionAttribute name="is-full-width" />
 						<span className="el">&gt;</span>
 					</p>
 				</div>
@@ -261,8 +261,8 @@ export const Layout = () => (
 			<div className="panel">
 				<div className="micro">both axes · min-height · constrained content</div>
 				<div className="stage" style={{ padding: 0 }}>
-					<z-center minHeight="16rem" maxWidth="sm" does-center-text inset="lg">
-						<z-column gap="sm" alignsX="center">
+					<z-center minHeight="16rem" maxWidth="sm" does-center-text padding="6">
+						<z-column gap="3" alignsX="center">
 							<z-heading size="xs" tag="h3">
 								Perfectly centered
 							</z-heading>
@@ -273,8 +273,8 @@ export const Layout = () => (
 					</z-center>
 				</div>
 				<p className="cap">
-					<span className="el">&lt;z-center</span> <CaptionAttribute name="min-height" />="16rem" <CaptionAttribute name="max-width" />="sm" <CaptionAttribute name="does-center-text" /> <CaptionAttribute name="inset" />
-					="lg"
+					<span className="el">&lt;z-center</span> <CaptionAttribute name="min-height" />="16rem" <CaptionAttribute name="max-width" />="sm" <CaptionAttribute name="does-center-text" /> <CaptionAttribute name="padding" />
+					="6"
 					<span className="el">&gt;</span>
 				</p>
 			</div>
@@ -295,14 +295,14 @@ export const Layout = () => (
 			<div className="panel">
 				<div className="micro">size="md" · centered within a wider stage</div>
 				<div className="stage">
-					<z-container size="md" gutter="md">
+					<z-container size="md" gutter="4">
 						<z-surface className="tile lead" tone="secondary" kind="soft" radius="md">
 							max-width: md · centered · gutter padding
 						</z-surface>
 					</z-container>
 				</div>
 				<p className="cap">
-					<span className="el">&lt;z-container</span> <CaptionAttribute name="size" />="md" <CaptionAttribute name="gutter" />="md"<span className="el">&gt;</span>
+					<span className="el">&lt;z-container</span> <CaptionAttribute name="size" />="md" <CaptionAttribute name="gutter" />="4"<span className="el">&gt;</span>
 				</p>
 			</div>
 		</section>
@@ -320,12 +320,12 @@ export const Layout = () => (
 			</p>
 
 			<div className="panel">
-				<div className="micro">space="xl" · built-in container="md"</div>
+				<div className="micro">space="8" · built-in container="md"</div>
 				<div className="stage" style={{ padding: 0 }}>
 					<z-section
-						space="xl"
+						space="8"
 						container="md"
-						gutter="md"
+						gutter="4"
 						style={{ background: 'color-mix(in oklch, var(--accent-secondary) 7%, transparent)' }}
 					>
 						<z-surface className="tile lead" tone="tertiary" kind="soft" radius="md">
@@ -334,7 +334,7 @@ export const Layout = () => (
 					</z-section>
 				</div>
 				<p className="cap">
-					<span className="el">&lt;z-section</span> <CaptionAttribute name="space" />="xl" <CaptionAttribute name="container" />="md" <CaptionAttribute name="gutter" />="md"
+					<span className="el">&lt;z-section</span> <CaptionAttribute name="space" />="8" <CaptionAttribute name="container" />="md" <CaptionAttribute name="gutter" />="4"
 					<span className="el">&gt;</span>
 				</p>
 			</div>
@@ -355,17 +355,17 @@ export const Layout = () => (
 
 			<div className="panel">
 				<div className="micro">level · neutral elevation (page → overlay)</div>
-				<z-grid minColumnWidth="11rem" gap="sm">
-					<z-surface level="0" radius="md" inset="lg">
+				<z-grid minColumnWidth="11rem" gap="3">
+					<z-surface level="0" radius="md" padding="6">
 						level="0"
 					</z-surface>
-					<z-surface level="1" radius="md" inset="lg">
+					<z-surface level="1" radius="md" padding="6">
 						level="1"
 					</z-surface>
-					<z-surface level="2" radius="md" inset="lg">
+					<z-surface level="2" radius="md" padding="6">
 						level="2"
 					</z-surface>
-					<z-surface level="3" radius="md" inset="lg">
+					<z-surface level="3" radius="md" padding="6">
 						level="3"
 					</z-surface>
 				</z-grid>
@@ -381,59 +381,59 @@ export const Layout = () => (
 					<span className="desc">accent surfaces, composed from one tone variable</span>
 				</div>
 				<div className="panel">
-					<z-grid minColumnWidth="9rem" gap="sm">
-						<z-surface tone="secondary" kind="soft" radius="md" inset="md">
+					<z-grid minColumnWidth="9rem" gap="3">
+						<z-surface tone="secondary" kind="soft" radius="md" padding="4">
 							primary · soft
 						</z-surface>
-						<z-surface tone="tertiary" kind="soft" radius="md" inset="md">
+						<z-surface tone="tertiary" kind="soft" radius="md" padding="4">
 							secondary · soft
 						</z-surface>
-						<z-surface tone="success" kind="soft" radius="md" inset="md">
+						<z-surface tone="success" kind="soft" radius="md" padding="4">
 							success · soft
 						</z-surface>
-						<z-surface tone="warning" kind="soft" radius="md" inset="md">
+						<z-surface tone="warning" kind="soft" radius="md" padding="4">
 							warning · soft
 						</z-surface>
-						<z-surface tone="danger" kind="soft" radius="md" inset="md">
+						<z-surface tone="danger" kind="soft" radius="md" padding="4">
 							danger · soft
 						</z-surface>
 
-						<z-surface tone="secondary" kind="solid" radius="md" inset="md">
+						<z-surface tone="secondary" kind="solid" radius="md" padding="4">
 							primary · solid
 						</z-surface>
-						<z-surface tone="tertiary" kind="solid" radius="md" inset="md">
+						<z-surface tone="tertiary" kind="solid" radius="md" padding="4">
 							secondary · solid
 						</z-surface>
-						<z-surface tone="success" kind="solid" radius="md" inset="md">
+						<z-surface tone="success" kind="solid" radius="md" padding="4">
 							success · solid
 						</z-surface>
-						<z-surface tone="warning" kind="solid" radius="md" inset="md">
+						<z-surface tone="warning" kind="solid" radius="md" padding="4">
 							warning · solid
 						</z-surface>
-						<z-surface tone="danger" kind="solid" radius="md" inset="md">
+						<z-surface tone="danger" kind="solid" radius="md" padding="4">
 							danger · solid
 						</z-surface>
 
-						<z-surface tone="secondary" kind="outline" radius="md" inset="md">
+						<z-surface tone="secondary" kind="outline" radius="md" padding="4">
 							primary · outlined
 						</z-surface>
-						<z-surface tone="tertiary" kind="outline" radius="md" inset="md">
+						<z-surface tone="tertiary" kind="outline" radius="md" padding="4">
 							secondary · outlined
 						</z-surface>
-						<z-surface tone="success" kind="outline" radius="md" inset="md">
+						<z-surface tone="success" kind="outline" radius="md" padding="4">
 							success · outlined
 						</z-surface>
-						<z-surface tone="warning" kind="outline" radius="md" inset="md">
+						<z-surface tone="warning" kind="outline" radius="md" padding="4">
 							warning · outlined
 						</z-surface>
-						<z-surface tone="danger" kind="outline" radius="md" inset="md">
+						<z-surface tone="danger" kind="outline" radius="md" padding="4">
 							danger · outlined
 						</z-surface>
 					</z-grid>
 					<p className="cap">
 						<span className="el">&lt;z-surface</span> <CaptionAttribute name="tone" />="primary" <CaptionAttribute name="kind" />="solid|soft|outline|ghost|plain"{' '}
 						<CaptionAttribute name="radius" />
-						="md" <CaptionAttribute name="inset" />="md"<span className="el">&gt;</span>
+						="md" <CaptionAttribute name="padding" />="4"<span className="el">&gt;</span>
 					</p>
 				</div>
 			</div>
@@ -444,14 +444,14 @@ export const Layout = () => (
 					<span className="desc">border · elevated · interactive (hover the last one)</span>
 				</div>
 				<div className="panel">
-					<z-grid minColumnWidth="12rem" gap="sm">
-						<z-surface tone="primary" kind="plain" radius="lg" inset="lg" is-bordered>
+					<z-grid minColumnWidth="12rem" gap="3">
+						<z-surface tone="primary" kind="plain" radius="lg" padding="6" is-bordered>
 							border
 						</z-surface>
-						<z-surface tone="tertiary" kind="soft" radius="lg" inset="lg" is-elevated>
+						<z-surface tone="tertiary" kind="soft" radius="lg" padding="6" is-elevated>
 							elevated
 						</z-surface>
-						<z-surface tone="secondary" kind="outline" radius="lg" inset="lg" is-interactive>
+						<z-surface tone="secondary" kind="outline" radius="lg" padding="6" is-interactive>
 							interactive →
 						</z-surface>
 					</z-grid>
@@ -475,16 +475,16 @@ export const Layout = () => (
 				<code>max-width</code>) and pick the scrolling <code>direction</code>.
 			</p>
 
-			<z-grid minColumnWidth="22rem" gap="md">
+			<z-grid minColumnWidth="22rem" gap="4">
 				<div className="panel">
 					<div className="micro">direction · vertical · max-height="14rem"</div>
 					<z-scroll-area
 						direction="vertical"
 						maxHeight="14rem"
-						inset="sm"
+						padding="3"
 						style={{ border: '1px solid var(--border-default)', borderRadius: 'var(--radius-md)' }}
 					>
-						<z-column gap="sm">
+						<z-column gap="3">
 							<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 								row 01
 							</z-surface>
@@ -521,10 +521,10 @@ export const Layout = () => (
 					<div className="micro">direction · horizontal</div>
 					<z-scroll-area
 						direction="horizontal"
-						inset="sm"
+						padding="3"
 						style={{ border: '1px solid var(--border-default)', borderRadius: 'var(--radius-md)' }}
 					>
-						<z-row gap="sm">
+						<z-row gap="3">
 							<z-surface className="tile tall" tone="secondary" kind="soft" radius="md">
 								A
 							</z-surface>
@@ -573,7 +573,7 @@ export const Layout = () => (
 			<div className="panel">
 				<div className="micro">grow · pushes the trailing action to the end</div>
 				<div className="stage">
-					<z-row gap="sm" alignsY="center">
+					<z-row gap="3" alignsY="center">
 						<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 							Logo
 						</z-surface>
@@ -597,7 +597,7 @@ export const Layout = () => (
 
 			<div className="block">
 				<div className="block-title">
-					<h3>size="2xl"</h3>
+					<h3>size="12"</h3>
 					<span className="desc">a fixed-size gap between two items</span>
 				</div>
 				<div className="panel">
@@ -606,14 +606,14 @@ export const Layout = () => (
 							<z-surface className="tile" tone="secondary" kind="soft" radius="md">
 								before
 							</z-surface>
-							<z-spacer size="2xl" />
+							<z-spacer size="12" />
 							<z-surface className="tile" tone="tertiary" kind="soft" radius="md">
 								after
 							</z-surface>
 						</z-row>
 					</div>
 					<p className="cap">
-						<span className="el">&lt;z-spacer</span> <CaptionAttribute name="size" />="2xl"<span className="el">&gt;&lt;/z-spacer&gt;</span>
+						<span className="el">&lt;z-spacer</span> <CaptionAttribute name="size" />="12"<span className="el">&gt;&lt;/z-spacer&gt;</span>
 					</p>
 				</div>
 			</div>

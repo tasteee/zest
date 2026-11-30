@@ -48,7 +48,7 @@ describe('extra-small controls', () => {
 	])('aligns a mixed row with density settings %s', async (density, height) => {
 		const wrapper = await mount(`
 			<div ${density}>
-				<z-button size="xs">Apply</z-button><z-button size="xs" kind="chip">Grid</z-button>
+				<z-button size="xs">Apply</z-button><z-button size="xs" kind="outline">Grid</z-button>
 				<z-input size="xs" aria-label="Name"></z-input>
 				<z-select size="xs" aria-label="Output"></z-select>
 				<z-combobox size="xs" aria-label="Preset"></z-combobox>
@@ -188,26 +188,29 @@ describe('dense region', () => {
 	})
 })
 
-describe('chip button as an overlay trigger', () => {
+describe('outline button with start/end slots as an overlay trigger', () => {
 	it.each([
 		['z-popover', 'dialog', '<input aria-label="Output name">'],
 		['z-menu', 'menu', '<z-menu-item value="1/16">1/16</z-menu-item>']
 	])('follows %s state and restores keyboard focus', async (tag, popup, content) => {
 		const wrapper = await mount(
 			`<div data-density="compact"><${tag} label="Settings">
-				<z-button slot="trigger" kind="chip" label="Settings">
-					<svg slot="leading-icon" aria-hidden="true" viewBox="0 0 16 16"></svg>
+				<z-button slot="trigger" kind="outline" size="xs" label="Settings">
+					<svg slot="start" aria-hidden="true" viewBox="0 0 16 16"></svg>
+					<svg slot="end" aria-hidden="true" viewBox="0 0 16 16"></svg>
 				</z-button>
 				${content}
 			</${tag}></div>`
 		)
 		const trigger = wrapper.querySelector<HTMLElement>('z-button')!
 		const button = trigger.shadowRoot!.querySelector('button')!
-		const icon = trigger.querySelector('svg')!
+		const startIcon = trigger.querySelector('svg[slot="start"]')!
+		const endIcon = trigger.querySelector('svg[slot="end"]')!
 		expect(button.getAttribute('aria-haspopup')).toBe(popup)
 		expect(button.getAttribute('aria-expanded')).toBe('false')
-		expect(icon.getBoundingClientRect().width).toBe(15)
-		expect(getComputedStyle(button).fontSize).toBe('12.5px')
+		expect(startIcon.getBoundingClientRect().width).toBe(12)
+		expect(endIcon.getBoundingClientRect().width).toBe(12)
+		expect(getComputedStyle(button).fontSize).toBe('10.5px')
 		const restFill = getComputedStyle(button).backgroundColor
 
 		trigger.focus()

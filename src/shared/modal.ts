@@ -19,6 +19,7 @@ import { runExit, cancelExit } from './presence'
 
 /** Show the dialog modally and transition it in. Returns true when it actually opened. */
 export const openModal = (dialog: HTMLDialogElement): boolean => {
+	if (!dialog.isConnected) return false
 	cancelExit(dialog)
 	const wasOpen = dialog.open
 	if (!wasOpen) {
@@ -36,7 +37,7 @@ export const openModal = (dialog: HTMLDialogElement): boolean => {
 export const closeModal = (dialog: HTMLDialogElement, onClosed?: () => void): void => {
 	if (!dialog.open || dialog.dataset.state === 'closing') return
 	runExit(dialog, () => {
-		dialog.close()
+		if (dialog.open) dialog.close()
 		onClosed?.()
 	})
 }

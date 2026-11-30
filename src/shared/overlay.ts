@@ -245,31 +245,38 @@ export const autoUpdate = (anchor: AnchorT, floating: HTMLElement, update: () =>
 	}
 }
 
+const isPopoverOpen = (el: HTMLElement): boolean => {
+	try {
+		return el.matches(':popover-open')
+	} catch {
+		return false
+	}
+}
+
 /**
- * Guarded Popover API toggles, showPopover/hidePopover throw if the element is
- * already in the requested state, so every caller would need the same matches()
- * check. Centralize it here.
+ * Guarded Popover API toggles: showPopover/hidePopover throw if the element is
+ * detached or already in the requested state (especially across Safari/Firefox
+ * mid-exit unmounts). Centralize those guards here.
  */
 export const showFloating = (el: HTMLElement): void => {
-	// An effect can run after its element has left the document (a test or a
-	// framework unmounting mid-render). showPopover() throws on a detached
-	// element, and there is nothing to show, so do nothing.
-	if (!el.isConnected) return
+	if (!el.isConnected || typeof el.showPopover !== 'function') return
 	cancelExit(el)
-	if (!el.matches(':popover-open')) {
+	if (!isPopoverOpen(el)) {
 		delete el.dataset.state
 		el.showPopover()
 	}
 	// wait a frame so the caller's first applyPosition (and data-side) lands
 	// before the entrance starts, the travel direction depends on the side.
 	requestAnimationFrame(() => {
-		if (el.matches(':popover-open') && el.dataset.state !== 'closing') runEnter(el)
+		if (el.isConnected && isPopoverOpen(el) && el.dataset.state !== 'closing') runEnter(el)
 	})
 }
 /** Transition out (shared/presence.ts), then leave the top layer. */
 export const hideFloating = (el: HTMLElement): void => {
-	if (!el.matches(':popover-open')) return
-	runExit(el, () => el.hidePopover())
+	if (!isPopoverOpen(el) || typeof el.hidePopover !== 'function') return
+	runExit(el, () => {
+		if (el.isConnected && isPopoverOpen(el)) el.hidePopover()
+	})
 }
 
 /** Apply a PositionResult to a fixed-positioned floating element. */

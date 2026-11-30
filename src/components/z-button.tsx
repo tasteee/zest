@@ -4,7 +4,8 @@ import { resolveAccessibleName, useAccessibleName } from '../shared/accessible'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { reportMisuse } from '../shared/misuse'
 import { enablePopupTrigger, usePopupTrigger } from '../shared/popup-trigger'
-import { c, css, useEffect, useHost, useRef } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
+import { c, css, useEffect, useHost, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 const styles = css`
@@ -91,39 +92,6 @@ const styles = css`
 		font-size: var(--font-size-md);
 	}
 
-	button.is-chip {
-		padding-inline: var(--space-2-5);
-		background: var(--surface-default);
-		border-color: var(--border-default);
-		color: var(--tone);
-		font-size: calc(var(--font-size-md) * 25 / 28);
-	}
-
-	button.is-chip.is-xs {
-		font-size: var(--font-size-xs);
-	}
-
-	button.is-chip:hover,
-	button.is-chip[aria-expanded='true'] {
-		border-color: var(--border-strong);
-	}
-
-	button.is-chip:active,
-	button.is-chip[aria-expanded='true'] {
-		background: var(--surface-page);
-	}
-
-	.chip-icon {
-		display: contents;
-	}
-
-	.chevron {
-		width: 0.75rem;
-		height: 0.75rem;
-		flex: none;
-		color: var(--text-tertiary);
-	}
-
 	/* is-icon: a square, icon-only button. A shape modifier that composes with
 	   every size, kind and tone, matching z-toggle-button's is-icon. */
 	button.is-icon {
@@ -205,11 +173,12 @@ const styles = css`
 	}
 
 	button.is-outline:hover {
-		background: color-mix(in srgb, var(--tone) 10%, transparent);
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
 	}
 
-	button.is-outline:active {
-		background: color-mix(in srgb, var(--tone) 20%, transparent);
+	button.is-outline:active,
+	button.is-outline[aria-expanded='true'] {
+		background: color-mix(in oklch, var(--tone) 16%, transparent);
 	}
 
 	button.is-ghost {
@@ -219,15 +188,16 @@ const styles = css`
 	}
 
 	button.is-ghost:hover {
-		background: color-mix(in srgb, var(--tone) 10%, transparent);
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
 	}
 
-	button.is-ghost:active {
-		background: color-mix(in srgb, var(--tone) 18%, transparent);
+	button.is-ghost:active,
+	button.is-ghost[aria-expanded='true'] {
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
 	}
 
 	button.is-soft {
-		background: color-mix(in srgb, var(--tone) 15%, transparent);
+		background: color-mix(in oklch, var(--tone) 15%, transparent);
 		border-color: transparent;
 		/* The tone on its own tint measured 3.7–4.3:1 in the light themes.
 		   Pulling the text a quarter of the way to the foreground clears 4.5:1
@@ -237,11 +207,12 @@ const styles = css`
 	}
 
 	button.is-soft:hover {
-		background: color-mix(in srgb, var(--tone) 24%, transparent);
+		background: color-mix(in oklch, var(--tone) 24%, transparent);
 	}
 
-	button.is-soft:active {
-		background: color-mix(in srgb, var(--tone) 32%, transparent);
+	button.is-soft:active,
+	button.is-soft[aria-expanded='true'] {
+		background: color-mix(in oklch, var(--tone) 32%, transparent);
 	}
 
 	button.is-plain {
@@ -302,10 +273,16 @@ const styles = css`
 		height: 1.125rem;
 	}
 
-	button .chip-icon::slotted(svg) {
-		width: 0.9375rem;
-		height: 0.9375rem;
-		color: var(--text-tertiary);
+	.adornment {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		flex-shrink: 0;
+		max-height: 100%;
+	}
+
+	.adornment[hidden] {
+		display: none;
 	}
 
 	button.is-outline.is-neutral {
@@ -313,7 +290,8 @@ const styles = css`
 		color: var(--text-primary);
 	}
 
-	button.is-outline.is-neutral:hover {
+	button.is-outline.is-neutral:hover,
+	button.is-outline.is-neutral[aria-expanded='true'] {
 		border-color: var(--border-strong);
 	}
 
@@ -323,13 +301,15 @@ const styles = css`
 		gap: var(--space-2);
 	}
 
-	/* Center the capitals, not the font's ascent and descent. Those metrics
-	   differ by platform (Windows reads other font tables), which moved text
-	   up or down by a pixel or two. Trimming the label to cap height and
-	   baseline makes align-items: center center the capitals everywhere. */
+	/* Trim to cap height where supported; line-height-none centers cleanly elsewhere. */
 	.label.is-text {
 		display: block;
-		text-box: trim-both cap alphabetic;
+		line-height: var(--line-height-none);
+	}
+	@supports (text-box: trim-both cap alphabetic) {
+		.label.is-text {
+			text-box: trim-both cap alphabetic;
+		}
 	}
 
 	@keyframes z-button-spin {
@@ -347,7 +327,6 @@ const resolveSizeClass = (props: any): string => {
 }
 
 const resolveKindClass = (props: any): string => {
-	if (props.kind === 'chip') return 'is-chip'
 	if (props.kind === 'outline') return 'is-outline'
 	if (props.kind === 'ghost') return 'is-ghost'
 	if (props.kind === 'soft') return 'is-soft'
@@ -401,7 +380,18 @@ export const ZButton = c(
 
 		const host = useHost()
 		const buttonRef = useRef<HTMLButtonElement>()
+		const startSlotRef = useRef<HTMLSlotElement>()
+		const endSlotRef = useRef<HTMLSlotElement>()
+		const [hasStart, setHasStart] = useState(false)
+		const [hasEnd, setHasEnd] = useState(false)
 		const { ariaHasPopup, ariaExpanded } = usePopupTrigger()
+		const syncSlots = () => {
+			const nextStart = hasSlottedContent(startSlotRef.current)
+			const nextEnd = hasSlottedContent(endSlotRef.current)
+			setHasStart((prev) => (prev === nextStart ? prev : nextStart))
+			setHasEnd((prev) => (prev === nextEnd ? prev : nextEnd))
+		}
+		useEffect(syncSlots, [])
 		useEffect(() => {
 			if (!props.isIcon) return
 			const element = host.current as HTMLElement
@@ -416,7 +406,6 @@ export const ZButton = c(
 		const hostElement = host.current as HTMLElement
 		const hasSlottedElements = !props.label && Array.from(hostElement.children).some((child) => !child.getAttribute('slot'))
 		const isTextOnly = !props.isIcon && !hasSlottedElements
-		const showsChipAffordances = props.kind === 'chip' && !props.isIcon
 		const labelClass = isTextOnly ? 'label is-text' : 'label'
 
 		const buttonClass = [kindClass, toneClass, sizeClass]
@@ -429,14 +418,14 @@ export const ZButton = c(
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
 				<button ref={buttonRef} class={buttonClass} type={buttonType} disabled={isButtonDisabled} aria-busy={props.isLoading ? 'true' : undefined} aria-label={accessibleName} aria-haspopup={ariaHasPopup as any} aria-expanded={ariaExpanded} onclick={relayToForm}>
-					{props.isLoading && <span class='spinner' aria-hidden='true'></span>}
-					{showsChipAffordances && <slot class='chip-icon' name='leading-icon' aria-hidden='true' />}
+					{props.isLoading && <span class="spinner" aria-hidden="true"></span>}
+					<span class="adornment is-start" hidden={!hasStart} inert={isButtonDisabled || undefined}>
+						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
+					</span>
 					<span class={labelClass}>{props.label ? props.label : <slot />}</span>
-					{showsChipAffordances && (
-						<svg class='chevron' viewBox='0 0 12 12' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'>
-							<path d='m3 4.5 3 3 3-3' />
-						</svg>
-					)}
+					<span class="adornment is-end" hidden={!hasEnd} inert={isButtonDisabled || undefined}>
+						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
+					</span>
 				</button>
 			</host>
 		)
@@ -444,7 +433,7 @@ export const ZButton = c(
 	{
 		props: {
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
-			kind: { type: oneOf('solid', 'outline', 'ghost', 'soft', 'plain', 'chip'), reflect: true },
+			kind: { type: oneOf('solid', 'outline', 'ghost', 'soft', 'plain'), reflect: true },
 			tone: { type: oneOf('neutral', 'primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			isIcon: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },

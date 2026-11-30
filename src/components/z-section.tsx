@@ -7,8 +7,8 @@ import { baseStyles, coerceSize, resolveWidth, sizeProp } from '../shared/layout
  * (`space-top` / `space-bottom` override per edge). Optionally folds in
  * z-container behaviour: set `container` to a width and the slotted content is
  * centered to that max-width with `gutter` side padding, so
- *   <z-section container="xl" gutter="lg">
- * replaces a nested <z-section><z-container size="xl" gutter="lg">.
+ *   <z-section container="xl" gutter="6">
+ * replaces a nested <z-section><z-container size="xl" gutter="6">.
  */
 const styles = css`
 	:host {

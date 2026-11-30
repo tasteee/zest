@@ -6,76 +6,59 @@ import { RefTable } from '@app/docs/Prose'
 export const ZBoxDoc = () => (
 	<ComponentDoc
 		tag="z-box"
-		description="The general-purpose layout primitive: flexbox or grid through boolean attributes, no CSS required."
+		category="Layout"
+		description="The single-purpose box-model primitive: spacing and sizing through attributes, with no flex or grid layout baked in. Compose with z-row, z-column, and z-grid for arrangement."
 	>
 		<DocExample
 			demo="z-box/one-relationship"
-			title="Start with one relationship"
-			description="z-box is the flexible escape hatch. Declare only the display, axis, and spacing this group needs."
+			title="Spacing and sizing"
+			description="z-box handles inner padding, outer margin, and sizing constraints on a single block without adding flex or grid behavior."
 		/>
-		<DocExample demo="z-box/column" title="Stack a column" description="is-vertical with a gap step." />
-		<DocExample demo="z-box/row-wrap" title="Wrap a row" description="does-wrap lets a row of peers flow onto new lines." />
+		<DocExample
+			demo="z-box/column"
+			title="Directional spacing"
+			description="Combine padding-x, padding-y, and individual margin edges using the numeric --space-* scale."
+		/>
+		<DocExample
+			demo="z-box/row-wrap"
+			title="Inline boxes"
+			description="Add is-inline to switch z-box from block to inline-block inside a wrapping flow."
+		/>
 		<DocExample
 			demo="z-box/responsive-grid"
-			title="Let a responsive grid carry the page"
-			description="Responsive column attributes handle repeated content without media queries."
+			title="Compose with z-grid for responsive columns"
+			description="Flex and grid live on their dedicated primitives (z-row, z-column, z-grid); z-box supplies shared spacing and sizing."
 		/>
 
-		<h2>Display attributes</h2>
+		<h2>Display &amp; sizing flags</h2>
 		<RefTable
 			head={['Attribute', 'Effect']}
 			rows={[
-				['is-row · is-column', 'flex-direction'],
-				['is-flex · is-inline-flex', 'display: flex / inline-flex'],
-				['is-grid · is-inline-grid', 'display: grid / inline-grid'],
-				['is-block · is-inline-block · is-inline', 'block display modes'],
-				['does-wrap', 'flex-wrap: wrap'],
-				['does-wrap-text', 'allow text inside to wrap']
-			]}
-		/>
-
-		<h2>Alignment attributes</h2>
-		<RefTable
-			head={['Attribute', 'Axis', 'Effect']}
-			rows={[
-				[
-					'x-start · x-center · x-end · x-between · x-around · x-evenly · x-stretch',
-					'main',
-					'justify-content (flex) / justify-items (grid)'
-				],
-				[
-					'y-start · y-center · y-end · y-between · y-around · y-evenly · y-stretch',
-					'cross',
-					'align-items (flex) / align-content (grid)'
-				]
+				['is-inline', 'switches display from block to inline-block'],
+				['does-wrap-text', 'sets white-space: normal'],
+				['is-full-width', 'sets width: 100%'],
+				['is-full-height', 'sets height: 100%']
 			]}
 		/>
 
 		<h2>Value attributes</h2>
 		<p>
-			Spacing values take a scale step <code>0</code>–<code>8</code> (mapped onto the <code>--space-*</code> tokens) or any
-			CSS length. Sizing treats a bare number as px; grid <code>columns</code>/<code>rows</code> treat a bare number{' '}
-			<code>n</code> as <code>repeat(n, minmax(0, 1fr))</code>.
+			Spacing attributes map numeric tokens directly to <code>--space-*</code> (for example <code>3</code> →{' '}
+			<code>var(--space-3)</code>, <code>1-5</code> → <code>var(--space-1-5)</code>) or pass any explicit CSS length
+			through. Sizing treats a bare number as <code>px</code> or accepts any CSS length.
 		</p>
 		<RefTable
 			head={['Attribute', 'Value', 'Description']}
 			rows={[
-				['gap · row-gap · column-gap', 'scale step or CSS length', 'spacing between children'],
-				['margin · margin-x · margin-y · margin-top · …', 'scale step or CSS length', 'outer spacing'],
-				['padding · padding-x · padding-y · padding-top · …', 'scale step or CSS length', 'inner spacing'],
-				['width · min-width · max-width · height · …', 'bare number (px) or CSS length', 'sizing'],
-				['columns · rows', 'bare number or grid-template value', 'grid template'],
-				[
-					'small-columns · medium-columns · large-columns · extra-large-columns',
-					'bare number or grid-template value',
-					'responsive columns'
-				]
+				['padding · padding-x · padding-y · padding-top · …', 'numeric space token or CSS length', 'inner spacing'],
+				['margin · margin-x · margin-y · margin-top · …', 'numeric space token or CSS length', 'outer spacing'],
+				['width · min-width · max-width · height · min-height · max-height', 'bare number (px) or CSS length', 'sizing']
 			]}
 		/>
 
 		<h2>When to reach for something else</h2>
 		<p>
-			For common layouts, prefer the dedicated primitives built on the same engine:{' '}
+			For flex or grid arrangement, use the dedicated primitives that build on the same box-model attributes:{' '}
 			<DocsLink href="/elements/z-row">z-row</DocsLink>, <DocsLink href="/elements/z-column">z-column</DocsLink>,{' '}
 			<DocsLink href="/elements/z-grid">z-grid</DocsLink>, <DocsLink href="/elements/z-center">z-center</DocsLink>.
 		</p>

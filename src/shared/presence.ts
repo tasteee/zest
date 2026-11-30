@@ -48,8 +48,10 @@ export const runExit = (el: HTMLElement, finish: () => void): void => {
 
 	el.addEventListener('transitionend', onEnd)
 	// transitionend never fires when nothing actually transitions (styles set
-	// to `transition: none`, a hidden tab), so always back it with a timer.
-	timer = setTimeout(done, transitionMs(el) + 34)
+	// to `transition: none`, reduced motion, or a hidden tab), so always back it
+	// with a timer.
+	const ms = transitionMs(el)
+	timer = setTimeout(done, ms > 0 ? ms + 34 : 0)
 	pending.set(el, cancel)
 }
 

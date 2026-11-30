@@ -145,15 +145,15 @@ the public elements.
 
 #### Overlays
 
-`z-tooltip` `z-popover` `z-hover-card` `z-dialog` `z-alert-dialog` `z-alert` `z-sheet` `z-drawer` `z-context-menu` `z-toaster` `z-command`
+`z-tooltip` `z-popover` `z-hover-card` `z-dialog` `z-alert-dialog` `z-sheet` `z-drawer` `z-context-menu` `z-toaster` `z-command`
 
-#### Specialized
+#### Feedback & Specialized
 
-`z-callout` `z-empty-state` `z-code-block` `z-carousel` `z-marquee` `z-pointer-follow` `z-draggable` `z-drop-target` `z-sortable` `z-dropzone`
+`z-alert` `z-callout` `z-empty-state` `z-code-block` `z-carousel` `z-marquee` `z-pointer-follow` `z-draggable` `z-drop-target` `z-sortable` `z-dropzone`
 
 ## Browser support
 
-Zest supports Chrome and Edge 119 and later. Firefox and Safari are not currently tested or supported. See [SUPPORT.md](./SUPPORT.md) for framework, server rendering, and accessibility details.
+Zest supports Chrome/Edge 125+, Safari 17.5+, and Firefox 129+. Automated browser tests run in CI across Chromium, Firefox, and WebKit. See [SUPPORT.md](./SUPPORT.md) for the feature matrix, framework support, server rendering, and accessibility details.
 
 ## Local development
 

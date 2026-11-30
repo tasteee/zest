@@ -13,16 +13,21 @@ import { playwright } from '@vitest/browser-playwright'
 //
 // `npm test` runs both. `npm run test:unit` / `npm run test:browser` pick one.
 
-// Which Chromium drives the browser project. CI installs Playwright's own
-// (`npx playwright install --with-deps chromium`). On Windows the installed
-// Edge is used instead, so a fresh clone needs no 200 MB download to run the
-// suite. ZEST_BROWSER_CHANNEL=chromium|chrome|msedge overrides either.
+// Which browser drives the browser project. CI runs Chromium, Firefox, and
+// WebKit (`ZEST_BROWSER=chromium|firefox|webkit`). On Windows developer
+// machines Chromium defaults to installed Edge so a fresh clone needs no
+// 200 MB download; ZEST_BROWSER_CHANNEL=chromium|chrome|msedge overrides it.
 const edgePaths = [
 	'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
 	'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
 ]
 const hasEdge = process.platform === 'win32' && edgePaths.some((path) => existsSync(path))
+const requestedBrowser = (process.env.ZEST_BROWSER ?? 'chromium') as 'chromium' | 'firefox' | 'webkit'
 const browserChannel = process.env.ZEST_BROWSER_CHANNEL ?? (hasEdge ? 'msedge' : 'chromium')
+const launchOptions =
+	requestedBrowser === 'chromium'
+		? { channel: browserChannel, executablePath: process.env.ZEST_BROWSER_PATH || undefined }
+		: { executablePath: process.env.ZEST_BROWSER_PATH || undefined }
 
 export default defineConfig({
 	test: {
@@ -45,8 +50,8 @@ export default defineConfig({
 					browser: {
 						enabled: true,
 						headless: true,
-						provider: playwright({ launchOptions: { channel: browserChannel, executablePath: process.env.ZEST_BROWSER_PATH || undefined } }),
-						instances: [{ browser: 'chromium' }]
+						provider: playwright({ launchOptions }),
+						instances: [{ browser: requestedBrowser }]
 					}
 				}
 			}

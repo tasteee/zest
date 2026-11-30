@@ -1,28 +1,14 @@
 import { css } from 'atomico'
 
 /*
- * Shared token resolvers and prop helpers for the layout primitives
- * (z-row, z-column, z-grid, z-center, z-container, z-section, z-surface,
- * z-scroll-area, z-spacer). Each component computes a handful of CSS custom
- * properties in JS, resolving the design-system size/width/radius tokens and
- * the axis-based alignment model, then consumes them through plain `:host`
- * rules. Same approach as box-schema.ts, kept separate so the new axis API
- * (`aligns-x`/`aligns-y`) doesn't have to live alongside z-box's `x-*`/`y-*`.
+ * Shared token resolvers and prop helpers for the layout primitives (Rule 30).
+ *
+ * Spacing attributes (`gap`, `padding*`, `margin*`, `gutter`, `space*`,
+ * `z-spacer` `size`) accept numeric steps on the `--space-N` scale (`0`, `1`,
+ * `2`, `3`, `4`, `6`, `8`, `12`, `16`, `24`, or half-steps like `1-5`) or any
+ * explicit CSS length (`1.5rem`, `24px`). Width and radius scales remain
+ * separate for `max-width` / `z-container` / `z-surface`.
  */
-
-/* ZSizeT -> spacing scale. Anchored on the --space-N primitives in tokens.css. */
-const sizeScale: Record<string, string> = {
-	'0': '0',
-	'2xs': 'var(--space-1)',
-	xs: 'var(--space-2)',
-	sm: 'var(--space-3)',
-	md: 'var(--space-4)',
-	lg: 'var(--space-6)',
-	xl: 'var(--space-8)',
-	'2xl': 'var(--space-12)',
-	'3xl': 'var(--space-16)',
-	'4xl': 'var(--space-24)'
-}
 
 /* ZWidthT -> max content widths. Unknown values pass through (e.g. "32rem", "60ch"). */
 const widthScale: Record<string, string> = {
@@ -48,7 +34,7 @@ const radiusScale: Record<string, string> = {
 	full: '9999px'
 }
 
-/* ZAxisDistributeT -> justify-content / justify-items values. */
+/* ZAxisDistributeT -> justify-content values. */
 const distributeMap: Record<string, string> = {
 	start: 'flex-start',
 	center: 'center',
@@ -89,33 +75,30 @@ const lookup =
 		return table[value] ?? (passthrough ? value : undefined)
 	}
 
-export const resolveSize = lookup(sizeScale, true)
 export const resolveWidth = lookup(widthScale, true)
 export const resolveRadius = lookup(radiusScale, true)
 export const resolveJustify = lookup(distributeMap, false)
 export const resolveAlign = lookup(alignMap, false)
 export const resolveGridAlign = lookup(gridAlignMap, false)
 
+const NUMERIC_SPACE_TOKEN = /^\d+(?:-\d+)?$/
+
 /*
- * Coerce a size prop (string or number) into a CSS value. Numeric values map
- * to the spacing token variables (e.g. `6` -> `var(--space-6)`). Non-numeric
- * strings are passed through `resolveSize` so tokens ("sm") and lengths
- * ("24px", "1rem") continue to work.
+ * Coerce a spacing prop (string or number) into a CSS value (Rule 30).
+ * Numeric steps map 1:1 to `--space-N` (`0` -> `0`, `4` -> `var(--space-4)`,
+ * `1-5` -> `var(--space-1-5)`). Explicit CSS lengths (`24px`, `1.5rem`) pass
+ * through untouched.
  */
 export const coerceSize = (value?: string | number): string | undefined => {
 	if (value == null || value === '') return undefined
-	if (typeof value === 'number' || /^\d+$/.test(String(value))) {
-		const n = typeof value === 'number' ? value : Number(value)
-		return `var(--space-${n})`
-	}
-	return resolveSize(String(value))
+	const text = String(value).trim()
+	if (!text) return undefined
+	if (text === '0') return '0'
+	if (NUMERIC_SPACE_TOKEN.test(text)) return `var(--space-${text})`
+	return text
 }
 
-/* Prop descriptor shared by size-like props (gap, gutter, size).
- * Use this in component `props` blocks: `gap: sizeProp`.
- * The runtime accepts numeric property assignments or numeric strings; the
- * `coerceSize` helper resolves them into spacing tokens or lengths.
- */
+/* Prop descriptor shared by spacing props (`gap`, `padding`, `margin`, `gutter`, `space`). */
 export const sizeProp = { type: String } as const
 
 /* Maps the simple start/center/end edge values used by z-center. */
@@ -126,17 +109,17 @@ export const resolveEdge = (value?: string): string | undefined => {
 	return undefined
 }
 
-type InsetPropsT = { inset?: string; insetX?: string; insetY?: string }
+export type PaddingPropsT = { padding?: string | number; paddingX?: string | number; paddingY?: string | number }
 
 /*
- * Resolves inset / inset-x / inset-y into four padding custom properties under
- * the given prefix (e.g. "--z-row" -> "--z-row-pad-top" ...). The axis
- * shortcuts win over the all-sides `inset`.
+ * Resolves padding / padding-x / padding-y into four padding custom properties
+ * under the given prefix (e.g. "--z-surface" -> "--z-surface-pad-top" ...).
+ * Axis shortcuts (`padding-x` / `padding-y`) win over all-sides `padding`.
  */
-export const insetVars = (props: InsetPropsT, prefix: string): Record<string, string> => {
-	const all = resolveSize(props.inset)
-	const x = resolveSize(props.insetX)
-	const y = resolveSize(props.insetY)
+export const paddingVars = (props: PaddingPropsT, prefix: string): Record<string, string> => {
+	const all = coerceSize(props.padding)
+	const x = coerceSize(props.paddingX)
+	const y = coerceSize(props.paddingY)
 	const top = y ?? all
 	const bottom = y ?? all
 	const left = x ?? all
@@ -150,22 +133,17 @@ export const insetVars = (props: InsetPropsT, prefix: string): Record<string, st
 	return out
 }
 
-/* The inset / inset-x / inset-y props, shared by most layout primitives. */
-export const insetProps = {
-	inset: String,
-	insetX: String,
-	insetY: String
+/* Shared padding props for container layout primitives (z-center, z-surface, z-scroll-area). */
+export const paddingProps = {
+	padding: sizeProp,
+	paddingX: sizeProp,
+	paddingY: sizeProp
 } as const
 
-/* id/class/style/role/aria-* are native global attributes and need no props;
- * `hidden` is native too but :host display rules override it, so each component
- * re-asserts it via baseStyles below. */
 /*
- * Custom properties inherit. A layout primitive that reads `--z-row-gap` etc.
- * would otherwise pick up the value an ancestor z-row set, so a nested layout
- * with no gap prop gets its parent's gap and padding. Declaring each variable
- * as `initial` on :host cuts the inheritance: the var() fallbacks apply, and a
- * value set inline from the element's own props still wins.
+ * Custom properties inherit. Declaring each variable as `initial` on :host cuts
+ * inheritance so a nested layout primitive never picks up an ancestor's gap,
+ * padding, margin, or size vars.
  */
 export const resetInheritedVars = (names: string[]) => {
 	const declarations = names.map((name) => name + ': initial;').join(' ')

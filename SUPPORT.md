@@ -4,30 +4,30 @@ What zest runs in, what it promises, and what happens when it changes its mind.
 
 ## Browsers
 
-**Supported: Chrome 119+ and Edge 119+.** These are minimum versions; automated tests run on the Chromium version bundled with Playwright. Tests run in Chromium: Playwright's Chromium in CI, Edge on
-Windows developer machines.
+**Supported: Chrome 125+, Edge 125+, Safari 17.5+, and Firefox 129+.** These
+are minimum versions; automated browser tests run in CI across Playwright's
+Chromium, Firefox (Ubuntu), and WebKit (macOS).
 
-**Not supported: Firefox and Safari.** They are not tested and zest makes no
-promise about them. Some of it may work. A control that needs a missing
-platform feature (`popover`, `ElementInternals`) will render but not open, or
-not take part in its form. Bug reports that only reproduce there are closed.
+The floor is set by the platform features the library leans on (including
+`:state()` custom-state pseudo-classes, Popover API, and `@starting-style`).
+The oldest version of each engine that ships all of them is the minimum Zest
+supports.
 
-The floor is set by the platform features the library leans on. The oldest
-Chromium that has all of them is the oldest one zest supports.
+| Feature | Used for | Chrome / Edge | Safari | Firefox |
+| --- | --- | --- | --- | --- |
+| `ElementInternals` (form-associated custom elements) | every form control | 77 | 16.4 | 98 |
+| `CustomStateSet` / `:state(...)` | `:state(invalid)`, `:state(user-invalid)`, `:state(focused)` | 125 | 17.4 | 126 |
+| `adoptedStyleSheets` | every shadow root's styles | 73 | 16.4 | 101 |
+| `color-mix(in oklch …)` / `oklab` | theme colours and tints | 111 | 16.2 | 113 |
+| `popover` attribute / `showPopover()` | `z-select`, `z-combobox`, menus, popovers, tooltips | 114 | 17.0 | 125 |
+| Relative color syntax | accent colors and syntax highlighting | 119 | 16.4 | 128 |
+| `@starting-style` | overlay enter transitions (decorative; degrades) | 117 | 17.5 | 129 |
+| `scrollbar-color` / `::-webkit-scrollbar` | themed scrollbars (decorative; degrades) | 121 | 17.5 | 64 |
+| `text-box: trim-both` | optical cap-height centering (progressive enhancement via `@supports`) | 133 | 18.2 | fallback |
+| Import maps | unbundled plain-HTML use only | 89 | 16.4 | 108 |
 
-| Feature | Used for | Chrome / Edge |
-| --- | --- | --- |
-| `ElementInternals` (form-associated custom elements) | every form control | 77 |
-| `adoptedStyleSheets` | every shadow root's styles | 73 |
-| `color-mix(in oklch …)` | most theme colours | 111 |
-| `popover` attribute / `showPopover()` | `z-select`, `z-combobox`, menus, tooltips | 114 |
-| Relative color syntax | accent colors and syntax highlighting | 119 |
-| `@starting-style` | overlay enter transitions | 117 |
-| `scrollbar-color` | themed scrollbars (decorative; degrades) | 121 |
-| Import maps | unbundled plain-HTML use only | 89 |
-
-Older Chromium gets an unstyled or partly styled page, not a broken one:
-`@starting-style` and `scrollbar-color` are decorative and degrade silently.
+Older versions degrade gracefully where a decorative feature (`@starting-style`,
+`scrollbar-color`, `text-box`) is absent.
 
 ## Frameworks
 

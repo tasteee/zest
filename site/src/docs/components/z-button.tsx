@@ -20,7 +20,7 @@ export const ZButtonDoc = () => (
 		<DocExample
 			demo="theming/compact-editor-toolbar"
 			title="Compose a compact settings trigger"
-			description="Use the chip kind for a labeled menu or popover trigger. Put an optional decorative SVG in the leading-icon slot."
+			description="Compose a labeled menu or popover trigger with kind=&quot;outline&quot;, size=&quot;xs&quot;, and optional start or end slots for icons and disclosure chevrons."
 		/>
 		<DocExample
 			demo="z-button/represent-pending-work-honestly"

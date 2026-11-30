@@ -138,8 +138,13 @@ export const chipStyles = css`
 		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		text-box: trim-both cap alphabetic;
-		padding-block: 0.3em;
+		line-height: var(--line-height-none);
+	}
+	@supports (text-box: trim-both cap alphabetic) {
+		.label {
+			text-box: trim-both cap alphabetic;
+			padding-block: 0.3em;
+		}
 	}
 
 	.check {

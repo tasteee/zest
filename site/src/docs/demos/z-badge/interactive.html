@@ -1,8 +1,17 @@
 <z-row gap="3" does-wrap aligns-y="center">
   <z-badge kind="outline">Design</z-badge>
-  <z-badge is-selectable is-selected>Selected</z-badge>
-  <z-badge is-selectable>Selectable</z-badge>
-  <z-badge kind="outline" is-removable>Removable</z-badge>
-  <z-badge tone="tertiary" is-selectable is-selected>Pink</z-badge>
-  <z-badge is-selectable is-disabled>Disabled</z-badge>
+  <z-badge tone="success" is-dot>Online</z-badge>
+  <z-badge tone="warning" is-dot>Degraded</z-badge>
+  <z-badge tone="danger" is-dot>Offline</z-badge>
+  <z-badge kind="outline">
+    <svg slot="start" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="8" cy="8" r="5.5"></circle>
+      <path d="M8 5v3.2l2.2 1.3"></path>
+    </svg>
+    Pending
+  </z-badge>
+  <z-badge tone="secondary">
+    Issues
+    <span slot="end">12</span>
+  </z-badge>
 </z-row>

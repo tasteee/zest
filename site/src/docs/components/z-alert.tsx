@@ -4,8 +4,8 @@ import { DocExample } from '@app/docs/DocExample'
 export const ZAlertDoc = () => (
 	<ComponentDoc
 		tag="z-alert"
-		category="Overlays"
-		description="An inline status message that remains in context. Use it for conditions affecting the current page; use a toast for short-lived global feedback."
+		category="Feedback"
+		description="An inline status banner that remains in context. Compact single-row by default, expanding when both heading and body are present. Use a toast for transient global feedback and a callout for static documentation notes."
 	>
 		<DocExample
 			demo="z-alert/match-tone-to-consequence"

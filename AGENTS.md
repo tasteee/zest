@@ -63,6 +63,15 @@ copy.
 - Slot hard rules (Rule 27): logical direction only, empty slots collapse,
   interior slots are `inert` when their control is disabled (never `z-field`
   slots), and clicking slotted content does not focus the control.
+- Distinct pill/action roles (Rule 28): `z-badge` is strictly read-only,
+  `z-chip` is interactive/toggle/removable, and `z-button` uses universal
+  `start`/`end` slots (no `kind="chip"`).
+- Feedback taxonomy (Rule 29): `z-alert` (live, compact in-flow status with
+  trailing `actions`), `z-callout` (static prose `role="note"` admonition,
+  never dismissable), `z-banner` (page strip), `z-toaster` (transient).
+- Box model & numeric spacing (Rule 30): `z-box` owns only spacing and
+  sizing (`z-row`/`z-column`/`z-grid` extend it); no `inset*` props; spacing
+  attributes use numeric `--space-N` steps or CSS lengths (no `xs..xl`).
 
 ## Checklist for every change
 

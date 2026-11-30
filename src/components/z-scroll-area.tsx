@@ -1,6 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
-import { baseStyles, padVarNames, resetInheritedVars, insetProps, insetVars } from '../shared/layout-schema'
+import { baseStyles, padVarNames, paddingProps, paddingVars, resetInheritedVars } from '../shared/layout-schema'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { oneOf } from '../shared/prop-types'
 
@@ -9,7 +9,7 @@ import { oneOf } from '../shared/prop-types'
  * scrollbars. `direction` picks the scrolling axis (vertical default,
  * horizontal, or both), `max-height` / `max-width` constrain it, `scrollbar`
  * tunes the bar (auto / thin / hidden) and `overscroll` sets the
- * overscroll-behavior. `inset` pads the inner viewport.
+ * overscroll-behavior. `padding` pads the inner viewport.
  */
 const styles = css`
 	:host {
@@ -107,8 +107,8 @@ const getHostStyle = (props: {
 	maxHeight?: string
 	maxWidth?: string
 	height?: string
-} & Parameters<typeof insetVars>[0]): Record<string, string> => {
-	const style: Record<string, string> = { ...insetVars(props, '--z-scroll-area') }
+} & Parameters<typeof paddingVars>[0]): Record<string, string> => {
+	const style: Record<string, string> = { ...paddingVars(props, '--z-scroll-area') }
 	if (props.height) style['--z-scroll-area-height'] = props.height
 	if (props.maxHeight) style['--z-scroll-area-max-height'] = props.maxHeight
 	if (props.maxWidth) style['--z-scroll-area-max-width'] = props.maxWidth
@@ -132,7 +132,7 @@ export const ZScrollArea = c(
 			maxWidth: String,
 			overscroll: { type: oneOf('auto', 'contain', 'none'), reflect: true },
 			scrollbar: { type: oneOf('auto', 'thin', 'hidden'), reflect: true },
-			...insetProps
+			...paddingProps
 		},
 		styles: [
 			baseStyles,

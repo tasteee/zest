@@ -21,18 +21,25 @@ const handleGridSelect = (event: CustomEvent<{ value: string }>) => { grid.value
     </z-number-input>
     <z-separator is-vertical></z-separator>
     <z-menu @select="handleGridSelect">
-      <z-button slot="trigger" size="xs" kind="chip">
-        <svg slot="leading-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <z-button slot="trigger" size="xs" kind="outline">
+        <svg slot="start" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
           <path d="M2.5 2.5h11v11h-11zM8 2.5v11m-5.5-5.5h11"></path>
         </svg>
         <span>Grid {{ grid }}</span>
+        <svg slot="end" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 6.5 8 10l3.5-3.5"></path>
+        </svg>
       </z-button>
       <z-menu-item type="radio" value="1/8" :isChecked="grid === '1/8'">1/8</z-menu-item>
       <z-menu-item type="radio" value="1/16" :isChecked="grid === '1/16'">1/16</z-menu-item>
       <z-menu-item type="radio" value="1/32" :isChecked="grid === '1/32'">1/32</z-menu-item>
     </z-menu>
     <z-popover placement="bottom-end" aria-label="Output settings">
-      <z-button slot="trigger" size="xs" kind="chip" label="Output"></z-button>
+      <z-button slot="trigger" size="xs" kind="outline" label="Output">
+        <svg slot="end" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 6.5 8 10l3.5-3.5"></path>
+        </svg>
+      </z-button>
       <z-column gap="2">
         <z-switch>Metronome</z-switch>
         <z-switch>Monitor input</z-switch>

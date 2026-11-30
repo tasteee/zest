@@ -1,15 +1,15 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
 import { oneOf } from '../shared/prop-types'
-import { baseStyles, padVarNames, resetInheritedVars, insetProps, insetVars, resolveRadius } from '../shared/layout-schema'
+import { baseStyles, padVarNames, paddingProps, paddingVars, resetInheritedVars, resolveRadius } from '../shared/layout-schema'
 
 /*
  * z-surface, a themed container panel. `level` is the everyday path: a neutral
  * elevation stepped from the theme ramp (0 = page base … 3 = overlay). For
  * accented surfaces, `tone` picks the colour family and `kind` the treatment
  * (solid / soft / outline / ghost / plain) layered on top of it. `radius` and
- * `inset` are tokenized; `is-bordered`, `is-elevated` and `is-interactive` are
- * explicit toggles. Tone drives a single `--tone` custom property that the
+ * `padding` are tokenized; `is-bordered`, `is-elevated` and `is-interactive`
+ * are explicit toggles. Tone drives a single `--tone` custom property that the
  * kinds compose against (same pattern as z-badge).
  */
 const styles = css`
@@ -73,7 +73,7 @@ const styles = css`
 	}
 	:host([kind='outline']) {
 		background: transparent;
-		border-color: color-mix(in srgb, var(--tone) 45%, var(--border-default));
+		border-color: color-mix(in oklab, var(--tone) 45%, var(--border-default));
 	}
 	:host([kind='ghost']) {
 		background: transparent;
@@ -102,13 +102,13 @@ const styles = css`
 
 	/* explicit toggles */
 	:host([is-bordered]) {
-		border-color: color-mix(in srgb, var(--tone) 45%, var(--border-default));
+		border-color: color-mix(in oklab, var(--tone) 45%, var(--border-default));
 	}
 	/* Resting elevation is a surface step plus a hairline ring, never a shadow;
 	   only floating overlays take one. */
 	:host([is-elevated]) {
 		background: var(--surface-subtle);
-		border-color: color-mix(in srgb, var(--tone) 30%, var(--border-default));
+		border-color: color-mix(in oklab, var(--tone) 30%, var(--border-default));
 	}
 	:host([is-interactive]) {
 		cursor: pointer;
@@ -120,8 +120,8 @@ const styles = css`
 	}
 `
 
-const getHostStyle = (props: { radius?: string } & Parameters<typeof insetVars>[0]): Record<string, string> => {
-	const style: Record<string, string> = { ...insetVars(props, '--z-surface') }
+const getHostStyle = (props: { radius?: string } & Parameters<typeof paddingVars>[0]): Record<string, string> => {
+	const style: Record<string, string> = { ...paddingVars(props, '--z-surface') }
 	const radius = resolveRadius(props.radius)
 	if (radius) style['--z-surface-radius'] = radius
 	return style
@@ -143,7 +143,7 @@ export const ZSurface = c(
 			isElevated: { type: Boolean, reflect: true },
 			isInteractive: { type: Boolean, reflect: true },
 			isFullWidth: { type: Boolean, reflect: true },
-			...insetProps
+			...paddingProps
 		},
 		styles: [baseStyles, resetInheritedVars([...padVarNames('--z-surface'), '--z-surface-radius']), styles]
 	}

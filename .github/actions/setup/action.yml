@@ -1,10 +1,13 @@
 name: Setup
-description: pnpm, Node, dependencies, and (optionally) a cached Playwright Chromium.
+description: pnpm, Node, dependencies, and (optionally) a cached Playwright browser.
 
 inputs:
   playwright:
-    description: Install Chromium for Playwright.
+    description: Install a browser for Playwright.
     default: 'false'
+  playwright-browser:
+    description: Which Playwright browser to install (chromium, firefox, or webkit).
+    default: 'chromium'
 
 runs:
   using: composite
@@ -21,21 +24,27 @@ runs:
     - run: pnpm install --frozen-lockfile
       shell: bash
 
-    # The browser download is the slow part. Key it on the lockfile, which
-    # pins the Playwright version.
+    # The browser download is the slow part. Key it on the OS, browser, and
+    # lockfile (which pins the Playwright version).
     - id: playwright-cache
       if: inputs.playwright == 'true'
       uses: actions/cache@v4
       with:
-        path: ~/.cache/ms-playwright
-        key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        path: |
+          ~/.cache/ms-playwright
+          ~/Library/Caches/ms-playwright
+        key: playwright-${{ runner.os }}-${{ inputs.playwright-browser }}-${{ hashFiles('pnpm-lock.yaml') }}
 
-    - if: inputs.playwright == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
-      run: pnpm exec playwright install --with-deps chromium
+    - if: inputs.playwright == 'true' && runner.os == 'Linux' && steps.playwright-cache.outputs.cache-hit != 'true'
+      run: pnpm exec playwright install --with-deps ${{ inputs.playwright-browser }}
       shell: bash
 
-    # On a cache hit the browser is already on disk; only the system
+    - if: inputs.playwright == 'true' && runner.os != 'Linux' && steps.playwright-cache.outputs.cache-hit != 'true'
+      run: pnpm exec playwright install ${{ inputs.playwright-browser }}
+      shell: bash
+
+    # On a Linux cache hit the browser is already on disk; only the system
     # libraries (which are not cached) are missing.
-    - if: inputs.playwright == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
-      run: pnpm exec playwright install-deps chromium
+    - if: inputs.playwright == 'true' && runner.os == 'Linux' && steps.playwright-cache.outputs.cache-hit == 'true'
+      run: pnpm exec playwright install-deps ${{ inputs.playwright-browser }}
       shell: bash

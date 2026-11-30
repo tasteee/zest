@@ -67,6 +67,39 @@ jobs:
           name: library
       - run: pnpm test:coverage
 
+  # Cross-browser baseline: Firefox (Linux) and WebKit/Safari (macOS).
+  test-firefox:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      ZEST_BROWSER: firefox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          playwright: 'true'
+          playwright-browser: firefox
+      - uses: actions/download-artifact@v4
+        with:
+          name: library
+      - run: pnpm test:browser
+
+  test-webkit:
+    needs: build
+    runs-on: macos-latest
+    env:
+      ZEST_BROWSER: webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          playwright: 'true'
+          playwright-browser: webkit
+      - uses: actions/download-artifact@v4
+        with:
+          name: library
+      - run: pnpm test:browser
+
   # Builds the docs site, then crawls it in Chromium: console errors, broken
   # links, unregistered or held-back elements, phone overflow, axe on every
   # example, the sections each element page needs, and ⌘K search.
