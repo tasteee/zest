@@ -38,7 +38,7 @@ const styles = css`
 	nav {
 		display: flex;
 		align-items: center;
-		gap: var(--space-1);
+		gap: var(--z-nav-menu-gap, var(--space-1));
 	}
 
 	.top {
@@ -81,14 +81,14 @@ const styles = css`
 
 	.trigger:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.caret {
 		width: 0.75rem;
 		height: 0.75rem;
 		stroke: currentColor;
-		stroke-width: 2.5;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -100,8 +100,11 @@ const styles = css`
 	}
 
 	.panel {
-		min-width: 16rem;
-		padding: var(--space-1-5);
+		min-width: var(--z-nav-menu-panel-min-width, 16rem);
+		background: var(--z-nav-menu-bg, var(--z-overlay-bg, var(--surface-overlay)));
+		border-color: var(--z-nav-menu-border-color, var(--z-overlay-border-color, var(--border-default)));
+		border-radius: var(--z-nav-menu-radius, var(--z-overlay-radius, var(--radius-md)));
+		padding: var(--z-nav-menu-panel-padding, var(--space-1-5));
 		pointer-events: auto;
 	}
 
@@ -339,7 +342,7 @@ export const ZNavMenu = c(
 
 		return (
 			<host shadowDom>
-				<nav ref={navRef} aria-label={accessibleName || undefined}>
+				<nav ref={navRef} part="base" aria-label={accessibleName || undefined}>
 					{items.map((item, index) => {
 						const key = item.value || item.label || String(index)
 						const isActive = props.value != null && item.value === props.value
@@ -353,6 +356,7 @@ export const ZNavMenu = c(
 								<div key={key} class="top">
 									<button
 										type="button"
+										part="trigger"
 										class={triggerClass}
 										data-nav-key={key}
 										aria-haspopup="menu"
@@ -361,7 +365,7 @@ export const ZNavMenu = c(
 										onkeydown={(e: KeyboardEvent) => onTopKeyDown(e, index, key, true)}
 									>
 										{item.label}
-										<svg class="caret" viewBox="0 0 24 24" aria-hidden="true">
+										<svg class="caret" part="icon" viewBox="0 0 24 24" aria-hidden="true">
 											<polyline points="6 9 12 15 18 9" />
 										</svg>
 									</button>
@@ -373,6 +377,7 @@ export const ZNavMenu = c(
 						return item.href ? (
 							<a
 								key={key}
+								part="trigger"
 								class={triggerClass}
 								data-nav-key={key}
 								href={item.href}
@@ -384,6 +389,7 @@ export const ZNavMenu = c(
 							<button
 								key={key}
 								type="button"
+								part="trigger"
 								class={triggerClass}
 								data-nav-key={key}
 								onclick={() => pick(item.value || item.label)}
@@ -395,17 +401,17 @@ export const ZNavMenu = c(
 					})}
 				</nav>
 
-				<div ref={floatRef} class="surface panel" popover="manual" role="menu" onkeydown={onPanelKeyDown}>
+				<div ref={floatRef} class="surface panel" part="panel" popover="manual" role="menu" onkeydown={onPanelKeyDown}>
 					{openItem?.children?.map((child, ci) => {
 						const ckey = child.value || child.label || String(ci)
 						const content = (
 							<>
-								<span class="child-label">{child.label}</span>
-								{child.description && <span class="child-desc">{child.description}</span>}
+								<span class="child-label" part="label">{child.label}</span>
+								{child.description && <span class="child-desc" part="description">{child.description}</span>}
 							</>
 						)
 						return child.href ? (
-							<a key={ckey} class="child" href={child.href} role="menuitem" onclick={() => setOpenValue(null)}>
+							<a key={ckey} class="child" part="option" href={child.href} role="menuitem" onclick={() => setOpenValue(null)}>
 								{content}
 							</a>
 						) : (
@@ -413,6 +419,7 @@ export const ZNavMenu = c(
 								key={ckey}
 								type="button"
 								class="child"
+								part="option"
 								role="menuitem"
 								onclick={() => pick(child.value || child.label)}
 							>

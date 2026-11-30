@@ -28,8 +28,55 @@ export const Theming = () => (
 		<p>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color. Check contrast in both themes.</p>
 		<Code language="css" code={`:root { --accent-primary: #2563eb; }`} />
 
+		<h2>Structural visual-identity dials</h2>
+		<p>
+			Zest is flat and hairline-bordered by default. Override these structural tokens on <code>:root</code> (or a theme
+			boundary) to shift the material feel of the entire system — filled inputs, elevated cards, thicker borders, offset
+			focus rings, or lighter icon strokes — without rewriting components.
+		</p>
+		<Code
+			language="css"
+			code={`
+:root {
+  --control-surface: var(--surface-default);   /* resting input/select fill (default: transparent) */
+  --control-border-width: 1.5px;               /* control, card, and panel border width (default: 1px) */
+  --card-surface: var(--surface-default);      /* resting card fill (default: transparent) */
+  --card-shadow: var(--shadow-card);           /* resting card elevation (default: none) */
+  --focus-ring-offset: 2px;                    /* keyboard focus ring offset (default: 0px) */
+  --icon-stroke-width: 1.5;                    /* stroke width for built-in UI icons (default: 2) */
+}
+`}
+		/>
+		<p>
+			Individual form controls (<code>z-input</code>, <code>z-textarea</code>, <code>z-select</code>,{' '}
+			<code>z-combobox</code>, <code>z-number-input</code>, <code>z-number-range-input</code>,{' '}
+			<code>z-date-input</code>, <code>z-tag-input</code>) also accept <code>kind="filled"</code> and{' '}
+			<code>kind="subtle"</code> alongside <code>outline</code> and <code>ghost</code>. <code>z-card</code> accepts{' '}
+			<code>kind="outline | filled | subtle | elevated"</code>.
+		</p>
+
 		<h2>Styling components</h2>
-		<p>CSS custom properties inherit into shadow roots. Use the documented component tokens to change styles, and use <code>::part()</code> where an element exposes a part. Other internal elements cannot be selected from outside the shadow root.</p>
+		<p>
+			CSS custom properties inherit into shadow roots. Every public element exposes a documented{' '}
+			<code>::part()</code> anatomy (always including <code>::part(base)</code> plus canonical regions such as{' '}
+			<code>control</code>, <code>trigger</code>, <code>panel</code>, <code>header</code>, <code>title</code>,{' '}
+			<code>body</code>, <code>footer</code>, <code>label</code>, <code>icon</code>, <code>option</code>,{' '}
+			<code>row</code>, <code>cell</code>, and <code>close</code>) and component-scoped{' '}
+			<code>--z-&lt;component&gt;-*</code> tokens. Stacking z-index layers use <code>--layer-toolbar</code>,{' '}
+			<code>--layer-menu</code>, <code>--layer-overlay</code>, and <code>--layer-toast</code>.
+		</p>
+		<Code
+			language="css"
+			code={`
+z-card::part(title) {
+  letter-spacing: -0.02em;
+}
+
+z-input {
+  --z-input-radius: var(--radius-full);
+}
+`}
+		/>
 
 		<h2>Light and dark</h2>
 		<p>

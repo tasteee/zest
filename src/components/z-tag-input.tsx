@@ -56,9 +56,9 @@ const styles = css`
 		min-height: var(--control-height);
 		box-sizing: border-box;
 		padding: var(--field-pad);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
-		background: transparent;
+		border: var(--control-border-width) solid var(--z-tag-input-border-color, var(--border-default));
+		border-radius: var(--z-tag-input-radius, var(--radius-md));
+		background: var(--z-tag-input-bg, var(--control-surface));
 		color: var(--text-primary);
 		font-family: inherit;
 		font-size: var(--font-size-sm);
@@ -77,7 +77,7 @@ const styles = css`
 		--z-chip-padding: var(--space-1-5);
 		--z-chip-font-size: var(--font-size-xs);
 		--field-inset: var(--space-2);
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-tag-input-radius, var(--radius-sm));
 		font-size: var(--font-size-xs);
 	}
 	.field.is-sm {
@@ -97,20 +97,65 @@ const styles = css`
 		font-size: var(--font-size-md);
 	}
 
+	.field.is-filled {
+		background: var(--z-tag-input-bg, var(--surface-subtle));
+		border-color: var(--z-tag-input-border-color, transparent);
+	}
+
+	.field.is-subtle {
+		background: var(--z-tag-input-bg, color-mix(in oklch, var(--text-primary) 5%, transparent));
+		border-color: var(--z-tag-input-border-color, color-mix(in oklch, var(--border-default) 60%, transparent));
+	}
+
+	.field.is-ghost {
+		border-color: transparent;
+		background: transparent;
+	}
+
 	.field:hover {
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
+	}
+
+	.field.is-filled:hover {
+		background: var(--surface-strong);
+		border-color: transparent;
+	}
+
+	.field.is-subtle:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+		border-color: var(--border-default);
 	}
 
 	.field:focus-within {
 		border-color: var(--tone);
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
 		outline: 1px solid var(--border-focus);
-		outline-offset: -1px;
+		outline-offset: var(--focus-ring-offset, -1px);
 	}
 
-	.field.is-invalid {
+	.field.is-filled:focus-within {
+		border-color: var(--tone);
+		background: var(--surface-default);
+	}
+
+	.field.is-ghost:hover {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
+	}
+
+	.field.is-ghost:focus-within {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
+	}
+
+	.field.is-invalid:not(.is-ghost) {
 		--tone: var(--status-danger);
 		border-color: var(--status-danger);
+	}
+
+	.field.is-ghost.is-invalid {
+		--tone: var(--status-danger);
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
 	}
 
 	.field.is-disabled {
@@ -453,6 +498,7 @@ export const ZTagInput = c(
 
 		const isUserInvalid = formControl.isUserInvalid
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
@@ -471,16 +517,17 @@ export const ZTagInput = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div ref={fieldRef} class={fieldClass} part="field" onpointerdown={handleFieldPointerDown}>
+				<div ref={fieldRef} class={fieldClass} part="base" onpointerdown={handleFieldPointerDown}>
 					<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}>
 						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 					</span>
 					<ul class="tags" role="list">
 						{tags.map((tag, position) => (
-							<li class={chipClass} key={`${tag}-${position}`}>
-								<span class="label">{tag}</span>
+							<li part="chip" class={chipClass} key={`${tag}-${position}`}>
+								<span part="label" class="label">{tag}</span>
 								{canEdit && (
 									<button
+										part="close"
 										class="remove"
 										type="button"
 										tabindex="-1"
@@ -496,6 +543,7 @@ export const ZTagInput = c(
 					</ul>
 					<input
 						ref={inputRef}
+						part="control"
 						class={inputClass}
 						type="text"
 						value={draft}
@@ -539,6 +587,7 @@ export const ZTagInput = c(
 			placeholder: String,
 			delimiter: String,
 			max: { type: Number, reflect: true },
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			canDuplicate: { type: Boolean, reflect: true },

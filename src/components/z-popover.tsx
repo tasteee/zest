@@ -37,8 +37,12 @@ const styles = css`
 	}
 
 	.surface {
-		max-width: var(--z-overlay-max-width, 22rem);
-		min-width: 12rem;
+		max-width: var(--z-popover-max-width, var(--z-overlay-max-width, 22rem));
+		min-width: var(--z-popover-min-width, 12rem);
+		padding: var(--z-popover-padding, var(--z-overlay-padding, var(--space-4)));
+		background: var(--z-popover-bg, var(--z-overlay-bg, var(--surface-overlay)));
+		border-color: var(--z-popover-border-color, var(--z-overlay-border-color, var(--border-default)));
+		border-radius: var(--z-popover-radius, var(--z-overlay-radius, var(--radius-md)));
 		pointer-events: auto;
 	}
 `
@@ -131,7 +135,7 @@ export const ZPopover = c(
 				<div class="trigger" onclick={() => !props.isDisabled && setIsOpen(!isOpen)}>
 					<slot ref={triggerSlotRef} name="trigger" onslotchange={syncTriggerAria} />
 				</div>
-				<div ref={floatRef} class="surface" popover="manual" role="dialog" tabindex="-1" aria-label={accessibleName}>
+				<div ref={floatRef} class="surface" part="base panel" popover="manual" role="dialog" tabindex="-1" aria-label={accessibleName}>
 					<slot />
 				</div>
 			</host>

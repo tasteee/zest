@@ -23,8 +23,11 @@ const styles = css`
 	:host {
 		display: flex;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--z-toolbar-gap, var(--space-2));
 		min-width: 0;
+		background: var(--z-toolbar-bg, transparent);
+		padding: var(--z-toolbar-padding, 0);
+		border-radius: var(--z-toolbar-radius, 0);
 	}
 	:host([is-vertical]),
 	:host([direction='vertical']) {
@@ -36,10 +39,10 @@ const styles = css`
 		align-self: var(--toolbar-divider-align, stretch);
 	}
 	:host([size='sm']) {
-		gap: var(--space-1);
+		gap: var(--z-toolbar-gap, var(--space-1));
 	}
 	:host([size='lg']) {
-		gap: var(--space-3);
+		gap: var(--z-toolbar-gap, var(--space-3));
 	}
 	:host([overflow='scroll']) {
 		overflow: auto;
@@ -52,8 +55,20 @@ const styles = css`
 		flex-wrap: wrap;
 	}
 	:host([is-disabled]) {
-		opacity: 0.5;
+		opacity: var(--control-disabled-opacity);
 		pointer-events: none;
+	}
+	.base {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		flex-wrap: inherit;
+		gap: inherit;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	:host([overflow='scroll']) .base {
+		min-width: max-content;
 	}
 	.overflow {
 		margin-inline-start: auto;
@@ -118,9 +133,11 @@ export const ZToolbar = c(
 
 		return (
 			<host shadowDom role='toolbar' aria-orientation={ariaOrientation}>
-				<slot />
-				<div class='overflow'>
-					<slot name='overflow' />
+				<div class='base' part='base'>
+					<slot />
+					<div class='overflow'>
+						<slot name='overflow' />
+					</div>
 				</div>
 			</host>
 		)

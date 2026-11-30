@@ -632,6 +632,53 @@ semantics so each job has one element:
   `16`, `24`, or half-steps like `1-5`) or an explicit CSS length — never
   `xs..xl` spacing keywords.
 
+### Rule 31 — Universal `::part()` contract
+
+Every public element exposes a documented `::part()` surface so consumers can
+style internal shadow-DOM regions without hacks or private selectors (Rules
+13–15):
+
+- Every public element exposes `part="base"` on its primary shadow-root
+  container.
+- Shared anatomical regions use one canonical vocabulary: `base`, `control`,
+  `trigger`, `panel`, `header`, `title`, `description`, `body`, `footer`,
+  `label`, `icon`, `option`, `row`, `cell`, `close`.
+- Domain-specific parts (`track`, `bar`, `thumb`, `marker`, `line`, `legend`,
+  `image`, `caption`, `rail`, `screen`, `stage`, `controls`, `dot`, `swatch`,
+  `viewport`, etc.) are added only when a region has distinct anatomy not
+  covered by the canonical names.
+- Slot wrappers never expose private `::part()` hooks (Rule 27 #9).
+- Every exported `part` is documented in `api-notes.json` (which feeds
+  `custom-elements.json` and the docs site) and enforced by the release gate.
+
+### Rule 32 — Component tokens (`--z-*`) and `--layer-*` stacking
+
+- The `--z-*` CSS custom-property namespace belongs exclusively to
+  component-scoped customization hooks (`--z-<component>-*`).
+- Floating z-index stacking uses `--layer-*` (`--layer-toolbar`, `--layer-menu`,
+  `--layer-overlay`, `--layer-toast`).
+- Component tokens always fall back to semantic role or structural tokens
+  (never raw palette values) and never add per-element height overrides on
+  single-line form or button controls (Rule 22).
+- Every public consumer-facing `--z-<component>-*` hook is documented in
+  `api-notes.json` with its description and default.
+
+### Rule 33 — Structural visual-identity dials & opt-in surface variants
+
+Resting Zest UI remains flat and hairline-bordered by default, while exposing
+global structural dials in `tokens.css` so themes can shift the entire system's
+material character without an unstyled mode:
+
+- **Structural dials:** `--control-surface` (`transparent`),
+  `--control-border-width` (`1px`), `--card-surface` (`transparent`),
+  `--card-shadow` (`none`), `--focus-ring-offset` (`0px`), and
+  `--icon-stroke-width` (`2`), alongside palette-tuned `--shadow-card`.
+- **Opt-in surface variants:** Controls (`z-input`, `z-textarea`, `z-select`,
+  `z-combobox`, `z-number-input`, `z-number-range-input`, `z-date-input`,
+  `z-tag-input`) support `kind="filled"` and `kind="subtle"` alongside
+  `outline` and `ghost`; `z-card` supports `kind="outline | filled | subtle | elevated"`
+  and `z-surface` applies `--shadow-card` on `is-elevated`.
+
 ---
 
 ## 6. Accessibility is a system invariant
@@ -808,3 +855,6 @@ component.
 | 28 Badge, chip, and button roles | 2026-11-29 | Phase 1B: read-only `z-badge`, interactive `z-chip`, universal `start`/`end` on `z-button` (drop `kind="chip"`). |
 | 29 Four-element feedback taxonomy | 2026-11-29 | Phase 1B: `z-alert` (live compact in-flow), `z-callout` (static prose `role="note"`), `z-banner`, `z-toaster`. |
 | 30 Box model & numeric spacing scale | 2026-11-29 | Phase 1B: single-purpose `z-box`, drop `inset*`, numeric-only `--space-N` spacing attributes. |
+| 31 Universal `::part()` contract | 2026-11-29 | Phase 2A: `part="base"` and canonical part vocabulary on 100% of public elements, documented in `api-notes.json` and checked at release. |
+| 32 Component tokens (`--z-*`) & `--layer-*` stacking | 2026-11-29 | Phase 2A: reserve `--z-*` exclusively for documented `--z-<component>-*` hooks; move z-index vars to `--layer-*`. |
+| 33 Structural visual-identity dials & surface variants | 2026-11-29 | Phase 2A: `--control-surface`, `--control-border-width`, `--card-surface`, `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, plus `filled`/`subtle`/`elevated` surface variants. |

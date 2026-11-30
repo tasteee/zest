@@ -73,6 +73,20 @@ export const flexLineStyles = (prefix: string, direction: 'row' | 'column') => [
 		:host([does-wrap]) {
 			flex-wrap: wrap;
 		}
+
+		.base {
+			display: flex;
+			flex-direction: inherit;
+			align-items: inherit;
+			justify-content: inherit;
+			flex-wrap: inherit;
+			gap: inherit;
+			row-gap: inherit;
+			column-gap: inherit;
+			flex: 1 1 auto;
+			min-width: 0;
+			min-height: 0;
+		}
 	`
 ]
 

@@ -15,6 +15,13 @@ const styles = css`
 		flex-direction: column;
 	}
 
+	.base {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		width: 100%;
+	}
+
 	::slotted(*) {
 		--z-button-radius: 0;
 		flex-shrink: 0;
@@ -26,41 +33,41 @@ const styles = css`
 	}
 
 	::slotted(:only-child) {
-		--z-button-radius: var(--radius-md);
+		--z-button-radius: var(--z-button-group-radius, var(--radius-md));
 	}
 
 	:host(:not([is-vertical])) ::slotted(:first-child) {
-		--z-button-radius: var(--radius-md) 0 0 var(--radius-md);
+		--z-button-radius: var(--z-button-group-radius, var(--radius-md)) 0 0 var(--z-button-group-radius, var(--radius-md));
 	}
 
 	:host(:not([is-vertical])) ::slotted(:last-child) {
-		--z-button-radius: 0 var(--radius-md) var(--radius-md) 0;
+		--z-button-radius: 0 var(--z-button-group-radius, var(--radius-md)) var(--z-button-group-radius, var(--radius-md)) 0;
 	}
 
 	/* The radius shorthand is physical; in a right-to-left row the first item
 	   sits on the right, so its rounded corners swap sides. */
 	:host(:dir(rtl):not([is-vertical])) ::slotted(:first-child) {
-		--z-button-radius: 0 var(--radius-md) var(--radius-md) 0;
+		--z-button-radius: 0 var(--z-button-group-radius, var(--radius-md)) var(--z-button-group-radius, var(--radius-md)) 0;
 	}
 
 	:host(:dir(rtl):not([is-vertical])) ::slotted(:last-child) {
-		--z-button-radius: var(--radius-md) 0 0 var(--radius-md);
+		--z-button-radius: var(--z-button-group-radius, var(--radius-md)) 0 0 var(--z-button-group-radius, var(--radius-md));
 	}
 
 	:host(:not([is-vertical])) ::slotted(:not(:first-child)) {
-		margin-inline-start: -1px;
+		margin-inline-start: calc(var(--control-border-width) * -1);
 	}
 
 	:host([is-vertical]) ::slotted(:first-child) {
-		--z-button-radius: var(--radius-md) var(--radius-md) 0 0;
+		--z-button-radius: var(--z-button-group-radius, var(--radius-md)) var(--z-button-group-radius, var(--radius-md)) 0 0;
 	}
 
 	:host([is-vertical]) ::slotted(:last-child) {
-		--z-button-radius: 0 0 var(--radius-md) var(--radius-md);
+		--z-button-radius: 0 0 var(--z-button-group-radius, var(--radius-md)) var(--z-button-group-radius, var(--radius-md));
 	}
 
 	:host([is-vertical]) ::slotted(:not(:first-child)) {
-		margin-top: -1px;
+		margin-top: calc(var(--control-border-width) * -1);
 	}
 
 	/* Equal width down the stack. align-items: stretch doesn't reliably stretch
@@ -110,7 +117,9 @@ const styles = css`
 export const ZButtonGroup = c(
 	(props) => (
 		<host shadowDom role="group">
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

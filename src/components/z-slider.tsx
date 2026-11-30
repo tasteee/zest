@@ -73,7 +73,7 @@ const styles = css`
 		min-width: 0;
 		appearance: none;
 		width: 100%;
-		height: 1rem;
+		height: var(--z-slider-thumb-size, 1rem);
 		margin: 0;
 		background: transparent;
 		cursor: pointer;
@@ -81,14 +81,14 @@ const styles = css`
 
 	/* WebKit track */
 	input::-webkit-slider-runnable-track {
-		height: 4px;
+		height: var(--z-slider-track-height, 4px);
 		border-radius: var(--radius-full);
 		background: linear-gradient(
 			to right,
 			var(--tone) 0%,
 			var(--tone) var(--fill, 0%),
-			var(--border-default) var(--fill, 0%),
-			var(--border-default) 100%
+			var(--z-slider-track-bg, var(--border-default)) var(--fill, 0%),
+			var(--z-slider-track-bg, var(--border-default)) 100%
 		);
 	}
 	input:dir(rtl)::-webkit-slider-runnable-track {
@@ -96,28 +96,28 @@ const styles = css`
 			to left,
 			var(--tone) 0%,
 			var(--tone) var(--fill, 0%),
-			var(--border-default) var(--fill, 0%),
-			var(--border-default) 100%
+			var(--z-slider-track-bg, var(--border-default)) var(--fill, 0%),
+			var(--z-slider-track-bg, var(--border-default)) 100%
 		);
 	}
 
 	/* Firefox track + progress */
 	input::-moz-range-track {
-		height: 4px;
+		height: var(--z-slider-track-height, 4px);
 		border-radius: var(--radius-full);
-		background: var(--border-default);
+		background: var(--z-slider-track-bg, var(--border-default));
 	}
 	input::-moz-range-progress {
-		height: 4px;
+		height: var(--z-slider-track-height, 4px);
 		border-radius: var(--radius-full);
 		background: var(--tone);
 	}
 
 	input::-webkit-slider-thumb {
 		appearance: none;
-		width: 1rem;
-		height: 1rem;
-		margin-top: -6px;
+		width: var(--z-slider-thumb-size, 1rem);
+		height: var(--z-slider-thumb-size, 1rem);
+		margin-top: calc((var(--z-slider-track-height, 4px) - var(--z-slider-thumb-size, 1rem)) / 2);
 		border-radius: var(--radius-full);
 		background: var(--tone);
 		border: 2px solid var(--surface-page);
@@ -129,8 +129,8 @@ const styles = css`
 
 	/* Firefox thumb */
 	input::-moz-range-thumb {
-		width: 1rem;
-		height: 1rem;
+		width: var(--z-slider-thumb-size, 1rem);
+		height: var(--z-slider-thumb-size, 1rem);
 		border-radius: var(--radius-full);
 		background: var(--tone);
 		border: 2px solid var(--surface-page);
@@ -138,11 +138,11 @@ const styles = css`
 
 	input:focus-visible::-webkit-slider-thumb {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 	input:focus-visible::-moz-range-thumb {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 `
 
@@ -220,9 +220,10 @@ export const ZSlider = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }} style={{ '--fill': `${fill}%` }}>
-				<div class="track-row">
+				<div class="track-row" part="base">
 					<input
 						ref={inputRef}
+						part="control"
 						type="range"
 						min={min}
 						max={max}

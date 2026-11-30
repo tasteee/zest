@@ -43,8 +43,8 @@ const styles = css`
 		display: flex;
 		overflow-x: auto;
 		overflow-y: hidden;
-		gap: var(--space-1);
-		border-bottom: 1px solid var(--border-default);
+		gap: var(--z-tabs-gap, var(--space-1));
+		border-bottom: var(--control-border-width) solid var(--z-tabs-border-color, var(--border-default));
 		user-select: none;
 		-webkit-user-select: none;
 	}
@@ -61,8 +61,8 @@ const styles = css`
 		gap: var(--space-2);
 		background: transparent;
 		border: 0;
-		padding: var(--space-3) var(--space-4);
-		margin-bottom: -1px;
+		padding: var(--z-tabs-tab-padding, var(--space-3) var(--space-4));
+		margin-bottom: calc(var(--control-border-width) * -1);
 		font-family: inherit;
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-medium);
@@ -84,8 +84,8 @@ const styles = css`
 	}
 
 	.tab.is-active {
-		color: var(--tone);
-		border-bottom-color: var(--tone);
+		color: var(--z-tabs-indicator-color, var(--tone));
+		border-bottom-color: var(--z-tabs-indicator-color, var(--tone));
 	}
 
 	.tab:focus-visible {
@@ -100,7 +100,7 @@ const styles = css`
 	}
 
 	.panel {
-		padding-top: var(--space-5);
+		padding-top: var(--z-tabs-panel-padding-top, var(--space-5));
 		color: var(--text-primary);
 	}
 `
@@ -182,50 +182,54 @@ export const ZTabs = c(
 		const accessibleName = useAccessibleName()
 		return (
 			<host shadowDom>
-				{/* keyed: the panels below are a keyed list, and Atomico rebuilds
-				    unkeyed siblings of one, which would drop focus from the tab */}
-				<div key="tablist" class="list" role="tablist" aria-label={accessibleName}>
+				<div class="base" part="base">
+					{/* keyed: the panels below are a keyed list, and Atomico rebuilds
+					    unkeyed siblings of one, which would drop focus from the tab */}
+					<div key="tablist" class="list" part="header" role="tablist" aria-label={accessibleName}>
+						{tabs.map((tab, index) => {
+							const isActive = tab.value === active
+							return (
+								<button
+									key={tab.value}
+									type="button"
+									class={isActive ? 'tab is-active' : 'tab'}
+									part="trigger"
+									role="tab"
+									id={`tab-${index}`}
+									aria-controls={`panel-${index}`}
+									aria-selected={isActive ? 'true' : 'false'}
+									tabindex={isActive ? '0' : '-1'}
+									disabled={tab.isDisabled}
+									onclick={() => { if (tab.value !== active) pendingFocus.current = index; commit(tab) }}
+									onkeydown={(e: KeyboardEvent) => onKeyDown(e, index)}
+								>
+									{tab.slot ? <slot name={tab.slot} /> : tab.label}
+								</button>
+							)
+						})}
+					</div>
+					{/* controller mode: a panel whose slot is empty stays out of the
+					    accessibility tree, so z-tabs can drive content it does not own */}
 					{tabs.map((tab, index) => {
-						const isActive = tab.value === active
+						const isActivePanel = tab.value === active
+						const hasContent = filledPanels.includes(tab.value)
+						const isPanelShown = isActivePanel && hasContent
 						return (
-							<button
+							<div
 								key={tab.value}
-								type="button"
-								class={isActive ? 'tab is-active' : 'tab'}
-								role="tab"
-								id={`tab-${index}`}
-								aria-controls={`panel-${index}`}
-								aria-selected={isActive ? 'true' : 'false'}
-								tabindex={isActive ? '0' : '-1'}
-								disabled={tab.isDisabled}
-								onclick={() => { if (tab.value !== active) pendingFocus.current = index; commit(tab) }}
-								onkeydown={(e: KeyboardEvent) => onKeyDown(e, index)}
+								id={`panel-${index}`}
+								class="panel"
+								part="panel"
+								role={hasContent ? 'tabpanel' : undefined}
+								aria-labelledby={`tab-${index}`}
+								tabindex={isPanelShown ? '0' : undefined}
+								hidden={!isPanelShown}
 							>
-								{tab.slot ? <slot name={tab.slot} /> : tab.label}
-							</button>
+								<slot name={tab.value} onslotchange={(slotEvent: Event) => trackPanel(tab.value, slotEvent)} />
+							</div>
 						)
 					})}
 				</div>
-				{/* controller mode: a panel whose slot is empty stays out of the
-				    accessibility tree, so z-tabs can drive content it does not own */}
-				{tabs.map((tab, index) => {
-					const isActivePanel = tab.value === active
-					const hasContent = filledPanels.includes(tab.value)
-					const isPanelShown = isActivePanel && hasContent
-					return (
-						<div
-							key={tab.value}
-							id={`panel-${index}`}
-							class="panel"
-							role={hasContent ? 'tabpanel' : undefined}
-							aria-labelledby={`tab-${index}`}
-							tabindex={isPanelShown ? '0' : undefined}
-							hidden={!isPanelShown}
-						>
-							<slot name={tab.value} onslotchange={(slotEvent: Event) => trackPanel(tab.value, slotEvent)} />
-						</div>
-					)
-				})}
 			</host>
 		)
 	},
@@ -250,7 +254,9 @@ export const ZTabs = c(
 export const ZTab = c(
 	() => (
 		<host shadowDom>
-			<slot />
+			<span class="base" part="base">
+				<slot />
+			</span>
 		</host>
 	),
 	{
@@ -263,6 +269,12 @@ export const ZTab = c(
 				display: inline-flex;
 				align-items: center;
 				gap: var(--space-2);
+			}
+
+			.base {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--z-tab-gap, var(--space-2));
 			}
 		`
 	}

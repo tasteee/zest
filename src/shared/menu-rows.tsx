@@ -138,7 +138,7 @@ export const descriptionId = (index: number): string => `menu-item-description-$
 export const hasCheckableRows = (rows: MenuRowT[]): boolean => rows.some(isCheckable)
 
 const checkIcon = (
-	<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="var(--icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<path d="M3.5 8.5l3 3 6-7"></path>
 	</svg>
 )
@@ -147,17 +147,17 @@ const checkIcon = (
 export const renderCheck = (row: MenuRowT, shouldReserve: boolean) => {
 	if (!shouldReserve) return null
 	const isShown = isCheckable(row) && Boolean(row.isChecked)
-	return <span class="check" aria-hidden="true">{isShown ? checkIcon : null}</span>
+	return <span class="check" part="icon" aria-hidden="true">{isShown ? checkIcon : null}</span>
 }
 
 /** The label, with the description as a second line under it. */
 export const renderRowText = (row: MenuRowT, index: number) => {
 	const labelContent = row.slot ? <slot name={row.slot} /> : row.label
-	if (!row.description) return <span class="label">{labelContent}</span>
+	if (!row.description) return <span class="label" part="label">{labelContent}</span>
 	return (
 		<span class="text">
-			<span class="label">{labelContent}</span>
-			<span class="description" id={descriptionId(index)}>{row.description}</span>
+			<span class="label" part="label">{labelContent}</span>
+			<span class="description" part="description" id={descriptionId(index)}>{row.description}</span>
 		</span>
 	)
 }

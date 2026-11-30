@@ -58,11 +58,15 @@ const styles = css`
 		height: var(--control-height-md);
 		max-width: 100%;
 		padding-inline: var(--space-2-5) var(--space-3-5);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
-		background: transparent;
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-color-picker-radius, var(--radius-md));
+		background: var(--z-color-picker-bg, var(--control-surface));
 		cursor: pointer;
 		transition: border-color var(--motion-fast) var(--ease-enter);
+	}
+
+	.color-picker-trigger z-color-swatch {
+		--z-color-swatch-size: var(--z-color-picker-swatch-size, 1.25rem);
 	}
 
 	.color-picker-trigger:hover {
@@ -75,7 +79,7 @@ const styles = css`
 
 	.color-picker-trigger:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.color-picker-trigger:disabled {
@@ -100,7 +104,7 @@ const styles = css`
 	}
 
 	.color-picker-panel {
-		width: 16rem;
+		width: var(--z-color-picker-panel-width, 16rem);
 	}
 `
 
@@ -193,6 +197,7 @@ export const ZColorPicker = c(
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
 				<z-popover
+					part="base"
 					placement={placement}
 					offset={props.offset ?? 6}
 					aria-label={translate('chooseColor')}
@@ -206,6 +211,7 @@ export const ZColorPicker = c(
 							ref={triggerRef}
 							type="button"
 							class={triggerClass}
+							part="trigger"
 							data-format={resolved.format}
 							disabled={isDisabled}
 							aria-label={triggerLabel}
@@ -217,6 +223,7 @@ export const ZColorPicker = c(
 					</slot>
 					<z-color-panel
 						class="color-picker-panel"
+						part="panel"
 						value={displayValue}
 						format={resolved.format}
 						formats={props.formats}

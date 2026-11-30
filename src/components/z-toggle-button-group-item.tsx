@@ -47,6 +47,7 @@ export const ZToggleButtonGroupItem = c(
 				<button
 					type="button"
 					class={buttonClass}
+					part="base control"
 					data-state={isPressed ? 'on' : 'off'}
 					aria-pressed={isPressed ? 'true' : 'false'}
 					disabled={isDisabled}

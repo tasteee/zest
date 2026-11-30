@@ -56,16 +56,18 @@ const styles = css`
 	}
 
 	.track {
+		--switch-width: var(--z-switch-width, 2.5rem);
+		--switch-height: var(--z-switch-height, 1.375rem);
 		position: relative;
 		display: inline-flex;
 		align-items: center;
 		flex-shrink: 0;
-		width: 2.5rem;
-		height: 1.375rem;
+		width: var(--switch-width);
+		height: var(--switch-height);
 		padding: 2px;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-full);
-		background: transparent;
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-switch-radius, var(--radius-full));
+		background: var(--control-surface);
 		box-sizing: border-box;
 		transition:
 			background-color var(--motion-fast) var(--ease-enter),
@@ -73,12 +75,12 @@ const styles = css`
 	}
 
 	label.is-sm .track {
-		width: 2.125rem;
-		height: 1.2rem;
+		--switch-width: var(--z-switch-width, 2.125rem);
+		--switch-height: var(--z-switch-height, 1.2rem);
 	}
 	label.is-lg .track {
-		width: 3rem;
-		height: 1.625rem;
+		--switch-width: var(--z-switch-width, 3rem);
+		--switch-height: var(--z-switch-height, 1.625rem);
 	}
 
 	label:hover .track {
@@ -93,8 +95,8 @@ const styles = css`
 	/* The knob is the one part of a switch that is unambiguously an object
 	   sitting on top of something else, so it takes the raised stack. */
 	.knob {
-		width: calc(1.375rem - 6px);
-		height: calc(1.375rem - 6px);
+		width: calc(var(--switch-height) - 6px);
+		height: calc(var(--switch-height) - 6px);
 		border-radius: var(--radius-full);
 		background: var(--text-secondary);
 		transition:
@@ -102,24 +104,9 @@ const styles = css`
 			background-color var(--motion-fast) var(--ease-enter);
 	}
 
-	label.is-sm .knob {
-		width: calc(1.2rem - 6px);
-		height: calc(1.2rem - 6px);
-	}
-	label.is-lg .knob {
-		width: calc(1.625rem - 6px);
-		height: calc(1.625rem - 6px);
-	}
-
 	.track.is-on .knob {
 		background: var(--on-accent);
-		transform: translateX(calc(2.5rem - 1.375rem));
-	}
-	label.is-sm .track.is-on .knob {
-		transform: translateX(calc(2.125rem - 1.2rem));
-	}
-	label.is-lg .track.is-on .knob {
-		transform: translateX(calc(3rem - 1.625rem));
+		transform: translateX(calc(var(--switch-width) - var(--switch-height)));
 	}
 
 	input {
@@ -135,7 +122,7 @@ const styles = css`
 
 	input:focus-visible + .track {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 `
 
@@ -193,7 +180,7 @@ export const ZSwitch = c(
 				// Preserve host.click(), while native label activation owns user clicks.
 				if (e.composedPath()[0] === host.current) handleClick()
 			}}>
-				<label class={labelClass}>
+				<label class={labelClass} part="base">
 					<input
 						ref={inputRef}
 						type="checkbox"
@@ -214,10 +201,12 @@ export const ZSwitch = c(
 							props.change({ checked: next, value: props.value })
 						}}
 					/>
-					<span class={trackClass} aria-hidden="true">
-						<span class="knob"></span>
+					<span class={trackClass} part="control track" aria-hidden="true">
+						<span class="knob" part="thumb"></span>
 					</span>
-					<slot>{props.label}</slot>
+					<span class="label-text" part="label">
+						<slot>{props.label}</slot>
+					</span>
 				</label>
 				{renderDescriptions(descriptionText, errorText)}
 			</host>

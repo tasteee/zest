@@ -22,7 +22,7 @@ const styles = css`
 		position: fixed;
 		left: 0;
 		top: 0;
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 		display: flex;
 		align-items: center;
 		gap: 1px;

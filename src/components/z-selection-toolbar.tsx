@@ -20,7 +20,7 @@ const styles = css`
 	:host {
 		position: fixed;
 		inset: 0;
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 		pointer-events: none;
 	}
 `

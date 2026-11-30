@@ -118,20 +118,58 @@ for (const declaration of declarations) {
 			if (!item.description) failures.push(`${declaration.tagName} ${group} "${item.name}" has no description`)
 		}
 	}
+	if (!(declaration.cssParts ?? []).some((part) => part.name === 'base')) {
+		failures.push(`${declaration.tagName} must document cssParts "base" (Rule 31)`)
+	}
 }
-// A documented slot must exist in the element's source. The default slot is a
-// <slot> with no name; a named one is spelled out, or built from a variable.
+// Documented slots, CSS parts, and CSS custom properties must exist in the
+// element's source (or its local shared style/render helpers).
+const readSourceWithSharedImports = (filePath) => {
+	const source = readFileSync(filePath, 'utf8')
+	let combined = source
+	for (const match of source.matchAll(/import\s+(?:[^'"]*from\s+)?['"](\.\.\/shared\/[^'"]+|\.\/z-[^'"]+)['"]/g)) {
+		const base = join(dirname(filePath), match[1])
+		for (const candidate of [`${base}.ts`, `${base}.tsx`, base]) {
+			if (existsSync(candidate)) {
+				combined += '\n' + readFileSync(candidate, 'utf8')
+				break
+			}
+		}
+	}
+	return combined
+}
 for (const entry of elementEntries) {
-	const slotNames = Object.keys(apiNotes[entry.tag]?.slots ?? {})
-	if (!slotNames.length) continue
 	const source = readFileSync(entry.sourceFile, 'utf8')
-	const hasDynamicSlots = /<slot\s+name=\{/.test(source)
-	for (const name of slotNames) {
-		const isDefault = name === 'default'
-		const hasDefaultSlot = /<slot(?![^>]*\bname=)/.test(source)
-		const hasNamedSlot = new RegExp(`<slot[^>]*\\bname=["']${name}["']`).test(source)
-		const exists = isDefault ? hasDefaultSlot : hasNamedSlot || hasDynamicSlots
-		if (!exists) failures.push(`${entry.tag} documents slot "${name}", which its source does not render`)
+	const combinedSource = readSourceWithSharedImports(entry.sourceFile)
+	const slotNames = Object.keys(apiNotes[entry.tag]?.slots ?? {})
+	if (slotNames.length) {
+		const hasDynamicSlots = /<slot\s+name=\{/.test(source)
+		for (const name of slotNames) {
+			const isDefault = name === 'default'
+			const hasDefaultSlot = /<slot(?![^>]*\bname=)/.test(source)
+			const hasNamedSlot = new RegExp(`<slot[^>]*\\bname=["']${name}["']`).test(source)
+			const exists = isDefault ? hasDefaultSlot : hasNamedSlot || hasDynamicSlots
+			if (!exists) failures.push(`${entry.tag} documents slot "${name}", which its source does not render`)
+		}
+	}
+	const partNames = Object.keys(apiNotes[entry.tag]?.cssParts ?? {})
+	for (const partName of partNames) {
+		const hasStaticPart = new RegExp(`\\bpart=["'](?:[^"']*\\s)?${partName}(?:\\s[^"']*)?["']`).test(combinedSource)
+		const hasExprPart = new RegExp(`\\bpart=\\{[^}]*['"](?:[^'"]*\\s)?${partName}(?:\\s[^'"]*)?['"][^}]*\\}`).test(combinedSource)
+		if (!hasStaticPart && !hasExprPart) failures.push(`${entry.tag} documents cssPart "${partName}", which its source does not render`)
+	}
+	const cssPropNames = Object.keys(apiNotes[entry.tag]?.cssProperties ?? {})
+	for (const propName of cssPropNames) {
+		const hasLiteral = combinedSource.includes(propName)
+		const prefixMatch = propName.match(/^(--z-[a-z0-9-]+?)-([a-z0-9-]+)$/)
+		const hasTemplated = Boolean(
+			prefixMatch &&
+			combinedSource.includes(`'${prefixMatch[1]}'`) &&
+			combinedSource.includes(`\${prefix}-${prefixMatch[2]}`)
+		)
+		if (!hasLiteral && !hasTemplated) {
+			failures.push(`${entry.tag} documents cssProperty "${propName}", which does not appear in its source`)
+		}
 	}
 }
 const declarationsByTag = new Map(declarations.map((declaration) => [declaration.tagName, declaration]))

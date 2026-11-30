@@ -24,28 +24,43 @@ const resolveGridTemplate = (value?: string): string | undefined => {
 
 const styles = css`
 	:host {
-		display: grid;
+		display: block;
 		gap: var(--z-grid-gap, 0);
 		row-gap: var(--z-grid-row-gap, var(--z-grid-gap, 0));
 		column-gap: var(--z-grid-column-gap, var(--z-grid-gap, 0));
+	}
+
+	:host([is-inline]) {
+		display: inline-block;
+	}
+
+	.base {
+		display: grid;
+		gap: inherit;
+		row-gap: inherit;
+		column-gap: inherit;
 		grid-template-columns: var(--z-grid-columns, none);
 		grid-template-rows: var(--z-grid-rows, none);
 		justify-items: var(--z-grid-justify, stretch);
 		align-items: var(--z-grid-align, stretch);
+		width: 100%;
+		height: 100%;
 	}
 
-	:host([is-inline]) {
+	:host([is-inline]) .base {
 		display: inline-grid;
+		width: auto;
+		height: auto;
 	}
 
 	@media (min-width: 40rem) {
-		:host {
+		.base {
 			grid-template-columns: var(--z-grid-small-columns, var(--z-grid-columns, none));
 		}
 	}
 
 	@media (min-width: 48rem) {
-		:host {
+		.base {
 			grid-template-columns: var(
 				--z-grid-medium-columns,
 				var(--z-grid-small-columns, var(--z-grid-columns, none))
@@ -54,7 +69,7 @@ const styles = css`
 	}
 
 	@media (min-width: 64rem) {
-		:host {
+		.base {
 			grid-template-columns: var(
 				--z-grid-large-columns,
 				var(--z-grid-medium-columns, var(--z-grid-small-columns, var(--z-grid-columns, none)))
@@ -63,7 +78,7 @@ const styles = css`
 	}
 
 	@media (min-width: 80rem) {
-		:host {
+		.base {
 			grid-template-columns: var(
 				--z-grid-extra-large-columns,
 				var(
@@ -145,7 +160,9 @@ const getHostStyle = (props: GridHostPropsT): Record<string, string> => {
 export const ZGrid = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

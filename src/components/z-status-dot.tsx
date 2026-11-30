@@ -18,13 +18,18 @@ const styles = css`
 	:host {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-1);
 		vertical-align: middle;
 		--dot: 0.5rem;
 		--color: var(--text-secondary);
 	}
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	.base {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--z-status-dot-gap, var(--space-1));
 	}
 
 	:host([size='md']) {
@@ -49,10 +54,10 @@ const styles = css`
 	}
 
 	.dot {
-		width: var(--dot);
-		height: var(--dot);
+		width: var(--z-status-dot-size, var(--dot));
+		height: var(--z-status-dot-size, var(--dot));
 		border-radius: var(--radius-full);
-		background: var(--color);
+		background: var(--z-status-dot-color, var(--color));
 		position: relative;
 		flex-shrink: 0;
 	}
@@ -62,7 +67,7 @@ const styles = css`
 		position: absolute;
 		inset: 0;
 		border-radius: var(--radius-full);
-		background: var(--color);
+		background: var(--z-status-dot-color, var(--color));
 		animation: ping 1.6s var(--ease-enter) infinite;
 	}
 
@@ -88,8 +93,10 @@ export const ZStatusDot = c(
 	(props) => {
 		return (
 			<host shadowDom role="status" aria-label={props.status || 'status'}>
-				<span class="dot" part="dot" aria-hidden="true"></span>
-				{props.label && <span class="label">{props.label}</span>}
+				<span class="base" part="base">
+					<span class="dot" part="dot" aria-hidden="true"></span>
+					{props.label && <span class="label" part="label">{props.label}</span>}
+				</span>
 			</host>
 		)
 	},

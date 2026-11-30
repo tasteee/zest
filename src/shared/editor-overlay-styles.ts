@@ -63,7 +63,7 @@ export const floatingSurfaceStyles = css`
 /* A pill-shaped toolbar strip, selection toolbar, bubble menu, table toolbar. */
 export const floatingToolbarStyles = css`
 	.surface {
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 		display: flex;
 		align-items: center;
 		gap: 1px;
@@ -74,7 +74,7 @@ export const floatingToolbarStyles = css`
 /* A vertical listbox/menu panel, slash menu, mention popover. */
 export const floatingMenuStyles = css`
 	.surface {
-		z-index: var(--z-menu, 50);
+		z-index: var(--layer-menu, 50);
 		display: flex;
 		flex-direction: column;
 		gap: 1px;

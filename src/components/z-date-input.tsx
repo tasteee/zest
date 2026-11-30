@@ -65,15 +65,24 @@ const styles = css`
 	:host([tone='secondary']) { --tone: var(--accent-secondary); }
 	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
 
-	.row { display: flex; align-items: stretch; box-sizing: border-box; width: 100%; background: transparent; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
-	.row.is-xs { height: var(--control-height-xs); border-radius: var(--radius-sm); font-size: var(--font-size-xs); }
+	.row { display: flex; align-items: stretch; box-sizing: border-box; width: 100%; background: var(--z-date-input-bg, var(--control-surface)); border: var(--control-border-width) solid var(--z-date-input-border-color, var(--border-default)); border-radius: var(--z-date-input-radius, var(--radius-md)); color: var(--text-primary); overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.row.is-xs { height: var(--control-height-xs); border-radius: var(--z-date-input-radius, var(--radius-sm)); font-size: var(--font-size-xs); }
 	.row.is-sm { height: var(--control-height-sm); font-size: var(--font-size-sm); }
 	.row.is-md { height: var(--control-height-md); font-size: var(--font-size-sm); }
 	.row.is-lg { height: var(--control-height-lg); font-size: var(--font-size-md); }
+	.row.is-filled { background: var(--z-date-input-bg, var(--surface-subtle)); border-color: var(--z-date-input-border-color, transparent); }
+	.row.is-subtle { background: var(--z-date-input-bg, color-mix(in oklch, var(--text-primary) 5%, transparent)); border-color: var(--z-date-input-border-color, color-mix(in oklch, var(--border-default) 60%, transparent)); }
+	.row.is-ghost { border-color: transparent; background: transparent; }
 	.row:hover { border-color: color-mix(in oklch, var(--text-primary) 30%, transparent); }
+	.row.is-filled:hover { background: var(--surface-strong); border-color: transparent; }
+	.row.is-subtle:hover { background: color-mix(in oklch, var(--text-primary) 8%, transparent); border-color: var(--border-default); }
 	.row:focus-within, .row.is-open { border-color: var(--tone); background: color-mix(in oklch, var(--tone) 5%, transparent); }
-	.row:focus-within { outline: 1px solid var(--border-focus); outline-offset: -1px; }
-	.row.is-invalid { border-color: var(--status-danger); --tone: var(--status-danger); }
+	.row.is-filled:focus-within, .row.is-filled.is-open { border-color: var(--tone); background: var(--surface-default); }
+	.row.is-ghost:hover { border-color: transparent; background: color-mix(in oklch, var(--tone) 10%, transparent); }
+	.row.is-ghost:focus-within, .row.is-ghost.is-open { border-color: transparent; background: color-mix(in oklch, var(--tone) 18%, transparent); }
+	.row:focus-within { outline: 1px solid var(--border-focus); outline-offset: var(--focus-ring-offset, -1px); }
+	.row.is-invalid:not(.is-ghost) { border-color: var(--status-danger); --tone: var(--status-danger); }
+	.row.is-ghost.is-invalid { --tone: var(--status-danger); background: color-mix(in oklch, var(--tone) 18%, transparent); }
 	.row.is-disabled { opacity: var(--control-disabled-opacity); pointer-events: none; }
 
 	input { flex: 1 1 0; min-width: 0; box-sizing: border-box; padding-block: 0; padding-inline: var(--space-3); background: transparent; border: 0; outline: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: start; }
@@ -89,7 +98,7 @@ const styles = css`
 	.row.is-xs:not(.is-range) input { padding-inline: var(--space-2-5); }
 	.row.is-xs .calendar-button { width: var(--control-height-xs); }
 	.row.is-xs .calendar-button svg { width: 1rem; height: 1rem; }
-	.calendar-button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.calendar-button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
 
 	.surface { width: fit-content; max-width: none; padding: var(--space-3); border-radius: var(--radius-lg); }
 `
@@ -452,9 +461,10 @@ export const ZDateInput = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div ref={rowRef} class={rowClass} role={rowRole} aria-label={rowName} aria-describedby={isRange ? describedById : undefined}>
+				<div ref={rowRef} part="base" class={joinClasses([rowClass, props.kind && props.kind !== 'outline' ? `is-${props.kind}` : false])} role={rowRole} aria-label={rowName} aria-describedby={isRange ? describedById : undefined}>
 					<input
 						ref={startRef}
+						part="control"
 						type="text"
 						inputmode="numeric"
 						autocomplete="off"
@@ -472,10 +482,11 @@ export const ZDateInput = c(
 						onblur={() => handleFieldBlur('start')}
 						onkeydown={(keyEvent: KeyboardEvent) => handleFieldKeydown('start', keyEvent)}
 					/>
-					{isRange && <span class="separator" aria-hidden="true">{t('rangeSeparator')}</span>}
+					{isRange && <span part="separator" class="separator" aria-hidden="true">{t('rangeSeparator')}</span>}
 					{isRange && (
 						<input
 							ref={endRef}
+							part="control"
 							type="text"
 							inputmode="numeric"
 							autocomplete="off"
@@ -495,6 +506,7 @@ export const ZDateInput = c(
 					)}
 					{hasCalendar && (
 						<button
+							part="trigger"
 							class={buttonClass}
 							type="button"
 							disabled={isInert}
@@ -503,7 +515,7 @@ export const ZDateInput = c(
 							aria-expanded={isOpen ? 'true' : 'false'}
 							onclick={handleCalendarButtonClick}
 						>
-							<svg viewBox="0 0 24 24" aria-hidden="true">
+							<svg part="icon" viewBox="0 0 24 24" aria-hidden="true">
 								<rect x="3" y="4.5" width="18" height="16.5" rx="3" />
 								<line x1="3" y1="10" x2="21" y2="10" />
 								<line x1="8" y1="2.5" x2="8" y2="6.5" />
@@ -513,7 +525,7 @@ export const ZDateInput = c(
 					)}
 				</div>
 				{hasCalendar && (
-					<div ref={floatRef} class="surface" popover="manual" role="dialog" aria-label={calendarLabel}>
+					<div ref={floatRef} part="panel" class="surface" popover="manual" role="dialog" aria-label={calendarLabel}>
 						<z-calendar
 							ref={calendarRef}
 							isBorderless={true}
@@ -547,6 +559,7 @@ export const ZDateInput = c(
 			placeholder: String,
 			startPlaceholder: String,
 			endPlaceholder: String,
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRange: { type: Boolean, reflect: true },

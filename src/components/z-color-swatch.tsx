@@ -11,36 +11,44 @@ const styles = css`
 	:host {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-2);
 		min-width: 0;
 		color: var(--text-primary);
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
 		line-height: var(--line-height-none);
-		--chip-size: 1.25rem;
-		--chip-radius: var(--radius-sm);
+		--chip-size: var(--z-color-swatch-size, 1.25rem);
+		--chip-radius: var(--z-color-swatch-radius, var(--radius-sm));
+		--chip-gap: var(--space-2);
 	}
 
 	:host([size='sm']) {
-		gap: var(--space-1-5);
 		font-size: var(--font-size-xs);
-		--chip-size: 1rem;
-		--chip-radius: var(--radius-xs);
+		--chip-size: var(--z-color-swatch-size, 1rem);
+		--chip-radius: var(--z-color-swatch-radius, var(--radius-xs));
+		--chip-gap: var(--space-1-5);
 	}
 
 	:host([size='lg']) {
-		gap: var(--space-2-5);
 		font-size: var(--font-size-md);
-		--chip-size: 1.75rem;
-		--chip-radius: var(--radius-md);
+		--chip-size: var(--z-color-swatch-size, 1.75rem);
+		--chip-radius: var(--z-color-swatch-radius, var(--radius-md));
+		--chip-gap: var(--space-2-5);
 	}
 
 	:host([is-round]) {
-		--chip-radius: var(--radius-full);
+		--chip-radius: var(--z-color-swatch-radius, var(--radius-full));
 	}
 
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	.color-swatch {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--chip-gap);
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.color-swatch-chip {
@@ -78,19 +86,21 @@ export const ZColorSwatch = c(
 
 		return (
 			<host shadowDom>
-				<span
-					class="color-swatch-chip"
-					part="chip"
-					role={chipRole}
-					aria-label={chipLabel}
-					aria-hidden={isChipHiddenFromReaders ? 'true' : undefined}
-					style={{ '--swatch-color': color }}
-				></span>
-				{isTextShown && (
-					<span class="color-swatch-value" part="value">
-						{visibleText}
-					</span>
-				)}
+				<span class="color-swatch" part="base">
+					<span
+						class="color-swatch-chip"
+						part="chip"
+						role={chipRole}
+						aria-label={chipLabel}
+						aria-hidden={isChipHiddenFromReaders ? 'true' : undefined}
+						style={{ '--swatch-color': color }}
+					></span>
+					{isTextShown && (
+						<span class="color-swatch-value" part="value">
+							{visibleText}
+						</span>
+					)}
+				</span>
 			</host>
 		)
 	},

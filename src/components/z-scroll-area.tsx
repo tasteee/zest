@@ -46,7 +46,7 @@ const styles = css`
 	@supports not selector(::-webkit-scrollbar) {
 		.viewport {
 			scrollbar-width: thin;
-			scrollbar-color: var(--border-default) transparent;
+			scrollbar-color: var(--z-scroll-area-thumb-color, var(--border-default)) transparent;
 		}
 	}
 
@@ -87,11 +87,11 @@ const styles = css`
 		background: transparent;
 	}
 	.viewport::-webkit-scrollbar-thumb {
-		background: var(--border-default);
+		background: var(--z-scroll-area-thumb-color, var(--border-default));
 		border-radius: var(--radius-full);
 	}
 	.viewport::-webkit-scrollbar-thumb:hover {
-		background: var(--border-strong);
+		background: var(--z-scroll-area-thumb-hover-color, var(--border-strong));
 	}
 	.viewport::-webkit-scrollbar-button {
 		display: none;
@@ -118,7 +118,7 @@ const getHostStyle = (props: {
 export const ZScrollArea = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<div class='viewport' tabindex='0'>
+			<div class='viewport' part='base viewport' tabindex='0'>
 				<slot />
 			</div>
 		</host>

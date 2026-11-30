@@ -33,9 +33,9 @@ const styles = css`
   .track {
     position: relative;
     width: 100%;
-    height: var(--bar-height, 0.5rem);
-    background: color-mix(in oklch, var(--border-default) 70%, transparent);
-    border-radius: var(--radius-full);
+    height: var(--z-progress-height, var(--bar-height, 0.5rem));
+    background: var(--z-progress-track, color-mix(in oklch, var(--border-default) 70%, transparent));
+    border-radius: var(--z-progress-radius, var(--radius-full));
     overflow: hidden;
   }
 
@@ -51,8 +51,8 @@ const styles = css`
 		left: 0;
 		top: 0;
 		bottom: 0;
-		border-radius: var(--radius-full);
-		background: var(--tone);
+		border-radius: var(--z-progress-radius, var(--radius-full));
+		background: var(--z-progress-fill, var(--tone));
 		transition: width var(--motion-slow) var(--ease-enter);
 	}
 
@@ -89,8 +89,8 @@ export const ZProgress = c(
         aria-valuemax={String(max)}
         aria-valuenow={props.isIndeterminate ? undefined : String(value)}
       >
-        <div class={props.isIndeterminate ? "track is-indeterminate" : "track"}>
-          <div class="bar" style={{ width: String(pct) + "%" }}></div>
+        <div class={props.isIndeterminate ? "track is-indeterminate" : "track"} part="base track">
+          <div class="bar" part="bar" style={{ width: String(pct) + "%" }}></div>
         </div>
       </host>
     );

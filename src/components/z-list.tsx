@@ -11,9 +11,9 @@ import { c, css } from 'atomico'
 const styles = css`
 	:host {
 		display: block;
-		background: var(--surface-default);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		background: var(--z-list-bg, var(--surface-default));
+		border: var(--control-border-width) solid var(--z-list-border-color, var(--border-default));
+		border-radius: var(--z-list-radius, var(--radius-lg));
 		overflow: hidden;
 	}
 
@@ -25,6 +25,12 @@ const styles = css`
 
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	.base {
+		display: flex;
+		flex-direction: column;
+		gap: var(--z-list-gap, 0);
 	}
 
 	.label {
@@ -43,15 +49,17 @@ const styles = css`
 	   the first. The label lives in the shadow DOM, so :first-child here is the
 	   first slotted light-DOM row. */
 	::slotted(z-list-row:not(:first-child)) {
-		border-top: 1px solid var(--border-default);
+		border-top: var(--control-border-width) solid var(--z-list-border-color, var(--border-default));
 	}
 `
 
 export const ZList = c(
 	(props) => (
 		<host shadowDom>
-			{props.label && <span class="label">{props.label}</span>}
-			<slot />
+			<div class="base" part="base">
+				{props.label && <span class="label" part="label">{props.label}</span>}
+				<slot />
+			</div>
 		</host>
 	),
 	{

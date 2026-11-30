@@ -42,14 +42,14 @@ export const floatingSurfaceStyles = css`
 		top: 0;
 		/* override the UA [popover] { margin: auto } that would re-center it */
 		margin: 0;
-		z-index: var(--z-menu);
+		z-index: var(--layer-menu);
 		box-sizing: border-box;
-		background: var(--surface-overlay);
+		background: var(--z-overlay-bg, var(--surface-overlay));
 		color: var(--text-primary);
 		box-shadow: var(--shadow-overlay);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
-		padding: var(--z-overlay-padding, 1rem);
+		border: var(--control-border-width) solid var(--z-overlay-border-color, var(--border-default));
+		border-radius: var(--z-overlay-radius, var(--radius-md));
+		padding: var(--z-overlay-padding, var(--space-4));
 		max-width: var(--z-overlay-max-width, 20rem);
 		font-size: var(--font-size-sm);
 		line-height: var(--line-height-normal);
@@ -131,10 +131,10 @@ export const dialogSurfaceStyles = css`
 		width: min(var(--z-dialog-width, 30rem), calc(100vw - 2rem));
 		max-height: calc(100vh - 4rem);
 		padding: 0;
-		background: var(--surface-overlay);
+		background: var(--z-dialog-bg, var(--surface-overlay));
 		color: var(--text-primary);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		border: var(--control-border-width) solid var(--z-dialog-border-color, var(--border-default));
+		border-radius: var(--z-dialog-radius, var(--radius-lg));
 		overflow: hidden;
 		flex-direction: column;
 		box-shadow: var(--shadow-modal);
@@ -242,14 +242,14 @@ export const dialogSurfaceStyles = css`
 
 	.close:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.close svg {
 		width: 1rem;
 		height: 1rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		fill: none;
 	}

@@ -27,8 +27,8 @@ const styles = css`
 		flex-direction: column;
 		gap: var(--space-1);
 		--tone: var(--accent-primary);
-		--z-rating-size: 1.25rem;
-		--z-rating-empty: color-mix(in oklch, var(--text-primary) 14%, transparent);
+		--rating-size: var(--z-rating-size, 1.25rem);
+		--rating-empty: var(--z-rating-empty, color-mix(in oklch, var(--text-primary) 14%, transparent));
 	}
 
 	:host([is-hidden]) {
@@ -41,8 +41,8 @@ const styles = css`
 	:host([tone='warning']) { --tone: var(--status-warning); }
 	:host([tone='danger']) { --tone: var(--status-danger); }
 
-	:host([size='sm']) { --z-rating-size: 1rem; }
-	:host([size='lg']) { --z-rating-size: 1.75rem; }
+	:host([size='sm']) { --rating-size: var(--z-rating-size, 1rem); }
+	:host([size='lg']) { --rating-size: var(--z-rating-size, 1.75rem); }
 
 	.row {
 		display: inline-flex;
@@ -53,7 +53,7 @@ const styles = css`
 	.icons {
 		display: inline-flex;
 		align-items: center;
-		gap: calc(var(--z-rating-size) * 0.18);
+		gap: var(--z-rating-gap, calc(var(--rating-size) * 0.18));
 		border-radius: var(--radius-sm);
 		outline: none;
 		touch-action: none;
@@ -76,8 +76,8 @@ const styles = css`
 	.icon {
 		position: relative;
 		display: inline-flex;
-		width: var(--z-rating-size);
-		height: var(--z-rating-size);
+		width: var(--rating-size);
+		height: var(--rating-size);
 		flex-shrink: 0;
 		transition: transform var(--motion-instant) var(--ease-enter);
 	}
@@ -93,8 +93,8 @@ const styles = css`
 	}
 
 	.empty svg {
-		fill: var(--z-rating-empty);
-		stroke: var(--z-rating-empty);
+		fill: var(--rating-empty);
+		stroke: var(--rating-empty);
 	}
 
 	.fill {
@@ -106,7 +106,7 @@ const styles = css`
 	}
 
 	.fill svg {
-		width: var(--z-rating-size);
+		width: var(--rating-size);
 		fill: var(--tone);
 		stroke: var(--tone);
 	}
@@ -313,6 +313,7 @@ export const ZRating = c(
 			return (
 				<span
 					class={iconClass}
+					part="icon"
 					onpointermove={(pointerEvent: PointerEvent) => handlePointerMove(pointerEvent, position)}
 					onclick={(clickEvent: PointerEvent) => handleClick(clickEvent, position)}
 				>
@@ -328,11 +329,11 @@ export const ZRating = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class="row">
+				<div class="row" part="base">
 					<div
 						ref={iconsRef}
 						class={iconsClass}
-						part="icons"
+						part="control icons"
 						onkeydown={handleKeyDown}
 						onpointerleave={handlePointerLeave}
 						{...iconsAttributes}
@@ -340,7 +341,7 @@ export const ZRating = c(
 						{positions.map(renderIcon)}
 					</div>
 					{props.doesShowValue && (
-						<span class="value" aria-hidden="true">
+						<span class="value" part="value" aria-hidden="true">
 							{formatScore(shownScore)}
 						</span>
 					)}

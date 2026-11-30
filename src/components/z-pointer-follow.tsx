@@ -47,7 +47,7 @@ const styles = css`
 		position: fixed;
 		inset: 0;
 		pointer-events: none;
-		z-index: var(--z-toast);
+		z-index: var(--layer-toast);
 	}
 
 	.pointer {
@@ -68,11 +68,11 @@ const styles = css`
 	}
 
 	.dot {
-		width: 0.85rem;
-		height: 0.85rem;
+		width: var(--z-pointer-follow-size, 0.85rem);
+		height: var(--z-pointer-follow-size, 0.85rem);
 		border-radius: var(--radius-full);
-		background: var(--tone);
-		box-shadow: 0 0 0 3px color-mix(in oklch, var(--tone) 25%, transparent);
+		background: var(--z-pointer-follow-color, var(--tone));
+		box-shadow: 0 0 0 3px color-mix(in oklch, var(--z-pointer-follow-color, var(--tone)) 25%, transparent);
 	}
 
 	.tag {
@@ -80,9 +80,9 @@ const styles = css`
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-semibold);
 		color: var(--on-accent);
-		background: var(--tone);
+		background: var(--z-pointer-follow-color, var(--tone));
 		padding: var(--space-0-5) var(--space-2);
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-pointer-follow-radius, var(--radius-sm));
 		white-space: nowrap;
 		transform: translateY(-0.1rem);
 	}
@@ -129,9 +129,9 @@ export const ZPointerFollow = c(
 				onpointerleave={props.isFixed ? undefined : () => setVisible(false)}
 			>
 				{!props.isFixed && <slot />}
-				<div class={visible ? 'pointer is-visible' : 'pointer'} style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}>
-					<span class="dot" aria-hidden="true"></span>
-					{props.label && <span class="tag">{props.label}</span>}
+				<div class={visible ? 'pointer is-visible' : 'pointer'} part="base" style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}>
+					<span class="dot" part="dot" aria-hidden="true"></span>
+					{props.label && <span class="tag" part="label">{props.label}</span>}
 				</div>
 			</host>
 		)

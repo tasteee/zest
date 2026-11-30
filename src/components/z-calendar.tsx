@@ -53,8 +53,8 @@ const styles = css`
 		width: fit-content;
 		max-width: 100%;
 		--tone: var(--accent-primary);
-		--day-size: 2.25rem;
-		--calendar-padding: var(--space-3);
+		--day-size: var(--z-calendar-cell-size, 2.25rem);
+		--calendar-padding: var(--z-calendar-padding, var(--space-3));
 		--calendar-width: 17.875rem;
 	}
 	:host([tone='secondary']) { --tone: var(--accent-secondary); }
@@ -68,9 +68,9 @@ const styles = css`
 		gap: var(--space-3);
 		width: var(--calendar-width);
 		padding: var(--calendar-padding);
-		background: var(--surface-default);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		background: var(--z-calendar-bg, var(--surface-default));
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-calendar-radius, var(--radius-lg));
 		color: var(--text-primary);
 		font-size: var(--font-size-sm);
 		user-select: none;
@@ -127,7 +127,7 @@ const styles = css`
 	.arrow:active:not(:disabled) { background: color-mix(in oklch, var(--tone) 14%, transparent); }
 	.arrow:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
 	.arrow:disabled { cursor: not-allowed; opacity: 0.35; }
-	.arrow svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.arrow svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
 	:host(:dir(rtl)) .arrow svg { scale: -1 1; }
 
 	.grid { display: flex; flex-direction: column; }
@@ -492,13 +492,13 @@ export const ZCalendar = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class={calendarClass} role="group" aria-label={accessibleName}>
-					<div class="header">
+				<div class={calendarClass} part="base" role="group" aria-label={accessibleName}>
+					<div class="header" part="header">
 						<div class="stepper">
 							<button class="arrow" type="button" aria-label={t('previousMonth')} disabled={!canGoPreviousMonth} onclick={() => handleArrowClick(-1, 'month')}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
 							</button>
-							<span class="title is-month" id={gridLabelId} aria-live="polite">{monthLabel}</span>
+							<span class="title is-month" part="title" id={gridLabelId} aria-live="polite">{monthLabel}</span>
 							<button class="arrow" type="button" aria-label={t('nextMonth')} disabled={!canGoNextMonth} onclick={() => handleArrowClick(1, 'month')}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
 							</button>
@@ -507,24 +507,25 @@ export const ZCalendar = c(
 							<button class="arrow" type="button" aria-label={t('previousYear')} disabled={!canGoPreviousYear} onclick={() => handleArrowClick(-1, 'year')}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
 							</button>
-							<span class="title is-year" aria-live="polite">{yearLabel}</span>
+							<span class="title is-year" part="title" aria-live="polite">{yearLabel}</span>
 							<button class="arrow" type="button" aria-label={t('nextYear')} disabled={!canGoNextYear} onclick={() => handleArrowClick(1, 'year')}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
 							</button>
 						</div>
 					</div>
-					<div ref={gridRef} class="grid" role="grid" aria-labelledby={gridLabelId} onkeydown={handleGridKeydown} onpointerleave={handleGridPointerLeave}>
-						<div class="week" role="row">
+					<div ref={gridRef} class="grid" part="body" role="grid" aria-labelledby={gridLabelId} onkeydown={handleGridKeydown} onpointerleave={handleGridPointerLeave}>
+						<div class="week" part="row" role="row">
 							{weekdayHeaders.map((weekday) => (
 								<span key={weekday.iso} class="weekday" role="columnheader" aria-label={weekday.long}>{weekday.short}</span>
 							))}
 						</div>
 						{weeks.map((week) => (
-							<div key={week[0].iso} class="week" role="row">
+							<div key={week[0].iso} class="week" part="row" role="row">
 								{week.map((cell) => (
-									<div key={cell.iso} class={cell.cellClass} role="gridcell" aria-selected={cell.isSelected ? 'true' : 'false'}>
+									<div key={cell.iso} class={cell.cellClass} part="cell" role="gridcell" aria-selected={cell.isSelected ? 'true' : 'false'}>
 										<button
 											class={cell.dayClass}
+											part="day"
 											type="button"
 											data-iso={cell.iso}
 											tabindex={cell.isTabbable ? 0 : -1}

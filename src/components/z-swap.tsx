@@ -25,9 +25,6 @@ import { oneOf } from '../shared/prop-types'
 const styles = css`
 	:host {
 		display: inline-flex;
-		--swap-duration: 0.2s;
-		--swap-gap: 0.5rem;
-		--swap-ghost-opacity: 0.4;
 	}
 
 	:host([is-hidden]) {
@@ -44,7 +41,7 @@ const styles = css`
 	}
 
 	label.is-disabled {
-		opacity: 0.5;
+		opacity: var(--control-disabled-opacity);
 		pointer-events: none;
 	}
 
@@ -61,9 +58,9 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		transition:
-			opacity var(--swap-duration) ease,
-			transform var(--swap-duration) ease,
-			filter var(--swap-duration) ease;
+			opacity var(--z-swap-duration, var(--swap-duration, var(--motion-base))) ease,
+			transform var(--z-swap-duration, var(--swap-duration, var(--motion-base))) ease,
+			filter var(--z-swap-duration, var(--swap-duration, var(--motion-base))) ease;
 	}
 
 	/* ── stack: both faces overlap in one cell, only one shown at a time ──────── */
@@ -79,7 +76,7 @@ const styles = css`
 	.swap.is-beside {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--swap-gap);
+		gap: var(--z-swap-gap, var(--swap-gap, var(--space-2)));
 	}
 
 	/* ── fade (default) ──────────────────────────────────────────────────────── */
@@ -102,11 +99,11 @@ const styles = css`
 		filter: none;
 	}
 	.swap.is-beside.has-ghost .on {
-		opacity: var(--swap-ghost-opacity);
+		opacity: var(--z-swap-ghost-opacity, var(--swap-ghost-opacity, 0.4));
 		filter: grayscale(1);
 	}
 	.swap.is-beside.has-ghost.is-active .off {
-		opacity: var(--swap-ghost-opacity);
+		opacity: var(--z-swap-ghost-opacity, var(--swap-ghost-opacity, 0.4));
 		filter: grayscale(1);
 	}
 	.swap.is-beside.has-ghost.is-active .on {
@@ -135,7 +132,7 @@ const styles = css`
 	}
 	.is-flip .face {
 		backface-visibility: hidden;
-		transition: transform var(--swap-duration) ease;
+		transition: transform var(--z-swap-duration, var(--swap-duration, var(--motion-base))) ease;
 	}
 	.is-flip .on {
 		transform: rotateY(180deg);
@@ -154,7 +151,7 @@ const styles = css`
 
 	input:focus-visible + .swap {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius-sm);
 	}
 
@@ -188,7 +185,7 @@ export const ZSwap = c(
 
 		return (
 			<host shadowDom>
-				<label class={labelClass} title={accessibleName}>
+				<label class={labelClass} part="base" title={accessibleName}>
 					<input
 						type="checkbox"
 						checked={isActive}
@@ -200,7 +197,7 @@ export const ZSwap = c(
 							props.change({ active: next })
 						}}
 					/>
-					<span class={swapClass} aria-hidden="true">
+					<span class={swapClass} part="control" aria-hidden="true">
 						<span class="face off">
 							<slot name="off" />
 						</span>

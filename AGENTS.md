@@ -72,6 +72,17 @@ copy.
 - Box model & numeric spacing (Rule 30): `z-box` owns only spacing and
   sizing (`z-row`/`z-column`/`z-grid` extend it); no `inset*` props; spacing
   attributes use numeric `--space-N` steps or CSS lengths (no `xs..xl`).
+- Universal `::part()` contract (Rule 31): every public element exposes
+  `part="base"` plus canonical semantic parts (`control`, `trigger`, `panel`,
+  `header`, `title`, `description`, `body`, `footer`, `label`, `icon`,
+  `option`, `row`, `cell`, `close`), documented in `api-notes.json`.
+- Component tokens & stacking layers (Rule 32): `--z-<component>-*` is
+  reserved exclusively for documented consumer component tokens; floating
+  z-index stacking uses `--layer-*` (`toolbar`, `menu`, `overlay`, `toast`).
+- Structural identity dials & surfaces (Rule 33): flat defaults via
+  `--control-surface`, `--control-border-width`, `--card-surface`,
+  `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, plus opt-in
+  `filled` / `subtle` / `elevated` surface variants.
 
 ## Checklist for every change
 

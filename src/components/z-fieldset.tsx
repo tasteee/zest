@@ -23,7 +23,6 @@ const styles = css`
 	:host {
 		display: block;
 		min-width: 0;
-		--z-fieldset-gap: var(--space-4);
 	}
 
 	:host([is-hidden]) {
@@ -38,16 +37,16 @@ const styles = css`
 	}
 
 	.fieldset.is-outline {
-		padding: var(--space-5);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		padding: var(--z-fieldset-padding, var(--space-5));
+		border: var(--control-border-width) solid var(--z-fieldset-border-color, var(--border-default));
+		border-radius: var(--z-fieldset-radius, var(--radius-lg));
 	}
 
 	.fieldset.is-soft {
-		padding: var(--space-5);
+		padding: var(--z-fieldset-padding, var(--space-5));
 		background: var(--surface-default);
-		border: 1px solid transparent;
-		border-radius: var(--radius-lg);
+		border: var(--control-border-width) solid transparent;
+		border-radius: var(--z-fieldset-radius, var(--radius-lg));
 	}
 
 	.header {
@@ -102,7 +101,7 @@ const styles = css`
 	.content {
 		display: flex;
 		flex-direction: column;
-		gap: var(--z-fieldset-gap);
+		gap: var(--z-fieldset-gap, var(--space-4));
 		min-width: 0;
 	}
 
@@ -262,8 +261,8 @@ export const ZFieldset = c(
 				aria-description={accessibleDescription}
 				aria-disabled={isDisabled ? 'true' : undefined}
 			>
-				<div class={fieldsetClass} part="fieldset">
-					<div class="header" hidden={!hasHeader}>
+				<div class={fieldsetClass} part="base fieldset">
+					<div class="header" part="header" hidden={!hasHeader}>
 						<div class="legend-row">
 							<span class="legend" part="legend">
 								<slot ref={legendSlotRef} name="legend" onslotchange={handleLegendSlotChange}>
@@ -279,13 +278,13 @@ export const ZFieldset = c(
 								<slot ref={actionsSlotRef} name="actions" onslotchange={handleActionsSlotChange} />
 							</span>
 						</div>
-						<div class="description" hidden={!hasDescription}>
+						<div class="description" part="description" hidden={!hasDescription}>
 							<slot ref={descriptionSlotRef} name="description" onslotchange={handleDescriptionSlotChange}>
 								{props.description}
 							</slot>
 						</div>
 					</div>
-					<div class="content" part="content">
+					<div class="content" part="body content">
 						<slot onslotchange={handleContentSlotChange} />
 					</div>
 				</div>

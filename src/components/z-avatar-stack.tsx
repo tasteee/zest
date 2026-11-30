@@ -39,10 +39,15 @@ const styles = css`
 		--overlap: 1.1rem;
 	}
 
+	.base {
+		display: inline-flex;
+		align-items: center;
+	}
+
 	::slotted(z-avatar) {
-		outline: 3px solid var(--stack-ring, var(--surface-page));
+		outline: 3px solid var(--z-avatar-stack-ring, var(--surface-page));
 		border-radius: var(--radius-full);
-		margin-inline-start: calc(-1 * var(--overlap));
+		margin-inline-start: calc(-1 * var(--z-avatar-stack-overlap, var(--overlap)));
 		transition: transform var(--motion-base) var(--ease-enter);
 	}
 
@@ -56,11 +61,11 @@ const styles = css`
 
 	.overflow {
 		box-sizing: border-box;
-		width: var(--size);
-		height: var(--size);
+		width: var(--z-avatar-stack-size, var(--size));
+		height: var(--z-avatar-stack-size, var(--size));
 		border-radius: var(--radius-full);
-		margin-inline-start: calc(-1 * var(--overlap));
-		outline: 3px solid var(--stack-ring, var(--surface-page));
+		margin-inline-start: calc(-1 * var(--z-avatar-stack-overlap, var(--overlap)));
+		outline: 3px solid var(--z-avatar-stack-ring, var(--surface-page));
 		background: var(--border-default);
 		color: var(--text-secondary);
 		display: inline-flex;
@@ -68,7 +73,7 @@ const styles = css`
 		justify-content: center;
 		font-family: inherit;
 		font-weight: var(--font-weight-semibold);
-		font-size: calc(var(--size) * 0.34);
+		font-size: calc(var(--z-avatar-stack-size, var(--size)) * 0.34);
 		line-height: var(--line-height-none);
 		user-select: none;
 	}
@@ -98,8 +103,10 @@ export const ZAvatarStack = c(
 
 		return (
 			<host shadowDom>
-				<slot ref={slotRef} onslotchange={handleSlotChange} />
-				{overflowCount > 0 && <span class="overflow">+{overflowCount}</span>}
+				<div class="base" part="base">
+					<slot ref={slotRef} onslotchange={handleSlotChange} />
+					{overflowCount > 0 && <span class="overflow" part="label">+{overflowCount}</span>}
+				</div>
 			</host>
 		)
 	},

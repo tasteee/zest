@@ -29,7 +29,7 @@ const styles = css`
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--z-chip-group-gap, var(--space-2));
 		min-width: 0;
 	}
 
@@ -47,10 +47,10 @@ const styles = css`
 	}
 
 	:host([size='sm']) {
-		gap: var(--space-1-5);
+		gap: var(--z-chip-group-gap, var(--space-1-5));
 	}
 	:host([size='lg']) {
-		gap: var(--space-2-5);
+		gap: var(--z-chip-group-gap, var(--space-2-5));
 	}
 `
 
@@ -198,6 +198,7 @@ export const ZChipGroup = c(
 			>
 				<div
 					class="group"
+					part="base"
 					role="group"
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}

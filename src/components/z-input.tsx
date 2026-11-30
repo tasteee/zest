@@ -19,7 +19,7 @@ import { oneOf } from '../shared/prop-types'
  * owning form. See ../shared/form-control.ts.
  */
 const styles = css`
-	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: -1px; }
+	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: var(--focus-ring-offset, -1px); }
 
 	:host {
 		display: inline-flex;
@@ -42,9 +42,9 @@ const styles = css`
 		width: 100%;
 		min-width: 0;
 		box-sizing: border-box;
-		background: transparent;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
+		background: var(--z-input-bg, var(--control-surface));
+		border: var(--control-border-width) solid var(--z-input-border-color, var(--border-default));
+		border-radius: var(--z-input-radius, var(--radius-md));
 		color: var(--text-primary);
 		font-family: inherit;
 		cursor: text;
@@ -65,37 +65,63 @@ const styles = css`
 	/* sizes */
 	.field.is-xs {
 		height: var(--control-height-xs);
-		padding-inline: var(--space-2);
-		border-radius: var(--radius-sm);
+		padding-inline: var(--z-input-padding-inline, var(--space-2));
+		border-radius: var(--z-input-radius, var(--radius-sm));
 		font-size: var(--font-size-xs);
 	}
 	.field.is-sm {
 		height: var(--control-height-sm);
-		padding-inline: var(--space-2-5);
+		padding-inline: var(--z-input-padding-inline, var(--space-2-5));
 		font-size: var(--font-size-sm);
 	}
 	.field.is-md {
 		height: var(--control-height-md);
-		padding-inline: var(--space-3);
+		padding-inline: var(--z-input-padding-inline, var(--space-3));
 		font-size: var(--font-size-sm);
 	}
 	.field.is-lg {
 		height: var(--control-height-lg);
-		padding-inline: var(--space-3-5);
+		padding-inline: var(--z-input-padding-inline, var(--space-3-5));
 		font-size: var(--font-size-md);
+	}
+
+	.field.is-filled {
+		background: var(--z-input-bg, var(--surface-subtle));
+		border-color: var(--z-input-border-color, transparent);
+	}
+
+	.field.is-subtle {
+		background: var(--z-input-bg, color-mix(in oklch, var(--text-primary) 5%, transparent));
+		border-color: var(--z-input-border-color, color-mix(in oklch, var(--border-default) 60%, transparent));
 	}
 
 	.field.is-ghost {
 		border-color: transparent;
+		background: transparent;
 	}
 
 	.field:hover {
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
 	}
 
+	.field.is-filled:hover {
+		background: var(--surface-strong);
+		border-color: transparent;
+	}
+
+	.field.is-subtle:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+		border-color: var(--border-default);
+	}
+
 	.field.is-focused {
 		border-color: var(--tone);
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
+	}
+
+	.field.is-filled.is-focused {
+		border-color: var(--tone);
+		background: var(--surface-default);
 	}
 
 	.field.is-ghost:hover {
@@ -246,7 +272,7 @@ export const ZInput = c(
 		}
 
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
-			.concat(props.kind === 'ghost' ? ['is-ghost'] : [])
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isFocused ? ['is-focused'] : [])
 			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -254,12 +280,13 @@ export const ZInput = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div ref={fieldRef} class={fieldClass} onpointerdown={handleFieldPointerDown}>
+				<div ref={fieldRef} part="base" class={fieldClass} onpointerdown={handleFieldPointerDown}>
 					<span class="adornment" hidden={!hasStart} inert={isDisabled || undefined}>
 						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 					</span>
 					<input
 						ref={inputRef}
+						part="control"
 						type={props.type || 'text'}
 						value={value ?? ''}
 						placeholder={props.placeholder}
@@ -304,7 +331,7 @@ export const ZInput = c(
 			name: { type: String, reflect: true },
 			autocomplete: String,
 			inputmode: String,
-			kind: { type: oneOf('outline', 'ghost'), reflect: true },
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

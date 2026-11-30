@@ -52,11 +52,11 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		flex-shrink: 0;
-		width: 1.125rem;
-		height: 1.125rem;
-		border: 1px solid var(--border-default);
+		width: var(--z-radio-size, 1.125rem);
+		height: var(--z-radio-size, 1.125rem);
+		border: var(--control-border-width) solid var(--z-radio-border-color, var(--border-default));
 		border-radius: var(--radius-full);
-		background: transparent;
+		background: var(--control-surface);
 		transition: border-color var(--motion-instant) var(--ease-enter);
 	}
 
@@ -69,8 +69,8 @@ const styles = css`
 	}
 
 	.dot {
-		width: 0.55rem;
-		height: 0.55rem;
+		width: var(--z-radio-dot-size, 0.55rem);
+		height: var(--z-radio-dot-size, 0.55rem);
 		border-radius: var(--radius-full);
 		background: var(--tone);
 		transform: scale(0);
@@ -91,7 +91,7 @@ const styles = css`
 
 	input:focus-visible + .ring {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 `
 
@@ -125,7 +125,7 @@ export const ZRadio = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<label class={labelClass}>
+				<label class={labelClass} part="base">
 					<input
 						type="radio"
 						checked={effectiveChecked}
@@ -140,10 +140,12 @@ export const ZRadio = c(
 							props.select({ value: props.value })
 						}}
 					/>
-					<span class={ringClass} aria-hidden="true">
-						<span class="dot"></span>
+					<span class={ringClass} part="control" aria-hidden="true">
+						<span class="dot" part="dot"></span>
 					</span>
-					<slot>{props.label}</slot>
+					<span class="label-text" part="label">
+						<slot>{props.label}</slot>
+					</span>
 				</label>
 			</host>
 		)

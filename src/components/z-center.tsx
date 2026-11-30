@@ -65,7 +65,7 @@ const getHostStyle = (props: {
 export const ZCenter = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<div class='inner'>
+			<div class='inner' part='base'>
 				<slot />
 			</div>
 		</host>

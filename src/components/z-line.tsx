@@ -7,10 +7,9 @@ import { c, css } from 'atomico'
  */
 const styles = css`
 	:host {
-		display: block;
+		display: flex;
 		flex-shrink: 0;
-		background: var(--border-default);
-		height: 1px;
+		height: var(--z-line-thickness, var(--control-border-width));
 		width: 100%;
 	}
 
@@ -18,7 +17,13 @@ const styles = css`
 		align-self: stretch;
 		height: auto;
 		min-height: var(--font-size-sm);
-		width: 1px;
+		width: var(--z-line-thickness, var(--control-border-width));
+	}
+
+	.base {
+		flex: 1 1 auto;
+		align-self: stretch;
+		background: var(--z-line-color, var(--border-default));
 	}
 `
 
@@ -27,7 +32,11 @@ export const ZLine = c(
 		const isVertical = props.isVertical
 		const orientation = isVertical ? 'vertical' : 'horizontal'
 
-		return <host shadowDom role="separator" aria-orientation={orientation}></host>
+		return (
+			<host shadowDom role="separator" aria-orientation={orientation}>
+				<div class="base" part="base" aria-hidden="true"></div>
+			</host>
+		)
 	},
 	{
 		props: {

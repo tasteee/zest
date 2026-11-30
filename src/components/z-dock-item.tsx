@@ -13,7 +13,7 @@ const styles = css`
 		display: inline-flex;
 		position: relative;
 		--dock-scale: 1;
-		--dock-size: var(--dock-item-size, 3rem);
+		--dock-size: var(--z-dock-item-size, var(--dock-item-size, 3rem));
 		transform: scale(var(--dock-scale));
 		transform-origin: bottom center;
 		transition: transform var(--motion-fast) var(--ease-enter);
@@ -27,9 +27,9 @@ const styles = css`
 		box-sizing: border-box;
 		width: var(--dock-size);
 		height: var(--dock-size);
-		border-radius: var(--radius-lg);
-		background: var(--surface-default);
-		border: 1px solid var(--border-default);
+		border-radius: var(--z-dock-item-radius, var(--radius-lg));
+		background: var(--z-dock-item-bg, var(--surface-default));
+		border: var(--control-border-width) solid var(--z-dock-item-border-color, var(--border-default));
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -48,7 +48,7 @@ const styles = css`
 
 	.item:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	::slotted(*) {
@@ -63,7 +63,7 @@ const styles = css`
 		transform: translateX(-50%) translateY(4px);
 		box-sizing: border-box;
 		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		color: var(--text-primary);
 		font-size: var(--font-size-xs);
 		font-family: var(--font-sans);
@@ -109,20 +109,20 @@ export const ZDockItem = c(
 		return (
 			<host shadowDom>
 				{props.href ? (
-					<a class="item" href={props.href} aria-label={props.label} onclick={handleClick}>
+					<a class="item" part="base control" href={props.href} aria-label={props.label} onclick={handleClick}>
 						<slot />
 					</a>
 				) : (
-					<button type="button" class="item" aria-label={props.label} onclick={handleClick}>
+					<button type="button" class="item" part="base control" aria-label={props.label} onclick={handleClick}>
 						<slot />
 					</button>
 				)}
 				{props.label && (
-					<span class="tooltip" role="tooltip">
+					<span class="tooltip" part="label" role="tooltip">
 						{props.label}
 					</span>
 				)}
-				{props.isActive && <span class="active-dot" aria-hidden="true"></span>}
+				{props.isActive && <span class="active-dot" part="dot" aria-hidden="true"></span>}
 			</host>
 		)
 	},

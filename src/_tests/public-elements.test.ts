@@ -12,11 +12,12 @@ describe('public element registration', () => {
 		expect(customElements.get(tag)).toBeDefined()
 	})
 
-	it.each(elementTags)('mounts <%s> without throwing', async (tag) => {
+	it.each(elementTags)('mounts <%s> without throwing and exposes part="base" (Rule 31)', async (tag) => {
 		const element = document.createElement(tag)
 		document.body.append(element)
 		await waitForRender()
 
 		expect(element.isConnected).toBe(true)
+		expect(element.shadowRoot?.querySelector('[part~="base"]'), `<${tag}> must render [part~="base"]`).not.toBeNull()
 	})
 })

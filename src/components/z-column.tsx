@@ -12,7 +12,9 @@ import { flexLineResetStyles, flexLineStyles, flexLineVars, flexProps } from '..
 export const ZColumn = c(
 	(props) => (
 		<host shadowDom style={flexLineVars(props, '--z-column', 'column')}>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

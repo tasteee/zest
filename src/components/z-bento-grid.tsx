@@ -9,28 +9,37 @@ import { coerceSize, sizeProp } from '../shared/layout-schema'
  */
 const styles = css`
 	:host {
-		display: grid;
-		grid-template-columns: repeat(var(--bento-columns, 3), minmax(0, 1fr));
-		grid-auto-rows: var(--bento-row-height, 14rem);
-		gap: var(--bento-gap, var(--space-4));
+		display: block;
+		gap: var(--z-bento-grid-gap, var(--space-4));
 	}
 
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	.base {
+		display: grid;
+		grid-template-columns: repeat(var(--z-bento-grid-columns, 3), minmax(0, 1fr));
+		grid-auto-rows: var(--z-bento-grid-row-height, 14rem);
+		gap: inherit;
+		width: 100%;
+		height: 100%;
 	}
 `
 
 export const ZBentoGrid = c(
 	(props) => {
 		const hostStyle: Record<string, string> = {}
-		if (props.columns) hostStyle['--bento-columns'] = String(props.columns)
-		if (props.rowHeight) hostStyle['--bento-row-height'] = props.rowHeight
+		if (props.columns) hostStyle['--z-bento-grid-columns'] = String(props.columns)
+		if (props.rowHeight) hostStyle['--z-bento-grid-row-height'] = props.rowHeight
 		const gap = coerceSize((props as any).gap)
-		if (gap) hostStyle['--bento-gap'] = gap
+		if (gap) hostStyle['--z-bento-grid-gap'] = gap
 
 		return (
 			<host shadowDom style={hostStyle}>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},

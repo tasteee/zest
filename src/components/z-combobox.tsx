@@ -17,7 +17,7 @@ import { useLocale } from '../shared/locale'
  * an `options` array property: el.options = [{ value, label, isDisabled? }].
  */
 const styles = css`
-	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: -1px; }
+	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: var(--focus-ring-offset, -1px); }
 
 	:host {
 		display: inline-flex;
@@ -49,9 +49,9 @@ const styles = css`
 		gap: var(--space-2);
 		width: 100%;
 		box-sizing: border-box;
-		background: transparent;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
+		background: var(--z-combobox-bg, var(--control-surface));
+		border: var(--control-border-width) solid var(--z-combobox-border-color, var(--border-default));
+		border-radius: var(--z-combobox-radius, var(--radius-md));
 		transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter);
 	}
 
@@ -60,7 +60,7 @@ const styles = css`
 	.field.is-xs {
 		height: var(--control-height-xs);
 		padding-inline: var(--space-2-5);
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-combobox-radius, var(--radius-sm));
 	}
 	.field.is-sm {
 		height: var(--control-height-sm);
@@ -85,8 +85,33 @@ const styles = css`
 		font-size: var(--font-size-md);
 	}
 
+	.field.is-filled {
+		background: var(--z-combobox-bg, var(--surface-subtle));
+		border-color: var(--z-combobox-border-color, transparent);
+	}
+
+	.field.is-subtle {
+		background: var(--z-combobox-bg, color-mix(in oklch, var(--text-primary) 5%, transparent));
+		border-color: var(--z-combobox-border-color, color-mix(in oklch, var(--border-default) 60%, transparent));
+	}
+
+	.field.is-ghost {
+		border-color: transparent;
+		background: transparent;
+	}
+
 	.field:hover {
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
+	}
+
+	.field.is-filled:hover {
+		background: var(--surface-strong);
+		border-color: transparent;
+	}
+
+	.field.is-subtle:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+		border-color: var(--border-default);
 	}
 
 	.field.is-open {
@@ -94,8 +119,28 @@ const styles = css`
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
 	}
 
-	.field.is-invalid {
+	.field.is-filled.is-open {
+		border-color: var(--tone);
+		background: var(--surface-default);
+	}
+
+	.field.is-ghost:hover {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
+	}
+
+	.field.is-ghost.is-open,
+	.field.is-ghost:active {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
+	}
+
+	.field.is-invalid:not(.is-ghost) {
 		border-color: var(--status-danger);
+	}
+
+	.field.is-ghost.is-invalid {
+		background: color-mix(in oklch, var(--status-danger) 18%, transparent);
 	}
 
 	.field.is-disabled {
@@ -128,7 +173,7 @@ const styles = css`
 		color: var(--text-secondary);
 		transition: transform var(--motion-fast) var(--ease-enter);
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -149,13 +194,13 @@ const styles = css`
 		left: 0; /* physical */
 		right: auto; /* physical */
 		bottom: auto;
-		z-index: var(--z-menu);
+		z-index: var(--layer-menu);
 		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		border-radius: var(--radius-md);
 		box-shadow: var(--shadow-overlay);
 		padding: var(--space-1-5);
-		max-height: 16rem;
+		max-height: var(--z-combobox-max-height, 16rem);
 		overflow-y: auto;
 	}
 
@@ -314,6 +359,7 @@ export const ZCombobox = c(
 		}
 
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isOpen ? ['is-open'] : [])
 			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -323,9 +369,10 @@ export const ZCombobox = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class={fieldClass}>
+				<div part="base" class={fieldClass}>
 					<input
 						ref={inputRef}
+						part="control"
 						type="text"
 						value={displayValue}
 						placeholder={props.placeholder || t('searchPlaceholder')}
@@ -349,6 +396,7 @@ export const ZCombobox = c(
 						onkeydown={onKeyDown}
 					/>
 					<svg
+						part="icon"
 						class="chevron"
 						viewBox="0 0 24 24"
 						onmousedown={(e: MouseEvent) => e.preventDefault()}
@@ -364,6 +412,7 @@ export const ZCombobox = c(
 
 				<div
 					ref={panelRef}
+					part="panel"
 					popover="manual"
 					id="combobox-options"
 					class="panel"
@@ -380,6 +429,7 @@ export const ZCombobox = c(
 							return (
 								<div
 									key={opt.value}
+									part="option"
 									class={optClass}
 									role="option"
 									id={`option-${index}`}
@@ -405,6 +455,7 @@ export const ZCombobox = c(
 			name: { type: String, reflect: true },
 			placeholder: String,
 			options: { type: Array },
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },

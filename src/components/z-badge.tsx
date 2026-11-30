@@ -32,8 +32,8 @@ const styles = css`
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-none);
 		white-space: nowrap;
-		border: 1px solid transparent;
-		border-radius: var(--radius-full);
+		border: var(--control-border-width) solid var(--z-badge-border-color, transparent);
+		border-radius: var(--z-badge-radius, var(--radius-full));
 		--tone: var(--accent-primary);
 	}
 
@@ -72,34 +72,34 @@ const styles = css`
 
 	/* kinds */
 	.badge.is-soft {
-		background: color-mix(in oklch, var(--tone) 18%, transparent);
-		color: color-mix(in oklab, var(--tone) 70%, var(--text-primary));
+		background: var(--z-badge-bg, color-mix(in oklch, var(--tone) 18%, transparent));
+		color: var(--z-badge-color, color-mix(in oklab, var(--tone) 70%, var(--text-primary)));
 	}
 	.badge.is-solid {
-		background: var(--tone);
-		color: var(--on-accent);
+		background: var(--z-badge-bg, var(--tone));
+		color: var(--z-badge-color, var(--on-accent));
 	}
-	.badge.is-solid.is-primary { color: var(--on-accent); }
+	.badge.is-solid.is-primary { color: var(--z-badge-color, var(--on-accent)); }
 
 	.badge.is-outline {
-		background: transparent;
-		border-color: color-mix(in oklab, var(--tone) 45%, var(--border-default));
-		color: var(--tone);
+		background: var(--z-badge-bg, transparent);
+		border-color: var(--z-badge-border-color, color-mix(in oklab, var(--tone) 45%, var(--border-default)));
+		color: var(--z-badge-color, var(--tone));
 	}
 	.badge.is-primary.is-outline {
-		color: var(--text-secondary);
-		border-color: var(--border-default);
+		color: var(--z-badge-color, var(--text-secondary));
+		border-color: var(--z-badge-border-color, var(--border-default));
 	}
 
 	/* inline status: dot + uppercase tracked text */
 	.badge.is-dot {
-		background: transparent;
-		border-color: transparent;
+		background: var(--z-badge-bg, transparent);
+		border-color: var(--z-badge-border-color, transparent);
 		padding: var(--space-1) var(--space-1-5);
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		font-size: var(--font-size-2xs);
-		color: var(--tone);
+		color: var(--z-badge-color, var(--tone));
 		gap: var(--space-1-5);
 	}
 	.dot {
@@ -180,12 +180,12 @@ export const ZBadge = c(
 
 		return (
 			<host shadowDom>
-				<span class={badgeClass}>
-					{props.isDot && <span class="dot" aria-hidden="true"></span>}
+				<span class={badgeClass} part="base">
+					{props.isDot && <span class="dot" part="dot" aria-hidden="true"></span>}
 					<span class="adornment is-start" hidden={!hasStart}>
 						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 					</span>
-					<span class="label">{props.label ? props.label : <slot />}</span>
+					<span class="label" part="label">{props.label ? props.label : <slot />}</span>
 					<span class="adornment is-end" hidden={!hasEnd}>
 						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
 					</span>

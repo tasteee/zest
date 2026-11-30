@@ -30,6 +30,13 @@ const styles = css`
 		align-items: stretch;
 	}
 
+	.base {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		width: 100%;
+	}
+
 	::slotted(*) {
 		--z-toggle-button-radius: 0;
 		flex-shrink: 0;
@@ -37,34 +44,34 @@ const styles = css`
 	}
 
 	::slotted(:only-child) {
-		--z-toggle-button-radius: var(--radius-md);
+		--z-toggle-button-radius: var(--z-toggle-button-group-radius, var(--radius-md));
 	}
 
 	:host(:not([is-vertical]):not([direction='vertical']):not([columns])) ::slotted(:first-child) {
-		--z-toggle-button-radius: var(--radius-md) 0 0 var(--radius-md);
+		--z-toggle-button-radius: var(--z-toggle-button-group-radius, var(--radius-md)) 0 0 var(--z-toggle-button-group-radius, var(--radius-md));
 	}
 
 	:host(:not([is-vertical]):not([direction='vertical']):not([columns])) ::slotted(:last-child) {
-		--z-toggle-button-radius: 0 var(--radius-md) var(--radius-md) 0;
+		--z-toggle-button-radius: 0 var(--z-toggle-button-group-radius, var(--radius-md)) var(--z-toggle-button-group-radius, var(--radius-md)) 0;
 	}
 
 	:host(:not([is-vertical]):not([direction='vertical']):not([columns])) ::slotted(:not(:first-child)) {
-		margin-inline-start: -1px;
+		margin-inline-start: calc(var(--control-border-width) * -1);
 	}
 
 	:host([is-vertical]:not([columns])) ::slotted(:first-child),
 	:host([direction='vertical']:not([columns])) ::slotted(:first-child) {
-		--z-toggle-button-radius: var(--radius-md) var(--radius-md) 0 0;
+		--z-toggle-button-radius: var(--z-toggle-button-group-radius, var(--radius-md)) var(--z-toggle-button-group-radius, var(--radius-md)) 0 0;
 	}
 
 	:host([is-vertical]:not([columns])) ::slotted(:last-child),
 	:host([direction='vertical']:not([columns])) ::slotted(:last-child) {
-		--z-toggle-button-radius: 0 0 var(--radius-md) var(--radius-md);
+		--z-toggle-button-radius: 0 0 var(--z-toggle-button-group-radius, var(--radius-md)) var(--z-toggle-button-group-radius, var(--radius-md));
 	}
 
 	:host([is-vertical]:not([columns])) ::slotted(:not(:first-child)),
 	:host([direction='vertical']:not([columns])) ::slotted(:not(:first-child)) {
-		margin-top: -1px;
+		margin-top: calc(var(--control-border-width) * -1);
 	}
 
 	/* Stacking ladder: items overlap by 1px (above) so neighbouring borders
@@ -110,14 +117,19 @@ const styles = css`
 	   only make sense along a single line, so every item keeps its own full
 	   radius and the grid gap separates them. Overrides is-vertical. */
 	:host([columns]) {
-		display: grid;
-		grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
-		gap: var(--space-1);
 		align-items: stretch;
 	}
 
+	:host([columns]) .base {
+		display: grid;
+		grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+		gap: var(--z-toggle-button-group-gap, var(--space-1));
+		align-items: stretch;
+		width: 100%;
+	}
+
 	:host([columns]) ::slotted(*) {
-		--z-toggle-button-radius: var(--radius-md);
+		--z-toggle-button-radius: var(--z-toggle-button-group-radius, var(--radius-md));
 		margin: 0;
 	}
 
@@ -261,7 +273,9 @@ export const ZToggleButtonGroup = c(
 
 		return (
 			<host shadowDom role="group" aria-disabled={isDisabled ? 'true' : undefined}>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},

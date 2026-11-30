@@ -27,15 +27,22 @@ const styles = css`
 		display: none;
 	}
 
+	.base {
+		position: relative;
+		width: 100%;
+		min-width: 0;
+	}
+
 	.viewport {
 		overflow: hidden;
-		border-radius: var(--radius-lg);
+		border-radius: var(--z-carousel-radius, var(--radius-lg));
 		width: 100%;
 		min-width: 0;
 	}
 
 	.track {
 		display: flex;
+		gap: var(--z-carousel-gap, 0px);
 		width: 100%;
 		min-width: 0;
 		transition: transform var(--motion-slow) var(--ease-enter);
@@ -62,7 +69,7 @@ const styles = css`
 		border-radius: var(--radius-full);
 		background: color-mix(in oklch, var(--surface-page) 70%, transparent);
 		backdrop-filter: blur(8px);
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		color: var(--text-primary);
 		cursor: pointer;
 		transition:
@@ -77,7 +84,7 @@ const styles = css`
 
 	.btn:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.btn:disabled {
@@ -97,7 +104,7 @@ const styles = css`
 		width: 1.125rem;
 		height: 1.125rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -134,7 +141,7 @@ const styles = css`
 
 	.dot:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 `
 
@@ -181,50 +188,55 @@ export const ZCarousel = c(
 				onfocusin={() => (paused.current = true)}
 				onfocusout={() => (paused.current = false)}
 			>
-				<div class="viewport">
-					<div class="track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
-						<slot onslotchange={(e: Event) => setCount((e.target as HTMLSlotElement).assignedElements().length)} />
-					</div>
-				</div>
-
-				{count > 1 && (
-					<>
-						<button
-							type="button"
-							class="btn prev"
-							aria-label={t('previousSlide')}
-							disabled={atStart}
-							onclick={() => go(safeIndex - 1)}
-						>
-							<svg viewBox="0 0 24 24">
-								<polyline points="15 18 9 12 15 6" />
-							</svg>
-						</button>
-						<button
-							type="button"
-							class="btn next"
-							aria-label={t('nextSlide')}
-							disabled={atEnd}
-							onclick={() => go(safeIndex + 1)}
-						>
-							<svg viewBox="0 0 24 24">
-								<polyline points="9 18 15 12 9 6" />
-							</svg>
-						</button>
-						<div class="dots">
-							{Array.from({ length: count }).map((_, i) => (
-								<button
-									key={i}
-									type="button"
-									class={i === safeIndex ? 'dot is-active' : 'dot'}
-									aria-label={t('goToSlide', { index: i + 1 })}
-									aria-current={i === safeIndex ? 'true' : 'false'}
-									onclick={() => go(i)}
-								/>
-							))}
+				<div class="base" part="base">
+					<div class="viewport" part="viewport">
+						<div class="track" style={{ transform: `translateX(calc(-${safeIndex} * (100% + var(--z-carousel-gap, 0px))))` }}>
+							<slot onslotchange={(e: Event) => setCount((e.target as HTMLSlotElement).assignedElements().length)} />
 						</div>
-					</>
-				)}
+					</div>
+
+					{count > 1 && (
+						<>
+							<button
+								type="button"
+								class="btn prev"
+								part="control"
+								aria-label={t('previousSlide')}
+								disabled={atStart}
+								onclick={() => go(safeIndex - 1)}
+							>
+								<svg viewBox="0 0 24 24">
+									<polyline points="15 18 9 12 15 6" />
+								</svg>
+							</button>
+							<button
+								type="button"
+								class="btn next"
+								part="control"
+								aria-label={t('nextSlide')}
+								disabled={atEnd}
+								onclick={() => go(safeIndex + 1)}
+							>
+								<svg viewBox="0 0 24 24">
+									<polyline points="9 18 15 12 9 6" />
+								</svg>
+							</button>
+							<div class="dots">
+								{Array.from({ length: count }).map((_, i) => (
+									<button
+										key={i}
+										type="button"
+										class={i === safeIndex ? 'dot is-active' : 'dot'}
+										part="dot"
+										aria-label={t('goToSlide', { index: i + 1 })}
+										aria-current={i === safeIndex ? 'true' : 'false'}
+										onclick={() => go(i)}
+									/>
+								))}
+							</div>
+						</>
+					)}
+				</div>
 			</host>
 		)
 	},

@@ -20,13 +20,14 @@
  *             warning, danger) are reference ramps derived from each tone.
  *   Roles     --{group}-{role}[-{variant}], noun first. One name per meaning,
  *             named for the job, never for the hue or the lightness.
- *   Local     --tone and the --z-* component properties.
+ *   Local     --tone and the --z-<component>-* component customization hooks.
  *
  *   surface-*   page, default, subtle, strong, overlay, inverse, selection, scrim
  *   text-*      primary, secondary, tertiary, strong, inverse, selection
  *   border-*    default, strong, focus
  *   accent-*    primary, secondary, tertiary  (the three tones), on-accent
  *   status-*    success, warning, danger
+ *   layer-*     toolbar, menu, overlay, toast (floating z-index scale)
  *   space-N     0 to 40, N x 4px          font-size-2xs..7xl  one type scale
  *   radius-xs..xl, full                     line-height-none..relaxed
  *   chart-1..5  series order is genuinely ordinal
@@ -41,12 +42,18 @@
  * success, warning, danger). Everything inside inherits it.
  *
  * ---------------------------------------------------------------------------
- * Depth
+ * Depth & Structural Identity
  * ---------------------------------------------------------------------------
- * Zest is flat. Resting UI (cards, fields, buttons, switches) is a surface plus
- * a 1px border, with no shadow. A shadow exists only for things that float
- * above arbitrary content and must separate from it:
+ * Zest is flat by default. Resting UI (cards, fields, buttons, switches) uses
+ * a surface plus a 1px border (`--card-shadow: none`, `--control-surface:
+ * transparent`, `--card-surface: transparent`). Themes and brands can dial the
+ * full visual identity — elevated cards, filled controls, thicker borders,
+ * offset focus rings, or finer icon strokes — through the structural tokens
+ * (`--control-surface`, `--control-border-width`, `--card-surface`,
+ * `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`) or opt-in
+ * surface variants (`filled`, `subtle`, `elevated`):
  *
+ *   --shadow-card      opt-in elevated cards & resting surfaces
  *   --shadow-overlay   menus, popovers, tooltips, toasts   (surface-overlay)
  *   --shadow-modal     dialogs, sheets, drawers
  *
@@ -149,6 +156,16 @@
 	--control-height-lg: 3rem;
 	--control-disabled-opacity: 0.5;
 
+	/* Structural visual-identity dials. Default values preserve Zest's flat,
+     1px-bordered, flush-focus-ring aesthetic. Override on :root or a theme
+     boundary to shift the system's material character. */
+	--control-surface: transparent;
+	--control-border-width: 1px;
+	--card-surface: transparent;
+	--card-shadow: none;
+	--focus-ring-offset: 0px;
+	--icon-stroke-width: 2;
+
 	/* Field composition: label, gap, control. Fixing the first two makes every
      labelled control in a row the same total height. */
 	--field-label-height: 1.25rem;
@@ -183,10 +200,10 @@
 	/* Stacking for floating UI that escapes its parent. Local stacking inside a
      component (button-group overlap, range thumbs) stays a plain integer.
      Modals use the top layer and need no z-index. */
-	--z-toolbar: 40;
-	--z-menu: 50;
-	--z-overlay: 60;
-	--z-toast: 1000;
+	--layer-toolbar: 40;
+	--layer-menu: 50;
+	--layer-overlay: 60;
+	--layer-toast: 1000;
 }
 
 /* The compact editor scale. Consumer overrides on the same element have
@@ -260,7 +277,8 @@
 	--surface-selection: var(--color-neutral-7);
 	--text-selection: var(--color-neutral-1);
 
-	/* Floating shadows, tinted with the neutral hue rather than pure black. */
+	/* Floating & opt-in card shadows, tinted with the neutral hue rather than pure black. */
+	--shadow-card: 0 2px 8px -2px oklch(0.06 var(--base-neutral-chroma) var(--base-neutral-hue) / 0.45), 0 1px 2px oklch(0.06 var(--base-neutral-chroma) var(--base-neutral-hue) / 0.3);
 	--shadow-overlay: 0 8px 24px -8px oklch(0.06 var(--base-neutral-chroma) var(--base-neutral-hue) / 0.7);
 	--shadow-modal: 0 24px 64px -16px oklch(0.06 var(--base-neutral-chroma) var(--base-neutral-hue) / 0.85);
 
@@ -530,6 +548,8 @@
 	--surface-selection: oklch(0.87 0.072 146);
 	--text-selection: oklch(0.22 0.03 146);
 
+	--shadow-card:
+		0 2px 8px -2px oklch(0.25 0.02 146 / 0.08), 0 1px 3px oklch(0.25 0.02 146 / 0.05);
 	--shadow-overlay:
 		0 8px 24px -8px oklch(0.25 0.02 146 / 0.22), 0 1px 2px oklch(0.25 0.02 146 / 0.06);
 	--shadow-modal: 0 24px 64px -16px oklch(0.25 0.02 146 / 0.32);

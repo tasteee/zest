@@ -28,14 +28,23 @@ const styles = css`
 	:host([is-hidden]) { display: none; }
 	:host([tone='secondary']) { --tone: var(--accent-secondary); }
 	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
-	.row { display: flex; align-items: stretch; box-sizing: border-box; width: 100%; background: transparent; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
-	.row.is-xs { height: var(--control-height-xs); border-radius: var(--radius-sm); font-size: var(--font-size-xs); }
+	.row { display: flex; align-items: stretch; box-sizing: border-box; width: 100%; background: var(--z-number-range-input-bg, var(--control-surface)); border: var(--control-border-width) solid var(--z-number-range-input-border-color, var(--border-default)); border-radius: var(--z-number-range-input-radius, var(--radius-md)); color: var(--text-primary); overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.row.is-xs { height: var(--control-height-xs); border-radius: var(--z-number-range-input-radius, var(--radius-sm)); font-size: var(--font-size-xs); }
 	.row.is-sm { height: var(--control-height-sm); font-size: var(--font-size-sm); }
 	.row.is-md { height: var(--control-height-md); font-size: var(--font-size-sm); }
 	.row.is-lg { height: var(--control-height-lg); font-size: var(--font-size-md); }
+	.row.is-filled { background: var(--z-number-range-input-bg, var(--surface-subtle)); border-color: var(--z-number-range-input-border-color, transparent); }
+	.row.is-subtle { background: var(--z-number-range-input-bg, color-mix(in oklch, var(--text-primary) 5%, transparent)); border-color: var(--z-number-range-input-border-color, color-mix(in oklch, var(--border-default) 60%, transparent)); }
+	.row.is-ghost { border-color: transparent; background: transparent; }
 	.row:hover { border-color: color-mix(in oklch, var(--text-primary) 30%, transparent); }
-	.row:focus-within { border-color: var(--tone); background: color-mix(in oklch, var(--tone) 5%, transparent); outline: 1px solid var(--border-focus); outline-offset: -1px; }
-	.row.is-invalid { border-color: var(--status-danger); --tone: var(--status-danger); }
+	.row.is-filled:hover { background: var(--surface-strong); border-color: transparent; }
+	.row.is-subtle:hover { background: color-mix(in oklch, var(--text-primary) 8%, transparent); border-color: var(--border-default); }
+	.row:focus-within { border-color: var(--tone); background: color-mix(in oklch, var(--tone) 5%, transparent); outline: 1px solid var(--border-focus); outline-offset: var(--focus-ring-offset, -1px); }
+	.row.is-filled:focus-within { border-color: var(--tone); background: var(--surface-default); }
+	.row.is-ghost:hover { border-color: transparent; background: color-mix(in oklch, var(--tone) 10%, transparent); }
+	.row.is-ghost:focus-within { border-color: transparent; background: color-mix(in oklch, var(--tone) 18%, transparent); }
+	.row.is-invalid:not(.is-ghost) { border-color: var(--status-danger); --tone: var(--status-danger); }
+	.row.is-ghost.is-invalid { --tone: var(--status-danger); background: color-mix(in oklch, var(--tone) 18%, transparent); }
 	.row.is-disabled { opacity: var(--control-disabled-opacity); pointer-events: none; }
 	z-number-input { flex: 1 1 0; min-width: 0; }
 	.separator { display: flex; align-items: center; padding-inline: var(--space-1); color: var(--text-secondary); user-select: none; -webkit-user-select: none; }
@@ -137,16 +146,18 @@ export const ZNumberRangeInput = c(
 		}
 
 		const sizeClass = `is-${effectiveSize}`
+		const kindClass = props.kind && props.kind !== 'outline' ? `is-${props.kind}` : ''
 		const invalidClass = formControl.isUserInvalid ? 'is-invalid' : ''
 		const disabledClass = isDisabled ? 'is-disabled' : ''
-		const rowClass = ['row', sizeClass, invalidClass, disabledClass].filter(Boolean).join(' ')
+		const rowClass = ['row', sizeClass, kindClass, invalidClass, disabledClass].filter(Boolean).join(' ')
 		const describedById = describedBy(descriptionText, errorText)
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class={rowClass} role="group" aria-label={accessibleName} aria-describedby={describedById} aria-invalid={formControl.isUserInvalid ? 'true' : undefined}>
+				<div part="base" class={rowClass} role="group" aria-label={accessibleName} aria-describedby={describedById} aria-invalid={formControl.isUserInvalid ? 'true' : undefined}>
 					<z-number-input
 						ref={lowerRef}
+						part="control"
 						aria-label={t('lowerValue')}
 						value={lowerValue}
 						min={props.min}
@@ -165,8 +176,9 @@ export const ZNumberRangeInput = c(
 						oninput={(boundEvent: any) => handleBoundEvent('lower', 'input', boundEvent)}
 						onchange={(boundEvent: any) => handleBoundEvent('lower', 'change', boundEvent)}
 					/>
-					<span class="separator" aria-hidden="true">{t('rangeSeparator')}</span>
+					<span part="separator" class="separator" aria-hidden="true">{t('rangeSeparator')}</span>
 					<z-number-input
+						part="control"
 						aria-label={t('upperValue')}
 						value={upperValue}
 						min={lowerValue ?? props.min}
@@ -202,6 +214,7 @@ export const ZNumberRangeInput = c(
 			upperPlaceholder: String,
 			valuePrefix: String,
 			valueSuffix: String,
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

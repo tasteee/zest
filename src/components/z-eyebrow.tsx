@@ -13,7 +13,6 @@ const styles = css`
 	:host {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-4);
 		--eyebrow-tone: var(--text-secondary);
 	}
 
@@ -35,6 +34,18 @@ const styles = css`
 		min-width: 0;
 	}
 
+	.base {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--z-eyebrow-gap, var(--space-4));
+		min-width: 0;
+	}
+
+	:host([is-full-width]) .base {
+		display: flex;
+		width: 100%;
+	}
+
 	.label {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
@@ -43,15 +54,15 @@ const styles = css`
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
 		white-space: nowrap;
-		color: var(--eyebrow-tone);
+		color: var(--z-eyebrow-color, var(--eyebrow-tone));
 	}
 
 	.rule {
 		min-width: 0;
 		flex-shrink: 0;
-		width: var(--eyebrow-rule-width, 5rem);
-		height: 1px;
-		background: var(--border-default);
+		width: var(--z-eyebrow-rule-width, var(--eyebrow-rule-width, 5rem));
+		height: var(--control-border-width);
+		background: var(--z-eyebrow-rule-color, var(--border-default));
 	}
 
 	:host([is-full-width]) .rule {
@@ -63,8 +74,10 @@ const styles = css`
 export const ZEyebrow = c(
 	(props) => (
 		<host shadowDom>
-			<span class='label'>{props.label ? props.label : <slot />}</span>
-			{props.hasRule && <span class='rule' aria-hidden='true'></span>}
+			<span class='base' part='base'>
+				<span class='label' part='label'>{props.label ? props.label : <slot />}</span>
+				{props.hasRule && <span class='rule' part='line' aria-hidden='true'></span>}
+			</span>
 		</host>
 	),
 	{

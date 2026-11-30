@@ -29,20 +29,20 @@ const styles = css`
 		position: relative;
 		overflow: hidden;
 		background: var(--z-skeleton-color, var(--border-default));
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-skeleton-radius, var(--radius-sm));
 	}
 
 	.skeleton.is-text {
 		height: 0.75rem;
-		border-radius: var(--radius-full);
+		border-radius: var(--z-skeleton-radius, var(--radius-full));
 	}
 	.skeleton.is-circle {
-		border-radius: var(--radius-full);
+		border-radius: var(--z-skeleton-radius, var(--radius-full));
 		width: 2.5rem;
 		height: 2.5rem;
 	}
 	.skeleton.is-rect {
-		border-radius: var(--radius-md);
+		border-radius: var(--z-skeleton-radius, var(--radius-md));
 		min-height: 6rem;
 	}
 
@@ -64,7 +64,7 @@ const styles = css`
 	.stack {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-2-5);
+		gap: var(--z-skeleton-gap, var(--space-2-5));
 	}
 	.stack .skeleton:last-child {
 		width: 70%;
@@ -95,11 +95,19 @@ export const ZSkeleton = c(
 		if (shape === 'circle' && props.width && !props.height) style.height = props.width
 		const hostWidth = props.width || (shape === 'circle' ? '2.5rem' : props.isInline ? '6rem' : '100%')
 
-		const item = (key?: number) => <div key={key} class={`skeleton is-${shape}`} style={style}></div>
+		const item = (key?: number, isSingle?: boolean) => (
+			<div key={key} class={`skeleton is-${shape}`} part={isSingle ? 'base' : 'row'} style={style}></div>
+		)
 
 		return (
 			<host shadowDom style={{ width: hostWidth }} aria-busy="true" aria-live="polite">
-				{lines > 1 ? <div class="stack">{Array.from({ length: lines }).map((_, index) => item(index))}</div> : item()}
+				{lines > 1 ? (
+					<div class="stack" part="base">
+						{Array.from({ length: lines }).map((_, index) => item(index, false))}
+					</div>
+				) : (
+					item(undefined, true)
+				)}
 			</host>
 		)
 	},

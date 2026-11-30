@@ -30,15 +30,29 @@ const styles = css`
 	:host([is-disabled]) {
 		opacity: 0.6;
 	}
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	:host([is-horizontal]) .base,
+	:host([axis='x']) .base {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		justify-content: inherit;
+		gap: inherit;
+	}
 	::slotted(*) {
 		touch-action: none;
 		user-select: none;
 	}
-	.placeholder {
+	.placeholder,
+	::slotted(.placeholder) {
 		box-sizing: border-box;
-		border: 1px dashed var(--border-default);
-		border-radius: var(--radius-md);
-		background: color-mix(in oklch, var(--text-secondary) 8%, transparent);
+		border: var(--control-border-width) dashed var(--z-sortable-placeholder-border-color, var(--border-default));
+		border-radius: var(--z-sortable-placeholder-radius, var(--radius-md));
+		background: var(--z-sortable-placeholder-bg, color-mix(in oklch, var(--text-secondary) 8%, transparent));
 	}
 `
 
@@ -101,9 +115,9 @@ export const ZSortable = c(
 				width: `${r.width}px`,
 				height: `${r.height}px`,
 				margin: '0',
-				zIndex: '9999',
+				zIndex: 'var(--layer-toast)',
 				pointerEvents: 'none',
-				outline: '1px solid var(--border-default)',
+				outline: 'var(--control-border-width) solid var(--border-default)',
 				background: 'var(--surface-page)'
 			})
 			;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
@@ -156,7 +170,9 @@ export const ZSortable = c(
 				onpointerup={onUp}
 				onpointercancel={onUp}
 			>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},

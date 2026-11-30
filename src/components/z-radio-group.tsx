@@ -24,13 +24,13 @@ const styles = css`
 	:host {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: var(--z-radio-group-gap, var(--space-3));
 	}
 
 	:host([is-horizontal]),
 	:host([direction='horizontal']) {
 		flex-direction: row;
-		gap: var(--space-6);
+		gap: var(--z-radio-group-gap, var(--space-6));
 	}
 
 	:host([is-hidden]) {
@@ -154,6 +154,7 @@ export const ZRadioGroup = c(
 			>
 				<div
 					class="group"
+					part="base"
 					role="radiogroup"
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}

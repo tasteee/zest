@@ -23,14 +23,18 @@ const styles = css`
 		height: 100%;
 		box-sizing: border-box;
 		overflow: hidden;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--border-default);
-		background: var(--surface-default);
-		padding: var(--space-6);
+		border-radius: var(--z-bento-item-radius, var(--radius-lg));
+		border: var(--control-border-width) solid var(--z-bento-item-border-color, var(--border-default));
+		background: var(--z-bento-item-bg, var(--card-surface));
+		box-shadow: var(--z-bento-item-shadow, var(--card-shadow));
+		padding: var(--z-bento-item-padding, var(--space-6));
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2);
-		transition: border-color var(--motion-fast) var(--ease-enter);
+		transition:
+			border-color var(--motion-fast) var(--ease-enter),
+			background-color var(--motion-fast) var(--ease-enter),
+			box-shadow var(--motion-fast) var(--ease-enter);
 	}
 
 	:host(:hover) .surface,
@@ -110,7 +114,7 @@ const styles = css`
 		height: 0.9rem;
 		stroke: currentColor;
 		fill: none;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		transition: transform var(--motion-fast) var(--ease-enter);
 	}
 
@@ -134,7 +138,7 @@ export const ZBentoItem = c(
 
 		return (
 			<host shadowDom style={{ gridColumn: `span ${colSpan}`, gridRow: `span ${rowSpan}` }}>
-				<div class="surface">
+				<div class="surface" part="base">
 					<div class="background" aria-hidden="true">
 						<slot name="background" />
 					</div>
@@ -145,7 +149,7 @@ export const ZBentoItem = c(
 						<slot />
 					</div>
 					{props.href && (
-						<a class="cta" href={props.href}>
+						<a class="cta" part="control" href={props.href}>
 							{props.ctaLabel || t('learnMore')}
 							<svg viewBox="0 0 24 24">
 								<line x1="5" y1="12" x2="19" y2="12" />

@@ -16,10 +16,15 @@ const styles = css`
 	:host {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-0-5);
+		gap: var(--z-toolbar-group-gap, var(--space-0-5));
 	}
 	:host([is-hidden]) {
 		display: none;
+	}
+	.base {
+		display: inline-flex;
+		align-items: center;
+		gap: inherit;
 	}
 `
 
@@ -27,7 +32,9 @@ export const ZToolbarGroup = c(
 	() => {
 		return (
 			<host shadowDom role='group'>
-				<slot />
+				<div class='base' part='base'>
+					<slot />
+				</div>
 			</host>
 		)
 	},

@@ -21,6 +21,12 @@ const styles = css`
 	:host([is-full-height]) {
 		min-height: 100%;
 	}
+
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
 `
 
 const getHostStyle = (props: { size?: string; gutter?: string }): Record<string, string> => {
@@ -35,7 +41,9 @@ const getHostStyle = (props: { size?: string; gutter?: string }): Record<string,
 export const ZContainer = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

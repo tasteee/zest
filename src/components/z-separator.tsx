@@ -17,11 +17,9 @@ import { c, css, useRef, useState, useEffect } from 'atomico'
  */
 const styles = css`
 	:host {
-		display: flex;
-		align-items: center;
+		display: block;
 		width: 100%;
-		color: var(--text-secondary);
-		gap: var(--space-4);
+		color: var(--z-separator-label-color, var(--text-secondary));
 	}
 
 	:host([is-hidden]) {
@@ -33,18 +31,31 @@ const styles = css`
 	   with a resolvable height — in a flex row with stretched items it fills
 	   naturally, in a block container it collapses to nothing. */
 	:host([is-vertical]) {
-		display: block;
+		display: flex;
 		flex-shrink: 0;
 		align-self: stretch;
-		width: 1px;
+		width: var(--z-separator-thickness, var(--control-border-width));
 		height: auto;
-		background: var(--border-default);
+	}
+
+	.base {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		gap: var(--z-separator-gap, var(--space-4));
+	}
+
+	:host([is-vertical]) .base {
+		flex: 1 1 auto;
+		align-self: stretch;
+		width: 100%;
+		background: var(--z-separator-color, var(--border-default));
 	}
 
 	.rule {
 		flex: 1 1 auto;
-		background: var(--border-default);
-		height: 1px;
+		background: var(--z-separator-color, var(--border-default));
+		height: var(--z-separator-thickness, var(--control-border-width));
 	}
 
 	:host([is-vertical]) .rule,
@@ -60,7 +71,7 @@ const styles = css`
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		white-space: nowrap;
-		color: var(--text-secondary);
+		color: var(--z-separator-label-color, var(--text-secondary));
 		line-height: var(--line-height-none);
 		user-select: none;
 	}
@@ -96,9 +107,11 @@ export const ZSeparator = c(
 				aria-orientation={ariaOrientation}
 				data-labeled={isLabeled ? '' : null}
 			>
-				<span class='rule' aria-hidden='true'></span>
-				<span class='label'>{props.label ? props.label : <slot ref={slotRef} />}</span>
-				<span class='rule is-trailing' aria-hidden='true'></span>
+				<div class='base' part='base'>
+					<span class='rule' part='line' aria-hidden='true'></span>
+					<span class='label' part='label'>{props.label ? props.label : <slot ref={slotRef} />}</span>
+					<span class='rule is-trailing' part='line' aria-hidden='true'></span>
+				</div>
 			</host>
 		)
 	},

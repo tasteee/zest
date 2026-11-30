@@ -14,7 +14,7 @@ import { oneOf } from '../shared/prop-types'
  * height without a scrollbar.
  */
 const styles = css`
-	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: -1px; }
+	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: var(--focus-ring-offset, -1px); }
 
 	:host {
 		display: block;
@@ -30,9 +30,9 @@ const styles = css`
 		display: block;
 		width: 100%;
 		box-sizing: border-box;
-		background: transparent;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
+		background: var(--z-textarea-bg, var(--control-surface));
+		border: var(--control-border-width) solid var(--z-textarea-border-color, var(--border-default));
+		border-radius: var(--z-textarea-radius, var(--radius-md));
 		color: var(--text-primary);
 		font-family: inherit;
 		line-height: var(--line-height-normal);
@@ -42,15 +42,15 @@ const styles = css`
 
 	/* sizes — same scale as z-input */
 	.field.is-sm {
-		padding: var(--space-2) var(--space-3);
+		padding: var(--z-textarea-padding, var(--space-2) var(--space-3));
 		font-size: var(--font-size-sm);
 	}
 	.field.is-md {
-		padding: var(--space-3) var(--space-3-5);
+		padding: var(--z-textarea-padding, var(--space-3) var(--space-3-5));
 		font-size: var(--font-size-sm);
 	}
 	.field.is-lg {
-		padding: var(--space-3-5) var(--space-4);
+		padding: var(--z-textarea-padding, var(--space-3-5) var(--space-4));
 		font-size: var(--font-size-md);
 	}
 
@@ -90,8 +90,33 @@ const styles = css`
 		-webkit-user-select: none;
 	}
 
+	.field.is-filled {
+		background: var(--z-textarea-bg, var(--surface-subtle));
+		border-color: var(--z-textarea-border-color, transparent);
+	}
+
+	.field.is-subtle {
+		background: var(--z-textarea-bg, color-mix(in oklch, var(--text-primary) 5%, transparent));
+		border-color: var(--z-textarea-border-color, color-mix(in oklch, var(--border-default) 60%, transparent));
+	}
+
+	.field.is-ghost {
+		border-color: transparent;
+		background: transparent;
+	}
+
 	.field:hover {
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
+	}
+
+	.field.is-filled:hover {
+		background: var(--surface-strong);
+		border-color: transparent;
+	}
+
+	.field.is-subtle:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+		border-color: var(--border-default);
 	}
 
 	.field.is-focused {
@@ -99,9 +124,30 @@ const styles = css`
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
 	}
 
-	.field.is-invalid {
+	.field.is-filled.is-focused {
+		border-color: var(--tone);
+		background: var(--surface-default);
+	}
+
+	.field.is-ghost:hover {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 10%, transparent);
+	}
+
+	.field.is-ghost.is-focused,
+	.field.is-ghost:active {
+		border-color: transparent;
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
+	}
+
+	.field.is-invalid:not(.is-ghost) {
 		border-color: var(--status-danger);
 		--tone: var(--status-danger);
+	}
+
+	.field.is-ghost.is-invalid {
+		--tone: var(--status-danger);
+		background: color-mix(in oklch, var(--tone) 18%, transparent);
 	}
 
 	.field.is-disabled {
@@ -176,6 +222,7 @@ export const ZTextarea = c(
 		}, [props.isAutoResize])
 
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(isFocused ? ['is-focused'] : [])
 			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
@@ -185,9 +232,10 @@ export const ZTextarea = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<div class={fieldClass}>
+				<div part="base" class={fieldClass}>
 					<textarea
 						ref={textareaRef}
+						part="control"
 						class={textareaClass}
 						value={value ?? ''}
 						placeholder={props.placeholder}
@@ -227,6 +275,7 @@ export const ZTextarea = c(
 			placeholder: String,
 			name: { type: String, reflect: true },
 			rows: Number,
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

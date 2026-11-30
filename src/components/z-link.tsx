@@ -25,13 +25,13 @@ const styles = css`
 	a {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.375em;
+		gap: var(--z-link-gap, 0.375em);
 		font-family: inherit;
 		font-weight: var(--font-weight-medium);
 		text-decoration: none;
 		cursor: pointer;
 		line-height: var(--line-height-snug);
-		color: var(--tone);
+		color: var(--z-link-color, var(--tone));
 		transition:
 			color var(--motion-fast) var(--ease-enter),
 			opacity var(--motion-fast) var(--ease-enter);
@@ -96,7 +96,7 @@ const styles = css`
 
 	a:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius-xs);
 	}
 
@@ -151,6 +151,7 @@ export const ZLink = c(
 			<host shadowDom>
 				<a
 					class={linkClass}
+					part="base control"
 					href={props.isDisabled ? undefined : props.href}
 					target={props.target || (props.isExternal ? '_blank' : undefined)}
 					rel={isExternal ? 'noopener noreferrer' : undefined}
@@ -158,7 +159,7 @@ export const ZLink = c(
 				>
 					{props.label ? props.label : <slot />}
 					{isExternal && (
-						<svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+						<svg class="external-icon" part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 							<path d="M9 2h5v5" />
 							<path d="m14 2-7 7" />
 							<path d="M7 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9" />

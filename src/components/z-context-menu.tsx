@@ -40,13 +40,15 @@ const styles = css`
 		left: 0;
 		top: 0;
 		margin: 0;
-		z-index: var(--z-menu);
-		min-width: 12rem;
-		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
+		z-index: var(--layer-menu);
+		min-width: var(--z-context-menu-min-width, 12rem);
+		max-height: var(--z-context-menu-max-height, none);
+		overflow-y: auto;
+		background: var(--z-context-menu-bg, var(--surface-overlay));
+		border: var(--control-border-width) solid var(--z-context-menu-border-color, var(--border-default));
+		border-radius: var(--z-context-menu-radius, var(--radius-md));
 		box-shadow: var(--shadow-overlay);
-		padding: var(--space-1-5);
+		padding: var(--z-context-menu-padding, var(--space-1-5));
 		transform-origin: top left;
 		opacity: 0;
 		scale: var(--motion-scale-from);
@@ -142,7 +144,7 @@ const styles = css`
 	}
 
 	.sep {
-		height: 1px;
+		height: var(--control-border-width);
 		margin: var(--space-1-5) 0;
 		background: var(--border-default);
 	}
@@ -287,6 +289,7 @@ export const ZContextMenu = c(
 				<button
 					key={item.slot || item.value || item.label || index}
 					type="button"
+					part="option"
 					class={cls}
 					role={menuItemRole(item)}
 					aria-checked={menuItemChecked(item)}
@@ -310,6 +313,7 @@ export const ZContextMenu = c(
 				</div>
 				<div
 					ref={floatRef}
+					part="base panel"
 					class={isCommitting ? 'panel is-committing' : 'panel'}
 					popover="manual"
 					role="menu"
@@ -328,7 +332,7 @@ export const ZContextMenu = c(
 						const sectionHeadingId = headingId(section.heading.index)
 						return (
 							<div key={sectionHeadingId} role="group" aria-labelledby={sectionHeadingId}>
-								<div class="heading" id={sectionHeadingId} role="presentation">{section.heading.row.label}</div>
+								<div class="heading" part="header" id={sectionHeadingId} role="presentation">{section.heading.row.label}</div>
 								{rows}
 							</div>
 						)

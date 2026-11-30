@@ -63,23 +63,23 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		flex-shrink: 0;
-		width: 1.125rem;
-		height: 1.125rem;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-sm);
-		background: transparent;
+		width: var(--z-checkbox-size, 1.125rem);
+		height: var(--z-checkbox-size, 1.125rem);
+		border: var(--control-border-width) solid var(--z-checkbox-border-color, var(--border-default));
+		border-radius: var(--z-checkbox-radius, var(--radius-sm));
+		background: var(--control-surface);
 		transition:
 			border-color var(--motion-fast) var(--ease-enter),
 			background-color var(--motion-fast) var(--ease-enter);
 	}
 
 	label.is-sm .box {
-		width: 1rem;
-		height: 1rem;
+		width: var(--z-checkbox-size, 1rem);
+		height: var(--z-checkbox-size, 1rem);
 	}
 	label.is-lg .box {
-		width: 1.375rem;
-		height: 1.375rem;
+		width: var(--z-checkbox-size, 1.375rem);
+		height: var(--z-checkbox-size, 1.375rem);
 	}
 
 	label:hover .box {
@@ -110,7 +110,7 @@ const styles = css`
 
 	input:focus-visible + .box {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.check {
@@ -205,16 +205,16 @@ export const ZCheckbox = c(
 		const boxClass = ['box', boxStateClass].join(' ').trim()
 		const ariaChecked = isIndeterminate ? 'mixed' : effectiveChecked ? 'true' : 'false'
 		const boxMark = isIndeterminate ? (
-			<span class="dash"></span>
+			<span class="dash" part="icon"></span>
 		) : (
-			<svg class="check" viewBox="0 0 24 24">
+			<svg class="check" part="icon" viewBox="0 0 24 24">
 				<polyline points="4 12 10 18 20 6" />
 			</svg>
 		)
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<label class={labelClass}>
+				<label class={labelClass} part="base">
 					<input
 						ref={inputRef}
 						type="checkbox"
@@ -237,10 +237,12 @@ export const ZCheckbox = c(
 							props.change({ checked: next, value: props.value })
 						}}
 					/>
-					<span class={boxClass} aria-hidden="true">
+					<span class={boxClass} part="control" aria-hidden="true">
 						{boxMark}
 					</span>
-					<slot>{props.label}</slot>
+					<span class="label-text" part="label">
+						<slot>{props.label}</slot>
+					</span>
 				</label>
 				{renderDescriptions(descriptionText, errorText)}
 			</host>

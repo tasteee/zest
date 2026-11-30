@@ -29,11 +29,11 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		gap: var(--space-2);
-		padding: var(--space-8) var(--space-6);
+		padding: var(--z-dropzone-padding, var(--space-8) var(--space-6));
 		text-align: center;
-		border: 1.5px dashed var(--border-default);
-		border-radius: var(--radius-lg);
-		background: var(--surface-default);
+		border: 1.5px dashed var(--z-dropzone-border-color, var(--border-default));
+		border-radius: var(--z-dropzone-radius, var(--radius-lg));
+		background: var(--z-dropzone-bg, var(--surface-default));
 		color: var(--text-secondary);
 		cursor: pointer;
 		transition:
@@ -42,7 +42,7 @@ const styles = css`
 	}
 	.zone:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 	:host([data-state='over']) .zone {
 		border-color: var(--tone);
@@ -68,8 +68,8 @@ const styles = css`
 		justify-content: space-between;
 		gap: var(--space-3);
 		padding: var(--space-3-5) var(--space-4);
-		border: 1px solid color-mix(in oklab, var(--tone) 32%, var(--border-default));
-		border-radius: var(--radius-lg);
+		border: var(--control-border-width) solid color-mix(in oklab, var(--tone) 32%, var(--border-default));
+		border-radius: var(--z-dropzone-radius, var(--radius-lg));
 		background: color-mix(in oklab, var(--tone) 7%, var(--surface-default));
 		color: var(--text-primary);
 	}
@@ -249,11 +249,11 @@ export const ZDropzone = c(
 				ondrop={onDrop}
 			>
 				{selectedFiles.length ? (
-					<div class="selected" part="selected">
-						<span class="selected-name" title={selectedFiles.map((file) => file.name).join(', ')}>
+					<div class="selected" part="base selected">
+						<span class="selected-name" part="label" title={selectedFiles.map((file) => file.name).join(', ')}>
 							{selectedFiles.length === 1 ? selectedFiles[0].name : t('filesSelected', { count: selectedFiles.length })}
 						</span>
-						<button class="clear" type="button" disabled={isDisabled} aria-label={t('removeSelectedFiles')} onclick={clear}>
+						<button class="clear" part="close" type="button" disabled={isDisabled} aria-label={t('removeSelectedFiles')} onclick={clear}>
 							×
 						</button>
 					</div>
@@ -261,7 +261,7 @@ export const ZDropzone = c(
 					<div
 						ref={zoneRef}
 						class={isDisabled ? 'zone is-disabled' : 'zone'}
-						part="zone"
+						part="base zone"
 						role="button"
 						tabindex={isDisabled ? -1 : 0}
 						aria-disabled={isDisabled ? 'true' : undefined}
@@ -273,7 +273,7 @@ export const ZDropzone = c(
 					>
 						<slot>
 							<span>{t('dropFilesHere')}</span>
-							{props.accept && <span class="hint">{props.accept as string}</span>}
+							{props.accept && <span class="hint" part="description">{props.accept as string}</span>}
 						</slot>
 					</div>
 				)}

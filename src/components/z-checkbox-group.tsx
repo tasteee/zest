@@ -42,13 +42,13 @@ const styles = css`
 	.items {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: var(--z-checkbox-group-gap, var(--space-3));
 	}
 
 	:host([is-horizontal]) .items {
 		flex-direction: row;
 		flex-wrap: wrap;
-		gap: var(--space-3) var(--space-6);
+		gap: var(--z-checkbox-group-gap, var(--space-3)) var(--space-6);
 	}
 
 	/* Children sit under the parent's label, so the hierarchy reads at a glance. */
@@ -58,13 +58,13 @@ const styles = css`
 
 	.select-all {
 		padding-bottom: var(--space-3);
-		border-bottom: 1px solid var(--border-default);
+		border-bottom: var(--control-border-width) solid var(--border-default);
 	}
 
 	.group {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: var(--z-checkbox-group-gap, var(--space-3));
 		width: 100%;
 	}
 `
@@ -241,13 +241,14 @@ export const ZCheckboxGroup = c(
 			>
 				<div
 					class="group"
+					part="base"
 					role="group"
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
 					aria-invalid={formControl.isUserInvalid ? 'true' : undefined}
 				>
 					{props.hasSelectAll && (
-						<div class="select-all">
+						<div class="select-all" part="header">
 							<z-checkbox
 								size={effectiveSize === 'xs' ? 'sm' : effectiveSize}
 								isChecked={selectAllState.isChecked}
@@ -259,7 +260,7 @@ export const ZCheckboxGroup = c(
 							</z-checkbox>
 						</div>
 					)}
-					<div class="items">
+					<div class="items" part="body">
 						<slot />
 					</div>
 				</div>

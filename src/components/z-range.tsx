@@ -85,7 +85,7 @@ const styles = css`
 		position: relative;
 		display: flex;
 		align-items: center;
-		height: 1rem;
+		height: var(--z-range-thumb-size, 1rem);
 		width: 100%;
 	}
 
@@ -94,7 +94,7 @@ const styles = css`
 	.cap,
 	.fill {
 		position: absolute;
-		height: 4px;
+		height: var(--z-range-track-height, 4px);
 		border-radius: var(--radius-full);
 		pointer-events: none;
 	}
@@ -102,7 +102,7 @@ const styles = css`
 	.track {
 		left: 0;
 		right: 0;
-		background: var(--border-default);
+		background: var(--z-range-track-bg, var(--border-default));
 		z-index: 1;
 	}
 	/* off-limits ends, clearly distinct from both rail and active range */
@@ -123,7 +123,7 @@ const styles = css`
 		left: 0;
 		right: 0;
 		width: 100%;
-		height: 1rem;
+		height: var(--z-range-thumb-size, 1rem);
 		margin: 0;
 		appearance: none;
 		background: transparent;
@@ -141,11 +141,11 @@ const styles = css`
 	}
 
 	input::-webkit-slider-runnable-track {
-		height: 4px;
+		height: var(--z-range-track-height, 4px);
 		background: transparent;
 	}
 	input::-moz-range-track {
-		height: 4px;
+		height: var(--z-range-track-height, 4px);
 		background: transparent;
 	}
 	input::-moz-range-progress {
@@ -155,9 +155,9 @@ const styles = css`
 	input::-webkit-slider-thumb {
 		pointer-events: auto;
 		appearance: none;
-		width: 1rem;
-		height: 1rem;
-		margin-top: -6px;
+		width: var(--z-range-thumb-size, 1rem);
+		height: var(--z-range-thumb-size, 1rem);
+		margin-top: calc((var(--z-range-track-height, 4px) - var(--z-range-thumb-size, 1rem)) / 2);
 		border-radius: var(--radius-full);
 		border: 2px solid var(--surface-page);
 		cursor: pointer;
@@ -165,8 +165,8 @@ const styles = css`
 	}
 	input::-moz-range-thumb {
 		pointer-events: auto;
-		width: 1rem;
-		height: 1rem;
+		width: var(--z-range-thumb-size, 1rem);
+		height: var(--z-range-thumb-size, 1rem);
 		border-radius: var(--radius-full);
 		border: 2px solid var(--surface-page);
 		cursor: pointer;
@@ -190,11 +190,11 @@ const styles = css`
 
 	input:focus-visible::-webkit-slider-thumb {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 	input:focus-visible::-moz-range-thumb {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 `
 
@@ -388,6 +388,7 @@ export const ZRange = c(
 				style={{ '--left-accent': config.lower.tone, '--right-accent': config.upper.tone }}
 			>
 				<div
+					part="base"
 					role="group"
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
@@ -410,14 +411,15 @@ export const ZRange = c(
 							</span>
 						</div>
 					)}
-					<div class="rail">
-						<div class="track" />
+					<div class="rail" part="rail">
+						<div class="track" part="track" />
 						<div class="cap" style={{ left: '0', width: `${lowerCapWidth}%` }} />
 						<div class="cap" style={{ right: '0', width: `${upperCapWidth}%` }} />
-						<div class="fill" style={{ left: `${lowerPct}%`, right: `${100 - upperPct}%` }} />
+						<div class="fill" part="bar" style={{ left: `${lowerPct}%`, right: `${100 - upperPct}%` }} />
 						<input
 							ref={lowerInputRef}
 							class="left"
+							part="control"
 							type="range"
 							min={config.domainMin}
 							max={config.domainMax}
@@ -430,6 +432,7 @@ export const ZRange = c(
 						/>
 						<input
 							class="right"
+							part="control"
 							type="range"
 							min={config.domainMin}
 							max={config.domainMax}

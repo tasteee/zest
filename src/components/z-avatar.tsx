@@ -54,28 +54,28 @@ const styles = css`
 	}
 
 	.avatar {
-		width: var(--size);
-		height: var(--size);
-		border-radius: var(--radius-full);
+		width: var(--z-avatar-size, var(--size));
+		height: var(--z-avatar-size, var(--size));
+		border-radius: var(--z-avatar-radius, var(--radius-full));
 		overflow: hidden;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		border: 1px solid color-mix(in oklch, var(--text-primary) 14%, transparent);
+		border: var(--control-border-width) solid var(--z-avatar-border-color, color-mix(in oklch, var(--text-primary) 14%, transparent));
 		/* oklab: mixing a chromatic tone with the hue-carrying --surface-default without hue drift (Rule 24). */
-		background: color-mix(in oklab, var(--tone) 22%, var(--surface-default));
+		background: var(--z-avatar-bg, color-mix(in oklab, var(--tone) 22%, var(--surface-default)));
 		/* Toward the theme's own text color, so the initials read in light and dark. */
-		color: color-mix(in oklab, var(--tone) 55%, var(--text-primary));
+		color: var(--z-avatar-color, color-mix(in oklab, var(--tone) 55%, var(--text-primary)));
 		font-family: inherit;
 		font-weight: var(--font-weight-semibold);
-		font-size: calc(var(--size) * 0.4);
+		font-size: calc(var(--z-avatar-size, var(--size)) * 0.4);
 		line-height: var(--line-height-none);
 		user-select: none;
 	}
 
 	:host([is-square]) .avatar {
-		border-radius: var(--radius-md);
+		border-radius: var(--z-avatar-radius, var(--radius-md));
 	}
 
 	img {
@@ -89,8 +89,8 @@ const styles = css`
 		position: absolute;
 		inset-inline-end: 0;
 		bottom: 0;
-		width: calc(var(--size) * 0.28);
-		height: calc(var(--size) * 0.28);
+		width: calc(var(--z-avatar-size, var(--size)) * 0.28);
+		height: calc(var(--z-avatar-size, var(--size)) * 0.28);
 		border-radius: var(--radius-full);
 		border: 2px solid var(--surface-page);
 		box-sizing: border-box;
@@ -127,14 +127,14 @@ export const ZAvatar = c(
 
 		return (
 			<host shadowDom>
-				<span class="avatar" role={props.name ? 'img' : undefined} aria-label={props.name}>
+				<span class="avatar" part="base" role={props.name ? 'img' : undefined} aria-label={props.name}>
 					{showImage ? (
-						<img src={props.src} alt={props.name || ''} onerror={() => setFailed(true)} />
+						<img part="image" src={props.src} alt={props.name || ''} onerror={() => setFailed(true)} />
 					) : (
-						<span aria-hidden="true">{getInitials(props)}</span>
+						<span part="label" aria-hidden="true">{getInitials(props)}</span>
 					)}
 				</span>
-				{props.status && <span class={`status is-${props.status}`} aria-hidden="true"></span>}
+				{props.status && <span class={`status is-${props.status}`} part="dot" aria-hidden="true"></span>}
 			</host>
 		)
 	},

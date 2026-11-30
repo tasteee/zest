@@ -51,6 +51,10 @@ const styles = css`
 		display: none;
 	}
 
+	.base {
+		display: inline-flex;
+	}
+
 	/* Fixed + top-layer (via [popover]) so no ancestor's overflow can clip the
 	   panel. display is left unset until :popover-open so the UA stylesheet
 	   still hides it while closed. shared/overlay.ts sets left/top. */
@@ -63,13 +67,15 @@ const styles = css`
 		top: 0;
 		right: auto; /* physical */
 		bottom: auto;
-		z-index: var(--z-menu);
-		min-width: 12rem;
-		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
+		z-index: var(--layer-menu);
+		min-width: var(--z-menu-min-width, 12rem);
+		max-height: var(--z-menu-max-height, none);
+		overflow-y: auto;
+		background: var(--z-menu-bg, var(--surface-overlay));
+		border: var(--control-border-width) solid var(--z-menu-border-color, var(--border-default));
+		border-radius: var(--z-menu-radius, var(--radius-md));
 		box-shadow: var(--shadow-overlay);
-		padding: var(--space-1-5);
+		padding: var(--z-menu-padding, var(--space-1-5));
 		gap: 1px;
 	}
 
@@ -173,7 +179,7 @@ const styles = css`
 	}
 
 	.sep {
-		height: 1px;
+		height: var(--control-border-width);
 		margin: var(--space-1-5) 0;
 		background: var(--border-default);
 	}
@@ -320,7 +326,7 @@ export const ZMenu = c(
 			const placement = props.align === 'end' ? 'bottom-end' : 'bottom-start'
 			const update = () => {
 				const triggerWidth = host.current.getBoundingClientRect().width
-				panel.style.minWidth = `max(12rem, ${triggerWidth}px)`
+				panel.style.minWidth = `max(var(--z-menu-min-width, 12rem), ${triggerWidth}px)`
 				applyPosition(panel, computePosition(host.current, panel, { placement, offset: 6, padding: 8 }))
 			}
 			return autoUpdate(host.current, panel, update)
@@ -354,6 +360,7 @@ export const ZMenu = c(
 				<button
 					key={item.slot || item.value || item.label || index}
 					type="button"
+					part="option"
 					class={cls}
 					role={menuItemRole(item)}
 					aria-checked={menuItemChecked(item)}
@@ -366,7 +373,7 @@ export const ZMenu = c(
 					onclick={() => commit(item, index)}
 				>
 					{renderCheck(item, shouldReserveCheck)}
-					{item.icon && <span class="icon" innerHTML={item.icon} />}
+					{item.icon && <span class="icon" part="icon" innerHTML={item.icon} />}
 					{renderRowText(item, index)}
 					{item.shortcut && <span class="shortcut">{item.shortcut}</span>}
 				</button>
@@ -375,32 +382,35 @@ export const ZMenu = c(
 
 		return (
 			<host shadowDom onkeydown={onKeyDown}>
-				<div class="trigger" onclick={() => isOpen ? close() : openAt(-1)}>
-					<slot ref={triggerSlotRef} name="trigger" onslotchange={syncTriggerAria} />
-				</div>
-
-				{isPanelRendered && (
-					<div
-						ref={panelRef}
-						popover="manual"
-						class={panelClass}
-						role={isOpen ? 'menu' : undefined}
-						inert={isPanelLeaving}
-					>
-						{groupMenuRows(items).map((section) => {
-							if (section.type === 'separator') return <div key={`sep-${section.index}`} class="sep" role="separator" />
-							const rows = section.entries.map(renderEntry)
-							if (!section.heading) return rows
-							const sectionHeadingId = headingId(section.heading.index)
-							return (
-								<div key={sectionHeadingId} role="group" aria-labelledby={sectionHeadingId}>
-									<div class="heading" id={sectionHeadingId} role="presentation">{section.heading.row.label}</div>
-									{rows}
-								</div>
-							)
-						})}
+				<div class="base" part="base">
+					<div class="trigger" onclick={() => isOpen ? close() : openAt(-1)}>
+						<slot ref={triggerSlotRef} name="trigger" onslotchange={syncTriggerAria} />
 					</div>
-				)}
+
+					{isPanelRendered && (
+						<div
+							ref={panelRef}
+							part="panel"
+							popover="manual"
+							class={panelClass}
+							role={isOpen ? 'menu' : undefined}
+							inert={isPanelLeaving}
+						>
+							{groupMenuRows(items).map((section) => {
+								if (section.type === 'separator') return <div key={`sep-${section.index}`} class="sep" role="separator" />
+								const rows = section.entries.map(renderEntry)
+								if (!section.heading) return rows
+								const sectionHeadingId = headingId(section.heading.index)
+								return (
+									<div key={sectionHeadingId} role="group" aria-labelledby={sectionHeadingId}>
+										<div class="heading" part="header" id={sectionHeadingId} role="presentation">{section.heading.row.label}</div>
+										{rows}
+									</div>
+								)
+							})}
+						</div>
+					)}
+				</div>
 			</host>
 		)
 	},
@@ -426,7 +436,9 @@ export const ZMenu = c(
 export const ZMenuItem = c(
 	() => (
 		<host shadowDom>
-			<slot />
+			<span class="base" part="base">
+				<slot />
+			</span>
 		</host>
 	),
 	{
@@ -447,17 +459,40 @@ export const ZMenuItem = c(
 				gap: var(--space-2-5);
 				min-width: 0;
 			}
+
+			.base {
+				display: inline-flex;
+				align-items: center;
+				gap: inherit;
+				min-width: 0;
+			}
 		`
 	}
 )
 
 
 /** z-menu-separator, a hairline between declarative z-menu-item groups. */
-export const ZMenuSeparator = c(() => <host />, { props: {} })
+export const ZMenuSeparator = c(
+	() => (
+		<host shadowDom>
+			<span class="base" part="base" />
+		</host>
+	),
+	{ props: {} }
+)
 
 
 /**
  * z-menu-label, a non-focusable section heading. The rows after it, up to the
  * next label or separator, form a group named by this text.
  */
-export const ZMenuLabel = c(() => <host />, { props: {} })
+export const ZMenuLabel = c(
+	() => (
+		<host shadowDom>
+			<span class="base" part="base">
+				<slot />
+			</span>
+		</host>
+	),
+	{ props: {} }
+)

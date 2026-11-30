@@ -36,7 +36,7 @@ export const toggleStyles = css`
 		line-height: var(--line-height-none);
 		box-sizing: border-box;
 		background: var(--z-toggle-button-bg, transparent);
-		border: 1px solid var(--z-toggle-button-border, transparent);
+		border: var(--control-border-width) solid var(--z-toggle-button-border, transparent);
 		color: var(--z-toggle-button-color, var(--text-primary));
 		height: var(--z-toggle-button-height, var(--control-height-md));
 		padding-inline: var(--z-toggle-button-padding-inline, 1rem);
@@ -62,7 +62,7 @@ export const toggleStyles = css`
 
 	button:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	button:disabled {
