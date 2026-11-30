@@ -144,6 +144,12 @@ const resolvePropDescriptor = (node) => {
 			const itemType = value.typeArguments?.[0]?.getText() ?? 'unknown'
 			return buildPropDescriptor(`${itemType}[]`, { isAttribute: false })
 		}
+		// tupleOf<[number, number]>() / objectOf<DragDataT>() — shared/prop-types.ts.
+		// Non-attribute props whose declared type is the exact type argument.
+		if (value.expression.text === 'tupleOf' || value.expression.text === 'objectOf') {
+			const propType = value.typeArguments?.[0]?.getText() ?? 'unknown'
+			return buildPropDescriptor(propType, { isAttribute: false })
+		}
 		// oneOf('sm', 'md', 'lg') — shared/prop-types.ts. A string attribute whose
 		// declared type is the literal union; the manifest says the same.
 		if (value.expression.text === 'oneOf') {

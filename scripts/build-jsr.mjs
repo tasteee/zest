@@ -56,6 +56,7 @@ const jsrConfig = {
 			'dist/fonts.css',
 			'dist/tokens.css',
 			'dist/document.css',
+			'dist/tailwind.css',
 			'dist/themes',
 			'dist/chunks',
 			'dist/elements',

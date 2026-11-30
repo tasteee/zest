@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { NumberRangeValueT } from '@tasteee/zest'
 
-const PRICE_RANGE = [20, 120]
+const PRICE_RANGE: NumberRangeValueT = [20, 120]
 
 export const Example = () => (
   <z-field label="Price" style={{ width: 'min(22rem, 100%)' }}>

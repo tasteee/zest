@@ -1,9 +1,11 @@
 import type { ComponentType } from 'react'
+import type { SidebarEntryT } from '@tasteee/zest'
 import { ELEMENT_DOCS } from '@app/docs/components/manifest'
 import { Introduction } from '@app/docs/setup/Introduction'
 import { Installation } from '@app/docs/setup/Installation'
 import { UsageHtml, UsageReact, UsageSolid, UsageSvelte, UsageVue } from '@app/docs/setup/Usage'
 import { Theming } from '@app/docs/setup/Theming'
+import { ThemeStudio } from '@app/docs/setup/ThemeStudio'
 import { TypeScriptSetup } from '@app/docs/setup/TypeScriptSetup'
 import { Rules } from '@app/docs/design-system/Rules'
 import { Color } from '@app/docs/design-system/Color'
@@ -89,7 +91,8 @@ const GUIDE: SectionT = {
 		{
 			label: 'Configuration',
 			items: [
-				{ slug: 'theming', label: 'Theming', Component: Theming, keywords: 'tokens css variables accent' },
+				{ slug: 'theming', label: 'Theming', Component: Theming, keywords: 'tokens css variables accent tailwind presets' },
+				{ slug: 'theme-studio', label: 'Theme Studio', Component: ThemeStudio, keywords: 'studio customize palette density tailwind export theme.css' },
 				{ slug: 'typescript', label: 'TypeScript', Component: TypeScriptSetup, keywords: 'types jsx intrinsic elements' }
 			]
 		}
@@ -265,14 +268,14 @@ export const elementGroupOf = (slug: string): string | undefined => pagesOf(ELEM
 export type SidebarSortT = 'grouped' | 'alphabetical'
 
 /** z-sidebar `items` for a section: values are "<section>/<slug>" paths. */
-export const sidebarItemsOf = (section: SectionT, sortMode: SidebarSortT = 'grouped'): unknown[] => {
-	const map = (entries: Array<DocPageT | DocGroupT>): unknown[] =>
+export const sidebarItemsOf = (section: SectionT, sortMode: SidebarSortT = 'grouped'): SidebarEntryT[] => {
+	const map = (entries: Array<DocPageT | DocGroupT>): SidebarEntryT[] =>
 		entries.map((entry) =>
 			isGroup(entry)
 				? { label: entry.label, items: map(entry.items) }
 				: { value: `${section.id}/${entry.slug}`, label: entry.label }
 		)
-	const getAlphabeticalItems = (): unknown[] => {
+	const getAlphabeticalItems = (): SidebarEntryT[] => {
 		const sortedPages = [...pagesOf(section)].sort((a, b) => a.label.localeCompare(b.label))
 		return sortedPages.map((page) => ({ value: `${section.id}/${page.slug}`, label: page.label }))
 	}
@@ -282,6 +285,6 @@ export const sidebarItemsOf = (section: SectionT, sortMode: SidebarSortT = 'grou
 	if (!hasOverview) return pageItems
 
 	// the landing page's value is the bare section id: "elements"
-	const overviewItem = { value: section.id, label: section.overviewLabel }
+	const overviewItem: SidebarEntryT = { value: section.id, label: section.overviewLabel ?? section.label }
 	return [overviewItem, ...pageItems]
 }

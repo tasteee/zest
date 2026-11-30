@@ -13,7 +13,7 @@ import {
 	toggleTheme
 } from '../shared/theme'
 import type { ThemePreferenceT, ThemeStateT, ThemeT } from '../shared/theme'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale, type LocaleKeyT } from '../shared/locale'
 
 /*
@@ -367,7 +367,7 @@ export const ZThemeSwitcher = c(
 		props: {
 			kind: { type: oneOf('segmented', 'icon'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
-			themes: { type: Array },
+			themes: { type: listOf<ThemePreferenceT>() },
 			isIconOnly: { type: Boolean, reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
 			isHidden: { type: Boolean, reflect: true },

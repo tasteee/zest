@@ -7,7 +7,7 @@ import type { ControlSizeT } from '../shared/field-link'
 import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useProp, useState, useHost, useEffect, useRef } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 
 /*
@@ -246,7 +246,8 @@ const styles = css`
 	}
 `
 
-type OptionT = { value: string; label: string; isDisabled?: boolean }
+export type ComboboxOptionT = { value: string; label: string; isDisabled?: boolean }
+type OptionT = ComboboxOptionT
 
 const resolveSizeClass = (size: ControlSizeT): string => {
 	if (size === 'xs') return 'is-xs'
@@ -454,7 +455,7 @@ export const ZCombobox = c(
 			value: { type: String, reflect: true },
 			name: { type: String, reflect: true },
 			placeholder: String,
-			options: { type: Array },
+			options: { type: listOf<ComboboxOptionT>() },
 			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },

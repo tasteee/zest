@@ -2,7 +2,7 @@ import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useHost, useRef, useState, useEffect } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-tree, a data-driven hierarchical tree with expand/collapse, selection, and
@@ -20,15 +20,16 @@ import { oneOf } from '../shared/prop-types'
  * getSelection(). Events: `select` {ids,node} · `expand`/`collapse` {id} ·
  * `activate` {id,node}. Drag-reorder (via z-drag-drop) is a future enhancement.
  */
-type TreeNode = {
+export type TreeNodeT = {
 	id: string
 	label?: string
 	icon?: string
-	children?: TreeNode[]
+	children?: TreeNodeT[]
 	isExpanded?: boolean
 	isSelected?: boolean
 	isDisabled?: boolean
 }
+type TreeNode = TreeNodeT
 type Row = { node: TreeNode; level: number; hasChildren: boolean; isOpen: boolean }
 
 const walk = (nodes: TreeNode[], fn: (n: TreeNode) => void) =>
@@ -335,16 +336,16 @@ export const ZTree = c(
 	},
 	{
 		props: {
-			items: { type: Array },
+			items: { type: listOf<TreeNodeT>() },
 			selection: { type: oneOf('none', 'single', 'multiple'), reflect: true },
-			selected: { type: Array },
-			expanded: { type: Array },
+			selected: { type: listOf<string>() },
+			expanded: { type: listOf<string>() },
 			doesShowGuides: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			select: event<{ ids: string[]; node: TreeNode }>({ bubbles: true, composed: true }),
+			select: event<{ ids: string[]; node: TreeNodeT }>({ bubbles: true, composed: true }),
 			expand: event<{ id: string }>({ bubbles: true, composed: true }),
 			collapse: event<{ id: string }>({ bubbles: true, composed: true }),
-			activate: event<{ id: string; node: TreeNode }>({ bubbles: true, composed: true })
+			activate: event<{ id: string; node: TreeNodeT }>({ bubbles: true, composed: true })
 		},
 		styles
 	}

@@ -1,9 +1,18 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import { ZButton } from '../components/z-button'
+import { ZColorPanel } from '../components/z-color-panel'
 import { ZDialog } from '../components/z-dialog'
 import { ZInput } from '../components/z-input'
+import { ZRange, type RangeHandleT, type RangeValueT } from '../components/z-range'
 import { ZSelect } from '../components/z-select'
+import { ZSidebar, type SidebarEntryT } from '../components/z-sidebar'
+import { ZTable, type TableColumnT, type TableRowT } from '../components/z-table'
 import { ZTooltip } from '../components/z-tooltip'
+import { ZTree, type TreeNodeT } from '../components/z-tree'
+import type { ColorFormatT } from '../shared/color'
+import type { NestedOptionT } from '../shared/nested-options'
 
 /*
  * The declared types are the contract a TypeScript consumer gets. These
@@ -43,5 +52,26 @@ describe('declared prop types are the documented unions', () => {
 		// @ts-expect-error — "middle" is not a placement
 		const wrong: PropsOf<typeof ZTooltip>['placement'] = 'middle'
 		expect(wrong).toBe('middle')
+	})
+
+	it('array, tuple, and object props carry exact types instead of unknown', () => {
+		expectTypeOf<PropsOf<typeof ZSelect>['options']>().toEqualTypeOf<NestedOptionT[] | undefined>()
+		expectTypeOf<PropsOf<typeof ZSidebar>['items']>().toEqualTypeOf<SidebarEntryT[] | undefined>()
+		expectTypeOf<PropsOf<typeof ZTable>['columns']>().toEqualTypeOf<TableColumnT[] | undefined>()
+		expectTypeOf<PropsOf<typeof ZTable>['rows']>().toEqualTypeOf<TableRowT[] | undefined>()
+		expectTypeOf<PropsOf<typeof ZRange>['value']>().toEqualTypeOf<RangeValueT | undefined>()
+		expectTypeOf<PropsOf<typeof ZRange>['handles']>().toEqualTypeOf<RangeHandleT[] | undefined>()
+		expectTypeOf<PropsOf<typeof ZColorPanel>['formats']>().toEqualTypeOf<ColorFormatT[] | undefined>()
+		expectTypeOf<PropsOf<typeof ZTree>['items']>().toEqualTypeOf<TreeNodeT[] | undefined>()
+	})
+
+	it('dist/react.d.ts exports real types with zero unknown fallbacks', () => {
+		const reactDts = readFileSync(join(__dirname, '..', '..', 'dist', 'react.d.ts'), 'utf8')
+		expect(reactDts).not.toMatch(/\?:\s*unknown\b/)
+		expect(reactDts).not.toContain('CustomEvent<unknown>')
+		expect(reactDts).toContain('export type TableColumnT =')
+		expect(reactDts).toContain('export type ColorDetailT =')
+		expect(reactDts).toContain('export type TreeNodeT =')
+		expect(reactDts).toContain('export type SidebarEntryT =')
 	})
 })

@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { TableColumnT } from '@tasteee/zest'
 
-const INVOICE_COLUMNS = [
+const INVOICE_COLUMNS: TableColumnT[] = [
   { key: 'date', label: 'Date' },
   { key: 'amount', label: 'Amount', isMono: true },
   { key: 'status', label: 'Status', align: 'end' }

@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { TerminalLineT } from '@tasteee/zest'
 
-const LINES = [
+const LINES: TerminalLineT[] = [
   { text: 'pnpm install', type: 'command' },
   { text: 'Resolving packages…', type: 'output', delay: 200 },
   { text: 'Done in 4.8s', type: 'output', delay: 1400 },

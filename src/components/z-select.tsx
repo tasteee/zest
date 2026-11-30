@@ -7,10 +7,11 @@ import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../
 import { c, css, event, useProp, useState, useHost, useEffect, useRef } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { computePosition, autoUpdate, applyPosition, showFloating, hideFloating } from '../shared/overlay'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import { enabledIndicesOf, findPath, flattenOptionGroups, hasChildren, nodeAt, segmentByGroup, siblingsOf, valuesAlong } from '../shared/nested-options'
 import type { FlatOptionT, NestedOptionT } from '../shared/nested-options'
+export type { NestedOptionT } from '../shared/nested-options'
 import { reportMisuse } from '../shared/misuse'
 
 /*
@@ -666,7 +667,7 @@ export const ZSelect = c(
 			// Text shown before the selected label in the trigger, e.g. "Weight: ".
 			// The options in the panel are not affected.
 			valuePrefix: String,
-			options: { type: Array },
+			options: { type: listOf<NestedOptionT>() },
 			kind: { type: oneOf('outline', 'filled', 'subtle', 'soft', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },

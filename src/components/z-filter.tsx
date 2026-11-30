@@ -5,7 +5,7 @@ import type { ControlSizeT } from '../shared/field-link'
 import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useState } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-filter, a pill-based faceting control (the daisyUI "filter" UX). Options
@@ -172,7 +172,7 @@ const styles = css`
 	}
 `
 
-type FilterOptionT = {
+export type FilterOptionT = {
 	value: string
 	label: string
 	isDisabled?: boolean
@@ -340,7 +340,7 @@ export const ZFilter = c(
 	{
 		props: {
 			...customValidityProp,
-			options: { type: Array },
+			options: { type: listOf<FilterOptionT>() },
 			name: { type: String, reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },

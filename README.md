@@ -43,6 +43,10 @@ import '@tasteee/zest/ink.css'  // design tokens: CSS custom properties
   spacing, typography custom properties) that the components read via
   `var(--token)`. Fonts are opt-in: add `import '@tasteee/zest/fonts.css'` for Google Sans / DM Mono.
 
+- **`@tasteee/zest/tailwind.css`** maps Zest's semantic surface, text, border,
+  accent, status, radius, spacing, typography, and shadow tokens into Tailwind
+  CSS v4 `@theme inline` utility classes.
+
 ### React
 
 ```jsx

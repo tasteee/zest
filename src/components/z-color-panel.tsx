@@ -5,7 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { interactionStyles } from '../shared/interaction-styles'
 import { useLocale, type LocaleKeyT } from '../shared/locale'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { copyText, COPY_FEEDBACK_DURATION } from '../shared/clipboard'
 import { applyPosition, autoUpdate, computePosition, hideFloating, showFloating } from '../shared/overlay'
 import {
@@ -39,6 +39,7 @@ import {
 	type ColorGroupT,
 	type ColorStateT
 } from '../shared/color'
+export type { ColorDetailT, ColorFormatT } from '../shared/color'
 
 // z-color-panel: the picker itself, without a trigger. Drop it
 // inline in an inspector or settings form, or let
@@ -1303,8 +1304,8 @@ export const ZColorPanel = c(
 			...customValidityProp,
 			value: { type: String, reflect: true },
 			format: { type: oneOf('hex', 'rgb', 'hsl', 'hsb', 'hwb', 'oklch', 'oklab', 'lch', 'lab', 'p3'), reflect: true },
-			formats: { type: Array },
-			swatches: { type: Array },
+			formats: { type: listOf<ColorFormatT>() },
+			swatches: { type: listOf<string>() },
 			name: { type: String, reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			hasAlpha: { type: Boolean, reflect: true },

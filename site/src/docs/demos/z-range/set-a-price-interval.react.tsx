@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { RangeValueT } from '@tasteee/zest'
 
-const PRICE_RANGE = [200, 750]
+const PRICE_RANGE: RangeValueT = [200, 750]
 const HANDLES = [{ label: 'Minimum price' }, { label: 'Maximum price', tone: 'tertiary' }]
 
 export const Example = () => (

@@ -3,7 +3,7 @@ import { c, css, event, useMemo, useState } from 'atomico'
 import { highlight, splitTokenLines, type Token } from '../shared/highlight'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { copyText } from '../shared/clipboard'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 
 /*
@@ -365,7 +365,7 @@ const styles = css`
 	}
 `
 
-type CodeFileT = { name: string; code: string; language?: string }
+export type CodeFileT = { name: string; code: string; language?: string }
 
 const extensionOf = (name: string): string | undefined => name.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase()
 
@@ -554,7 +554,7 @@ export const ZCodeBlock = c(
 	{
 		props: {
 			code: String,
-			files: { type: Array },
+			files: { type: listOf<CodeFileT>() },
 			language: String,
 			filename: String,
 			hasLineNumbers: { type: Boolean, reflect: true },

@@ -1,41 +1,45 @@
 import { useEffect, useState } from 'react'
-import { PALETTE_RESET_EVENT } from '@app/docs/palette-storage'
+import { resetAllThemeCustomizations } from '@app/docs/theme-studio-storage'
 
 const PALETTE_ATTRIBUTE_PREFIX = 'data-palette-'
 
-const getCustomizedRoles = (): string[] => {
-	const attributeNames = document.documentElement.getAttributeNames()
-	const paletteNames = attributeNames.filter((name) => name.startsWith(PALETTE_ATTRIBUTE_PREFIX))
-	return paletteNames.map((name) => name.slice(PALETTE_ATTRIBUTE_PREFIX.length))
+const getCustomSummary = (): string[] => {
+	const root = document.documentElement
+	const parts = root
+		.getAttributeNames()
+		.filter((name) => name.startsWith(PALETTE_ATTRIBUTE_PREFIX))
+		.map((name) => name.slice(PALETTE_ATTRIBUTE_PREFIX.length))
+	if (root.hasAttribute('data-studio-custom')) parts.push('Theme Studio dials')
+	return parts
 }
 
-// Colors shown on a docs page come from live tokens, so changing them in the
-// Settings dropdown repaints every swatch. This tells the reader when that has
-// happened, so a customized color is never mistaken for the shipped one. It
-// sticks under the top bar so it stays in view while the page scrolls.
+// Colors and tokens shown on a docs page come from live tokens, so changing
+// them in Theme Studio repaints every swatch and element. This tells the reader
+// when that has happened, so customized settings are never mistaken for the
+// shipped defaults. It sticks under the top bar while the page scrolls.
 export const PaletteNotice = () => {
-	const [customizedRoles, setCustomizedRoles] = useState<string[]>(getCustomizedRoles)
+	const [customizedItems, setCustomizedItems] = useState<string[]>(getCustomSummary)
 
 	useEffect(() => {
-		const observer = new MutationObserver(() => setCustomizedRoles(getCustomizedRoles()))
+		const observer = new MutationObserver(() => setCustomizedItems(getCustomSummary()))
 		observer.observe(document.documentElement, { attributes: true })
 		return () => observer.disconnect()
 	}, [])
 
-	const handleReset = () => window.dispatchEvent(new CustomEvent(PALETTE_RESET_EVENT))
+	const handleReset = () => resetAllThemeCustomizations()
 
-	const isCustomized = customizedRoles.length > 0
+	const isCustomized = customizedItems.length > 0
 	if (!isCustomized) return null
 
-	const roleList = customizedRoles.join(', ')
+	const itemList = customizedItems.join(', ')
 
 	return (
 		<div className="PaletteNoticeBar">
-			<z-callout tone="warning" heading="Showing your custom colors">
-				The colors on this page are not the originals. You changed <strong>{roleList}</strong> in the Settings dropdown, and every swatch here
+			<z-callout tone="warning" heading="Showing your custom theme">
+				The visuals on this page are customized. You changed <strong>{itemList}</strong> in Theme Studio, and every live example here
 				follows those choices.{' '}
 				<button type="button" className="PaletteNoticeReset" onClick={handleReset}>
-					Reset to the original colors
+					Reset to defaults
 				</button>
 			</z-callout>
 		</div>

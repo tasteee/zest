@@ -3,6 +3,7 @@ import { useChildItems, hasFlag } from '../shared/child-items'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
 import { useLocale } from '../shared/locale'
+import { listOf } from '../shared/prop-types'
 
 /*
  * z-command, a command palette (cmdk-style) on the native <dialog> foundation,
@@ -187,7 +188,7 @@ const styles = css`
 	}
 `
 
-type CommandT = {
+export type CommandItemT = {
 	value?: string
 	label: string
 	group?: string
@@ -197,6 +198,7 @@ type CommandT = {
 	/** slot name carrying a z-command-item's own content */
 	slot?: string
 }
+type CommandT = CommandItemT
 
 export const ZCommand = c(
 	(props) => {
@@ -400,7 +402,7 @@ export const ZCommand = c(
 	{
 		props: {
 			isOpen: { type: Boolean, reflect: true },
-			items: { type: Array },
+			items: { type: listOf<CommandItemT>() },
 			placeholder: String,
 			emptyText: String,
 			select: event<{ value: string }>({ bubbles: true, composed: true }),

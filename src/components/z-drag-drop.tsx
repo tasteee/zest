@@ -1,4 +1,31 @@
 import { c, css, event, useHost, useRef, useEffect } from 'atomico'
+import { objectOf } from '../shared/prop-types'
+
+export type DragDataT = Record<string, unknown>
+
+export type DragStartDetailT = {
+	type: string
+	data: DragDataT
+}
+
+export type DragMoveDetailT = {
+	x: number
+	y: number
+	over: Element | null
+}
+
+export type DragEndDetailT = {
+	dropped: boolean
+	target: Element | null
+}
+
+export type DropDetailT = {
+	data: DragDataT
+	type: string
+	source: Element
+	x: number
+	y: number
+}
 
 /*
  * z-drag-drop, a general, pointer-based drag-and-drop engine (deliberately NOT
@@ -198,16 +225,16 @@ export const ZDraggable = c(
 	{
 		props: {
 			type: { type: String, reflect: true },
-			data: { type: Object },
+			data: { type: objectOf<DragDataT>() },
 			group: { type: String, reflect: true },
 			handle: { type: String },
 			isDisabled: { type: Boolean, reflect: true },
-			dragstart: event<{ type: string; data: unknown }>({ bubbles: true, composed: true }),
-			dragmove: event<{ x: number; y: number; over: Element | null }>({
+			dragstart: event<DragStartDetailT>({ bubbles: true, composed: true }),
+			dragmove: event<DragMoveDetailT>({
 				bubbles: true,
 				composed: true
 			}),
-			dragend: event<{ dropped: boolean; target: Element | null }>({
+			dragend: event<DragEndDetailT>({
 				bubbles: true,
 				composed: true
 			})
@@ -263,10 +290,10 @@ export const ZDropTarget = c(
 			accept: { type: String, reflect: true },
 			group: { type: String, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
-			dragenter: event<unknown>({ bubbles: true, composed: true }),
-			dragover: event<unknown>({ bubbles: true, composed: true }),
-			dragleave: event<unknown>({ bubbles: true, composed: true }),
-			dropitem: event<{ data: unknown; type: string; source: Element; x: number; y: number }>({
+			dragenter: event<DropDetailT>({ bubbles: true, composed: true }),
+			dragover: event<DropDetailT>({ bubbles: true, composed: true }),
+			dragleave: event<DropDetailT>({ bubbles: true, composed: true }),
+			dropitem: event<DropDetailT>({
 				bubbles: true,
 				composed: true
 			})

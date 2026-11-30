@@ -5,7 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
 import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useHost, useProp, useRef } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { oneOf, tupleOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import './z-number-input'
 
@@ -50,8 +50,10 @@ const styles = css`
 	.separator { display: flex; align-items: center; padding-inline: var(--space-1); color: var(--text-secondary); user-select: none; -webkit-user-select: none; }
 `
 
-type BoundT = number | null
-type RangeValueT = [BoundT, BoundT]
+export type NumberRangeBoundT = number | null
+export type NumberRangeValueT = [NumberRangeBoundT, NumberRangeBoundT]
+type BoundT = NumberRangeBoundT
+type RangeValueT = NumberRangeValueT
 
 const toBound = (raw: unknown): BoundT => {
 	if (raw == null || raw === '') return null
@@ -205,7 +207,7 @@ export const ZNumberRangeInput = c(
 	{
 		props: {
 			...customValidityProp,
-			value: { type: Array },
+			value: { type: tupleOf<NumberRangeValueT>() },
 			min: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			step: { type: Number, reflect: true },
@@ -223,8 +225,8 @@ export const ZNumberRangeInput = c(
 			hasStepperButtons: { type: Boolean, reflect: true },
 			isFullWidth: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			input: event<{ value: RangeValueT }>({ bubbles: true, composed: true }),
-			change: event<{ value: RangeValueT }>({ bubbles: true, composed: true })
+			input: event<{ value: NumberRangeValueT }>({ bubbles: true, composed: true }),
+			change: event<{ value: NumberRangeValueT }>({ bubbles: true, composed: true })
 		},
 		styles: [styles, interactionStyles, srOnlyStyles],
 		form: true

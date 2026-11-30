@@ -1553,7 +1553,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "BreadcrumbItemT[]"
               },
               "description": "The trail, in order from root to current page. Set it from JavaScript."
             },
@@ -1587,7 +1587,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "BreadcrumbItemT[]"
               },
               "description": "The trail, in order from root to current page. Set it from JavaScript."
             },
@@ -4077,7 +4077,7 @@
               "kind": "field",
               "name": "files",
               "type": {
-                "text": "array"
+                "text": "CodeFileT[]"
               },
               "description": "Files to show as tabs: [{ name, code, language? }]. Set it from JavaScript."
             },
@@ -4191,7 +4191,7 @@
               "name": "files",
               "fieldName": "files",
               "type": {
-                "text": "array"
+                "text": "CodeFileT[]"
               },
               "description": "Files to show as tabs: [{ name, code, language? }]. Set it from JavaScript."
             },
@@ -4540,7 +4540,7 @@
               "kind": "field",
               "name": "formats",
               "type": {
-                "text": "array"
+                "text": "ColorFormatT[]"
               },
               "description": "Formats offered in the format menu, shown in a fixed order. One format turns the menu into a label."
             },
@@ -4548,7 +4548,7 @@
               "kind": "field",
               "name": "swatches",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Opt-in quick-pick colors under the channels. Any CSS colors."
             },
@@ -4646,7 +4646,7 @@
               "name": "formats",
               "fieldName": "formats",
               "type": {
-                "text": "array"
+                "text": "ColorFormatT[]"
               },
               "description": "Formats offered in the format menu, shown in a fixed order. One format turns the menu into a label."
             },
@@ -4654,7 +4654,7 @@
               "name": "swatches",
               "fieldName": "swatches",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Opt-in quick-pick colors under the channels. Any CSS colors."
             },
@@ -4880,7 +4880,7 @@
               "kind": "field",
               "name": "formats",
               "type": {
-                "text": "array"
+                "text": "ColorFormatT[]"
               },
               "description": "Formats offered in the format menu, shown in a fixed order. One format turns the menu into a label."
             },
@@ -4888,7 +4888,7 @@
               "kind": "field",
               "name": "swatches",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Opt-in quick-pick colors under the channels. Any CSS colors."
             },
@@ -4896,7 +4896,7 @@
               "kind": "field",
               "name": "presets",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Deprecated. Use swatches."
             },
@@ -5018,7 +5018,7 @@
               "name": "formats",
               "fieldName": "formats",
               "type": {
-                "text": "array"
+                "text": "ColorFormatT[]"
               },
               "description": "Formats offered in the format menu, shown in a fixed order. One format turns the menu into a label."
             },
@@ -5026,7 +5026,7 @@
               "name": "swatches",
               "fieldName": "swatches",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Opt-in quick-pick colors under the channels. Any CSS colors."
             },
@@ -5034,7 +5034,7 @@
               "name": "presets",
               "fieldName": "presets",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Deprecated. Use swatches."
             },
@@ -5872,7 +5872,7 @@
               "kind": "field",
               "name": "options",
               "type": {
-                "text": "array"
+                "text": "ComboboxOptionT[]"
               },
               "description": "The list to filter and choose from. Set it from JavaScript."
             },
@@ -5970,7 +5970,7 @@
               "name": "options",
               "fieldName": "options",
               "type": {
-                "text": "array"
+                "text": "ComboboxOptionT[]"
               },
               "description": "The list to filter and choose from. Set it from JavaScript."
             },
@@ -6105,7 +6105,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "CommandItemT[]"
               },
               "description": "Commands to search and run. Set it from JavaScript."
             },
@@ -6139,7 +6139,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "CommandItemT[]"
               },
               "description": "Commands to search and run. Set it from JavaScript."
             },
@@ -6501,7 +6501,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "MenuRowT[]"
               },
               "description": "Rows of the menu. Set it from JavaScript."
             },
@@ -6527,7 +6527,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "MenuRowT[]"
               },
               "description": "Rows of the menu. Set it from JavaScript."
             },
@@ -7741,7 +7741,7 @@
               "kind": "field",
               "name": "data",
               "type": {
-                "text": "object"
+                "text": "DragDataT"
               },
               "description": "Payload delivered to the drop target. Set it from JavaScript."
             },
@@ -7783,7 +7783,7 @@
               "name": "data",
               "fieldName": "data",
               "type": {
-                "text": "object"
+                "text": "DragDataT"
               },
               "description": "Payload delivered to the drop target. Set it from JavaScript."
             },
@@ -7816,25 +7816,25 @@
             {
               "name": "dragstart",
               "type": {
-                "text": "CustomEvent<{ type: string; data: unknown }>"
+                "text": "CustomEvent<DragStartDetailT>"
               },
-              "detail": "{ type: string; data: unknown }",
+              "detail": "DragStartDetailT",
               "description": "Fired when a drag begins."
             },
             {
               "name": "dragmove",
               "type": {
-                "text": "CustomEvent<{ x: number; y: number; over: Element | null }>"
+                "text": "CustomEvent<DragMoveDetailT>"
               },
-              "detail": "{ x: number; y: number; over: Element | null }",
+              "detail": "DragMoveDetailT",
               "description": "Fired as the pointer moves. `over` is the element currently under the pointer."
             },
             {
               "name": "dragend",
               "type": {
-                "text": "CustomEvent<{ dropped: boolean; target: Element | null }>"
+                "text": "CustomEvent<DragEndDetailT>"
               },
-              "detail": "{ dropped: boolean; target: Element | null }",
+              "detail": "DragEndDetailT",
               "description": "Fired when the drag ends. `dropped` is true when a drop target accepted it."
             }
           ],
@@ -8103,33 +8103,33 @@
             {
               "name": "dragenter",
               "type": {
-                "text": "CustomEvent<unknown>"
+                "text": "CustomEvent<DropDetailT>"
               },
-              "detail": "unknown",
+              "detail": "DropDetailT",
               "description": "Fired when an accepted drag enters the target."
             },
             {
               "name": "dragover",
               "type": {
-                "text": "CustomEvent<unknown>"
+                "text": "CustomEvent<DropDetailT>"
               },
-              "detail": "unknown",
+              "detail": "DropDetailT",
               "description": "Fired while an accepted drag is over the target."
             },
             {
               "name": "dragleave",
               "type": {
-                "text": "CustomEvent<unknown>"
+                "text": "CustomEvent<DropDetailT>"
               },
-              "detail": "unknown",
+              "detail": "DropDetailT",
               "description": "Fired when a drag leaves the target."
             },
             {
               "name": "dropitem",
               "type": {
-                "text": "CustomEvent<{ data: unknown; type: string; source: Element; x: number; y: number }>"
+                "text": "CustomEvent<DropDetailT>"
               },
-              "detail": "{ data: unknown; type: string; source: Element; x: number; y: number }",
+              "detail": "DropDetailT",
               "description": "Fired when an accepted drag is released on the target."
             }
           ],
@@ -8248,7 +8248,7 @@
               "kind": "field",
               "name": "files",
               "type": {
-                "text": "array"
+                "text": "File[]"
               },
               "description": "Files currently held by the zone. Set it from JavaScript."
             }
@@ -8322,7 +8322,7 @@
               "name": "files",
               "fieldName": "files",
               "type": {
-                "text": "array"
+                "text": "File[]"
               },
               "description": "Files currently held by the zone. Set it from JavaScript."
             }
@@ -9081,7 +9081,7 @@
               "kind": "field",
               "name": "options",
               "type": {
-                "text": "array"
+                "text": "FilterOptionT[]"
               },
               "description": "Pills to choose from. Nest `children` for drill-down. Set it from JavaScript."
             },
@@ -9155,7 +9155,7 @@
               "name": "options",
               "fieldName": "options",
               "type": {
-                "text": "array"
+                "text": "FilterOptionT[]"
               },
               "description": "Pills to choose from. Nest `children` for drill-down. Set it from JavaScript."
             },
@@ -12363,7 +12363,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "MenuRowT[]"
               },
               "description": "Rows of the menu. Set it from JavaScript."
             },
@@ -12397,7 +12397,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "MenuRowT[]"
               },
               "description": "Rows of the menu. Set it from JavaScript."
             },
@@ -12999,7 +12999,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "NavMenuItemT[]"
               },
               "description": "Entries of the menu. Set it from JavaScript."
             },
@@ -13033,7 +13033,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "NavMenuItemT[]"
               },
               "description": "Entries of the menu. Set it from JavaScript."
             },
@@ -13548,7 +13548,7 @@
               "kind": "field",
               "name": "value",
               "type": {
-                "text": "array"
+                "text": "NumberRangeValueT"
               },
               "description": "`[lower, upper]` pair. An empty side is `null`. Set from JavaScript."
             },
@@ -13702,7 +13702,7 @@
               "name": "value",
               "fieldName": "value",
               "type": {
-                "text": "array"
+                "text": "NumberRangeValueT"
               },
               "description": "`[lower, upper]` pair. An empty side is `null`. Set from JavaScript."
             },
@@ -13847,17 +13847,17 @@
             {
               "name": "input",
               "type": {
-                "text": "CustomEvent<{ value: RangeValueT }>"
+                "text": "CustomEvent<{ value: NumberRangeValueT }>"
               },
-              "detail": "{ value: RangeValueT }",
+              "detail": "{ value: NumberRangeValueT }",
               "description": "Fires on each keystroke with `{ value: [lower, upper] }`."
             },
             {
               "name": "change",
               "type": {
-                "text": "CustomEvent<{ value: RangeValueT }>"
+                "text": "CustomEvent<{ value: NumberRangeValueT }>"
               },
-              "detail": "{ value: RangeValueT }",
+              "detail": "{ value: NumberRangeValueT }",
               "description": "Fires after a blur correction or step action with `{ value: [lower, upper] }`."
             }
           ],
@@ -14856,7 +14856,7 @@
               "kind": "field",
               "name": "value",
               "type": {
-                "text": "array"
+                "text": "RangeValueT"
               },
               "description": "The selected `[lower, upper]` pair. A reversed pair is sorted; each end is clamped to its handle's bounds."
             },
@@ -14864,7 +14864,7 @@
               "kind": "field",
               "name": "handles",
               "type": {
-                "text": "array"
+                "text": "RangeHandleT[]"
               },
               "description": "Optional per-handle settings: `[{ label, tone, min, max, step }, { ... }]`. A handle's min/max limits how far it can travel."
             },
@@ -14954,7 +14954,7 @@
               "name": "value",
               "fieldName": "value",
               "type": {
-                "text": "array"
+                "text": "RangeValueT"
               },
               "description": "The selected `[lower, upper]` pair. A reversed pair is sorted; each end is clamped to its handle's bounds."
             },
@@ -14962,7 +14962,7 @@
               "name": "handles",
               "fieldName": "handles",
               "type": {
-                "text": "array"
+                "text": "RangeHandleT[]"
               },
               "description": "Optional per-handle settings: `[{ label, tone, min, max, step }, { ... }]`. A handle's min/max limits how far it can travel."
             },
@@ -16369,7 +16369,7 @@
               "kind": "field",
               "name": "options",
               "type": {
-                "text": "array"
+                "text": "NestedOptionT[]"
               },
               "description": "The options to choose from. Set it from JavaScript. An option with `children` is a branch that opens a cascading submenu and cannot itself be selected. Add `isGroup: true` to show its children inline under a non-selectable heading instead (its value is ignored, and it never appears in the change path). A group with no children reports a console warning. Values must be unique across the whole tree."
             },
@@ -16475,7 +16475,7 @@
               "name": "options",
               "fieldName": "options",
               "type": {
-                "text": "array"
+                "text": "NestedOptionT[]"
               },
               "description": "The options to choose from. Set it from JavaScript. An option with `children` is a branch that opens a cascading submenu and cannot itself be selected. Add `isGroup: true` to show its children inline under a non-selectable heading instead (its value is ignored, and it never appears in the change path). A group with no children reports a console warning. Values must be unique across the whole tree."
             },
@@ -16918,7 +16918,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "SidebarEntryT[]"
               },
               "description": "Groups of navigation entries. Set it from JavaScript."
             },
@@ -16968,7 +16968,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "SidebarEntryT[]"
               },
               "description": "Groups of navigation entries. Set it from JavaScript."
             },
@@ -19207,7 +19207,7 @@
               "kind": "field",
               "name": "columns",
               "type": {
-                "text": "array"
+                "text": "TableColumnT[]"
               },
               "description": "Column definitions. `align` is `start`, `center`, or `end`. Set it from JavaScript."
             },
@@ -19215,7 +19215,7 @@
               "kind": "field",
               "name": "rows",
               "type": {
-                "text": "array"
+                "text": "TableRowT[]"
               },
               "description": "Row objects keyed by column `key`. Add an optional `id` for stable keys. Set it from JavaScript."
             },
@@ -19257,7 +19257,7 @@
               "name": "columns",
               "fieldName": "columns",
               "type": {
-                "text": "array"
+                "text": "TableColumnT[]"
               },
               "description": "Column definitions. `align` is `start`, `center`, or `end`. Set it from JavaScript."
             },
@@ -19265,7 +19265,7 @@
               "name": "rows",
               "fieldName": "rows",
               "type": {
-                "text": "array"
+                "text": "TableRowT[]"
               },
               "description": "Row objects keyed by column `key`. Add an optional `id` for stable keys. Set it from JavaScript."
             },
@@ -19306,9 +19306,9 @@
             {
               "name": "rowclick",
               "type": {
-                "text": "CustomEvent<{ row: RowT; index: number }>"
+                "text": "CustomEvent<{ row: TableRowT; index: number }>"
               },
-              "detail": "{ row: RowT; index: number }",
+              "detail": "{ row: TableRowT; index: number }",
               "description": "When a row is clicked (requires `is-clickable`)."
             }
           ],
@@ -19386,7 +19386,7 @@
               "kind": "field",
               "name": "tabs",
               "type": {
-                "text": "array"
+                "text": "TabItemT[]"
               },
               "description": "The tabs. Set it from JavaScript."
             },
@@ -19428,7 +19428,7 @@
               "name": "tabs",
               "fieldName": "tabs",
               "type": {
-                "text": "array"
+                "text": "TabItemT[]"
               },
               "description": "The tabs. Set it from JavaScript."
             },
@@ -19970,7 +19970,7 @@
               "kind": "field",
               "name": "lines",
               "type": {
-                "text": "array"
+                "text": "TerminalLineT[]"
               },
               "description": "Lines with their own timing instead of code: strings, or { text, type: \"command\" | \"output\", delay, typeSpeed, fade }. Set it from JavaScript."
             },
@@ -20132,7 +20132,7 @@
               "name": "lines",
               "fieldName": "lines",
               "type": {
-                "text": "array"
+                "text": "TerminalLineT[]"
               },
               "description": "Lines with their own timing instead of code: strings, or { text, type: \"command\" | \"output\", delay, typeSpeed, fade }. Set it from JavaScript."
             },
@@ -20718,7 +20718,7 @@
               "kind": "field",
               "name": "themes",
               "type": {
-                "text": "array"
+                "text": "ThemePreferenceT[]"
               },
               "description": "Which choices to offer and in what order, from light, dark and system. Set it from JavaScript."
             },
@@ -20768,7 +20768,7 @@
               "name": "themes",
               "fieldName": "themes",
               "type": {
-                "text": "array"
+                "text": "ThemePreferenceT[]"
               },
               "description": "Which choices to offer and in what order, from light, dark and system. Set it from JavaScript."
             },
@@ -22244,7 +22244,7 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "array"
+                "text": "TreeNodeT[]"
               },
               "description": "Nodes of the tree. Children nest under `children`. Set it from JavaScript."
             },
@@ -22260,7 +22260,7 @@
               "kind": "field",
               "name": "selected",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Ids of the selected nodes. Set it from JavaScript."
             },
@@ -22268,7 +22268,7 @@
               "kind": "field",
               "name": "expanded",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Ids of the expanded nodes. Set it from JavaScript."
             },
@@ -22294,7 +22294,7 @@
               "name": "items",
               "fieldName": "items",
               "type": {
-                "text": "array"
+                "text": "TreeNodeT[]"
               },
               "description": "Nodes of the tree. Children nest under `children`. Set it from JavaScript."
             },
@@ -22310,7 +22310,7 @@
               "name": "selected",
               "fieldName": "selected",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Ids of the selected nodes. Set it from JavaScript."
             },
@@ -22318,7 +22318,7 @@
               "name": "expanded",
               "fieldName": "expanded",
               "type": {
-                "text": "array"
+                "text": "string[]"
               },
               "description": "Ids of the expanded nodes. Set it from JavaScript."
             },
@@ -22343,9 +22343,9 @@
             {
               "name": "select",
               "type": {
-                "text": "CustomEvent<{ ids: string[]; node: TreeNode }>"
+                "text": "CustomEvent<{ ids: string[]; node: TreeNodeT }>"
               },
-              "detail": "{ ids: string[]; node: TreeNode }",
+              "detail": "{ ids: string[]; node: TreeNodeT }",
               "description": "Fired when the selection changes."
             },
             {
@@ -22367,9 +22367,9 @@
             {
               "name": "activate",
               "type": {
-                "text": "CustomEvent<{ id: string; node: TreeNode }>"
+                "text": "CustomEvent<{ id: string; node: TreeNodeT }>"
               },
-              "detail": "{ id: string; node: TreeNode }",
+              "detail": "{ id: string; node: TreeNodeT }",
               "description": "Fired when a node is activated with Enter or a double-click."
             }
           ],

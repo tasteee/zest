@@ -1,9 +1,11 @@
 # Zest element roadmap (after 1.0)
 
-> This is the plan for growing zest **after** 1.0. For what 1.0 needs, see
-> [V1.md](./V1.md). Many elements checked off below are held back from 1.0
-> (see `scripts/held-back.mjs`): they exist in source but are not exported.
-> A `[x]` below means "built", not "in 1.0".
+> This is the element catalog for growing zest **after** 1.0. For the prioritized
+> execution roadmap across bugs, V2 architecture, theming, framework wrappers,
+> and polish, see [`docs/master-roadmap.md`](./docs/master-roadmap.md). For what
+> 1.0 needed, see [V1.md](./V1.md). Many elements checked off below are held back
+> from 1.0 (see `scripts/held-back.mjs`): they exist in source but are not
+> exported. A `[x]` below means "built", not "in 1.0".
 
 A domain-driven plan for growing `@tasteee/zest` from a general UI kit into a
 library that can build whole application classes, dashboards, blogs, AI chat,

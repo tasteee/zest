@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { RangeValueT } from '@tasteee/zest'
 
-const START_VALUE = [10, 60]
+const START_VALUE: RangeValueT = [10, 60]
 
 // the upper handle can only travel between 40 and 80
 const HANDLES = [{}, { min: 40, max: 80, tone: 'tertiary' }]
