@@ -6663,6 +6663,30 @@
             },
             {
               "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading indicator inside the command list during async search."
+            },
+            {
+              "kind": "field",
+              "name": "hasHotkey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the global ⌘K / Ctrl+K shortcut to toggle the command palette."
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "'fuzzy' | 'none'"
+              },
+              "description": "Filtering mode: \"fuzzy\" (default, with score sorting and match highlighting) or \"none\" for remote/async search."
+            },
+            {
+              "kind": "field",
               "name": "items",
               "type": {
                 "text": "CommandItemT[]"
@@ -6694,6 +6718,30 @@
                 "text": "boolean"
               },
               "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
+            },
+            {
+              "name": "is-loading",
+              "fieldName": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading indicator inside the command list during async search."
+            },
+            {
+              "name": "has-hotkey",
+              "fieldName": "hasHotkey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the global ⌘K / Ctrl+K shortcut to toggle the command palette."
+            },
+            {
+              "name": "filter",
+              "fieldName": "filter",
+              "type": {
+                "text": "'fuzzy' | 'none'"
+              },
+              "description": "Filtering mode: \"fuzzy\" (default, with score sorting and match highlighting) or \"none\" for remote/async search."
             },
             {
               "name": "items",
@@ -6728,6 +6776,14 @@
               },
               "detail": "{ value: string }",
               "description": "Fired when a command is run."
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "detail": "{ query: string }",
+              "description": "Fired whenever the command search query changes."
             },
             {
               "name": "open",
@@ -13562,6 +13618,14 @@
             },
             {
               "kind": "field",
+              "name": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Controls whether the menu panel is open. Reflected."
+            },
+            {
+              "kind": "field",
               "name": "align",
               "type": {
                 "text": "'start' | 'end'"
@@ -13593,6 +13657,14 @@
                 "text": "MenuRowT[]"
               },
               "description": "Rows of the menu. Set it from JavaScript."
+            },
+            {
+              "name": "is-open",
+              "fieldName": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Controls whether the menu panel is open. Reflected."
             },
             {
               "name": "align",
@@ -22028,11 +22100,27 @@
             },
             {
               "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'underline' | 'pill' | 'enclosed'"
+              },
+              "description": "Visual tab treatment: underline (default), pill, or enclosed."
+            },
+            {
+              "kind": "field",
               "name": "tone",
               "type": {
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Color of the active underline."
+            },
+            {
+              "kind": "field",
+              "name": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows."
             },
             {
               "kind": "field",
@@ -22069,12 +22157,28 @@
               "description": "The tabs. Set it from JavaScript."
             },
             {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'underline' | 'pill' | 'enclosed'"
+              },
+              "description": "Visual tab treatment: underline (default), pill, or enclosed."
+            },
+            {
               "name": "tone",
               "fieldName": "tone",
               "type": {
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Color of the active underline."
+            },
+            {
+              "name": "is-vertical",
+              "fieldName": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows."
             },
             {
               "name": "is-fitted",

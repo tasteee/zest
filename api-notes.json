@@ -2272,6 +2272,22 @@
 			"empty-text": {
 				"default": "No results found.",
 				"description": "Shown when nothing matches."
+			},
+			"is-loading": {
+				"description": "Shows a loading indicator inside the command list during async search.",
+				"default": "false"
+			},
+			"has-hotkey": {
+				"description": "Enables the global ⌘K / Ctrl+K shortcut to toggle the command palette.",
+				"default": "false"
+			},
+			"filter": {
+				"description": "Filtering mode: \"fuzzy\" (default, with score sorting and match highlighting) or \"none\" for remote/async search.",
+				"values": [
+					"fuzzy",
+					"none"
+				],
+				"default": "fuzzy"
 			}
 		},
 		"events": {
@@ -2283,6 +2299,10 @@
 			},
 			"close": {
 				"description": "Fired when the palette closes."
+			},
+			"search": {
+				"description": "Fired whenever the command search query changes.",
+				"detail": "{ query: string }"
 			}
 		},
 		"slots": {
@@ -4468,6 +4488,10 @@
 			},
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
+				"default": "false"
+			},
+			"is-open": {
+				"description": "Controls whether the menu panel is open. Reflected.",
 				"default": "false"
 			}
 		},
@@ -7567,6 +7591,19 @@
 			},
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
+				"default": "false"
+			},
+			"kind": {
+				"description": "Visual tab treatment: underline (default), pill, or enclosed.",
+				"values": [
+					"underline",
+					"pill",
+					"enclosed"
+				],
+				"default": "underline"
+			},
+			"is-vertical": {
+				"description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows.",
 				"default": "false"
 			}
 		},

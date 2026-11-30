@@ -111,9 +111,9 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
 - [x] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
 - [x] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
-- [ ] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
-- [ ] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
-- [ ] **`z-command`:** Fuzzy scoring + match highlighting, nested sub-pages (drill-down), async search (`is-loading` + `search`), and opt-in `⌘K`/`Ctrl+K` shortcut helper.
+- [x] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
+- [x] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
+- [x] **`z-command`:** Fuzzy scoring + match highlighting, nested sub-pages (drill-down), async search (`is-loading` + `search`), and opt-in `⌘K`/`Ctrl+K` shortcut helper.
 - [x] **`z-date-input`:** Range presets ("Today", "Last 7 days", "Last 30 days", "This month") in calendar popover.
 - [x] **`z-number-input`:** Optional drag-to-scrub interaction (with `Shift` fine precision) for studio/editor UIs.
 - [x] **`z-dropzone`:** Multi-file item list with thumbnails, per-file remove, and upload progress (integrating `z-file-attachment` / `z-attachment-chip`).
