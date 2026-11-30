@@ -28,7 +28,7 @@ const styles = css`
 	:host {
 		position: fixed;
 		inset: 0;
-		z-index: var(--z-menu, 50);
+		z-index: var(--layer-menu, 50);
 		pointer-events: none;
 	}
 

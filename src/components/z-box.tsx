@@ -18,12 +18,26 @@ const displayStyles = css`
 	:host([is-inline]) {
 		display: inline-block;
 	}
+
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	:host([is-inline]) .base {
+		display: inline-block;
+		width: auto;
+		height: auto;
+	}
 `
 
 export const ZBox = c(
 	(props) => (
 		<host shadowDom style={boxModelVars(props, '--z-box')}>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

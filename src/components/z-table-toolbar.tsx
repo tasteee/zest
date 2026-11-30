@@ -24,7 +24,7 @@ const styles = css`
 	:host {
 		position: fixed;
 		inset: 0;
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 		pointer-events: none;
 	}
 `
@@ -104,7 +104,7 @@ const axisHandleStyles = css`
 		position: fixed;
 		left: 0; /* physical: placed from a measured anchor rect */
 		top: 0;
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 		display: flex;
 		align-items: center;
 		gap: 1px;

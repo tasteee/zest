@@ -16,14 +16,21 @@ const styles = css`
 	:host {
 		display: block;
 		--tone: var(--text-secondary);
-		background: transparent;
+		background: var(--z-surface-bg, transparent);
 		color: var(--text-primary);
-		border: 1px solid transparent;
+		border: var(--control-border-width) solid var(--z-surface-border-color, transparent);
 		border-radius: var(--z-surface-radius, var(--radius-lg));
+		box-shadow: var(--z-surface-shadow, var(--card-shadow));
 		padding-top: var(--z-surface-pad-top, var(--space-3));
 		padding-bottom: var(--z-surface-pad-bottom, var(--space-3));
 		padding-inline-start: var(--z-surface-pad-left, var(--space-3));
 		padding-inline-end: var(--z-surface-pad-right, var(--space-3));
+	}
+
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 
 	:host([is-full-width]) {
@@ -104,11 +111,11 @@ const styles = css`
 	:host([is-bordered]) {
 		border-color: color-mix(in oklab, var(--tone) 45%, var(--border-default));
 	}
-	/* Resting elevation is a surface step plus a hairline ring, never a shadow;
-	   only floating overlays take one. */
+	/* Elevated surfaces lift with a subtle card shadow and a tinted hairline. */
 	:host([is-elevated]) {
-		background: var(--surface-subtle);
-		border-color: color-mix(in oklab, var(--tone) 30%, var(--border-default));
+		background: var(--z-surface-bg, var(--surface-subtle));
+		border-color: var(--z-surface-border-color, color-mix(in oklab, var(--tone) 30%, var(--border-default)));
+		box-shadow: var(--z-surface-shadow, var(--shadow-card));
 	}
 	:host([is-interactive]) {
 		cursor: pointer;
@@ -130,7 +137,9 @@ const getHostStyle = (props: { radius?: string } & Parameters<typeof paddingVars
 export const ZSurface = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

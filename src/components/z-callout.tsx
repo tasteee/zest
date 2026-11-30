@@ -51,11 +51,11 @@ const styles = css`
 		display: flex;
 		gap: var(--space-3);
 		box-sizing: border-box;
-		padding: var(--space-3) var(--space-4);
-		border: 1px solid color-mix(in oklab, var(--callout-color) 25%, var(--border-default));
-		border-inline-start: 3px solid var(--callout-color);
-		border-radius: var(--radius-md);
-		background: color-mix(in oklch, var(--callout-color) 7%, transparent);
+		padding: var(--z-callout-padding, var(--space-3) var(--space-4));
+		border: var(--control-border-width) solid var(--z-callout-border-color, color-mix(in oklab, var(--callout-color) 25%, var(--border-default)));
+		border-inline-start: var(--z-callout-accent-width, 3px) solid var(--callout-color);
+		border-radius: var(--z-callout-radius, var(--radius-md));
+		background: var(--z-callout-bg, color-mix(in oklch, var(--callout-color) 7%, transparent));
 		color: var(--text-primary);
 	}
 
@@ -72,7 +72,7 @@ const styles = css`
 		width: 100%;
 		height: 100%;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -129,7 +129,7 @@ const styles = css`
 
 	.toggle:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius-sm);
 	}
 
@@ -248,13 +248,13 @@ export const ZCallout = c(
 
 		return (
 			<host shadowDom>
-				<div class={`callout${isCompact ? ' is-compact' : ''}`} role="note">
-					<span class="icon" aria-hidden="true">
+				<div class={`callout${isCompact ? ' is-compact' : ''}`} part="base" role="note">
+					<span class="icon" part="icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24">{icon}</svg>
 					</span>
 					<div class="content">
-						{heading && <p class="label">{heading}</p>}
-						<div class={`body${isClamped ? ' is-clamped' : ''}`}>
+						{heading && <p class="label" part="title">{heading}</p>}
+						<div class={`body${isClamped ? ' is-clamped' : ''}`} part="body">
 							<div class="text" ref={textRef}>
 								<slot />
 							</div>
@@ -262,6 +262,7 @@ export const ZCallout = c(
 								<button
 									type="button"
 									class="toggle"
+									part="trigger"
 									aria-expanded={isExpanded ? 'true' : 'false'}
 									onclick={() => setIsExpanded(!isExpanded)}
 								>

@@ -27,14 +27,14 @@ const styles = css`
 		cursor: pointer;
 		line-height: var(--line-height-none);
 		box-sizing: border-box;
-		background: transparent;
-		border: 1px solid var(--toggle-border, transparent);
-		color: var(--tone-text, var(--text-primary));
+		background: var(--z-toggle-button-bg, transparent);
+		border: var(--control-border-width) solid var(--z-toggle-button-border, var(--toggle-border, transparent));
+		color: var(--z-toggle-button-color, var(--tone-text, var(--text-primary)));
 		border-radius: var(--z-toggle-button-radius, var(--z-button-group-control-radius, var(--radius-md)));
-		height: var(--toggle-height, 2.5rem);
-		padding-inline: var(--toggle-padding-inline, 1rem);
-		min-width: var(--toggle-height, 2.5rem);
-		font-size: var(--toggle-font-size, 0.875rem);
+		height: var(--toggle-height, var(--control-height-md));
+		padding-inline: var(--z-toggle-button-padding-inline, var(--toggle-padding-inline, var(--space-4)));
+		min-width: var(--toggle-height, var(--control-height-md));
+		font-size: var(--toggle-font-size, var(--font-size-sm));
 		transition:
 			opacity var(--motion-instant) var(--ease-enter),
 			border-color var(--motion-instant) var(--ease-enter),
@@ -43,22 +43,23 @@ const styles = css`
 	}
 
 	button:hover {
-		background: color-mix(in oklch, var(--tone) 10%, transparent);
+		background: var(--z-toggle-button-hover-bg, color-mix(in oklch, var(--tone) 10%, transparent));
+		border-color: var(--z-toggle-button-hover-border, var(--z-toggle-button-border, var(--toggle-border, transparent)));
 	}
 
 	button[data-state='on'] {
-		background: var(--tone);
-		border-color: transparent;
-		color: var(--tone-on-foreground, var(--on-accent));
+		background: var(--z-toggle-button-on-bg, var(--tone));
+		border-color: var(--z-toggle-button-on-border, transparent);
+		color: var(--z-toggle-button-on-color, var(--tone-on-foreground, var(--on-accent)));
 	}
 
 	button:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	button:disabled {
-		opacity: 0.5;
+		opacity: var(--control-disabled-opacity);
 		pointer-events: none;
 	}
 
@@ -67,35 +68,35 @@ const styles = css`
 
 	button.is-xs {
 		--toggle-height: var(--control-height-xs);
-		--toggle-padding-inline: 0.625rem;
+		--toggle-padding-inline: var(--space-2-5);
 		--toggle-font-size: var(--font-size-xs);
 		--toggle-icon-size: 0.75rem;
 	}
 
 	button.is-sm {
 		--toggle-height: var(--control-height-sm);
-		--toggle-padding-inline: 0.75rem;
+		--toggle-padding-inline: var(--space-3);
 		--toggle-font-size: var(--font-size-sm);
 		--toggle-icon-size: var(--control-icon-size-sm, 0.875rem);
 	}
 
 	button.is-md {
 		--toggle-height: var(--control-height-md);
-		--toggle-padding-inline: 1rem;
+		--toggle-padding-inline: var(--space-4);
 		--toggle-font-size: var(--font-size-sm);
 		--toggle-icon-size: 1rem;
 	}
 
 	button.is-lg {
 		--toggle-height: var(--control-height-lg);
-		--toggle-padding-inline: 1.25rem;
+		--toggle-padding-inline: var(--space-5);
 		--toggle-font-size: var(--font-size-md);
 		--toggle-icon-size: 1.125rem;
 	}
 
 	button.is-icon {
 		padding-inline: 0;
-		width: var(--toggle-height, 2.5rem);
+		width: var(--toggle-height, var(--control-height-md));
 	}
 
 	/* tones: each one sets --tone, the single accent every kind paints
@@ -150,7 +151,7 @@ const styles = css`
 	}
 
 	button.is-outline[data-state='on'] {
-		border-color: var(--tone);
+		border-color: var(--z-toggle-button-on-border, var(--tone));
 	}
 
 	::slotted(svg) {
@@ -203,6 +204,7 @@ export const ZToggleButton = c(
 				<button
 					type="button"
 					class={buttonClass}
+					part="base control"
 					data-state={isPressed ? 'on' : 'off'}
 					aria-pressed={isPressed ? 'true' : 'false'}
 					aria-label={accessibleName}
@@ -214,7 +216,7 @@ export const ZToggleButton = c(
 						props.press({ pressed: nextPressed })
 					}}
 				>
-					<span class="label"><slot /></span>
+					<span class="label" part="label"><slot /></span>
 				</button>
 			</host>
 		)

@@ -25,16 +25,18 @@ const styles = css`
 		display: block;
 		width: 100%;
 		--tone: var(--accent-primary);
-		--z-meter-height: 0.5rem;
-		--z-meter-track: color-mix(in oklch, var(--border-default) 70%, transparent);
 	}
 
 	:host([is-hidden]) {
 		display: none;
 	}
 
-	:host([size='sm']) { --z-meter-height: 0.3125rem; }
-	:host([size='lg']) { --z-meter-height: 0.75rem; }
+	.meter {
+		--_meter-height: 0.5rem;
+	}
+
+	:host([size='sm']) .meter { --_meter-height: 0.3125rem; }
+	:host([size='lg']) .meter { --_meter-height: 0.75rem; }
 
 	.meter.is-primary { --tone: var(--accent-primary); }
 	.meter.is-secondary { --tone: var(--accent-secondary); }
@@ -81,21 +83,21 @@ const styles = css`
 	.track {
 		position: relative;
 		display: flex;
-		gap: 3px;
+		gap: var(--z-meter-gap, 3px);
 		width: 100%;
-		height: var(--z-meter-height);
+		height: var(--z-meter-height, var(--_meter-height));
 	}
 
 	.cell {
 		position: relative;
 		flex: 1 1 0;
 		overflow: hidden;
-		border-radius: var(--radius-full);
-		background: var(--z-meter-track);
+		border-radius: var(--z-meter-radius, var(--radius-full));
+		background: var(--z-meter-track, color-mix(in oklch, var(--border-default) 70%, transparent));
 	}
 
 	.track.is-segmented .cell {
-		border-radius: var(--radius-xs);
+		border-radius: var(--z-meter-radius, var(--radius-xs));
 	}
 
 	.bar {
@@ -103,7 +105,7 @@ const styles = css`
 		inset-block: 0;
 		inset-inline-start: 0;
 		border-radius: inherit;
-		background: var(--tone);
+		background: var(--z-meter-fill, var(--tone));
 		transition:
 			width var(--motion-slow) var(--ease-enter),
 			background-color var(--motion-base) var(--ease-enter);
@@ -177,14 +179,14 @@ export const ZMeter = c(
 				aria-valuenow={String(value)}
 				aria-valuetext={valueText}
 			>
-				<div class={meterClass}>
-					<div class="header" hidden={!hasHeader} aria-hidden="true">
-						{props.label && <span class="label">{props.label}</span>}
+				<div class={meterClass} part="base">
+					<div class="header" part="header" hidden={!hasHeader} aria-hidden="true">
+						{props.label && <span class="label" part="label">{props.label}</span>}
 						{props.doesShowValue && <span class="value">{valueText}</span>}
 					</div>
 					<div class={trackClass} part="track">
 						{cellPositions.map((position) => (
-							<span class="cell">
+							<span class="cell" part="cell">
 								<span class="bar" part="bar" style={{ width: getCellWidth(position) }}></span>
 							</span>
 						))}

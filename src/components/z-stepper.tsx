@@ -49,6 +49,14 @@ const styles = css`
 	:host(:not([is-vertical])) ::slotted(z-step:last-of-type) {
 		flex: 0 0 auto;
 	}
+
+	.list {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		gap: var(--z-stepper-gap, 0);
+		width: 100%;
+	}
 `
 
 type StepSelectDetailT = { index: number }
@@ -88,7 +96,7 @@ export const ZStepper = c(
 		const accessibleName = useAccessibleName()
 		return (
 			<host shadowDom>
-				<div class="list" role="list" aria-label={accessibleName || t('steps')} style="display: flex; flex-direction: inherit; align-items: inherit; width: 100%;">
+				<div class="list" part="base" role="list" aria-label={accessibleName || t('steps')}>
 					<slot onslotchange={() => setRevision((prev) => prev + 1)} />
 				</div>
 			</host>

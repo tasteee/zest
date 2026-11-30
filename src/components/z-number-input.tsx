@@ -22,7 +22,7 @@ import { hasSlottedContent } from '../shared/slot'
  * number input would report them.
  */
 const styles = css`
-	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: -1px; }
+	.field:focus-within { outline: 1px solid var(--border-focus); outline-offset: var(--focus-ring-offset, -1px); }
 
 	:host { display: inline-flex; width: fit-content; max-width: 100%; --tone: var(--accent-primary); }
 	:host([is-full-width]) { width: 100%; }
@@ -30,14 +30,23 @@ const styles = css`
 	:host([is-hidden]) { display: none; }
 	:host([tone='secondary']) { --tone: var(--accent-secondary); }
 	:host([tone='tertiary']) { --tone: var(--accent-tertiary); }
-	.field { display: inline-flex; align-items: stretch; width: 100%; box-sizing: border-box; min-width: 0; background: transparent; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); font-family: inherit; overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
-	.field.is-xs { height: var(--control-height-xs); border-radius: var(--radius-sm); font-size: var(--font-size-xs); }
+	.field { display: inline-flex; align-items: stretch; width: 100%; box-sizing: border-box; min-width: 0; background: var(--z-number-input-bg, var(--control-surface)); border: var(--control-border-width) solid var(--z-number-input-border-color, var(--border-default)); border-radius: var(--z-number-input-radius, var(--radius-md)); color: var(--text-primary); font-family: inherit; overflow: hidden; transition: border-color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.field.is-xs { height: var(--control-height-xs); border-radius: var(--z-number-input-radius, var(--radius-sm)); font-size: var(--font-size-xs); }
 	.field.is-sm { height: var(--control-height-sm); font-size: var(--font-size-sm); }
 	.field.is-md { height: var(--control-height-md); font-size: var(--font-size-sm); }
 	.field.is-lg { height: var(--control-height-lg); font-size: var(--font-size-md); }
+	.field.is-filled { background: var(--z-number-input-bg, var(--surface-subtle)); border-color: var(--z-number-input-border-color, transparent); }
+	.field.is-subtle { background: var(--z-number-input-bg, color-mix(in oklch, var(--text-primary) 5%, transparent)); border-color: var(--z-number-input-border-color, color-mix(in oklch, var(--border-default) 60%, transparent)); }
+	.field.is-ghost { border-color: transparent; background: transparent; }
 	.field:hover { border-color: color-mix(in oklch, var(--text-primary) 30%, transparent); }
+	.field.is-filled:hover { background: var(--surface-strong); border-color: transparent; }
+	.field.is-subtle:hover { background: color-mix(in oklch, var(--text-primary) 8%, transparent); border-color: var(--border-default); }
 	.field.is-focused { border-color: var(--tone); background: color-mix(in oklch, var(--tone) 5%, transparent); }
-	.field.is-invalid { border-color: var(--status-danger); --tone: var(--status-danger); }
+	.field.is-filled.is-focused { border-color: var(--tone); background: var(--surface-default); }
+	.field.is-ghost:hover { border-color: transparent; background: color-mix(in oklch, var(--tone) 10%, transparent); }
+	.field.is-ghost.is-focused, .field.is-ghost:active { border-color: transparent; background: color-mix(in oklch, var(--tone) 18%, transparent); }
+	.field.is-invalid:not(.is-ghost) { border-color: var(--status-danger); --tone: var(--status-danger); }
+	.field.is-ghost.is-invalid { --tone: var(--status-danger); background: color-mix(in oklch, var(--tone) 18%, transparent); }
 	.field.is-disabled { opacity: var(--control-disabled-opacity); pointer-events: none; }
 	input { flex: 1 1 auto; min-width: 0; width: calc(5ch + var(--affix-length, 0) * 1ch); appearance: textfield; background: transparent; border: 0; outline: none; color: inherit; font: inherit; text-align: center; }
 	input::placeholder { color: var(--text-secondary); user-select: none; -webkit-user-select: none; }
@@ -199,6 +208,7 @@ export const ZNumberInput = c(
 		}, [hasDoubledStart, hasDoubledEnd])
 
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
+			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(hasStart ? ['has-start'] : [])
 			.concat(hasEnd ? ['has-end'] : [])
 			.concat(isFocused ? ['is-focused'] : [])
@@ -206,11 +216,12 @@ export const ZNumberInput = c(
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
-		return <host shadowDom={{ delegatesFocus: true }}><div class={fieldClass}>
-			{props.hasStepperButtons && <button class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (min != null && (parsed ?? value ?? min) <= min)} aria-label={t('decreaseValue')} onclick={() => stepValue(-1)}>−</button>}
+		return <host shadowDom={{ delegatesFocus: true }}><div part="base" class={fieldClass}>
+			{props.hasStepperButtons && <button part="decrement" class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (min != null && (parsed ?? value ?? min) <= min)} aria-label={t('decreaseValue')} onclick={() => stepValue(-1)}>−</button>}
 			<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}><slot ref={startSlotRef} name="start" onslotchange={syncSlots} /></span>
 			<input
 				ref={inputRef}
+				part="control"
 				type="text"
 				role="spinbutton"
 				aria-valuemin={min}
@@ -233,7 +244,7 @@ export const ZNumberInput = c(
 				oninput={(e: any) => { e.stopPropagation(); const next = e.target.value; setRawValue(next); const numeric = isNumberText(next) ? Number(next) : null; if (numeric != null) setValue(numeric); const valid = numeric != null && (min == null || numeric >= min) && (max == null || numeric <= max); props.input({ value: numeric, rawValue: next, isValid: valid }) }}
 			/>
 			<span class="adornment is-end" hidden={!hasEnd} inert={isDisabled || undefined}><slot ref={endSlotRef} name="end" onslotchange={syncSlots} /></span>
-			{props.hasStepperButtons && <button class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (max != null && (parsed ?? value ?? max) >= max)} aria-label={t('increaseValue')} onclick={() => stepValue(1)}>+</button>}
+			{props.hasStepperButtons && <button part="increment" class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (max != null && (parsed ?? value ?? max) >= max)} aria-label={t('increaseValue')} onclick={() => stepValue(1)}>+</button>}
 		</div>{renderDescriptions(descriptionText, errorText)}</host>
 	},
 	{
@@ -247,6 +258,7 @@ export const ZNumberInput = c(
 			placeholder: String,
 			valuePrefix: String,
 			valueSuffix: String,
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

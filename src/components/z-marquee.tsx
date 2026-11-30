@@ -21,8 +21,6 @@ const styles = css`
 	:host {
 		display: block;
 		overflow: hidden;
-		--duration: 40s;
-		--gap: var(--space-6);
 	}
 
 	:host([is-hidden]) {
@@ -47,7 +45,7 @@ const styles = css`
 	.track {
 		display: flex;
 		width: max-content;
-		gap: var(--gap);
+		gap: var(--z-marquee-gap, var(--space-6));
 	}
 
 	:host([is-vertical]) .track,
@@ -60,8 +58,8 @@ const styles = css`
 	.group {
 		display: flex;
 		flex-shrink: 0;
-		gap: var(--gap);
-		animation: marquee-x var(--duration) linear infinite;
+		gap: var(--z-marquee-gap, var(--space-6));
+		animation: marquee-x var(--z-marquee-duration, 40s) linear infinite;
 	}
 
 	:host([is-vertical]) .group,
@@ -81,13 +79,13 @@ const styles = css`
 
 	@keyframes marquee-x {
 		to {
-			transform: translateX(calc(-100% - var(--gap)));
+			transform: translateX(calc(-100% - var(--z-marquee-gap, var(--space-6))));
 		}
 	}
 
 	@keyframes marquee-y {
 		to {
-			transform: translateY(calc(-100% - var(--gap)));
+			transform: translateY(calc(-100% - var(--z-marquee-gap, var(--space-6))));
 		}
 	}
 
@@ -118,14 +116,14 @@ export const ZMarquee = c(
 		useEffect(() => syncClone())
 
 		const hostStyle: Record<string, string> = {}
-		if (props.duration) hostStyle['--duration'] = `${props.duration}s`
+		if (props.duration) hostStyle['--z-marquee-duration'] = `${props.duration}s`
 		const gap = coerceSize((props as any).gap)
-		if (gap) hostStyle['--gap'] = gap
+		if (gap) hostStyle['--z-marquee-gap'] = gap
 
 		return (
 			<host shadowDom style={hostStyle}>
-				<div class="viewport">
-					<div class="track">
+				<div class="viewport" part="base viewport">
+					<div class="track" part="track">
 						<div class="group">
 							<slot ref={slotRef} onslotchange={syncClone} />
 						</div>

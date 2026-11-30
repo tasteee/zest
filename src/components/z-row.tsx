@@ -14,7 +14,9 @@ import { oneOf } from '../shared/prop-types'
 export const ZRow = c(
 	(props) => (
 		<host shadowDom style={flexLineVars(props, '--z-row', 'row')}>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

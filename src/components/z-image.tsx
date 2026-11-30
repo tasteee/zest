@@ -23,18 +23,11 @@ const styles = css`
 	:host {
 		display: block;
 		min-width: 0;
-		--z-image-radius: var(--radius-md);
 	}
 
 	:host([is-hidden]) {
 		display: none;
 	}
-
-	:host([radius='none']) { --z-image-radius: 0; }
-	:host([radius='sm']) { --z-image-radius: var(--radius-sm); }
-	:host([radius='lg']) { --z-image-radius: var(--radius-lg); }
-	:host([radius='xl']) { --z-image-radius: var(--radius-xl); }
-	:host([radius='full']) { --z-image-radius: var(--radius-full); }
 
 	figure {
 		display: flex;
@@ -47,9 +40,15 @@ const styles = css`
 		position: relative;
 		width: 100%;
 		overflow: hidden;
-		border-radius: var(--z-image-radius);
-		background: var(--surface-subtle);
+		border-radius: var(--z-image-radius, var(--radius-md));
+		background: var(--z-image-bg, var(--surface-subtle));
 	}
+
+	:host([radius='none']) .frame { border-radius: var(--z-image-radius, 0); }
+	:host([radius='sm']) .frame { border-radius: var(--z-image-radius, var(--radius-sm)); }
+	:host([radius='lg']) .frame { border-radius: var(--z-image-radius, var(--radius-lg)); }
+	:host([radius='xl']) .frame { border-radius: var(--z-image-radius, var(--radius-xl)); }
+	:host([radius='full']) .frame { border-radius: var(--z-image-radius, var(--radius-full)); }
 
 	.frame.is-waiting {
 		aspect-ratio: 16 / 9;
@@ -213,7 +212,7 @@ export const ZImage = c(
 		return (
 			<host shadowDom>
 				<figure>
-					<div class={frameClass} part="frame" style={frameStyle}>
+					<div class={frameClass} part="base frame" style={frameStyle}>
 						{hasSource && (
 							<img
 								ref={imageRef}

@@ -66,7 +66,7 @@ const gutterIconStyles = css`
 		position: fixed;
 		left: 0;
 		top: 0;
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 		display: inline-flex;
 		opacity: 0;
 		transform: translateX(4px);

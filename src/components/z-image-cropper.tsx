@@ -33,7 +33,6 @@ const styles = css`
 		display: block;
 		width: 100%;
 		min-width: 0;
-		--z-image-cropper-height: 20rem;
 		--frame-color: color-mix(in oklch, var(--text-strong) 90%, transparent);
 		--grid-color: color-mix(in oklch, var(--text-strong) 35%, transparent);
 	}
@@ -42,13 +41,18 @@ const styles = css`
 		display: none;
 	}
 
+	.base {
+		width: 100%;
+		min-width: 0;
+	}
+
 	.stage {
 		position: relative;
-		height: var(--z-image-cropper-height);
+		height: var(--z-image-cropper-height, 20rem);
 		overflow: hidden;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
-		background: var(--surface-subtle);
+		border: var(--control-border-width) solid var(--z-image-cropper-border-color, var(--border-default));
+		border-radius: var(--z-image-cropper-radius, var(--radius-lg));
+		background: var(--z-image-cropper-bg, var(--surface-subtle));
 		cursor: grab;
 		touch-action: none;
 		user-select: none;
@@ -58,7 +62,7 @@ const styles = css`
 
 	.stage:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.stage.is-dragging {
@@ -188,7 +192,7 @@ const styles = css`
 
 	.zoom-button:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.zoom-button:disabled {
@@ -201,7 +205,7 @@ const styles = css`
 		height: 1rem;
 		fill: none;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 	}
 `
@@ -650,90 +654,92 @@ export const ZImageCropper = c(
 
 		return (
 			<host shadowDom>
-				<div
-					ref={stageRef}
-					class={stageClass}
-					part="stage"
-					role="group"
-					aria-label={stageName}
-					aria-roledescription={t('cropImage')}
-					tabindex={isDisabled ? '-1' : '0'}
-					onpointerdown={handlePointerDown}
-					onpointermove={handlePointerMove}
-					onpointerup={handlePointerUp}
-					onpointercancel={handlePointerUp}
-					onkeydown={handleKeyDown}
-				>
-					{hasSource && (
-						<img
-							ref={imageRef}
-							class={imageClass}
-							crossorigin={props.crossOrigin as any}
-							src={props.src}
-							alt=""
-							draggable={false}
-							style={imageStyle}
-							onload={handleImageLoad}
-						/>
-					)}
-					{!hasSource && (
-						<div class="placeholder">
-							<PlaceholderIcon />
-						</div>
-					)}
-					{shouldDrawOverlay && (
-						<svg class="overlay" viewBox={`0 0 ${stageSize.width} ${stageSize.height}`} aria-hidden="true">
-							<path class="veil" d={veilPath} />
-							<path class="grid" d={gridPath} />
-							{isCircle ? (
-								<ellipse
-									class="frame-line"
-									cx={stageSize.width / 2}
-									cy={stageSize.height / 2}
-									rx={frameSize.width / 2}
-									ry={frameSize.height / 2}
-								/>
-							) : (
-								<rect class="frame-line" x={frameLeft} y={frameTop} width={frameSize.width} height={frameSize.height} />
-							)}
-							{cornerPaths.map((cornerPath) => (
-								<path class="corner" d={cornerPath} />
-							))}
-						</svg>
-					)}
-					<span class="sr-only" aria-live="polite">
-						{announcement}
-					</span>
-				</div>
-				<div class="controls" part="controls" hidden={Boolean(props.isZoomHidden)}>
-					<button
-						class="zoom-button"
-						type="button"
-						aria-label={t('zoomOut')}
-						disabled={areControlsDisabled || isAtMinZoom}
-						onclick={() => stepZoom(-1)}
+				<div class="base" part="base">
+					<div
+						ref={stageRef}
+						class={stageClass}
+						part="stage"
+						role="group"
+						aria-label={stageName}
+						aria-roledescription={t('cropImage')}
+						tabindex={isDisabled ? '-1' : '0'}
+						onpointerdown={handlePointerDown}
+						onpointermove={handlePointerMove}
+						onpointerup={handlePointerUp}
+						onpointercancel={handlePointerUp}
+						onkeydown={handleKeyDown}
 					>
-						<MinusIcon />
-					</button>
-					<z-slider
-						aria-label={t('zoom')}
-						min={1}
-						max={maxZoom}
-						step={0.01}
-						value={currentZoom}
-						isDisabled={areControlsDisabled}
-						oninput={handleSliderInput}
-						onchange={handleSliderChange}
-					></z-slider>
-					<button
-						class="zoom-button"
-						type="button"
-						aria-label={t('zoomIn')}
-						disabled={areControlsDisabled || isAtMaxZoom}
-						onclick={() => stepZoom(1)}
-					>
-						<PlusIcon />
-					</button>
+						{hasSource && (
+							<img
+								ref={imageRef}
+								class={imageClass}
+								crossorigin={props.crossOrigin as any}
+								src={props.src}
+								alt=""
+								draggable={false}
+								style={imageStyle}
+								onload={handleImageLoad}
+							/>
+						)}
+						{!hasSource && (
+							<div class="placeholder">
+								<PlaceholderIcon />
+							</div>
+						)}
+						{shouldDrawOverlay && (
+							<svg class="overlay" viewBox={`0 0 ${stageSize.width} ${stageSize.height}`} aria-hidden="true">
+								<path class="veil" d={veilPath} />
+								<path class="grid" d={gridPath} />
+								{isCircle ? (
+									<ellipse
+										class="frame-line"
+										cx={stageSize.width / 2}
+										cy={stageSize.height / 2}
+										rx={frameSize.width / 2}
+										ry={frameSize.height / 2}
+									/>
+								) : (
+									<rect class="frame-line" x={frameLeft} y={frameTop} width={frameSize.width} height={frameSize.height} />
+								)}
+								{cornerPaths.map((cornerPath) => (
+									<path class="corner" d={cornerPath} />
+								))}
+							</svg>
+						)}
+						<span class="sr-only" aria-live="polite">
+							{announcement}
+						</span>
+					</div>
+					<div class="controls" part="controls" hidden={Boolean(props.isZoomHidden)}>
+						<button
+							class="zoom-button"
+							type="button"
+							aria-label={t('zoomOut')}
+							disabled={areControlsDisabled || isAtMinZoom}
+							onclick={() => stepZoom(-1)}
+						>
+							<MinusIcon />
+						</button>
+						<z-slider
+							aria-label={t('zoom')}
+							min={1}
+							max={maxZoom}
+							step={0.01}
+							value={currentZoom}
+							isDisabled={areControlsDisabled}
+							oninput={handleSliderInput}
+							onchange={handleSliderChange}
+						></z-slider>
+						<button
+							class="zoom-button"
+							type="button"
+							aria-label={t('zoomIn')}
+							disabled={areControlsDisabled || isAtMaxZoom}
+							onclick={() => stepZoom(1)}
+						>
+							<PlusIcon />
+						</button>
+					</div>
 				</div>
 			</host>
 		)

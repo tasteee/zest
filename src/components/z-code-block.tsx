@@ -37,9 +37,9 @@ const styles = css`
 	}
 
 	.block {
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
-		background: var(--surface-page);
+		border: var(--control-border-width) solid var(--z-code-block-border-color, var(--border-default));
+		border-radius: var(--z-code-block-radius, var(--radius-md));
+		background: var(--z-code-block-bg, var(--surface-page));
 		overflow: hidden;
 		font-family: var(--font-mono);
 	}
@@ -86,7 +86,7 @@ const styles = css`
 
 	.file-tab:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.head {
@@ -95,8 +95,8 @@ const styles = css`
 		justify-content: space-between;
 		gap: var(--space-3);
 		padding: var(--space-2) var(--space-3) var(--space-2) var(--space-3-5);
-		border-bottom: 1px solid var(--border-default);
-		background: var(--surface-default);
+		border-bottom: var(--control-border-width) solid var(--z-code-block-border-color, var(--border-default));
+		background: var(--z-code-block-header-bg, var(--surface-default));
 	}
 
 	.meta {
@@ -129,7 +129,7 @@ const styles = css`
 		flex-shrink: 0;
 		padding: var(--space-1) var(--space-2);
 		background: transparent;
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		border-radius: var(--radius-sm);
 		color: var(--text-secondary);
 		font-family: inherit;
@@ -148,7 +148,7 @@ const styles = css`
 
 	.copy:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.copy.is-copied {
@@ -160,7 +160,7 @@ const styles = css`
 		width: 0.875rem;
 		height: 0.875rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -193,7 +193,7 @@ const styles = css`
 
 	pre {
 		margin: 0;
-		padding: var(--space-3-5) var(--space-4);
+		padding: var(--z-code-block-padding, var(--space-3-5) var(--space-4));
 		font-size: var(--font-size-sm);
 		line-height: var(--line-height-normal);
 		color: var(--text-primary);
@@ -484,9 +484,9 @@ export const ZCodeBlock = c(
 
 		return (
 			<host shadowDom>
-				<div class="block">
+				<div class="block" part="base">
 					{showHead && (
-						<div class="head">
+						<div class="head" part="header">
 							{files.length > 0 ? (
 								<div class="tabs" role="tablist" aria-label={t('files')}>
 									{files.map((f, index) => (
@@ -509,7 +509,7 @@ export const ZCodeBlock = c(
 								</div>
 							)}
 							{!props.isCopyHidden && (
-								<button type="button" class={copied ? 'copy is-copied' : 'copy'} onclick={onCopy}>
+								<button type="button" class={copied ? 'copy is-copied' : 'copy'} part="control" onclick={onCopy}>
 									{copied ? (
 										<svg viewBox="0 0 24 24">
 											<polyline points="4 12 10 18 20 6" />
@@ -525,7 +525,7 @@ export const ZCodeBlock = c(
 							)}
 						</div>
 					)}
-					<div class="scroll">
+					<div class="scroll" part="body">
 						<pre>
 							{shouldRenderRows ? (
 								<div class="rows">

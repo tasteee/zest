@@ -34,9 +34,9 @@ export const chipStyles = css`
 		height: var(--chip-height);
 		max-width: 100%;
 		padding-inline: var(--chip-padding);
-		border: 1px solid var(--chip-rest-border);
-		border-radius: var(--radius-full);
-		background: var(--chip-rest-bg);
+		border: var(--control-border-width) solid var(--chip-rest-border);
+		border-radius: var(--z-chip-radius, var(--radius-full));
+		background: var(--z-chip-bg, var(--chip-rest-bg));
 		color: var(--text-primary);
 		font-family: inherit;
 		font-size: var(--chip-font-size);
@@ -108,7 +108,7 @@ export const chipStyles = css`
 	.chip:has(.main:focus-visible),
 	.chip:has(.token:focus-visible) {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	/* The main hit area fills the pill, so the whole chip is clickable. */
@@ -202,14 +202,14 @@ export const chipStyles = css`
 	}
 	.remove:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 	.remove svg {
 		width: 0.625em;
 		height: 0.625em;
 		fill: none;
 		stroke: currentColor;
-		stroke-width: 2.5;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 	}
 `

@@ -20,6 +20,12 @@ const styles = css`
 		width: auto;
 		height: auto;
 	}
+
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
 `
 
 const getHostStyle = (props: { size?: string }): Record<string, string> => {
@@ -29,7 +35,13 @@ const getHostStyle = (props: { size?: string }): Record<string, string> => {
 	return style
 }
 
-export const ZSpacer = c((props) => <host shadowDom style={getHostStyle(props)} />, {
+export const ZSpacer = c(
+	(props) => (
+		<host shadowDom style={getHostStyle(props)}>
+			<div class="base" part="base" aria-hidden="true"></div>
+		</host>
+	),
+	{
 	props: {
 		size: String,
 		canGrow: { type: Boolean, reflect: true }

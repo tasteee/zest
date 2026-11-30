@@ -51,7 +51,7 @@ const styles = css`
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-1-5);
+		gap: var(--z-filter-gap, var(--space-1-5));
 	}
 
 	.pill {
@@ -62,9 +62,9 @@ const styles = css`
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-none);
 		white-space: nowrap;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-full);
-		background: transparent;
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-filter-radius, var(--radius-full));
+		background: var(--z-filter-bg, var(--control-surface));
 		/* resting / candidate: the less-prominent neutral state */
 		color: var(--text-secondary);
 		cursor: pointer;
@@ -114,7 +114,7 @@ const styles = css`
 	.pill:focus-visible,
 	.reset:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	/* reset ✕ */
@@ -123,9 +123,9 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		flex-shrink: 0;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-full);
-		background: transparent;
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-filter-radius, var(--radius-full));
+		background: var(--control-surface);
 		color: var(--text-secondary);
 		cursor: pointer;
 		padding: 0;
@@ -165,7 +165,7 @@ const styles = css`
 		width: 0.85rem;
 		height: 0.85rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -279,13 +279,14 @@ export const ZFilter = c(
 			<host shadowDom={{ delegatesFocus: true }}>
 				<div
 					class={filterClass}
+					part="base"
 					role="group"
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
 					aria-invalid={isUserInvalid ? 'true' : undefined}
 				>
 					{path.length > 0 && (
-						<button type="button" class="reset" aria-label={props.resetLabel || t('clear')} onclick={() => apply([])}>
+						<button type="button" class="reset" part="close" aria-label={props.resetLabel || t('clear')} onclick={() => apply([])}>
 							<svg viewBox="0 0 12 12">
 								<path d="M3 3l6 6M9 3l-6 6" />
 							</svg>
@@ -297,6 +298,7 @@ export const ZFilter = c(
 							type="button"
 							key={`crumb-${crumb.level}`}
 							class="pill is-crumb"
+							part="option"
 							onclick={() => apply(path.slice(0, crumb.level + 1))}
 						>
 							{crumb.node.label}
@@ -322,6 +324,7 @@ export const ZFilter = c(
 								type="button"
 								key={node.value}
 								class={pillClass}
+								part="option"
 								aria-pressed={isActive ? 'true' : 'false'}
 								onclick={() => selectFrontier(node)}
 							>

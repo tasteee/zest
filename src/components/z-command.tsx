@@ -25,15 +25,15 @@ const styles = css`
 
 	.command {
 		box-sizing: border-box;
-		width: min(36rem, calc(100vw - 2rem));
-		max-height: 60vh;
+		width: min(var(--z-command-width, 36rem), calc(100vw - 2rem));
+		max-height: var(--z-command-max-height, 60vh);
 		inset: 0;
 		margin: 12vh auto auto;
 		padding: 0;
-		background: var(--surface-overlay);
+		background: var(--z-command-bg, var(--surface-overlay));
 		color: var(--text-primary);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		border: var(--control-border-width) solid var(--z-command-border-color, var(--border-default));
+		border-radius: var(--z-command-radius, var(--radius-lg));
 		box-shadow: var(--shadow-modal);
 		overflow: hidden;
 	}
@@ -81,7 +81,7 @@ const styles = css`
 		align-items: center;
 		gap: var(--space-3);
 		padding: var(--space-2) var(--space-3-5);
-		border-top: 1px solid var(--border-default);
+		border-top: var(--control-border-width) solid var(--border-default);
 		color: var(--text-secondary);
 		font-size: var(--font-size-xs);
 	}
@@ -95,7 +95,7 @@ const styles = css`
 		align-items: center;
 		gap: var(--space-2-5);
 		padding: var(--space-3-5) var(--space-4);
-		border-bottom: 1px solid var(--border-default);
+		border-bottom: var(--control-border-width) solid var(--border-default);
 	}
 
 	.search svg {
@@ -104,7 +104,7 @@ const styles = css`
 		flex-shrink: 0;
 		color: var(--text-secondary);
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -314,6 +314,7 @@ export const ZCommand = c(
 
 				<dialog
 					class="command"
+					part="base panel"
 					ref={dialogRef}
 					onclick={(e: MouseEvent) => {
 						if (e.target === dialogRef.current) setIsOpen(false)
@@ -321,13 +322,14 @@ export const ZCommand = c(
 					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
 					oncancel={(e: Event) => interceptCancel(e, () => setIsOpen(false))}
 				>
-					<div class="search">
-						<svg viewBox="0 0 24 24" aria-hidden="true">
+					<div class="search" part="header">
+						<svg part="icon" viewBox="0 0 24 24" aria-hidden="true">
 							<circle cx="11" cy="11" r="7" />
 							<line x1="21" y1="21" x2="16.5" y2="16.5" />
 						</svg>
 						<input
 							ref={inputRef}
+							part="control"
 							type="text"
 							role="combobox"
 							aria-autocomplete="list"
@@ -341,7 +343,7 @@ export const ZCommand = c(
 							aria-label={t('commandSearch')}
 						/>
 					</div>
-					<div id="command-list" class="list" ref={listRef} role="listbox" aria-label={t('commandResults')}>
+					<div id="command-list" class="list" part="body" ref={listRef} role="listbox" aria-label={t('commandResults')}>
 						{filtered.length === 0 && (
 							<div class="empty">
 								<slot name="empty">{props.emptyText || t('commandEmpty')}</slot>
@@ -361,6 +363,7 @@ export const ZCommand = c(
 											key={item.slot || item.value || item.label}
 											id={`command-opt-${index}`}
 											type="button"
+											part="option"
 											tabindex="-1"
 											class={cls}
 											role="option"
@@ -371,11 +374,11 @@ export const ZCommand = c(
 											onclick={() => commit(item)}
 										>
 											{item.slot ? (
-												<span class="label">
+												<span class="label" part="label">
 													<slot name={item.slot} />
 												</span>
 											) : (
-												<span class="label">{item.label}</span>
+												<span class="label" part="label">{item.label}</span>
 											)}
 											{item.shortcut && <span class="shortcut">{item.shortcut}</span>}
 										</button>
@@ -384,7 +387,7 @@ export const ZCommand = c(
 							</div>
 						))}
 					</div>
-					<div class={hasFooter ? 'footer' : 'footer is-empty'}>
+					<div class={hasFooter ? 'footer' : 'footer is-empty'} part="footer">
 						<slot
 							name="footer"
 							onslotchange={(e: Event) => setHasFooter((e.target as HTMLSlotElement).assignedNodes().length > 0)}
@@ -417,7 +420,9 @@ export const ZCommand = c(
 export const ZCommandItem = c(
 	() => (
 		<host shadowDom>
-			<slot />
+			<span class="base" part="base">
+				<slot />
+			</span>
 		</host>
 	),
 	{
@@ -434,6 +439,13 @@ export const ZCommandItem = c(
 				display: inline-flex;
 				align-items: center;
 				gap: var(--space-2-5);
+				min-width: 0;
+			}
+
+			.base {
+				display: inline-flex;
+				align-items: center;
+				gap: inherit;
 				min-width: 0;
 			}
 		`

@@ -38,9 +38,9 @@ const styles = css`
 		height: 100%;
 		min-height: 0;
 		max-height: 100%;
-		background: var(--surface-page);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		background: var(--z-sidebar-bg, var(--surface-page));
+		border: var(--control-border-width) solid var(--z-sidebar-border-color, var(--border-default));
+		border-radius: var(--z-sidebar-radius, var(--radius-lg));
 		padding: var(--space-2) var(--space-3) var(--space-3);
 		color: var(--text-primary);
 		--tone: var(--accent-primary);
@@ -66,11 +66,19 @@ const styles = css`
 	}
 
 	:host([is-docked]) {
-		background: transparent;
+		background: var(--z-sidebar-bg, transparent);
 		border: none;
-		border-inline-end: 1px solid var(--border-default);
+		border-inline-end: var(--control-border-width) solid var(--z-sidebar-border-color, var(--border-default));
 		border-radius: 0;
 		padding: var(--space-2) 0 var(--space-3);
+	}
+
+	.base {
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		min-height: 0;
+		width: 100%;
 	}
 
 	.head.has-content {
@@ -80,7 +88,7 @@ const styles = css`
 	.foot.has-content {
 		margin-top: auto;
 		padding-top: var(--space-3);
-		border-top: 1px solid var(--border-default);
+		border-top: var(--control-border-width) solid var(--border-default);
 	}
 
 	nav {
@@ -179,7 +187,7 @@ const styles = css`
 
 	.group-label:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius-sm);
 	}
 
@@ -193,7 +201,7 @@ const styles = css`
 		height: 0.75rem;
 		flex-shrink: 0;
 		stroke: currentColor;
-		stroke-width: 2.5;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -265,7 +273,7 @@ const styles = css`
 
 	.link:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.icon,
@@ -367,24 +375,25 @@ export const ZSidebar = c(
 			const inner = (
 				<>
 					{link.icon ? (
-						<span class="icon" innerHTML={link.icon} />
+						<span class="icon" part="icon" innerHTML={link.icon} />
 					) : (
 						<span class="initial" aria-hidden="true">
 							{(link.label || '').charAt(0)}
 						</span>
 					)}
-					<span class="link-label">{link.label}</span>
+					<span class="link-label" part="label">{link.label}</span>
 					{link.badge && <span class="badge">{link.badge}</span>}
 				</>
 			)
 			return link.href ? (
-				<a key={key} class={cls} href={link.href} aria-current={isActive ? 'page' : undefined} title={link.label}>
+				<a key={key} part="option" class={cls} href={link.href} aria-current={isActive ? 'page' : undefined} title={link.label}>
 					{inner}
 				</a>
 			) : (
 				<button
 					key={key}
 					type="button"
+					part="option"
 					class={cls}
 					aria-current={isActive ? 'page' : undefined}
 					title={link.label}
@@ -405,12 +414,13 @@ export const ZSidebar = c(
 					{entry.label && (
 						<button
 							type="button"
+							part="trigger"
 							class="group-label"
 							aria-expanded={isClosed ? 'false' : 'true'}
 							onclick={() => toggleGroup(key)}
 						>
 							<span>{entry.label}</span>
-							<svg class="group-chevron" viewBox="0 0 24 24" aria-hidden="true">
+							<svg class="group-chevron" part="icon" viewBox="0 0 24 24" aria-hidden="true">
 								<polyline points="6 9 12 15 18 9" />
 							</svg>
 						</button>
@@ -422,18 +432,20 @@ export const ZSidebar = c(
 
 		return (
 			<host shadowDom>
-				<div class={hasHeader ? 'head has-content' : 'head'}>
-					<slot
-						name="header"
-						onslotchange={(e: Event) => setHasHeader((e.target as HTMLSlotElement).assignedNodes().length > 0)}
-					/>
-				</div>
-				<nav>{entries.map((entry, index) => renderEntry(entry, `${index}`))}</nav>
-				<div class={hasFooter ? 'foot has-content' : 'foot'}>
-					<slot
-						name="footer"
-						onslotchange={(e: Event) => setHasFooter((e.target as HTMLSlotElement).assignedNodes().length > 0)}
-					/>
+				<div class="base" part="base">
+					<div class={hasHeader ? 'head has-content' : 'head'} part="header">
+						<slot
+							name="header"
+							onslotchange={(e: Event) => setHasHeader((e.target as HTMLSlotElement).assignedNodes().length > 0)}
+						/>
+					</div>
+					<nav part="body">{entries.map((entry, index) => renderEntry(entry, `${index}`))}</nav>
+					<div class={hasFooter ? 'foot has-content' : 'foot'} part="footer">
+						<slot
+							name="footer"
+							onslotchange={(e: Event) => setHasFooter((e.target as HTMLSlotElement).assignedNodes().length > 0)}
+						/>
+					</div>
 				</div>
 			</host>
 		)

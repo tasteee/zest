@@ -33,19 +33,19 @@ const styles = css`
 	:host {
 		display: block;
 		width: 100%;
-		--z-field-control-height: var(--control-height-md);
+		--field-control-height: var(--control-height-md);
 	}
 
-	.field.size-xs { --z-field-control-height: var(--control-height-xs); }
-	.field.size-sm { --z-field-control-height: var(--control-height-sm); }
-	.field.size-md { --z-field-control-height: var(--control-height-md); }
-	.field.size-lg { --z-field-control-height: var(--control-height-lg); }
+	.field.size-xs { --field-control-height: var(--control-height-xs); }
+	.field.size-sm { --field-control-height: var(--control-height-sm); }
+	.field.size-md { --field-control-height: var(--control-height-md); }
+	.field.size-lg { --field-control-height: var(--control-height-lg); }
 
 	/* minmax(0, 1fr) rather than the implicit auto track: an auto track is
 	   floored at its content's min-content width, so a field in a narrow
 	   container (a grid cell, a split pane) grew past it and overlapped its
 	   neighbour instead of letting the control shrink. */
-	.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--field-gap); }
+	.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--z-field-gap, var(--field-gap)); }
 
 	/* Labels stay in normal flow and align with the control's outer edge. This
 	   works on every surface and for every control shape without painting a
@@ -60,12 +60,12 @@ const styles = css`
 	.slot-end { margin-inline-start: auto; }
 	.slot-start[hidden], .slot-center[hidden], .slot-end[hidden] { display: none; }
 
-	.label { min-width: 0; color: var(--text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; -webkit-user-select: none; }
+	.label { min-width: 0; color: var(--z-field-label-color, var(--text-primary)); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; -webkit-user-select: none; }
 	.required { color: var(--status-danger); }
 
 	/* The band. Whatever is slotted sits vertically centred in a row of the
 	   control height, which is what lets a switch and a select agree. */
-	.control { display: flex; align-items: center; min-width: 0; min-height: var(--z-field-control-height); }
+	.control { display: flex; align-items: center; min-width: 0; min-height: var(--field-control-height); }
 
 	/* The slotted control is a flex item, so its automatic minimum size is its
 	   own min-content — the last place the field could still be forced wider
@@ -87,7 +87,7 @@ const styles = css`
 	   label band takes the control's height so the text centres on it, and
 	   the error and description line up under the control. */
 	:host([is-horizontal]) .field { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
-	:host([is-horizontal]) .header { grid-column: 1; grid-row: 1; height: var(--z-field-control-height); }
+	:host([is-horizontal]) .header { grid-column: 1; grid-row: 1; height: var(--field-control-height); }
 	:host([is-horizontal]) .control { grid-column: 2; grid-row: 1; justify-content: flex-end; }
 	:host([is-horizontal][is-start]) .control { justify-content: flex-start; }
 	:host([is-space-between]) .control { justify-content: flex-end; }
@@ -192,9 +192,10 @@ export const ZField = c(
 
 		return (
 			<host shadowDom>
-				<div class={`field size-${size}`}>
+				<div class={`field size-${size}`} part="base">
 					<div
 						class={hideHeaderRow ? 'header is-visually-hidden' : 'header'}
+						part="header"
 						hidden={!showHeader}
 						aria-hidden={shouldReserveLabel ? 'true' : undefined}
 					>
@@ -202,7 +203,7 @@ export const ZField = c(
 							<slot ref={startSlotRef} name="start" onslotchange={syncSlotPresence} />
 						</span>
 						{props.label && (
-							<span class={hideLabelOnly ? 'label is-visually-hidden' : 'label'} onclick={activateControl}>
+							<span class={hideLabelOnly ? 'label is-visually-hidden' : 'label'} part="label" onclick={activateControl}>
 								{props.label}
 								{isRequired && <span class="required" aria-hidden="true"> *</span>}
 							</span>
@@ -214,16 +215,16 @@ export const ZField = c(
 							<slot ref={endSlotRef} name="end" onslotchange={syncSlotPresence} />
 						</span>
 					</div>
-					<div class="control">
+					<div class="control" part="control">
 						<slot ref={slotRef} onslotchange={syncLink} />
 					</div>
-					<div class="error" aria-live="polite" hidden={!showError}>
+					<div class="error" part="error" aria-live="polite" hidden={!showError}>
 						<span class="error-message">{errorMessage}</span>
 						<span class="error-action" hidden={!hasErrorAction}>
 							<slot ref={errorActionSlotRef} name="error-action" onslotchange={syncSlotPresence} />
 						</span>
 					</div>
-					<div class="description" hidden={showError || (!props.description && !hasBelow)}>
+					<div class="description" part="description" hidden={showError || (!props.description && !hasBelow)}>
 						<slot
 							ref={belowSlotRef}
 							name="below"

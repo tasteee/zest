@@ -28,12 +28,12 @@ const styles = css`
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-none);
 		white-space: nowrap;
-		color: var(--text-primary);
-		background: color-mix(in oklch, var(--surface-subtle) 70%, transparent);
-		border: 1px solid var(--border-default);
+		color: var(--z-kbd-color, var(--text-primary));
+		background: var(--z-kbd-bg, color-mix(in oklch, var(--surface-subtle) 70%, transparent));
+		border: var(--control-border-width) solid var(--z-kbd-border-color, var(--border-default));
 		/* the keycap edge: a thicker bottom border, no shadow */
 		border-bottom-width: 2px;
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-kbd-radius, var(--radius-sm));
 	}
 
 	/* sizes, height, padding and font-size scale together */
@@ -83,7 +83,7 @@ export const ZKbd = c(
 
 		return (
 			<host shadowDom>
-				<kbd class={kbdClass}>{props.label ? props.label : <slot />}</kbd>
+				<kbd class={kbdClass} part="base">{props.label ? props.label : <slot />}</kbd>
 			</host>
 		)
 	},

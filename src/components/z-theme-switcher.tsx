@@ -89,9 +89,9 @@ const styles = css`
 		box-sizing: border-box;
 		padding: 3px;
 		gap: 2px;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
-		background: transparent;
+		border: var(--control-border-width) solid var(--z-theme-switcher-border-color, var(--border-default));
+		border-radius: var(--z-theme-switcher-radius, var(--radius-lg));
+		background: var(--z-theme-switcher-bg, var(--control-surface));
 	}
 
 	.segment {
@@ -102,8 +102,8 @@ const styles = css`
 		box-sizing: border-box;
 		height: var(--switcher-height);
 		padding-inline: var(--switcher-padding-inline);
-		border: 1px solid transparent;
-		border-radius: calc(var(--radius-lg) - 3px);
+		border: var(--control-border-width) solid transparent;
+		border-radius: calc(var(--z-theme-switcher-radius, var(--radius-lg)) - 3px);
 		background: transparent;
 		color: var(--text-secondary);
 		font-family: inherit;
@@ -120,14 +120,20 @@ const styles = css`
 	}
 
 	.segment[aria-checked='true'] {
-		background: var(--switcher-accent);
-		border-color: var(--switcher-accent);
-		color: var(--switcher-accent-foreground);
+		background: var(--z-theme-switcher-active-bg, var(--switcher-accent));
+		border-color: var(--z-theme-switcher-active-bg, var(--switcher-accent));
+		color: var(--z-theme-switcher-active-color, var(--switcher-accent-foreground));
 	}
 
 	.segment:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.iconButton {
@@ -137,9 +143,9 @@ const styles = css`
 		box-sizing: border-box;
 		width: calc(var(--switcher-height) + var(--space-1));
 		height: calc(var(--switcher-height) + var(--space-1));
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
-		background: transparent;
+		border: var(--control-border-width) solid var(--z-theme-switcher-border-color, var(--border-default));
+		border-radius: var(--z-theme-switcher-radius, var(--radius-lg));
+		background: var(--z-theme-switcher-bg, var(--control-surface));
 		color: var(--text-secondary);
 		cursor: pointer;
 		transition:
@@ -155,7 +161,7 @@ const styles = css`
 
 	.iconButton:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	/* The two glyphs are stacked in the same cell and cross-faded, so the
@@ -189,7 +195,7 @@ const styles = css`
 		width: var(--switcher-icon-size);
 		height: var(--switcher-icon-size);
 		stroke: currentColor;
-		stroke-width: 1.6;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -304,8 +310,15 @@ export const ZThemeSwitcher = c(
 
 			return (
 				<host shadowDom>
-					<button class="iconButton" type="button" aria-label={buttonLabel} title={buttonLabel} onclick={handleIconClick}>
-						<span class="glyphStack">
+					<button
+						class="iconButton"
+						part="base control"
+						type="button"
+						aria-label={buttonLabel}
+						title={buttonLabel}
+						onclick={handleIconClick}
+					>
+						<span class="glyphStack" part="icon">
 							<span class={sunClass}>
 								<SunIcon />
 							</span>
@@ -326,6 +339,7 @@ export const ZThemeSwitcher = c(
 			return (
 				<button
 					class="segment"
+					part="control"
 					type="button"
 					role="radio"
 					aria-checked={isSelected}
@@ -333,15 +347,17 @@ export const ZThemeSwitcher = c(
 					title={segmentLabel}
 					onclick={() => handleSegmentClick(segment.preference)}
 				>
-					<SegmentIcon />
-					{shouldShowLabels ? <span>{segmentLabel}</span> : null}
+					<span class="icon" part="icon">
+						<SegmentIcon />
+					</span>
+					{shouldShowLabels ? <span part="label">{segmentLabel}</span> : null}
 				</button>
 			)
 		})
 
 		return (
 			<host shadowDom>
-				<div class="segmented" role="radiogroup" aria-label={t('colorTheme')}>
+				<div class="segmented" part="base" role="radiogroup" aria-label={t('colorTheme')}>
 					{segments}
 				</div>
 			</host>

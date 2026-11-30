@@ -59,9 +59,9 @@ const styles = css`
 		gap: var(--space-2-5);
 		width: 100%;
 		box-sizing: border-box;
-		background: transparent;
-		border: 1px solid var(--border-default);
-		border-radius: var(--z-button-group-control-radius, var(--radius-md));
+		background: var(--z-select-bg, var(--control-surface));
+		border: var(--control-border-width) solid var(--z-select-border-color, var(--border-default));
+		border-radius: var(--z-button-group-control-radius, var(--z-select-radius, var(--radius-md)));
 		color: var(--text-primary);
 		font-family: inherit;
 		cursor: pointer;
@@ -74,7 +74,7 @@ const styles = css`
 	.trigger.is-xs {
 		height: var(--control-height-xs);
 		padding-inline: var(--space-2-5);
-		border-radius: var(--z-button-group-control-radius, var(--radius-sm));
+		border-radius: var(--z-button-group-control-radius, var(--z-select-radius, var(--radius-sm)));
 		font-size: var(--font-size-xs);
 	}
 	.trigger.is-sm {
@@ -93,8 +93,22 @@ const styles = css`
 		font-size: var(--font-size-md);
 	}
 
+	.trigger.is-filled {
+		background: var(--z-select-bg, var(--surface-subtle));
+		border-color: var(--z-select-border-color, transparent);
+	}
+
+	.trigger.is-subtle {
+		background: var(--z-select-bg, color-mix(in oklch, var(--text-primary) 5%, transparent));
+		border-color: var(--z-select-border-color, color-mix(in oklch, var(--border-default) 60%, transparent));
+	}
+
 	.trigger.is-ghost, .trigger.is-soft {
 		border-color: transparent;
+	}
+
+	.trigger.is-ghost {
+		background: transparent;
 	}
 
 	.trigger.is-soft {
@@ -105,9 +119,24 @@ const styles = css`
 		border-color: color-mix(in oklch, var(--text-primary) 30%, transparent);
 	}
 
+	.trigger.is-filled:hover {
+		background: var(--surface-strong);
+		border-color: transparent;
+	}
+
+	.trigger.is-subtle:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+		border-color: var(--border-default);
+	}
+
 	.trigger.is-open {
 		border-color: var(--tone);
 		background: color-mix(in oklch, var(--tone) 5%, transparent);
+	}
+
+	.trigger.is-filled.is-open {
+		border-color: var(--tone);
+		background: var(--surface-default);
 	}
 
 	.trigger.is-ghost:hover {
@@ -136,7 +165,7 @@ const styles = css`
 
 	.trigger:focus-visible {
 		outline: 1px solid var(--border-focus);
-		outline-offset: -1px;
+		outline-offset: var(--focus-ring-offset, -1px);
 	}
 
 	.value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -152,7 +181,7 @@ const styles = css`
 		color: var(--text-secondary);
 		transition: transform var(--motion-fast) var(--ease-enter);
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -182,13 +211,13 @@ const styles = css`
 		top: 0;
 		right: auto; /* physical */
 		bottom: auto;
-		z-index: var(--z-menu);
+		z-index: var(--layer-menu);
 		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		border-radius: var(--radius-md);
 		box-shadow: var(--shadow-overlay);
 		padding: var(--space-1-5);
-		max-height: 16rem;
+		max-height: var(--z-select-max-height, 16rem);
 		overflow-y: auto;
 		gap: 1px;
 	}
@@ -521,6 +550,7 @@ export const ZSelect = c(
 			return (
 				<div
 					key={opt.value}
+					part="option"
 					class={optClass}
 					role="option"
 					id={`option-${path.join('-')}`}
@@ -566,6 +596,7 @@ export const ZSelect = c(
 			<host shadowDom={{ delegatesFocus: true }}>
 				<button
 					ref={triggerRef}
+					part="base trigger control"
 					type="button"
 					class={triggerClass}
 					disabled={isDisabled}
@@ -581,10 +612,10 @@ export const ZSelect = c(
 					onclick={() => isOpen ? setIsOpen(false) : open()}
 					onkeydown={onKeyDown}
 				>
-					<span class={selected ? 'value' : 'value is-placeholder'}>
+					<span part="value" class={selected ? 'value' : 'value is-placeholder'}>
 						{selected ? `${props.valuePrefix ?? ''}${selected.label}` : props.placeholder || t('selectPlaceholder')}
 					</span>
-					<svg class="chevron" viewBox="0 0 24 24">
+					<svg part="icon" class="chevron" viewBox="0 0 24 24">
 						<polyline points="6 9 12 15 18 9" />
 					</svg>
 				</button>
@@ -598,6 +629,7 @@ export const ZSelect = c(
 						<div
 							key={`level-${level.parentPath.join('-')}`}
 							ref={isRoot ? panelRef : undefined}
+							part="panel"
 							id={isRoot ? 'select-options' : `select-options-${level.parentPath.join('-')}`}
 							class={isRoot ? 'panel' : 'panel submenu'}
 							role="listbox"
@@ -635,7 +667,7 @@ export const ZSelect = c(
 			// The options in the panel are not affected.
 			valuePrefix: String,
 			options: { type: Array },
-			kind: { type: oneOf('outline', 'soft', 'ghost'), reflect: true },
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'soft', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRequired: { type: Boolean, reflect: true },

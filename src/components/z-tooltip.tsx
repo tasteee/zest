@@ -31,10 +31,11 @@ const CLOSE_DELAY_MS = 100
 
 const styles = css`
 	.surface {
-		--tooltip-bg: var(--surface-inverse);
-		--tooltip-border: var(--surface-inverse);
-		padding: var(--space-2) var(--space-2-5);
-		max-width: 16rem;
+		--tooltip-bg: var(--z-tooltip-bg, var(--surface-inverse));
+		--tooltip-border: var(--z-tooltip-bg, var(--surface-inverse));
+		padding: var(--z-tooltip-padding, var(--space-2) var(--space-2-5));
+		max-width: var(--z-tooltip-max-width, 16rem);
+		border-radius: var(--z-tooltip-radius, var(--radius-md));
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-snug);
@@ -44,8 +45,8 @@ const styles = css`
 		-webkit-user-select: none;
 		/* inverse surface: reads at a glance as "not part of the page" */
 		background: var(--tooltip-bg);
-		color: var(--text-inverse);
-		border: 1px solid var(--tooltip-border);
+		color: var(--z-tooltip-color, var(--text-inverse));
+		border: var(--control-border-width) solid var(--tooltip-border);
 		box-shadow: var(--shadow-overlay);
 	}
 
@@ -66,42 +67,42 @@ const styles = css`
 		bottom: -4px;
 		left: var(--arrow-x, 50%); /* physical */
 		margin-inline-start: -4px;
-		border-inline-end: 1px solid var(--tooltip-border);
-		border-bottom: 1px solid var(--tooltip-border);
+		border-inline-end: var(--control-border-width) solid var(--tooltip-border);
+		border-bottom: var(--control-border-width) solid var(--tooltip-border);
 	}
 
 	.surface[data-side='bottom'] .arrow {
 		top: -4px;
 		left: var(--arrow-x, 50%); /* physical */
 		margin-inline-start: -4px;
-		border-inline-start: 1px solid var(--tooltip-border);
-		border-top: 1px solid var(--tooltip-border);
+		border-inline-start: var(--control-border-width) solid var(--tooltip-border);
+		border-top: var(--control-border-width) solid var(--tooltip-border);
 	}
 
 	.surface[data-side='left'] .arrow {
 		right: -4px; /* physical */
 		top: var(--arrow-y, 50%);
 		margin-top: -4px;
-		border-top: 1px solid var(--tooltip-border);
-		border-inline-end: 1px solid var(--tooltip-border);
+		border-top: var(--control-border-width) solid var(--tooltip-border);
+		border-inline-end: var(--control-border-width) solid var(--tooltip-border);
 	}
 
 	.surface[data-side='right'] .arrow {
 		left: -4px; /* physical */
 		top: var(--arrow-y, 50%);
 		margin-top: -4px;
-		border-bottom: 1px solid var(--tooltip-border);
-		border-inline-start: 1px solid var(--tooltip-border);
+		border-bottom: var(--control-border-width) solid var(--tooltip-border);
+		border-inline-start: var(--control-border-width) solid var(--tooltip-border);
 	}
 
 	/* a tone tints the inverse surface and arrow together via --tooltip-bg */
 	:host([tone='secondary']) .surface {
-		--tooltip-bg: color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-secondary));
+		--tooltip-bg: var(--z-tooltip-bg, color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-secondary)));
 		--tooltip-border: transparent;
 	}
 
 	:host([tone='tertiary']) .surface {
-		--tooltip-bg: color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-tertiary));
+		--tooltip-bg: var(--z-tooltip-bg, color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-tertiary)));
 		--tooltip-border: transparent;
 	}
 `
@@ -185,13 +186,14 @@ export const ZTooltip = c(
 				<div
 					ref={floatRef}
 					class="surface"
+					part="base panel"
 					popover="manual"
 					role="tooltip"
 					onpointerenter={cancelClose}
 					onpointerleave={scheduleClose}
 				>
 					{props.content}
-					{!props.doesHideArrow && <span class="arrow" aria-hidden="true" />}
+					{!props.doesHideArrow && <span class="arrow" part="arrow" aria-hidden="true" />}
 				</div>
 			</host>
 		)

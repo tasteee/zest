@@ -24,8 +24,12 @@ const styles = css`
 	}
 
 	.surface {
-		max-width: var(--z-overlay-max-width, 20rem);
-		min-width: 14rem;
+		max-width: var(--z-hover-card-max-width, var(--z-overlay-max-width, 20rem));
+		min-width: var(--z-hover-card-min-width, 14rem);
+		padding: var(--z-hover-card-padding, var(--z-overlay-padding, var(--space-4)));
+		background: var(--z-hover-card-bg, var(--z-overlay-bg, var(--surface-overlay)));
+		border-color: var(--z-hover-card-border-color, var(--z-overlay-border-color, var(--border-default)));
+		border-radius: var(--z-hover-card-radius, var(--z-overlay-radius, var(--radius-md)));
 		pointer-events: auto;
 	}
 `
@@ -91,6 +95,7 @@ export const ZHoverCard = c(
 				<div
 					ref={floatRef}
 					class="surface"
+					part="base panel"
 					popover="manual"
 					role="dialog"
 					onpointerenter={open}

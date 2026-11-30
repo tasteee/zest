@@ -14,7 +14,7 @@ import { coerceSize, sizeProp } from '../shared/layout-schema'
 const styles = css`
 	:host {
 		display: inline-flex;
-		--dock-item-size: 3rem;
+		--dock-item-size: var(--z-dock-item-size, 3rem);
 	}
 
 	:host([is-hidden]) {
@@ -26,21 +26,21 @@ const styles = css`
 		bottom: 1.25rem;
 		left: 50%;
 		transform: translateX(-50%);
-		z-index: var(--z-overlay);
+		z-index: var(--layer-overlay);
 	}
 
 	.dock {
 		display: flex;
 		align-items: flex-end;
-		gap: var(--dock-gap, 0.75rem);
+		gap: var(--z-dock-gap, var(--dock-gap, var(--space-3)));
 		box-sizing: border-box;
-		padding: var(--space-2-5);
-		border-radius: var(--radius-xl);
+		padding: var(--z-dock-padding, var(--space-2-5));
+		border-radius: var(--z-dock-radius, var(--radius-xl));
 		/* Mixes the flat ramp colour rather than --surface-overlay: in the light theme
 		   --surface-overlay carries a haze layer in front of its colour, which is a
 		   background shorthand value, not something color-mix can take. */
-		background: color-mix(in oklch, var(--surface-default) 85%, transparent);
-		border: 1px solid var(--border-default);
+		background: var(--z-dock-bg, color-mix(in oklch, var(--surface-default) 85%, transparent));
+		border: var(--control-border-width) solid var(--z-dock-border-color, var(--border-default));
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
 	}
@@ -98,13 +98,13 @@ export const ZDock = c(
 		}
 
 		const hostStyle: Record<string, string> = {}
-		if (props.itemSize) hostStyle['--dock-item-size'] = props.itemSize
+		if (props.itemSize) hostStyle['--z-dock-item-size'] = props.itemSize
 		const gap = coerceSize((props as any).gap)
-		if (gap) hostStyle['--dock-gap'] = gap
+		if (gap) hostStyle['--z-dock-gap'] = gap
 
 		return (
 			<host shadowDom style={hostStyle} onpointermove={handlePointerMove} onpointerleave={resetScale}>
-				<div class="dock">
+				<div class="dock" part="base">
 					<slot ref={slotRef} />
 				</div>
 			</host>

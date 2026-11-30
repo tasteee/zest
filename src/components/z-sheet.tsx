@@ -23,7 +23,8 @@ const styles = css`
 	   from. Hidden state = offset by its own size; shared/modal.ts flips
 	   data-state. Timings come from the motion scale (slow in, slow-exit out). */
 	.dialog {
-		background: var(--surface-overlay);
+		background: var(--z-sheet-bg, var(--surface-overlay));
+		border-color: var(--z-sheet-border-color, var(--border-default));
 		--sheet-from: calc(100% * var(--motion-travel)) 0;
 		position: fixed;
 		margin: 0;
@@ -124,6 +125,7 @@ export const ZSheet = c(
 
 				<dialog
 					class="dialog"
+					part="base panel"
 					ref={dialogRef}
 					aria-labelledby={props.heading ? 'sheet-title' : undefined}
 					aria-describedby={props.description ? 'sheet-description' : undefined}
@@ -131,12 +133,12 @@ export const ZSheet = c(
 					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
 					oncancel={(e: Event) => interceptCancel(e, close, props.isStatic)}
 				>
-					<div class="body">
+					<div class="body" part="body">
 						{(props.heading || !props.isCloseHidden) && (
-							<div class="header">
-								{props.heading ? <h2 id="sheet-title" class="title">{props.heading}</h2> : <span />}
+							<div class="header" part="header">
+								{props.heading ? <h2 id="sheet-title" class="title" part="title">{props.heading}</h2> : <span />}
 								{!props.isCloseHidden && (
-									<button type="button" class="close" aria-label={t('close')} onclick={close}>
+									<button type="button" class="close" part="close" aria-label={t('close')} onclick={close}>
 										<svg viewBox="0 0 24 24">
 											<line x1="6" y1="6" x2="18" y2="18" />
 											<line x1="18" y1="6" x2="6" y2="18" />
@@ -145,10 +147,10 @@ export const ZSheet = c(
 								)}
 							</div>
 						)}
-						{props.description && <p id="sheet-description" class="description">{props.description}</p>}
+						{props.description && <p id="sheet-description" class="description" part="description">{props.description}</p>}
 						<slot />
 					</div>
-					<div class="footer" style={hasFooter ? '' : 'display: none'}>
+					<div class="footer" part="footer" style={hasFooter ? '' : 'display: none'}>
 						<slot
 							name="footer"
 							onslotchange={(e: Event) => setHasFooter((e.target as HTMLSlotElement).assignedNodes().length > 0)}

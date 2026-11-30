@@ -12,12 +12,22 @@ import { c, css } from 'atomico'
  */
 const styles = css`
 	:host {
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	:host([is-hidden]) {
+		display: none;
+	}
+
+	.base {
 		display: flex;
 		width: 100%;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-1) var(--space-3-5);
-		padding: var(--space-3) var(--space-4);
+		gap: var(--z-list-row-gap, var(--space-1) var(--space-3-5));
+		padding: var(--z-list-row-padding, var(--space-3) var(--space-4));
 		box-sizing: border-box;
 	}
 
@@ -25,16 +35,12 @@ const styles = css`
 		display: contents;
 	}
 
-	:host([is-hidden]) {
-		display: none;
-	}
-
-	:host([is-clickable]) {
+	:host([is-clickable]) .base {
 		cursor: pointer;
 		transition: background-color var(--motion-fast) var(--ease-enter);
 	}
-	:host([is-clickable]:hover) {
-		background: color-mix(in oklch, var(--text-primary) 6%, transparent);
+	:host([is-clickable]:hover) .base {
+		background: var(--z-list-row-hover-bg, color-mix(in oklch, var(--text-primary) 6%, transparent));
 	}
 
 	/* The second child grows to fill the row by default. */
@@ -69,7 +75,9 @@ const styles = css`
 export const ZListRow = c(
 	() => (
 		<host shadowDom>
-			<slot />
+			<div class="base" part="base">
+				<slot />
+			</div>
 		</host>
 	),
 	{

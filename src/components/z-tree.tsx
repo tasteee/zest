@@ -51,11 +51,14 @@ const styles = css`
 	:host {
 		display: block;
 		font-size: var(--font-size-sm);
-		--indent: 1.1rem;
+		--indent: var(--z-tree-indent, 1.1rem);
 		--tone: var(--accent-secondary);
 	}
 	:host([is-hidden]) {
 		display: none;
+	}
+	.base {
+		display: block;
 	}
 	.row {
 		position: relative;
@@ -63,7 +66,7 @@ const styles = css`
 		align-items: center;
 		gap: var(--space-1-5);
 		padding: var(--space-1) var(--space-2);
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-tree-row-radius, var(--radius-sm));
 		color: var(--text-primary);
 		cursor: default;
 		user-select: none;
@@ -73,15 +76,15 @@ const styles = css`
 	.guide {
 		position: absolute;
 		inset-block: 0;
-		width: 1px;
-		background: var(--border-subtle, var(--border-default));
+		width: var(--control-border-width);
+		background: var(--z-tree-guide-color, var(--border-subtle, var(--border-default)));
 		pointer-events: none;
 	}
 	.row:hover {
-		background: color-mix(in oklch, var(--text-secondary) 8%, transparent);
+		background: var(--z-tree-row-hover-bg, color-mix(in oklch, var(--text-secondary) 8%, transparent));
 	}
 	.row.is-selected {
-		background: color-mix(in oklch, var(--tone) 15%, transparent);
+		background: var(--z-tree-row-selected-bg, color-mix(in oklch, var(--tone) 15%, transparent));
 		color: var(--text-primary);
 	}
 	.row:focus-visible {
@@ -275,54 +278,58 @@ export const ZTree = c(
 				aria-multiselectable={mode === 'multiple' ? 'true' : undefined}
 				onkeydown={onKeyDown}
 			>
-				{flat.map((r) => {
-					const isFocused = r.node.id === focusId || (focusId === null && r === flat[0])
-					const cls = ['row']
-					if (selSet.has(r.node.id)) cls.push('is-selected')
-					if (r.node.isDisabled) cls.push('is-disabled')
-					const guides = props.doesShowGuides && r.level > 0 ? Array.from({ length: r.level }, (_, depth) => depth) : []
-					return (
-						<div
-							key={r.node.id}
-							class={cls.join(' ')}
-							data-id={r.node.id}
-							role="treeitem"
-							aria-level={r.level + 1}
-							aria-selected={selSet.has(r.node.id) ? 'true' : 'false'}
-							aria-expanded={r.hasChildren ? (r.isOpen ? 'true' : 'false') : undefined}
-							tabindex={isFocused ? '0' : '-1'}
-							style={{ paddingInlineStart: `calc(var(--space-2) + ${r.level} * var(--indent))` }}
-							onclick={(e: MouseEvent) => {
-								setFocusId(r.node.id)
-								doSelect(r.node, e.metaKey || e.ctrlKey)
-							}}
-							ondblclick={() => props.activate({ id: r.node.id, node: r.node })}
-						>
-							{guides.map((depth) => (
-								<span
-									key={depth}
-									class="guide"
-									aria-hidden="true"
-									style={{ insetInlineStart: `calc(var(--space-2) + ${depth} * var(--indent) + 0.55rem)` }}
-								/>
-							))}
-							<button
-								type="button"
-								class={`twisty${r.isOpen ? ' is-open' : ''}${r.hasChildren ? '' : ' is-leaf'}`}
-								aria-hidden="true"
-								tabindex="-1"
+				<div class="base" part="base" role="none">
+					{flat.map((r) => {
+						const isFocused = r.node.id === focusId || (focusId === null && r === flat[0])
+						const cls = ['row']
+						if (selSet.has(r.node.id)) cls.push('is-selected')
+						if (r.node.isDisabled) cls.push('is-disabled')
+						const guides = props.doesShowGuides && r.level > 0 ? Array.from({ length: r.level }, (_, depth) => depth) : []
+						return (
+							<div
+								key={r.node.id}
+								class={cls.join(' ')}
+								part="row"
+								data-id={r.node.id}
+								role="treeitem"
+								aria-level={r.level + 1}
+								aria-selected={selSet.has(r.node.id) ? 'true' : 'false'}
+								aria-expanded={r.hasChildren ? (r.isOpen ? 'true' : 'false') : undefined}
+								tabindex={isFocused ? '0' : '-1'}
+								style={{ paddingInlineStart: `calc(var(--space-2) + ${r.level} * var(--indent))` }}
 								onclick={(e: MouseEvent) => {
-									e.stopPropagation()
-									if (r.hasChildren) setOpen(r.node.id, !r.isOpen)
+									setFocusId(r.node.id)
+									doSelect(r.node, e.metaKey || e.ctrlKey)
 								}}
+								ondblclick={() => props.activate({ id: r.node.id, node: r.node })}
 							>
-								›
-							</button>
-							{r.node.icon && <span class="icon">{r.node.icon}</span>}
-							<span class="label">{r.node.label ?? r.node.id}</span>
-						</div>
-					)
-				})}
+								{guides.map((depth) => (
+									<span
+										key={depth}
+										class="guide"
+										aria-hidden="true"
+										style={{ insetInlineStart: `calc(var(--space-2) + ${depth} * var(--indent) + 0.55rem)` }}
+									/>
+								))}
+								<button
+									type="button"
+									class={`twisty${r.isOpen ? ' is-open' : ''}${r.hasChildren ? '' : ' is-leaf'}`}
+									part="trigger"
+									aria-hidden="true"
+									tabindex="-1"
+									onclick={(e: MouseEvent) => {
+										e.stopPropagation()
+										if (r.hasChildren) setOpen(r.node.id, !r.isOpen)
+									}}
+								>
+									›
+								</button>
+								{r.node.icon && <span class="icon" part="icon">{r.node.icon}</span>}
+								<span class="label" part="label">{r.node.label ?? r.node.id}</span>
+							</div>
+						)
+					})}
+				</div>
 			</host>
 		)
 	},

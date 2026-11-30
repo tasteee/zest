@@ -32,7 +32,7 @@ const styles = css`
 		font-family: inherit;
 		font-weight: var(--font-weight-medium);
 		white-space: nowrap;
-		border: 1px solid transparent;
+		border: var(--control-border-width) solid var(--z-button-border-color, transparent);
 		cursor: pointer;
 		line-height: var(--line-height-none);
 		box-sizing: border-box;
@@ -54,7 +54,7 @@ const styles = css`
 
 	button:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	/* sizes: each sets --button-height, which both the height and the
@@ -64,7 +64,7 @@ const styles = css`
 		--button-height: var(--control-height-xs);
 		border-radius: var(--z-button-radius, var(--radius-sm));
 		height: var(--button-height);
-		padding-inline: var(--space-2-5);
+		padding-inline: var(--z-button-padding-inline, var(--space-2-5));
 		font-size: var(--font-size-xs);
 	}
 
@@ -72,7 +72,7 @@ const styles = css`
 		--button-height: var(--control-height-sm);
 		border-radius: var(--z-button-radius, var(--radius-md));
 		height: var(--button-height);
-		padding-inline: var(--space-3-5);
+		padding-inline: var(--z-button-padding-inline, var(--space-3-5));
 		font-size: var(--font-size-sm);
 	}
 
@@ -80,7 +80,7 @@ const styles = css`
 		--button-height: var(--control-height-md);
 		border-radius: var(--z-button-radius, var(--radius-md));
 		height: var(--button-height);
-		padding-inline: var(--space-4);
+		padding-inline: var(--z-button-padding-inline, var(--space-4));
 		font-size: var(--font-size-sm);
 	}
 
@@ -88,7 +88,7 @@ const styles = css`
 		--button-height: var(--control-height-lg);
 		border-radius: var(--z-button-radius, var(--radius-md));
 		height: var(--button-height);
-		padding-inline: var(--space-6);
+		padding-inline: var(--z-button-padding-inline, var(--space-6));
 		font-size: var(--font-size-md);
 	}
 
@@ -135,9 +135,9 @@ const styles = css`
 	/* kinds: paint using --tone */
 
 	button.is-solid {
-		background: var(--tone);
-		border-color: var(--tone);
-		color: var(--tone-on-color);
+		background: var(--z-button-bg, var(--tone));
+		border-color: var(--z-button-border-color, var(--tone));
+		color: var(--z-button-color, var(--tone-on-color));
 		font-weight: var(--font-weight-semibold);
 	}
 
@@ -155,7 +155,7 @@ const styles = css`
 	   than being pinned to black. */
 	button.is-solid.is-neutral,
 	button.is-solid.is-primary {
-		color: var(--on-accent);
+		color: var(--z-button-color, var(--on-accent));
 	}
 
 	button.is-solid:hover {
@@ -167,9 +167,9 @@ const styles = css`
 	}
 
 	button.is-outline {
-		background: transparent;
-		border-color: var(--tone);
-		color: var(--tone);
+		background: var(--z-button-bg, transparent);
+		border-color: var(--z-button-border-color, var(--tone));
+		color: var(--z-button-color, var(--tone));
 	}
 
 	button.is-outline:hover {
@@ -182,9 +182,9 @@ const styles = css`
 	}
 
 	button.is-ghost {
-		background: transparent;
-		border-color: transparent;
-		color: var(--tone);
+		background: var(--z-button-bg, transparent);
+		border-color: var(--z-button-border-color, transparent);
+		color: var(--z-button-color, var(--tone));
 	}
 
 	button.is-ghost:hover {
@@ -197,12 +197,12 @@ const styles = css`
 	}
 
 	button.is-soft {
-		background: color-mix(in oklch, var(--tone) 15%, transparent);
-		border-color: transparent;
+		background: var(--z-button-bg, color-mix(in oklch, var(--tone) 15%, transparent));
+		border-color: var(--z-button-border-color, transparent);
 		/* The tone on its own tint measured 3.7–4.3:1 in the light themes.
 		   Pulling the text a quarter of the way to the foreground clears 4.5:1
 		   in every theme — darker on paper, lighter on ink — as z-badge does. */
-		color: color-mix(in oklab, var(--tone) 72%, var(--text-primary));
+		color: var(--z-button-color, color-mix(in oklab, var(--tone) 72%, var(--text-primary)));
 		font-weight: var(--font-weight-semibold);
 	}
 
@@ -216,9 +216,9 @@ const styles = css`
 	}
 
 	button.is-plain {
-		background: transparent;
-		border-color: transparent;
-		color: var(--tone);
+		background: var(--z-button-bg, transparent);
+		border-color: var(--z-button-border-color, transparent);
+		color: var(--z-button-color, var(--tone));
 	}
 
 	button.is-plain:hover {
@@ -417,12 +417,12 @@ export const ZButton = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<button ref={buttonRef} class={buttonClass} type={buttonType} disabled={isButtonDisabled} aria-busy={props.isLoading ? 'true' : undefined} aria-label={accessibleName} aria-haspopup={ariaHasPopup as any} aria-expanded={ariaExpanded} onclick={relayToForm}>
-					{props.isLoading && <span class="spinner" aria-hidden="true"></span>}
+				<button ref={buttonRef} part="base control" class={buttonClass} type={buttonType} disabled={isButtonDisabled} aria-busy={props.isLoading ? 'true' : undefined} aria-label={accessibleName} aria-haspopup={ariaHasPopup as any} aria-expanded={ariaExpanded} onclick={relayToForm}>
+					{props.isLoading && <span class="spinner" part="icon" aria-hidden="true"></span>}
 					<span class="adornment is-start" hidden={!hasStart} inert={isButtonDisabled || undefined}>
 						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 					</span>
-					<span class={labelClass}>{props.label ? props.label : <slot />}</span>
+					<span class={labelClass} part="label">{props.label ? props.label : <slot />}</span>
 					<span class="adornment is-end" hidden={!hasEnd} inert={isButtonDisabled || undefined}>
 						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
 					</span>

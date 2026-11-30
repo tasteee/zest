@@ -34,16 +34,16 @@ const styles = css`
 		align-items: center;
 		gap: var(--space-3);
 		box-sizing: border-box;
-		padding: var(--space-2-5) var(--space-3-5);
-		border: 1px solid color-mix(in oklab, var(--alert-color) 40%, var(--border-default));
-		border-radius: var(--radius-md);
-		background: color-mix(in oklch, var(--alert-color) 8%, transparent);
+		padding: var(--z-alert-padding, var(--space-2-5) var(--space-3-5));
+		border: var(--control-border-width) solid var(--z-alert-border-color, color-mix(in oklab, var(--alert-color) 40%, var(--border-default)));
+		border-radius: var(--z-alert-radius, var(--radius-md));
+		background: var(--z-alert-bg, color-mix(in oklch, var(--alert-color) 8%, transparent));
 		color: var(--text-primary);
 	}
 
 	.alert.is-expanded {
 		align-items: flex-start;
-		padding: var(--space-3) var(--space-4);
+		padding: var(--z-alert-padding, var(--space-3) var(--space-4));
 	}
 
 	.icon {
@@ -62,7 +62,7 @@ const styles = css`
 		width: 100%;
 		height: 100%;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -143,14 +143,14 @@ const styles = css`
 
 	.close:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.close svg {
 		width: 0.875rem;
 		height: 0.875rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		fill: none;
 	}
@@ -202,19 +202,19 @@ export const ZAlert = c(
 
 		return (
 			<host shadowDom>
-				<div class={isExpanded ? 'alert is-expanded' : 'alert'} role={liveRole}>
-					<span class="icon" aria-hidden="true">
+				<div class={isExpanded ? 'alert is-expanded' : 'alert'} part="base" role={liveRole}>
+					<span class="icon" part="icon" aria-hidden="true">
 						<slot name="icon">
 							<svg viewBox="0 0 24 24">{ICONS[tone] || ICONS.neutral}</svg>
 						</slot>
 					</span>
 					<div class="content">
-						<p class="title" hidden={!hasHeading}>
+						<p class="title" part="title" hidden={!hasHeading}>
 							<slot ref={headingSlotRef} name="heading" onslotchange={syncSlots}>
 								{props.heading}
 							</slot>
 						</p>
-						<div class="body" hidden={!hasBodySlot}>
+						<div class="body" part="body" hidden={!hasBodySlot}>
 							<slot ref={bodySlotRef} onslotchange={syncSlots} />
 						</div>
 					</div>
@@ -222,7 +222,7 @@ export const ZAlert = c(
 						<slot ref={actionsSlotRef} name="actions" onslotchange={syncSlots} />
 					</div>
 					{props.isDismissable && (
-						<button type="button" class="close" aria-label={t('dismiss')} onclick={dismiss}>
+						<button type="button" class="close" part="close" aria-label={t('dismiss')} onclick={dismiss}>
 							<svg viewBox="0 0 24 24">
 								<line x1="6" y1="6" x2="18" y2="18" />
 								<line x1="18" y1="6" x2="6" y2="18" />

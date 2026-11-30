@@ -51,7 +51,7 @@ const styles = css`
 	}
 	.menu {
 		position: absolute;
-		z-index: var(--z-menu);
+		z-index: var(--layer-menu);
 		bottom: calc(100% + 0.375rem);
 		left: 0;
 		min-width: 15rem;

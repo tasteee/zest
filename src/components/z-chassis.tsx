@@ -39,29 +39,38 @@ const styles = css`
 		box-sizing: border-box;
 		width: 100%;
 		height: 100%;
-		gap: var(--chassis-bezel, 0.75rem);
-		padding-top: var(--chassis-frame, 0.375rem);
-		padding-inline-end: var(--chassis-frame, 0.375rem);
-		padding-bottom: var(--chassis-frame, 0.375rem);
-		padding-inline-start: var(--chassis-bezel, 0.75rem);
-		background: var(--chassis-body, var(--surface-default));
-		border: 1px solid var(--chassis-border, var(--border-default));
-		border-radius: var(--chassis-radius, var(--radius-xl));
+		gap: var(--z-chassis-bezel, var(--chassis-bezel, var(--space-3)));
+		padding-top: var(--z-chassis-frame, var(--chassis-frame, var(--space-1-5)));
+		padding-inline-end: var(--z-chassis-frame, var(--chassis-frame, var(--space-1-5)));
+		padding-bottom: var(--z-chassis-frame, var(--chassis-frame, var(--space-1-5)));
+		padding-inline-start: var(--z-chassis-bezel, var(--chassis-bezel, var(--space-3)));
+		background: var(--z-chassis-bg, var(--chassis-body, var(--surface-default)));
+		border: var(--control-border-width) solid var(--z-chassis-border-color, var(--chassis-border, var(--border-default)));
+		border-radius: var(--z-chassis-radius, var(--chassis-radius, var(--radius-xl)));
 		color: var(--text-primary);
 	}
 	:host([rail-side='right']) {
 		flex-direction: row-reverse;
-		padding-inline-start: var(--chassis-frame, 0.375rem);
-		padding-inline-end: var(--chassis-bezel, 0.75rem);
+		padding-inline-start: var(--z-chassis-frame, var(--chassis-frame, var(--space-1-5)));
+		padding-inline-end: var(--z-chassis-bezel, var(--chassis-bezel, var(--space-3)));
 	}
 	:host([is-hidden]) {
 		display: none;
 	}
 
+	.base {
+		display: flex;
+		flex-direction: inherit;
+		gap: inherit;
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 0;
+	}
+
 	/* the rail is part of the lighter body, no surface of its own */
 	.rail {
-		flex: 0 0 var(--chassis-rail-width, 4.25rem);
-		width: var(--chassis-rail-width, 4.25rem);
+		flex: 0 0 var(--z-chassis-rail-width, var(--chassis-rail-width, 4.25rem));
+		width: var(--z-chassis-rail-width, var(--chassis-rail-width, 4.25rem));
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2);
@@ -76,14 +85,14 @@ const styles = css`
 			width var(--chassis-duration, 420ms) var(--chassis-ease, var(--ease-enter));
 	}
 	:host([does-expand-on-hover]) .rail {
-		flex-basis: var(--chassis-rail-collapsed, 3.5rem);
-		width: var(--chassis-rail-collapsed, 3.5rem);
+		flex-basis: var(--z-chassis-rail-collapsed-width, var(--chassis-rail-collapsed, 3.5rem));
+		width: var(--z-chassis-rail-collapsed-width, var(--chassis-rail-collapsed, 3.5rem));
 		--chassis-label-opacity: 0;
 	}
 	:host([does-expand-on-hover]) .rail:hover,
 	:host([does-expand-on-hover]) .rail:focus-within {
-		flex-basis: var(--chassis-rail-width, 4.25rem);
-		width: var(--chassis-rail-width, 4.25rem);
+		flex-basis: var(--z-chassis-rail-width, var(--chassis-rail-width, 4.25rem));
+		width: var(--z-chassis-rail-width, var(--chassis-rail-width, 4.25rem));
 		--chassis-label-opacity: 1;
 	}
 
@@ -95,7 +104,7 @@ const styles = css`
 		flex-direction: column;
 		align-items: stretch;
 		gap: var(--space-2);
-		padding-top: 8px;
+		padding-top: var(--space-2);
 		overflow: hidden;
 	}
 
@@ -106,7 +115,7 @@ const styles = css`
 		align-items: stretch;
 		gap: var(--space-2);
 		min-height: 0;
-		padding-top: 8px;
+		padding-top: var(--space-2);
 		overflow-y: auto;
 		overflow-x: hidden;
 		/* Keeps a flick past the last nav row from chaining out to the
@@ -119,7 +128,7 @@ const styles = css`
 		flex-direction: column;
 		align-items: stretch;
 		gap: var(--space-2);
-		padding-bottom: 8px;
+		padding-bottom: var(--space-2);
 		overflow: hidden;
 	}
 
@@ -133,9 +142,9 @@ const styles = css`
 		   scroll shouldn't drag whatever's outside the chassis up with it. */
 		overscroll-behavior: contain;
 		position: relative;
-		background: var(--chassis-screen, var(--surface-page));
-		border: 1px solid var(--chassis-screen-border, var(--border-default));
-		border-radius: var(--chassis-screen-radius, var(--radius-lg));
+		background: var(--z-chassis-screen-bg, var(--chassis-screen, var(--surface-page)));
+		border: var(--control-border-width) solid var(--z-chassis-screen-border-color, var(--chassis-screen-border, var(--border-default)));
+		border-radius: var(--z-chassis-screen-radius, var(--chassis-screen-radius, var(--radius-lg)));
 	}
 	.screen::-webkit-scrollbar {
 		width: 10px;
@@ -168,10 +177,10 @@ export const ZChassis = c(
 		const screenRef = useRef<HTMLElement>()
 
 		const style: Record<string, string> = {}
-		if (props.railWidth) style['--chassis-rail-width'] = props.railWidth as string
-		if (props.railCollapsedWidth) style['--chassis-rail-collapsed'] = props.railCollapsedWidth as string
-		if (props.bezel) style['--chassis-bezel'] = props.bezel as string
-		if (props.frame) style['--chassis-frame'] = props.frame as string
+		if (props.railWidth) style['--z-chassis-rail-width'] = props.railWidth as string
+		if (props.railCollapsedWidth) style['--z-chassis-rail-collapsed-width'] = props.railCollapsedWidth as string
+		if (props.bezel) style['--z-chassis-bezel'] = props.bezel as string
+		if (props.frame) style['--z-chassis-frame'] = props.frame as string
 
 		// Imperative API. The screen is the scroll container, and it lives in
 		// here — a routed view that wants to land at the top of the page has
@@ -184,19 +193,21 @@ export const ZChassis = c(
 
 		return (
 			<host shadowDom style={style}>
-				<div class="rail" part="rail">
-					<div class="rail-head">
-						<slot name="sidebar-header" />
+				<div class="base" part="base">
+					<div class="rail" part="rail">
+						<div class="rail-head">
+							<slot name="sidebar-header" />
+						</div>
+						<div class="rail-main">
+							<slot name="sidebar" />
+						</div>
+						<div class="rail-foot">
+							<slot name="sidebar-footer" />
+						</div>
 					</div>
-					<div class="rail-main">
-						<slot name="sidebar" />
+					<div class="screen" part="screen" ref={screenRef}>
+						<slot />
 					</div>
-					<div class="rail-foot">
-						<slot name="sidebar-footer" />
-					</div>
-				</div>
-				<div class="screen" part="screen" ref={screenRef}>
-					<slot />
 				</div>
 			</host>
 		)

@@ -134,7 +134,7 @@ const dropIndicatorStyles = css`
 		position: fixed;
 		left: 0;
 		top: 0;
-		z-index: var(--z-overlay, 60);
+		z-index: var(--layer-overlay, 60);
 		display: block;
 		height: 2px;
 		border-radius: var(--radius-full);

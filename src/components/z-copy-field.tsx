@@ -7,9 +7,9 @@ import { useLocale } from '../shared/locale'
 const styles = css`
 	:host { display: block; }
 	:host([is-hidden]) { display: none; }
-	.copyField { display: flex; align-items: stretch; border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; }
+	.copyField { display: flex; align-items: stretch; background: var(--z-copy-field-bg, var(--control-surface)); border: var(--control-border-width) solid var(--z-copy-field-border-color, var(--border-default)); border-radius: var(--z-copy-field-radius, var(--radius-md)); overflow: hidden; }
 	.value { min-width: 0; flex: 1; border: 0; background: transparent; color: var(--text-primary); font: inherit; padding: var(--space-3); }
-	.copyButton { border: 0; border-inline-start: 1px solid var(--border-default); background: var(--surface-default); color: var(--text-primary); font: inherit; padding-inline: var(--space-4); cursor: pointer; }
+	.copyButton { border: 0; border-inline-start: var(--control-border-width) solid var(--z-copy-field-border-color, var(--border-default)); background: var(--surface-default); color: var(--text-primary); font: inherit; padding-inline: var(--space-4); cursor: pointer; }
 	.copyButton:hover { background: var(--surface-subtle); }
 	.copyButton:focus-visible, .value:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
 `
@@ -50,9 +50,9 @@ export const ZCopyField = c(
 
 		return (
 			<host shadowDom>
-				<div class="copyField">
-					<input ref={inputRef} class="value" value={props.value || ''} readonly aria-label={accessibleLabel} />
-					<button class="copyButton" type="button" onclick={handleCopy} aria-live="polite">{copyLabel}</button>
+				<div class="copyField" part="base">
+					<input ref={inputRef} class="value" part="control" value={props.value || ''} readonly aria-label={accessibleLabel} />
+					<button class="copyButton" part="trigger" type="button" onclick={handleCopy} aria-live="polite">{copyLabel}</button>
 				</div>
 			</host>
 		)

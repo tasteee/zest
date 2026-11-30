@@ -52,7 +52,7 @@ const getHostStyle = (props: {
 export const ZSection = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<div class="inner">
+			<div class="inner" part="base">
 				<slot />
 			</div>
 		</host>

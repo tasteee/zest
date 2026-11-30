@@ -26,8 +26,8 @@ const styles = css`
 	.wrap {
 		width: 100%;
 		overflow-x: auto;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
+		border: var(--control-border-width) solid var(--z-table-border-color, var(--border-default));
+		border-radius: var(--z-table-radius, var(--radius-lg));
 	}
 
 	table {
@@ -36,23 +36,27 @@ const styles = css`
 		font-family: inherit;
 	}
 
+	thead {
+		background: var(--z-table-header-bg, transparent);
+	}
+
 	thead th {
 		text-align: start;
-		padding: var(--space-3-5) var(--space-5);
+		padding: var(--z-table-cell-padding, var(--space-3-5) var(--space-5));
 		font-size: var(--font-size-2xs);
 		font-weight: var(--font-weight-semibold);
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--text-secondary);
-		border-bottom: 1px solid var(--border-default);
+		border-bottom: var(--control-border-width) solid var(--z-table-border-color, var(--border-default));
 		white-space: nowrap;
 	}
 
 	tbody td {
-		padding: var(--space-4) var(--space-5);
+		padding: var(--z-table-cell-padding, var(--space-4) var(--space-5));
 		font-size: var(--font-size-sm);
 		color: var(--text-primary);
-		border-bottom: 1px solid var(--border-default);
+		border-bottom: var(--control-border-width) solid var(--z-table-border-color, var(--border-default));
 		vertical-align: middle;
 	}
 
@@ -68,11 +72,11 @@ const styles = css`
 		transition: background-color var(--motion-instant) var(--ease-enter);
 	}
 	tbody tr:hover {
-		background: color-mix(in oklch, var(--text-primary) 4%, transparent);
+		background: var(--z-table-row-hover-bg, color-mix(in oklch, var(--text-primary) 4%, transparent));
 	}
 
 	:host([is-striped]) tbody tr:nth-child(even) {
-		background: color-mix(in oklch, var(--text-primary) 3%, transparent);
+		background: var(--z-table-row-stripe-bg, color-mix(in oklch, var(--text-primary) 3%, transparent));
 	}
 
 	.align-end {
@@ -113,21 +117,21 @@ export const ZTable = c(
 
 		return (
 			<host shadowDom>
-				<div class="wrap">
+				<div class="wrap" part="base">
 					<table>
-						<thead>
-							<tr>
+						<thead part="header">
+							<tr part="row">
 								{columns.map((col) => (
-									<th key={col.key} class={col.align ? `align-${col.align}` : undefined}>
+									<th key={col.key} part="cell" class={col.align ? `align-${col.align}` : undefined}>
 										{col.label}
 									</th>
 								))}
 							</tr>
 						</thead>
-						<tbody>
+						<tbody part="body">
 							{rows.length === 0 ? (
-								<tr>
-									<td class="empty" colspan={String(columns.length || 1)}>
+								<tr part="row">
+									<td part="cell" class="empty" colspan={String(columns.length || 1)}>
 										{props.emptyLabel || t('noData')}
 									</td>
 								</tr>
@@ -135,6 +139,7 @@ export const ZTable = c(
 								rows.map((row, index) => (
 									<tr
 										key={(row.id as any) ?? index}
+										part="row"
 										tabindex={props.isClickable ? '0' : undefined}
 										onclick={() => props.isClickable && props.rowclick({ row, index })}
 										onkeydown={(e: KeyboardEvent) => {
@@ -144,7 +149,7 @@ export const ZTable = c(
 										}}
 									>
 										{columns.map((col) => (
-											<td key={col.key} class={cellClass(col)}>
+											<td key={col.key} part="cell" class={cellClass(col)}>
 												{String(row[col.key] ?? '')}
 											</td>
 										))}

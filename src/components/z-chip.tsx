@@ -149,10 +149,11 @@ export const ZChip = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<span class={chipClass} part="chip">
+				<span class={chipClass} part="base chip">
 					<button
 						ref={mainRef}
 						class="main"
+						part="control"
 						type="button"
 						disabled={isDisabled}
 						aria-pressed={isChecked ? 'true' : 'false'}
@@ -165,7 +166,7 @@ export const ZChip = c(
 						<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}>
 							<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 						</span>
-						<span class="label" id="label">
+						<span class="label" id="label" part="label">
 							<slot>{props.label}</slot>
 						</span>
 						<span class="adornment is-end" hidden={!hasEnd} inert={isDisabled || undefined}>
@@ -175,6 +176,7 @@ export const ZChip = c(
 					{props.isRemovable && (
 						<button
 							class="remove"
+							part="close"
 							type="button"
 							tabindex="-1"
 							disabled={isDisabled}

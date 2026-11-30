@@ -38,16 +38,17 @@ const styles = css`
 
 	.cells {
 		display: inline-flex;
-		gap: var(--space-2);
+		gap: var(--z-input-otp-gap, var(--space-2));
 	}
 
 	.cell {
-		width: 2.75rem;
-		height: 3.25rem;
+		--otp-size: var(--z-input-otp-size, 2.75rem);
+		width: var(--otp-size);
+		height: calc(var(--otp-size) + var(--space-2));
 		text-align: center;
-		background: transparent;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
+		background: var(--z-input-otp-bg, var(--control-surface));
+		border: var(--control-border-width) solid var(--z-input-otp-border-color, var(--border-default));
+		border-radius: var(--z-input-otp-radius, var(--radius-md));
 		color: var(--text-primary);
 		font-family: var(--font-mono);
 		font-size: var(--font-size-2xl);
@@ -63,13 +64,11 @@ const styles = css`
 	}
 
 	.cell.is-sm {
-		width: 2.25rem;
-		height: 2.75rem;
+		--otp-size: var(--z-input-otp-size, 2.25rem);
 		font-size: var(--font-size-xl);
 	}
 	.cell.is-lg {
-		width: 3.25rem;
-		height: 3.75rem;
+		--otp-size: var(--z-input-otp-size, 3.25rem);
 		font-size: var(--font-size-3xl);
 	}
 
@@ -87,7 +86,7 @@ const styles = css`
 		border-color: var(--tone);
 		background: color-mix(in oklch, var(--tone) 6%, transparent);
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.cell.is-invalid {
@@ -224,6 +223,7 @@ export const ZInputOtp = c(
 			<host shadowDom={{ delegatesFocus: true }}>
 				<div
 					class="cells"
+					part="base"
 					role="group"
 					aria-label={accessibleName || 'One-time code'}
 					aria-describedby={describedBy(descriptionText, errorText)}
@@ -241,6 +241,7 @@ export const ZInputOtp = c(
 							<input
 								key={index}
 								class={cellClass}
+								part="cell"
 								type="text"
 								inputmode={props.isNumeric ? 'numeric' : 'text'}
 								maxlength={1}

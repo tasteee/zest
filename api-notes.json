@@ -47,6 +47,23 @@
 				"description": "Fired when the set of open sections changes.",
 				"detail": "{ value: string[] }"
 			}
+		},
+		"cssParts": {
+			"base": "Outer container wrapping the accordion collapsible sections."
+		},
+		"cssProperties": {
+			"--z-accordion-border-color": {
+				"description": "Outer border and section divider color.",
+				"default": "var(--border-default)"
+			},
+			"--z-accordion-radius": {
+				"description": "Corner radius of the accordion container.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-accordion-padding-inline": {
+				"description": "Horizontal inner padding of the accordion container.",
+				"default": "var(--space-6)"
+			}
 		}
 	},
 	"z-alert": {
@@ -107,7 +124,32 @@
 				"title": "Choice",
 				"text": "Keep alerts near the affected content. Do not use them for an action that requires immediate confirmation."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer alert container.",
+			"icon": "Leading status icon.",
+			"title": "Alert heading.",
+			"body": "Alert message body.",
+			"close": "Dismiss button shown when `is-dismissable` is set."
+		},
+		"cssProperties": {
+			"--z-alert-bg": {
+				"description": "Background fill of the alert container.",
+				"default": "color-mix(in oklch, var(--alert-color) 8%, transparent)"
+			},
+			"--z-alert-border-color": {
+				"description": "Border color of the alert container.",
+				"default": "color-mix(in oklab, var(--alert-color) 40%, var(--border-default))"
+			},
+			"--z-alert-radius": {
+				"description": "Corner radius of the alert container.",
+				"default": "var(--radius-md)"
+			},
+			"--z-alert-padding": {
+				"description": "Inner padding of the alert container (`var(--space-3) var(--space-4)` when expanded).",
+				"default": "var(--space-2-5) var(--space-3-5)"
+			}
+		}
 	},
 	"z-alert-dialog": {
 		"summary": "A confirmation modal for destructive or consequential choices.",
@@ -166,7 +208,33 @@
 				"action": "Cancels, closes it, and returns focus to the trigger."
 			}
 		],
-		"accessibility": "role=\"alertdialog\", labelled by its heading and described by its description. Focus moves inside when it opens and returns to the trigger when it closes."
+		"accessibility": "role=\"alertdialog\", labelled by its heading and described by its description. Focus moves inside when it opens and returns to the trigger when it closes.",
+		"cssParts": {
+			"base": "The primary modal dialog surface.",
+			"panel": "The floating modal dialog container.",
+			"body": "The scrollable body region containing title, description, and default slot.",
+			"title": "The dialog heading element.",
+			"description": "The dialog description paragraph.",
+			"footer": "The footer action bar containing the cancel and confirm buttons."
+		},
+		"cssProperties": {
+			"--z-alert-dialog-width": {
+				"description": "Maximum width of the alert dialog panel.",
+				"default": "26rem"
+			},
+			"--z-alert-dialog-bg": {
+				"description": "Background of the alert dialog panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-alert-dialog-border-color": {
+				"description": "Border color of the alert dialog panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-alert-dialog-radius": {
+				"description": "Border radius of the alert dialog panel.",
+				"default": "var(--radius-lg)"
+			}
+		}
 	},
 	"z-avatar": {
 		"summary": "A circular identity mark. Shows an image and falls back to initials.",
@@ -222,7 +290,35 @@
 			}
 		},
 		"keyboard": [],
-		"accessibility": "With a name it is exposed as an image labelled by that name; an image gets alt text from it, and initials stand in when the image fails to load. The status dot is hidden from assistive technology, so say the status in text nearby if it matters."
+		"accessibility": "With a name it is exposed as an image labelled by that name; an image gets alt text from it, and initials stand in when the image fails to load. The status dot is hidden from assistive technology, so say the status in text nearby if it matters.",
+		"cssParts": {
+			"base": "Primary avatar frame.",
+			"image": "Avatar image element when loaded.",
+			"label": "Fallback initials text.",
+			"dot": "Optional presence status dot."
+		},
+		"cssProperties": {
+			"--z-avatar-size": {
+				"description": "Width and height of the avatar.",
+				"default": "2.5rem"
+			},
+			"--z-avatar-radius": {
+				"description": "Border radius of the avatar.",
+				"default": "var(--radius-full)"
+			},
+			"--z-avatar-bg": {
+				"description": "Background color when showing initials.",
+				"default": "color-mix(in oklab, var(--tone) 22%, var(--surface-default))"
+			},
+			"--z-avatar-color": {
+				"description": "Text color of the fallback initials.",
+				"default": "color-mix(in oklab, var(--tone) 55%, var(--text-primary))"
+			},
+			"--z-avatar-border-color": {
+				"description": "Border color of the avatar frame.",
+				"default": "color-mix(in oklch, var(--text-primary) 14%, transparent)"
+			}
+		}
 	},
 	"z-avatar-stack": {
 		"summary": "Overlaps avatars into one cluster and caps how many are shown.",
@@ -257,7 +353,25 @@
 			"default": "The z-avatar children."
 		},
 		"keyboard": [],
-		"accessibility": "A visual cluster only. It adds no role, so name the people in nearby text when who is in the group matters."
+		"accessibility": "A visual cluster only. It adds no role, so name the people in nearby text when who is in the group matters.",
+		"cssParts": {
+			"base": "Primary flex container holding the stacked avatars and overflow counter.",
+			"label": "Overflow \"+N\" counter badge."
+		},
+		"cssProperties": {
+			"--z-avatar-stack-overlap": {
+				"description": "Horizontal overlap distance between stacked avatars.",
+				"default": "0.7rem"
+			},
+			"--z-avatar-stack-size": {
+				"description": "Width and height of the overflow counter.",
+				"default": "2.5rem"
+			},
+			"--z-avatar-stack-ring": {
+				"description": "Cutout ring color separating stacked avatars.",
+				"default": "var(--surface-page)"
+			}
+		}
 	},
 	"z-badge": {
 		"summary": "A strictly read-only status, count, or metadata pill. Use z-chip for interactive toggles or removable tags.",
@@ -308,7 +422,30 @@
 			"end": "Content after the text, such as a trailing icon or count."
 		},
 		"keyboard": [],
-		"accessibility": "Purely presentational status or metadata (no interactive role or tab stop). For selectable or removable items, use z-chip."
+		"accessibility": "Purely presentational status or metadata (no interactive role or tab stop). For selectable or removable items, use z-chip.",
+		"cssParts": {
+			"base": "Outer badge pill container.",
+			"dot": "Leading status dot shown when `is-dot` is set.",
+			"label": "Badge text label."
+		},
+		"cssProperties": {
+			"--z-badge-bg": {
+				"description": "Background fill of the badge.",
+				"default": "color-mix(in oklch, var(--tone) 18%, transparent)"
+			},
+			"--z-badge-color": {
+				"description": "Text color of the badge.",
+				"default": "color-mix(in oklab, var(--tone) 70%, var(--text-primary))"
+			},
+			"--z-badge-border-color": {
+				"description": "Border color of the badge.",
+				"default": "transparent"
+			},
+			"--z-badge-radius": {
+				"description": "Corner radius of the badge.",
+				"default": "var(--radius-full)"
+			}
+		}
 	},
 	"z-bento-grid": {
 		"summary": "A grid with fixed row heights for bento cells.",
@@ -341,7 +478,24 @@
 				"title": "Use with restraint",
 				"text": "It is for a finite capability story, not a general-purpose dashboard grid."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary CSS grid container."
+		},
+		"cssProperties": {
+			"--z-bento-grid-columns": {
+				"description": "Number of equal-width grid columns.",
+				"default": "3"
+			},
+			"--z-bento-grid-row-height": {
+				"description": "Height of each auto-generated row track.",
+				"default": "14rem"
+			},
+			"--z-bento-grid-gap": {
+				"description": "Gap between grid cells.",
+				"default": "var(--space-4)"
+			}
+		}
 	},
 	"z-bento-item": {
 		"summary": "One cell of a bento grid, with an optional icon slot.",
@@ -375,7 +529,33 @@
 			"default": "The heading and description."
 		},
 		"keyboard": [],
-		"accessibility": "Layout and content. Its decorative layers are hidden from assistive technology."
+		"accessibility": "Layout and content. Its decorative layers are hidden from assistive technology.",
+		"cssParts": {
+			"base": "Primary bento cell surface.",
+			"control": "Optional call-to-action link shown when `href` is set."
+		},
+		"cssProperties": {
+			"--z-bento-item-bg": {
+				"description": "Background surface of the bento cell.",
+				"default": "var(--card-surface)"
+			},
+			"--z-bento-item-border-color": {
+				"description": "Border color of the bento cell.",
+				"default": "var(--border-default)"
+			},
+			"--z-bento-item-radius": {
+				"description": "Border radius of the bento cell.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-bento-item-padding": {
+				"description": "Inner padding of the bento cell.",
+				"default": "var(--space-6)"
+			},
+			"--z-bento-item-shadow": {
+				"description": "Box shadow of the bento cell.",
+				"default": "var(--card-shadow)"
+			}
+		}
 	},
 	"z-box": {
 		"summary": "A single-purpose box-model base primitive for spacing (padding, margin) and sizing. Use z-row, z-column, or z-grid for flex or grid layout.",
@@ -461,7 +641,10 @@
 			"default": "The content."
 		},
 		"keyboard": [],
-		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged."
+		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged.",
+		"cssParts": {
+			"base": "Primary box container."
+		}
 	},
 	"z-breadcrumbs": {
 		"summary": "A breadcrumb trail driven by an items array.",
@@ -504,7 +687,30 @@
 				"action": "Follows the focused link."
 			}
 		],
-		"accessibility": "Wraps the ordered list in a `<nav aria-label=\"Breadcrumb\">` landmark (overridable via `aria-label` or `setLocale`) and marks the current page with `aria-current=\"page\"`."
+		"accessibility": "Wraps the ordered list in a `<nav aria-label=\"Breadcrumb\">` landmark (overridable via `aria-label` or `setLocale`) and marks the current page with `aria-current=\"page\"`.",
+		"cssParts": {
+			"base": "Outer navigation landmark containing the breadcrumb trail.",
+			"control": "Breadcrumb link or button item.",
+			"icon": "Chevron separator icon between breadcrumb items."
+		},
+		"cssProperties": {
+			"--z-breadcrumbs-gap": {
+				"description": "Gap between breadcrumb items and separators.",
+				"default": "var(--space-2)"
+			},
+			"--z-breadcrumbs-color": {
+				"description": "Text color of inactive breadcrumb items.",
+				"default": "var(--text-secondary)"
+			},
+			"--z-breadcrumbs-current-color": {
+				"description": "Text color of the current breadcrumb item.",
+				"default": "var(--text-primary)"
+			},
+			"--z-breadcrumbs-separator-color": {
+				"description": "Color of the chevron separator between items.",
+				"default": "var(--text-secondary)"
+			}
+		}
 	},
 	"z-button": {
 		"summary": "A button with kinds, tones and sizes. It can submit or reset a form.",
@@ -591,7 +797,35 @@
 				"action": "Activates it. A submit button submits its form."
 			}
 		],
-		"accessibility": "A native button inside the shadow root, so it keeps native focus, Enter and Space behaviour and form participation. An icon-only (is-icon) button is named with aria-label or aria-labelledby on the host, which Zest forwards to the inner button; without a name it warns once. The button forwards aria-haspopup and aria-expanded from its host to the native button; a menu or popover supplies them for its slotted trigger."
+		"accessibility": "A native button inside the shadow root, so it keeps native focus, Enter and Space behaviour and form participation. An icon-only (is-icon) button is named with aria-label or aria-labelledby on the host, which Zest forwards to the inner button; without a name it warns once. The button forwards aria-haspopup and aria-expanded from its host to the native button; a menu or popover supplies them for its slotted trigger.",
+		"cssParts": {
+			"base": "Primary native button element.",
+			"control": "Interactive native button element (alias of `base`).",
+			"label": "Button label wrapper.",
+			"icon": "Loading spinner indicator shown when `is-loading` is set."
+		},
+		"cssProperties": {
+			"--z-button-bg": {
+				"description": "Resting background fill of the button.",
+				"default": "var(--tone)"
+			},
+			"--z-button-color": {
+				"description": "Resting text and icon color of the button.",
+				"default": "var(--on-accent)"
+			},
+			"--z-button-border-color": {
+				"description": "Resting border color of the button.",
+				"default": "transparent"
+			},
+			"--z-button-radius": {
+				"description": "Corner radius of the button.",
+				"default": "var(--radius-md)"
+			},
+			"--z-button-padding-inline": {
+				"description": "Horizontal inner padding of the button.",
+				"default": "var(--space-4)"
+			}
+		}
 	},
 	"z-button-group": {
 		"summary": "Joins related controls into one segmented row or column.",
@@ -619,7 +853,16 @@
 				"title": "Children",
 				"text": "Use a consistent size across adjacent controls. Add is-inline to z-select in a row so it sizes to its content."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Flex container wrapping the grouped buttons."
+		},
+		"cssProperties": {
+			"--z-button-group-radius": {
+				"description": "Outer corner radius applied to the ends of the button group.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-callout": {
 		"summary": "A static prose admonition block with a leading 3px accent bar and optional line-clamped expand toggle. Never dismissable.",
@@ -661,7 +904,36 @@
 				"action": "When it can expand: shows more or less."
 			}
 		],
-		"accessibility": "Always rendered with role=\"note\" as static prose context (never a live alert; use z-alert for live UI status). When is-expandable clamps the body, the toggle exposes aria-expanded."
+		"accessibility": "Always rendered with role=\"note\" as static prose context (never a live alert; use z-alert for live UI status). When is-expandable clamps the body, the toggle exposes aria-expanded.",
+		"cssParts": {
+			"base": "Outer callout container.",
+			"icon": "Leading admonition icon.",
+			"title": "Optional callout heading.",
+			"body": "Callout message body.",
+			"trigger": "Show more / show less toggle button when `is-expandable` overflows."
+		},
+		"cssProperties": {
+			"--z-callout-bg": {
+				"description": "Background fill of the callout container.",
+				"default": "color-mix(in oklch, var(--callout-color) 7%, transparent)"
+			},
+			"--z-callout-border-color": {
+				"description": "Outer border color of the callout container.",
+				"default": "color-mix(in oklab, var(--callout-color) 25%, var(--border-default))"
+			},
+			"--z-callout-accent-width": {
+				"description": "Thickness of the leading inline-start accent bar.",
+				"default": "3px"
+			},
+			"--z-callout-radius": {
+				"description": "Corner radius of the callout container.",
+				"default": "var(--radius-md)"
+			},
+			"--z-callout-padding": {
+				"description": "Inner padding of the callout container.",
+				"default": "var(--space-3) var(--space-4)"
+			}
+		}
 	},
 	"z-card": {
 		"summary": "A bordered surface, optionally with a heading and description.",
@@ -693,6 +965,16 @@
 			},
 			"heading": {
 				"description": "Title shown at the top of the card."
+			},
+			"kind": {
+				"description": "Surface treatment of the card: flat outline (default), opaque filled, borderless subtle, or shadowed elevated.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"elevated"
+				],
+				"default": "outline"
 			}
 		},
 		"slots": {
@@ -705,7 +987,39 @@
 				"title": "Use sparingly",
 				"text": "Cards establish object boundaries. Prefer open layout for ordinary document sections."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Inner flex container holding the optional header and slotted card content.",
+			"header": "Optional header block containing the heading and description.",
+			"title": "Card heading element rendered when `heading` is set.",
+			"description": "Card description paragraph rendered when `description` is set."
+		},
+		"cssProperties": {
+			"--z-card-bg": {
+				"description": "Background surface of the card.",
+				"default": "var(--card-surface)"
+			},
+			"--z-card-border-color": {
+				"description": "Border color of the card.",
+				"default": "var(--border-default)"
+			},
+			"--z-card-radius": {
+				"description": "Corner radius of the card.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-card-padding": {
+				"description": "Inner padding of the card.",
+				"default": "var(--space-6)"
+			},
+			"--z-card-shadow": {
+				"description": "Box shadow of the card (`var(--shadow-card)` when `kind=\"elevated\"`).",
+				"default": "var(--card-shadow)"
+			},
+			"--z-card-gap": {
+				"description": "Gap between children inside the card (overridden by the `gap` prop).",
+				"default": "0"
+			}
+		}
 	},
 	"z-carousel": {
 		"summary": "A slider that shows one child at a time.",
@@ -749,7 +1063,23 @@
 				"action": "On a button or dot: moves to that slide."
 			}
 		],
-		"accessibility": "Previous, next and slide dots are native buttons with localised names, and the current dot has aria-current. Autoplay moves content on its own: leave it off unless there is a way to pause."
+		"accessibility": "Previous, next and slide dots are native buttons with localised names, and the current dot has aria-current. Autoplay moves content on its own: leave it off unless there is a way to pause.",
+		"cssParts": {
+			"base": "Primary carousel wrapper.",
+			"viewport": "Clipped slide viewport.",
+			"control": "Previous and next slide navigation buttons.",
+			"dot": "Slide pagination indicator button."
+		},
+		"cssProperties": {
+			"--z-carousel-gap": {
+				"description": "Horizontal gap between slides.",
+				"default": "0px"
+			},
+			"--z-carousel-radius": {
+				"description": "Border radius of the slide viewport.",
+				"default": "var(--radius-lg)"
+			}
+		}
 	},
 	"z-center": {
 		"summary": "Centers its content on both axes.",
@@ -807,7 +1137,20 @@
 			"default": "The content to center."
 		},
 		"keyboard": [],
-		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged."
+		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged.",
+		"cssParts": {
+			"base": "Centered inner content container."
+		},
+		"cssProperties": {
+			"--z-center-max-width": {
+				"description": "Maximum width of the centered inner block (overridden by `max-width`).",
+				"default": "none"
+			},
+			"--z-center-min-height": {
+				"description": "Minimum height of the centering area (overridden by `min-height`).",
+				"default": "auto"
+			}
+		}
 	},
 	"z-chassis": {
 		"summary": "A device-like application frame with a bezel and a rail.",
@@ -852,11 +1195,54 @@
 			"default": "The main screen."
 		},
 		"cssParts": {
-			"rail": "The side rail.",
-			"screen": "The main screen."
+			"base": "The primary inner layout container holding the rail and screen.",
+			"rail": "The sidebar navigation rail column.",
+			"screen": "The inset scrollable main content screen."
 		},
 		"keyboard": [],
-		"accessibility": "A frame for an application layout. It adds no landmark roles, so put your own nav, main and header elements inside its slots."
+		"accessibility": "A frame for an application layout. It adds no landmark roles, so put your own nav, main and header elements inside its slots.",
+		"cssProperties": {
+			"--z-chassis-bg": {
+				"description": "Background of the outer chassis body.",
+				"default": "var(--surface-default)"
+			},
+			"--z-chassis-border-color": {
+				"description": "Border color of the outer chassis body.",
+				"default": "var(--border-default)"
+			},
+			"--z-chassis-radius": {
+				"description": "Border radius of the outer chassis body.",
+				"default": "var(--radius-xl)"
+			},
+			"--z-chassis-bezel": {
+				"description": "Gap and leading padding around the rail.",
+				"default": "var(--space-3)"
+			},
+			"--z-chassis-frame": {
+				"description": "Padding around the outer edges of the screen.",
+				"default": "var(--space-1-5)"
+			},
+			"--z-chassis-rail-width": {
+				"description": "Expanded width of the sidebar rail.",
+				"default": "4.25rem"
+			},
+			"--z-chassis-rail-collapsed-width": {
+				"description": "Collapsed width of the rail when `does-expand-on-hover` is set.",
+				"default": "3.5rem"
+			},
+			"--z-chassis-screen-bg": {
+				"description": "Background of the inset screen surface.",
+				"default": "var(--surface-page)"
+			},
+			"--z-chassis-screen-border-color": {
+				"description": "Border color of the inset screen surface.",
+				"default": "var(--border-default)"
+			},
+			"--z-chassis-screen-radius": {
+				"description": "Border radius of the inset screen surface.",
+				"default": "var(--radius-lg)"
+			}
+		}
 	},
 	"z-checkbox": {
 		"summary": "A square checkbox that takes part in forms.",
@@ -929,7 +1315,27 @@
 				"action": "Toggles it."
 			}
 		],
-		"accessibility": "A native checkbox with a visible label. It takes part in forms, reports validity, and follows a disabled fieldset. Description and error text are linked with aria-describedby."
+		"accessibility": "A native checkbox with a visible label. It takes part in forms, reports validity, and follows a disabled fieldset. Description and error text are linked with aria-describedby.",
+		"cssParts": {
+			"base": "Root clickable label container.",
+			"control": "Visual checkbox box.",
+			"icon": "Checkmark or indeterminate dash indicator inside the box.",
+			"label": "Visible checkbox label text."
+		},
+		"cssProperties": {
+			"--z-checkbox-size": {
+				"description": "Width and height of the checkbox box.",
+				"default": "1.125rem"
+			},
+			"--z-checkbox-radius": {
+				"description": "Corner radius of the checkbox box.",
+				"default": "var(--radius-sm)"
+			},
+			"--z-checkbox-border-color": {
+				"description": "Resting border color of the checkbox box.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-code-block": {
 		"summary": "A syntax-highlighted code surface with an optional header and a copy button.",
@@ -1017,7 +1423,35 @@
 				"title": "Unknown languages",
 				"text": "A language that is not registered renders as plain text, or is guessed from the code when the guess is confident."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary code block container.",
+			"header": "Top bar displaying filename, language, file tabs, and copy button.",
+			"control": "Copy-to-clipboard button.",
+			"body": "Scrollable code viewport."
+		},
+		"cssProperties": {
+			"--z-code-block-bg": {
+				"description": "Background color of the code block.",
+				"default": "var(--surface-page)"
+			},
+			"--z-code-block-header-bg": {
+				"description": "Background color of the header bar.",
+				"default": "var(--surface-default)"
+			},
+			"--z-code-block-border-color": {
+				"description": "Border color of the block and header divider.",
+				"default": "var(--border-default)"
+			},
+			"--z-code-block-radius": {
+				"description": "Border radius of the code block.",
+				"default": "var(--radius-md)"
+			},
+			"--z-code-block-padding": {
+				"description": "Inner padding around the code content.",
+				"default": "var(--space-3-5) var(--space-4)"
+			}
+		}
 	},
 	"z-collapsible": {
 		"summary": "A single disclosure section with a trigger row.",
@@ -1071,7 +1505,23 @@
 				"title": "value and toggle",
 				"text": "Give coordinated disclosures a value; toggle emits { value, open }."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer wrapper for the collapsible section.",
+			"trigger": "Disclosure button that toggles the section open or closed.",
+			"icon": "Trailing chevron indicator inside the trigger button.",
+			"panel": "Collapsible content region shown when open."
+		},
+		"cssProperties": {
+			"--z-collapsible-padding-block": {
+				"description": "Vertical padding of the disclosure trigger button.",
+				"default": "var(--space-3-5)"
+			},
+			"--z-collapsible-content-padding-bottom": {
+				"description": "Bottom padding of the expanded content panel.",
+				"default": "var(--space-4)"
+			}
+		}
 	},
 	"z-color-panel": {
 		"summary": "An inline color editor: area, sliders, format menu, value field, channels, and optional swatches.",
@@ -1196,7 +1646,32 @@
 				"action": "In the format menu: closes it and returns focus to the format button."
 			}
 		],
-		"accessibility": "The area and sliders are focusable role=\"slider\" elements named for their axes (for example \"Chroma and lightness\" or \"Hue\") with a spoken value. The format button opens a labelled listbox grouped as Standard, Perceptual, and Wide gamut. Channel fields are named in full (Red, Saturation, Chroma). Every string comes from setLocale()."
+		"accessibility": "The area and sliders are focusable role=\"slider\" elements named for their axes (for example \"Chroma and lightness\" or \"Hue\") with a spoken value. The format button opens a labelled listbox grouped as Standard, Perceptual, and Wide gamut. Channel fields are named in full (Red, Saturation, Chroma). Every string comes from setLocale().",
+		"cssParts": {
+			"base": "Root color panel container.",
+			"area": "2D color selection plane.",
+			"track": "Hue, lightness, or opacity slider track.",
+			"thumb": "Draggable color indicator thumb on the area and sliders.",
+			"trigger": "Format selector dropdown trigger button.",
+			"control": "Editable CSS color value input.",
+			"panel": "Floating color format selection menu.",
+			"option": "Selectable color format option inside the format menu.",
+			"swatch": "Quick-pick preset color swatch button."
+		},
+		"cssProperties": {
+			"--z-color-panel-gap": {
+				"description": "Vertical spacing between sections of the color panel.",
+				"default": "var(--space-3)"
+			},
+			"--z-color-panel-area-height": {
+				"description": "Height of the 2D color selection area.",
+				"default": "9rem"
+			},
+			"--z-color-panel-radius": {
+				"description": "Corner radius of the color area, inputs, and swatches.",
+				"default": "var(--radius-sm)"
+			}
+		}
 	},
 	"z-color-picker": {
 		"summary": "A swatch, or any trigger you slot, that floats a full color panel.",
@@ -1334,7 +1809,23 @@
 		},
 		"cssProperties": {
 			"--z-color-value": {
-				"description": "Set on the host by the picker: the current color, so a slotted trigger can paint itself with var(--z-color-value)."
+				"description": "Set on the host by the picker: the current color, so a slotted trigger can paint itself with `var(--z-color-value)`."
+			},
+			"--z-color-picker-swatch-size": {
+				"description": "Size of the color swatch inside the default trigger.",
+				"default": "1.25rem"
+			},
+			"--z-color-picker-panel-width": {
+				"description": "Width of the floating color panel.",
+				"default": "16rem"
+			},
+			"--z-color-picker-radius": {
+				"description": "Corner radius of the default trigger button.",
+				"default": "var(--radius-md)"
+			},
+			"--z-color-picker-bg": {
+				"description": "Resting background fill of the default trigger button.",
+				"default": "var(--control-surface)"
 			}
 		},
 		"keyboard": [
@@ -1371,7 +1862,12 @@
 				"action": "In the format menu: moves between formats."
 			}
 		],
-		"accessibility": "A native button with aria-haspopup=\"dialog\" and aria-expanded, named by its label and current color. The panel is a labelled dialog; Escape closes it and returns focus to the trigger. The area and sliders are focusable role=\"slider\" elements named for their axes (for example \"Chroma and lightness\" or \"Hue\") with a spoken value. The format button opens a labelled listbox grouped as Standard, Perceptual, and Wide gamut. Channel fields are named in full (Red, Saturation, Chroma). Every string comes from setLocale()."
+		"accessibility": "A native button with aria-haspopup=\"dialog\" and aria-expanded, named by its label and current color. The panel is a labelled dialog; Escape closes it and returns focus to the trigger. The area and sliders are focusable role=\"slider\" elements named for their axes (for example \"Chroma and lightness\" or \"Hue\") with a spoken value. The format button opens a labelled listbox grouped as Standard, Perceptual, and Wide gamut. Channel fields are named in full (Red, Saturation, Chroma). Every string comes from setLocale().",
+		"cssParts": {
+			"base": "Root popover host wrapping the trigger and floating color panel.",
+			"trigger": "Default swatch trigger button.",
+			"panel": "Embedded `z-color-panel` rendered inside the popover."
+		}
 	},
 	"z-color-swatch": {
 		"summary": "A read-only color chip with its value.",
@@ -1405,11 +1901,22 @@
 			}
 		},
 		"cssParts": {
-			"chip": "The color chip.",
-			"value": "The value text."
+			"base": "Root inline container wrapping the color chip and value text.",
+			"chip": "Color preview chip over a transparency checkerboard.",
+			"value": "Monospace color value or label text."
 		},
 		"keyboard": [],
-		"accessibility": "Not focusable. With text shown, the text is read and the chip is hidden from assistive tech. With is-value-hidden, the chip is role=\"img\" named by label or value."
+		"accessibility": "Not focusable. With text shown, the text is read and the chip is hidden from assistive tech. With is-value-hidden, the chip is role=\"img\" named by label or value.",
+		"cssProperties": {
+			"--z-color-swatch-size": {
+				"description": "Width and height of the color chip.",
+				"default": "1.25rem"
+			},
+			"--z-color-swatch-radius": {
+				"description": "Corner radius of the color chip.",
+				"default": "var(--radius-sm)"
+			}
+		}
 	},
 	"z-column": {
 		"summary": "A vertical flex stack extending the shared box-model base, with numeric gap and axis alignment.",
@@ -1532,7 +2039,16 @@
 			"default": "The content."
 		},
 		"keyboard": [],
-		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged."
+		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged.",
+		"cssParts": {
+			"base": "Primary vertical flex container."
+		},
+		"cssProperties": {
+			"--z-column-gap": {
+				"description": "Gap between column items (overridden by the `gap` prop).",
+				"default": "0"
+			}
+		}
 	},
 	"z-combobox": {
 		"summary": "A select you can type into to filter the options.",
@@ -1589,6 +2105,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"kind": {
+				"description": "Surface treatment of the combobox: outline (default), opaque filled, soft subtle, or borderless ghost.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
 			}
 		},
 		"events": {
@@ -1621,7 +2147,32 @@
 				"title": "Dismissal",
 				"text": "Escape or a pointer press outside the control closes the list and clears its uncommitted query."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer bordered combobox container.",
+			"control": "Searchable combobox text `<input>`.",
+			"icon": "Dropdown chevron icon.",
+			"panel": "Floating top-layer options listbox popover.",
+			"option": "Selectable option row inside the panel."
+		},
+		"cssProperties": {
+			"--z-combobox-bg": {
+				"description": "Resting background fill of the combobox field.",
+				"default": "var(--control-surface)"
+			},
+			"--z-combobox-border-color": {
+				"description": "Resting border color of the combobox field.",
+				"default": "var(--border-default)"
+			},
+			"--z-combobox-radius": {
+				"description": "Corner radius of the combobox field.",
+				"default": "var(--radius-md)"
+			},
+			"--z-combobox-max-height": {
+				"description": "Maximum height of the floating options panel before scrolling.",
+				"default": "16rem"
+			}
+		}
 	},
 	"z-command": {
 		"summary": "A command palette on a native dialog, with search, groups and keyboard control.",
@@ -1689,7 +2240,40 @@
 				"title": "Choice",
 				"text": "Use for frequent commands and navigation. Do not hide the only way to discover a critical feature in the palette."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary command-palette dialog surface.",
+			"panel": "The floating modal command-palette container.",
+			"header": "The search input bar at the top of the palette.",
+			"icon": "The search magnifying-glass icon.",
+			"control": "The combobox search input.",
+			"body": "The scrollable command results list.",
+			"option": "An interactive command row button.",
+			"label": "The label text of a command row.",
+			"footer": "The optional footer strip at the bottom of the palette."
+		},
+		"cssProperties": {
+			"--z-command-width": {
+				"description": "Maximum width of the command palette.",
+				"default": "36rem"
+			},
+			"--z-command-max-height": {
+				"description": "Maximum height of the command palette.",
+				"default": "60vh"
+			},
+			"--z-command-bg": {
+				"description": "Background of the command palette.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-command-border-color": {
+				"description": "Border color of the command palette.",
+				"default": "var(--border-default)"
+			},
+			"--z-command-radius": {
+				"description": "Border radius of the command palette.",
+				"default": "var(--radius-lg)"
+			}
+		}
 	},
 	"z-command-item": {
 		"summary": "One entry in a command palette.",
@@ -1718,7 +2302,10 @@
 			"default": "The row content. The label attribute is what the search matches."
 		},
 		"keyboard": [],
-		"accessibility": "One option in a command palette. The palette gives it role=\"option\" and manages selection."
+		"accessibility": "One option in a command palette. The palette gives it role=\"option\" and manages selection.",
+		"cssParts": {
+			"base": "The primary inline container for the command item content."
+		}
 	},
 	"z-container": {
 		"summary": "A centered, max-width wrapper with horizontal gutters.",
@@ -1762,7 +2349,20 @@
 				"title": "Use inside sections",
 				"text": "z-section owns vertical rhythm; z-container owns horizontal rhythm."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary content container."
+		},
+		"cssProperties": {
+			"--z-container-size": {
+				"description": "Maximum container width (overridden by `size`).",
+				"default": "80rem"
+			},
+			"--z-container-gutter": {
+				"description": "Inline start/end padding (overridden by `gutter`).",
+				"default": "0"
+			}
+		}
 	},
 	"z-context-menu": {
 		"summary": "A right-click menu around the element you wrap.",
@@ -1820,7 +2420,42 @@
 				"title": "Discoverability",
 				"text": "Context menus are an accelerator. Mirror important commands in a visible menu or toolbar for touch and unfamiliar users."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary floating context-menu surface.",
+			"panel": "The floating top-layer context-menu popover.",
+			"header": "A non-interactive section heading rendered from `z-menu-label`.",
+			"option": "An interactive menu item button.",
+			"label": "The primary label text of a menu item.",
+			"description": "The secondary description line of a menu item.",
+			"icon": "The leading check indicator on checkable menu items."
+		},
+		"cssProperties": {
+			"--z-context-menu-min-width": {
+				"description": "Minimum width of the context-menu panel.",
+				"default": "12rem"
+			},
+			"--z-context-menu-max-height": {
+				"description": "Maximum height of the context-menu panel before scrolling.",
+				"default": "none"
+			},
+			"--z-context-menu-bg": {
+				"description": "Background of the context-menu panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-context-menu-border-color": {
+				"description": "Border color of the context-menu panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-context-menu-radius": {
+				"description": "Border radius of the context-menu panel.",
+				"default": "var(--radius-md)"
+			},
+			"--z-context-menu-padding": {
+				"description": "Inner padding of the context-menu panel.",
+				"default": "var(--space-1-5)"
+			}
+		}
 	},
 	"z-dialog": {
 		"summary": "A modal built on the native dialog element.",
@@ -1861,8 +2496,20 @@
 		},
 		"cssProperties": {
 			"--z-dialog-width": {
-				"description": "Width of the dialog. Set it on the element or an ancestor.",
+				"description": "Maximum width of the dialog panel.",
 				"default": "30rem"
+			},
+			"--z-dialog-bg": {
+				"description": "Background of the dialog panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-dialog-border-color": {
+				"description": "Border color of the dialog panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-dialog-radius": {
+				"description": "Border radius of the dialog panel.",
+				"default": "var(--radius-lg)"
 			}
 		},
 		"keyboard": [
@@ -1889,7 +2536,17 @@
 				"title": "Dismissal",
 				"text": "Escape, the close button, and backdrop dismiss by default. Use is-static only when abandoning would lose important work."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary modal dialog surface.",
+			"panel": "The floating modal dialog container.",
+			"body": "The scrollable body region containing the header, description, and content.",
+			"header": "The top header row holding the title and close button.",
+			"title": "The dialog heading element.",
+			"description": "The dialog description paragraph.",
+			"close": "The dismiss icon button in the header.",
+			"footer": "The footer action bar wrapping the footer slot."
+		}
 	},
 	"z-display": {
 		"summary": "Oversized, fluid type for hero titles.",
@@ -1932,7 +2589,24 @@
 			"default": "The text."
 		},
 		"keyboard": [],
-		"accessibility": "Renders an h1 by default. Set tag to use another level, and keep one h1 per page."
+		"accessibility": "Renders an h1 by default. Set tag to use another level, and keep one h1 per page.",
+		"cssParts": {
+			"base": "Primary display heading element."
+		},
+		"cssProperties": {
+			"--z-display-color": {
+				"description": "Default text color when no `color` variant overrides it.",
+				"default": "var(--text-primary)"
+			},
+			"--z-display-font-family": {
+				"description": "Font family for display type.",
+				"default": "var(--font-heading)"
+			},
+			"--z-display-weight": {
+				"description": "Font weight when the `weight` prop is not set.",
+				"default": "var(--font-heading-weight)"
+			}
+		}
 	},
 	"z-dock": {
 		"summary": "A dock that magnifies the items near the pointer.",
@@ -1967,7 +2641,36 @@
 				"title": "Children",
 				"text": "Use direct z-dock-item children. The dock calculates and applies their scale from pointer distance."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary dock bar surface."
+		},
+		"cssProperties": {
+			"--z-dock-gap": {
+				"description": "Gap between dock items.",
+				"default": "var(--space-3)"
+			},
+			"--z-dock-item-size": {
+				"description": "Default width and height inherited by child `z-dock-item` elements.",
+				"default": "3rem"
+			},
+			"--z-dock-bg": {
+				"description": "Background of the dock bar.",
+				"default": "color-mix(in oklch, var(--surface-default) 85%, transparent)"
+			},
+			"--z-dock-border-color": {
+				"description": "Border color of the dock bar.",
+				"default": "var(--border-default)"
+			},
+			"--z-dock-radius": {
+				"description": "Border radius of the dock bar.",
+				"default": "var(--radius-xl)"
+			},
+			"--z-dock-padding": {
+				"description": "Inner padding of the dock bar.",
+				"default": "var(--space-2-5)"
+			}
+		}
 	},
 	"z-dock-item": {
 		"summary": "One icon slot inside a dock.",
@@ -2007,7 +2710,31 @@
 				"title": "Parent",
 				"text": "Place directly inside z-dock; standalone use loses the intended interaction and layout."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary dock item tile.",
+			"control": "The interactive button or anchor element of the dock item.",
+			"label": "The floating hover/focus tooltip label.",
+			"dot": "The active-state indicator dot beneath the item."
+		},
+		"cssProperties": {
+			"--z-dock-item-size": {
+				"description": "Width and height of the dock item tile.",
+				"default": "3rem"
+			},
+			"--z-dock-item-bg": {
+				"description": "Background of the dock item tile.",
+				"default": "var(--surface-default)"
+			},
+			"--z-dock-item-border-color": {
+				"description": "Border color of the dock item tile.",
+				"default": "var(--border-default)"
+			},
+			"--z-dock-item-radius": {
+				"description": "Border radius of the dock item tile.",
+				"default": "var(--radius-lg)"
+			}
+		}
 	},
 	"z-draggable": {
 		"summary": "An item that can be picked up with the pointer and dropped on a drop target.",
@@ -2055,7 +2782,16 @@
 			"preview": "A custom preview shown under the pointer while dragging."
 		},
 		"keyboard": [],
-		"accessibility": "Dragging is pointer-only. Offer another way to do what a drag does, such as a button or a menu, for anyone who cannot use a pointer."
+		"accessibility": "Dragging is pointer-only. Offer another way to do what a drag does, such as a button or a menu, for anyone who cannot use a pointer.",
+		"cssParts": {
+			"base": "Primary draggable item container."
+		},
+		"cssProperties": {
+			"--z-draggable-dragging-opacity": {
+				"description": "Opacity of the source element while being dragged.",
+				"default": "0.4"
+			}
+		}
 	},
 	"z-drawer": {
 		"summary": "A bottom drawer with a grab handle and drag to dismiss.",
@@ -2115,7 +2851,35 @@
 				"title": "Choice",
 				"text": "Use for a short, mobile-forward task. For dense desktop forms, a sheet or dialog is usually clearer."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary modal drawer surface.",
+			"panel": "The bottom-anchored modal drawer container.",
+			"handle": "The drag-to-dismiss grab handle pill.",
+			"body": "The scrollable body region containing header, description, and content.",
+			"header": "The header container holding the title.",
+			"title": "The drawer heading element.",
+			"description": "The drawer description paragraph.",
+			"footer": "The footer action bar wrapping the footer slot."
+		},
+		"cssProperties": {
+			"--z-drawer-size": {
+				"description": "Maximum height of the bottom drawer panel.",
+				"default": "90vh"
+			},
+			"--z-drawer-bg": {
+				"description": "Background of the drawer panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-drawer-border-color": {
+				"description": "Border color of the drawer panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-drawer-radius": {
+				"description": "Top corner border radius of the drawer panel.",
+				"default": "var(--radius-xl)"
+			}
+		}
 	},
 	"z-drop-target": {
 		"summary": "An area that accepts draggable items.",
@@ -2155,7 +2919,32 @@
 			"default": "The area that accepts drops."
 		},
 		"keyboard": [],
-		"accessibility": "Dropping is pointer-only. Offer another way to do what a drop does for anyone who cannot use a pointer."
+		"accessibility": "Dropping is pointer-only. Offer another way to do what a drop does for anyone who cannot use a pointer.",
+		"cssParts": {
+			"base": "Primary drop-target container."
+		},
+		"cssProperties": {
+			"--z-drop-target-radius": {
+				"description": "Border radius of the drop-target highlight.",
+				"default": "var(--radius-md)"
+			},
+			"--z-drop-target-over-bg": {
+				"description": "Background tint when a compatible item hovers over the target.",
+				"default": "color-mix(in oklch, var(--tone) 12%, transparent)"
+			},
+			"--z-drop-target-over-color": {
+				"description": "Ring color when a compatible item hovers over the target.",
+				"default": "var(--tone)"
+			},
+			"--z-drop-target-reject-bg": {
+				"description": "Background tint when an incompatible item hovers over the target.",
+				"default": "color-mix(in oklch, var(--status-danger) 10%, transparent)"
+			},
+			"--z-drop-target-reject-color": {
+				"description": "Ring color when an incompatible item hovers over the target.",
+				"default": "var(--status-danger)"
+			}
+		}
 	},
 	"z-dropzone": {
 		"summary": "A form-associated file drop area with click-to-browse, validation, and localized error reasons.",
@@ -2215,8 +3004,12 @@
 			"default": "Replaces the default \"Drop files here\" prompt."
 		},
 		"cssParts": {
-			"zone": "The empty drop area.",
-			"selected": "The summary shown once files are chosen."
+			"base": "Primary dropzone container (either the drop well or the selected-file bar).",
+			"zone": "Dashed interactive file drop area shown when no files are selected.",
+			"selected": "Summary bar shown when one or more files are selected.",
+			"label": "Selected file name or file count text.",
+			"close": "Button that clears the selected files.",
+			"description": "Accepted file types hint text."
 		},
 		"keyboard": [
 			{
@@ -2228,7 +3021,25 @@
 				"action": "Reaches the clear button once files are chosen."
 			}
 		],
-		"accessibility": "The drop area is a focusable role=\"button\" that opens the file picker on Enter or Space. A selected-files summary has a native clear button with a localised name."
+		"accessibility": "The drop area is a focusable role=\"button\" that opens the file picker on Enter or Space. A selected-files summary has a native clear button with a localised name.",
+		"cssProperties": {
+			"--z-dropzone-radius": {
+				"description": "Corner radius of the drop well and selected-file bar.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-dropzone-padding": {
+				"description": "Inner padding of the drop well.",
+				"default": "var(--space-8) var(--space-6)"
+			},
+			"--z-dropzone-border-color": {
+				"description": "Resting dashed border color of the drop well.",
+				"default": "var(--border-default)"
+			},
+			"--z-dropzone-bg": {
+				"description": "Resting background fill of the drop well.",
+				"default": "var(--surface-default)"
+			}
+		}
 	},
 	"z-empty-state": {
 		"summary": "The placeholder shown when a list, search or page has nothing to display.",
@@ -2264,7 +3075,30 @@
 			"default": "Actions or extra content under the description."
 		},
 		"keyboard": [],
-		"accessibility": "Plain content. Keep the heading and description as real text, and give any action a native button or link."
+		"accessibility": "Plain content. Keep the heading and description as real text, and give any action a native button or link.",
+		"cssParts": {
+			"base": "Primary empty-state layout wrapper.",
+			"title": "Heading text.",
+			"description": "Supporting description text."
+		},
+		"cssProperties": {
+			"--z-empty-state-padding": {
+				"description": "Outer padding of the empty state.",
+				"default": "var(--space-12) var(--space-6)"
+			},
+			"--z-empty-state-gap": {
+				"description": "Vertical spacing between sections.",
+				"default": "var(--space-3)"
+			},
+			"--z-empty-state-radius": {
+				"description": "Border radius when `is-bordered` is set.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-empty-state-border-color": {
+				"description": "Dashed border color when `is-bordered` is set.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-eyebrow": {
 		"summary": "A small kicker above a page or section title.",
@@ -2298,7 +3132,30 @@
 			"default": "The text."
 		},
 		"keyboard": [],
-		"accessibility": "Plain text."
+		"accessibility": "Plain text.",
+		"cssParts": {
+			"base": "Primary eyebrow container.",
+			"label": "Uppercase monospace eyebrow text.",
+			"line": "Optional trailing hairline rule when `has-rule` is set."
+		},
+		"cssProperties": {
+			"--z-eyebrow-color": {
+				"description": "Text color of the eyebrow label.",
+				"default": "var(--text-secondary)"
+			},
+			"--z-eyebrow-gap": {
+				"description": "Gap between the label and trailing rule.",
+				"default": "var(--space-4)"
+			},
+			"--z-eyebrow-rule-color": {
+				"description": "Color of the optional trailing rule.",
+				"default": "var(--border-default)"
+			},
+			"--z-eyebrow-rule-width": {
+				"description": "Fixed width of the trailing rule when not `is-full-width`.",
+				"default": "5rem"
+			}
+		}
 	},
 	"z-field": {
 		"summary": "Adds a visible label, guidance and an error message around a form control.",
@@ -2343,7 +3200,25 @@
 				"title": "Accessibility rule",
 				"text": "Every interactive form control needs an accessible name. Prefer z-field for visible labels; for standalone controls, pass aria-label or aria-labelledby. Do not rely on placeholder text."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer field layout container.",
+			"header": "Label row containing the visible label and label-row slots.",
+			"label": "Visible field label text.",
+			"control": "Control band wrapping the slotted form control.",
+			"error": "Validation message line shown while the control is user-invalid.",
+			"description": "Helper description line beneath the control."
+		},
+		"cssProperties": {
+			"--z-field-gap": {
+				"description": "Vertical gap between the label row, control band, and helper or error text.",
+				"default": "var(--field-gap)"
+			},
+			"--z-field-label-color": {
+				"description": "Text color of the field label.",
+				"default": "var(--text-primary)"
+			}
+		}
 	},
 	"z-filter": {
 		"summary": "A pill-based control for picking from a set of options.",
@@ -2407,7 +3282,26 @@
 				"action": "Picks the focused option."
 			}
 		],
-		"accessibility": "role=\"group\" named by label, holding native buttons for the options. The reset control has a localised name."
+		"accessibility": "role=\"group\" named by label, holding native buttons for the options. The reset control has a localised name.",
+		"cssParts": {
+			"base": "Root wrapping flex row holding filter pills and controls.",
+			"option": "Filter option and active breadcrumb pill buttons.",
+			"close": "Reset button that clears the active filter selection."
+		},
+		"cssProperties": {
+			"--z-filter-gap": {
+				"description": "Gap between filter pills and controls.",
+				"default": "var(--space-1-5)"
+			},
+			"--z-filter-radius": {
+				"description": "Corner radius of the filter pills and reset button.",
+				"default": "var(--radius-full)"
+			},
+			"--z-filter-bg": {
+				"description": "Resting background fill of unselected filter pills.",
+				"default": "var(--control-surface)"
+			}
+		}
 	},
 	"z-grid": {
 		"summary": "A CSS grid layout primitive extending the shared box-model base, with responsive breakpoint columns or auto-fit min-column-width.",
@@ -2547,7 +3441,20 @@
 				"title": "Prefer one sizing strategy",
 				"text": "Use columns for deliberate layouts or min-column-width for fluid collections."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary CSS grid container."
+		},
+		"cssProperties": {
+			"--z-grid-gap": {
+				"description": "Gap between grid tracks (overridden by the `gap` prop).",
+				"default": "0"
+			},
+			"--z-grid-columns": {
+				"description": "CSS `grid-template-columns` definition (overridden by `columns` or `min-column-width`).",
+				"default": "none"
+			}
+		}
 	},
 	"z-heading": {
 		"summary": "A heading in six sizes. It picks the matching h1 to h6 tag.",
@@ -2610,7 +3517,28 @@
 				"title": "Related",
 				"text": "Use z-subheading for an eyebrow and z-text for supporting copy."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Rendered heading element (`h1`–`h6` or custom `tag`)."
+		},
+		"cssProperties": {
+			"--z-heading-color": {
+				"description": "Default heading text color.",
+				"default": "var(--text-primary)"
+			},
+			"--z-heading-font-family": {
+				"description": "Font family for headings.",
+				"default": "var(--font-heading)"
+			},
+			"--z-text-color": {
+				"description": "Shared fallback text color across text primitives.",
+				"default": "var(--text-primary)"
+			},
+			"--z-text-weight": {
+				"description": "Numeric font weight override (set by the `weight` prop).",
+				"default": "var(--font-heading-weight)"
+			}
+		}
 	},
 	"z-hover-card": {
 		"summary": "A preview panel that opens when you hover its trigger.",
@@ -2669,13 +3597,37 @@
 			"default": "The card content."
 		},
 		"cssProperties": {
-			"--z-overlay-max-width": {
-				"description": "Widest the card may grow.",
+			"--z-hover-card-max-width": {
+				"description": "Maximum width of the hover-card panel (falls back to `--z-overlay-max-width`).",
 				"default": "20rem"
 			},
+			"--z-hover-card-min-width": {
+				"description": "Minimum width of the hover-card panel.",
+				"default": "14rem"
+			},
+			"--z-hover-card-padding": {
+				"description": "Inner padding of the hover-card panel (falls back to `--z-overlay-padding`).",
+				"default": "var(--space-4)"
+			},
+			"--z-hover-card-bg": {
+				"description": "Background of the hover-card panel (falls back to `--z-overlay-bg`).",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-hover-card-border-color": {
+				"description": "Border color of the hover-card panel (falls back to `--z-overlay-border-color`).",
+				"default": "var(--border-default)"
+			},
+			"--z-hover-card-radius": {
+				"description": "Border radius of the hover-card panel (falls back to `--z-overlay-radius`).",
+				"default": "var(--radius-md)"
+			},
 			"--z-overlay-padding": {
-				"description": "Padding inside the card.",
-				"default": "1rem"
+				"description": "Shared floating overlay padding fallback.",
+				"default": "var(--space-4)"
+			},
+			"--z-overlay-max-width": {
+				"description": "Shared floating overlay max-width fallback.",
+				"default": "20rem"
 			}
 		},
 		"keyboard": [
@@ -2698,7 +3650,11 @@
 				"title": "Touch and keyboard",
 				"text": "Make the destination available without hover. A hover card is enrichment, never the only route to required content."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary floating hover-card surface.",
+			"panel": "The floating top-layer preview panel."
+		}
 	},
 	"z-inline": {
 		"summary": "Inline text with color and style props, for styling a run inside text.",
@@ -2745,7 +3701,20 @@
 				"title": "No size prop",
 				"text": "Intentional: z-inline preserves the surrounding typography."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Rendered inline text span (`span` or custom `tag`)."
+		},
+		"cssProperties": {
+			"--z-text-color": {
+				"description": "Default text color.",
+				"default": "var(--text-primary)"
+			},
+			"--z-text-weight": {
+				"description": "Numeric font weight override (set by the `weight` prop).",
+				"default": "inherit"
+			}
+		}
 	},
 	"z-input": {
 		"summary": "A single-line text field.",
@@ -2820,12 +3789,14 @@
 				"default": "false"
 			},
 			"kind": {
-				"default": "outline",
-				"description": "Visual treatment. Ghost uses a background tint on hover and focus.",
+				"description": "Surface treatment of the input: outline (default), opaque filled, soft subtle, or borderless ghost.",
 				"values": [
 					"outline",
+					"filled",
+					"subtle",
 					"ghost"
-				]
+				],
+				"default": "outline"
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
@@ -2851,7 +3822,29 @@
 				"action": "Submits the owning form."
 			}
 		],
-		"accessibility": "A native input with a visible label. Description and error text are linked with aria-describedby, and an error marks the field invalid. Use label, or wrap it in z-field."
+		"accessibility": "A native input with a visible label. Description and error text are linked with aria-describedby, and an error marks the field invalid. Use label, or wrap it in z-field.",
+		"cssParts": {
+			"base": "Outer bordered input container.",
+			"control": "Native `<input>` element."
+		},
+		"cssProperties": {
+			"--z-input-bg": {
+				"description": "Resting background fill of the input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-input-border-color": {
+				"description": "Resting border color of the input.",
+				"default": "var(--border-default)"
+			},
+			"--z-input-radius": {
+				"description": "Corner radius of the input.",
+				"default": "var(--radius-md)"
+			},
+			"--z-input-padding-inline": {
+				"description": "Horizontal inner padding of the input.",
+				"default": "var(--space-3)"
+			}
+		}
 	},
 	"z-input-otp": {
 		"summary": "A row of single-character cells for one-time codes.",
@@ -2925,7 +3918,33 @@
 				"action": "Clears the cell and steps back."
 			}
 		],
-		"accessibility": "A role=\"group\" named by label, holding one native input per character, each named \"Digit n of N\". Typing advances and Backspace steps back."
+		"accessibility": "A role=\"group\" named by label, holding one native input per character, each named \"Digit n of N\". Typing advances and Backspace steps back.",
+		"cssParts": {
+			"base": "Root group container holding the code cells.",
+			"cell": "Single-character code input cell."
+		},
+		"cssProperties": {
+			"--z-input-otp-size": {
+				"description": "Width of each OTP cell (height scales proportionally).",
+				"default": "2.75rem"
+			},
+			"--z-input-otp-gap": {
+				"description": "Gap between OTP cells.",
+				"default": "var(--space-2)"
+			},
+			"--z-input-otp-radius": {
+				"description": "Corner radius of each OTP cell.",
+				"default": "var(--radius-md)"
+			},
+			"--z-input-otp-bg": {
+				"description": "Resting background fill of each OTP cell.",
+				"default": "var(--control-surface)"
+			},
+			"--z-input-otp-border-color": {
+				"description": "Resting border color of each OTP cell.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-kbd": {
 		"summary": "A keyboard key cap for documenting shortcuts.",
@@ -2953,7 +3972,28 @@
 			"default": "The key name."
 		},
 		"keyboard": [],
-		"accessibility": "Plain text styled as a key cap. Write the key as text, such as Enter, so assistive technology can read it."
+		"accessibility": "Plain text styled as a key cap. Write the key as text, such as Enter, so assistive technology can read it.",
+		"cssParts": {
+			"base": "Primary `<kbd>` keycap element."
+		},
+		"cssProperties": {
+			"--z-kbd-bg": {
+				"description": "Keycap background color.",
+				"default": "color-mix(in oklch, var(--surface-subtle) 70%, transparent)"
+			},
+			"--z-kbd-color": {
+				"description": "Keycap text color.",
+				"default": "var(--text-primary)"
+			},
+			"--z-kbd-border-color": {
+				"description": "Keycap border color.",
+				"default": "var(--border-default)"
+			},
+			"--z-kbd-radius": {
+				"description": "Keycap border radius.",
+				"default": "var(--radius-sm)"
+			}
+		}
 	},
 	"z-label": {
 		"summary": "A small-caps label for controls and metadata.",
@@ -3004,7 +4044,20 @@
 				"title": "Accessibility",
 				"text": "Every input needs a programmatic label. Use an id on z-label and aria-labelledby on the control."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Rendered small-caps label element (`span` or custom `tag`)."
+		},
+		"cssProperties": {
+			"--z-text-color": {
+				"description": "Default text color when `color` is `primary` or unset.",
+				"default": "var(--text-primary)"
+			},
+			"--z-text-weight": {
+				"description": "Numeric font weight override (set by the `weight` prop).",
+				"default": "var(--font-weight-semibold)"
+			}
+		}
 	},
 	"z-line": {
 		"summary": "A hairline rule, horizontal or vertical.",
@@ -3021,7 +4074,20 @@
 				"title": "Accessibility",
 				"text": "Use a semantic heading or separator label when the division itself must be announced."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Hairline rule element."
+		},
+		"cssProperties": {
+			"--z-line-color": {
+				"description": "Color of the rule.",
+				"default": "var(--border-default)"
+			},
+			"--z-line-thickness": {
+				"description": "Thickness of the rule.",
+				"default": "var(--control-border-width)"
+			}
+		}
 	},
 	"z-link": {
 		"summary": "An inline text link with an animated underline.",
@@ -3088,7 +4154,22 @@
 				"action": "Follows the link."
 			}
 		],
-		"accessibility": "A native link. An external link adds rel=\"noopener noreferrer\" and an icon that is hidden from assistive technology, so say \"opens in a new tab\" in the text if that matters. A disabled link has aria-disabled."
+		"accessibility": "A native link. An external link adds rel=\"noopener noreferrer\" and an icon that is hidden from assistive technology, so say \"opens in a new tab\" in the text if that matters. A disabled link has aria-disabled.",
+		"cssParts": {
+			"base": "Primary anchor element.",
+			"control": "Interactive anchor element (alias of `base`).",
+			"icon": "External-link indicator icon."
+		},
+		"cssProperties": {
+			"--z-link-color": {
+				"description": "Link text and underline color.",
+				"default": "var(--accent-secondary)"
+			},
+			"--z-link-gap": {
+				"description": "Gap between link label and icons.",
+				"default": "0.375em"
+			}
+		}
 	},
 	"z-list": {
 		"summary": "A vertical stack of rows on a card surface.",
@@ -3110,7 +4191,29 @@
 			"default": "The z-list-row children."
 		},
 		"keyboard": [],
-		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged."
+		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged.",
+		"cssParts": {
+			"base": "Primary vertical list container.",
+			"label": "Optional uppercase section label."
+		},
+		"cssProperties": {
+			"--z-list-bg": {
+				"description": "List container background color.",
+				"default": "var(--surface-default)"
+			},
+			"--z-list-border-color": {
+				"description": "Outer border and row divider color.",
+				"default": "var(--border-default)"
+			},
+			"--z-list-radius": {
+				"description": "Border radius of the list container.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-list-gap": {
+				"description": "Vertical gap between list rows.",
+				"default": "0"
+			}
+		}
 	},
 	"z-list-row": {
 		"summary": "One row inside a list.",
@@ -3128,7 +4231,24 @@
 			"default": "The row content."
 		},
 		"keyboard": [],
-		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged."
+		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged.",
+		"cssParts": {
+			"base": "Primary horizontal flex row container."
+		},
+		"cssProperties": {
+			"--z-list-row-padding": {
+				"description": "Inner padding of the row.",
+				"default": "var(--space-3) var(--space-4)"
+			},
+			"--z-list-row-gap": {
+				"description": "Row and column gap between slotted items.",
+				"default": "var(--space-1) var(--space-3-5)"
+			},
+			"--z-list-row-hover-bg": {
+				"description": "Hover background color when `is-clickable` is set.",
+				"default": "color-mix(in oklch, var(--text-primary) 6%, transparent)"
+			}
+		}
 	},
 	"z-marquee": {
 		"summary": "An endless auto-scrolling row or column of content.",
@@ -3174,7 +4294,22 @@
 			"default": "The content that scrolls. Give it two equal-width copies for a seamless loop."
 		},
 		"keyboard": [],
-		"accessibility": "Moving content. The repeated copy is hidden from assistive technology so the text is read once. Do not put content in a marquee that people must read before it moves away."
+		"accessibility": "Moving content. The repeated copy is hidden from assistive technology so the text is read once. Do not put content in a marquee that people must read before it moves away.",
+		"cssParts": {
+			"base": "Primary clipped marquee viewport.",
+			"viewport": "Scrollable marquee viewport (alias of `base`).",
+			"track": "Flex track holding the original and cloned item groups."
+		},
+		"cssProperties": {
+			"--z-marquee-gap": {
+				"description": "Spacing between marquee items and loop copies.",
+				"default": "var(--space-6)"
+			},
+			"--z-marquee-duration": {
+				"description": "Duration of one full marquee loop.",
+				"default": "40s"
+			}
+		}
 	},
 	"z-menu": {
 		"summary": "A dropdown menu opened from a trigger.",
@@ -3260,7 +4395,42 @@
 				"title": "Keyboard",
 				"text": "Arrow keys move, Enter or Space activates, and Escape closes. Do not use it for a required or primary flow."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary menu wrapper container.",
+			"panel": "The floating top-layer menu popover.",
+			"header": "A non-interactive section heading rendered from `z-menu-label`.",
+			"option": "An interactive menu item button.",
+			"label": "The primary label text of a menu item.",
+			"description": "The secondary description line of a menu item.",
+			"icon": "The leading check indicator or item icon."
+		},
+		"cssProperties": {
+			"--z-menu-min-width": {
+				"description": "Minimum width of the menu panel.",
+				"default": "12rem"
+			},
+			"--z-menu-max-height": {
+				"description": "Maximum height of the menu panel before scrolling.",
+				"default": "none"
+			},
+			"--z-menu-bg": {
+				"description": "Background of the menu panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-menu-border-color": {
+				"description": "Border color of the menu panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-menu-radius": {
+				"description": "Border radius of the menu panel.",
+				"default": "var(--radius-md)"
+			},
+			"--z-menu-padding": {
+				"description": "Inner padding of the menu panel.",
+				"default": "var(--space-1-5)"
+			}
+		}
 	},
 	"z-menu-item": {
 		"summary": "One entry in a menu.",
@@ -3303,12 +4473,18 @@
 			"default": "The item text."
 		},
 		"keyboard": [],
-		"accessibility": "One entry in a menu. The menu renders it as menuitem, menuitemradio or menuitemcheckbox (by type), with aria-checked for choice rows and the description linked by aria-describedby, and manages focus and selection."
+		"accessibility": "One entry in a menu. The menu renders it as menuitem, menuitemradio or menuitemcheckbox (by type), with aria-checked for choice rows and the description linked by aria-describedby, and manages focus and selection.",
+		"cssParts": {
+			"base": "The primary inline container for the menu item content."
+		}
 	},
 	"z-menu-separator": {
 		"summary": "A divider between menu entries.",
 		"keyboard": [],
-		"accessibility": "A divider between menu entries. The menu hides it from the item order."
+		"accessibility": "A divider between menu entries. The menu hides it from the item order.",
+		"cssParts": {
+			"base": "The primary shadow-root container for the declarative menu separator."
+		}
 	},
 	"z-menu-label": {
 		"summary": "A section heading inside a menu.",
@@ -3316,7 +4492,10 @@
 			"default": "The heading text."
 		},
 		"keyboard": [],
-		"accessibility": "Not focusable and skipped by the keyboard. The rows after it, up to the next label or separator, form a group (role=group) named by this text."
+		"accessibility": "Not focusable and skipped by the keyboard. The rows after it, up to the next label or separator, form a group (role=group) named by this text.",
+		"cssParts": {
+			"base": "The primary shadow-root container for the declarative menu label."
+		}
 	},
 	"z-nav-menu": {
 		"summary": "A horizontal navigation bar driven by an items array.",
@@ -3380,7 +4559,42 @@
 				"title": "Menu depth",
 				"text": "Keep one nested level. If a visitor must drill further, use a landing page or sidebar instead."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary horizontal `<nav>` bar.",
+			"trigger": "A top-level navigation link or submenu trigger button.",
+			"icon": "The dropdown caret SVG inside a submenu trigger.",
+			"panel": "The floating top-layer submenu popover.",
+			"option": "An interactive item link or button inside the submenu.",
+			"label": "The primary label of a submenu item.",
+			"description": "The secondary description of a submenu item."
+		},
+		"cssProperties": {
+			"--z-nav-menu-gap": {
+				"description": "Gap between top-level navigation items.",
+				"default": "var(--space-1)"
+			},
+			"--z-nav-menu-panel-min-width": {
+				"description": "Minimum width of the dropdown submenu panel.",
+				"default": "16rem"
+			},
+			"--z-nav-menu-panel-padding": {
+				"description": "Inner padding of the dropdown submenu panel.",
+				"default": "var(--space-1-5)"
+			},
+			"--z-nav-menu-bg": {
+				"description": "Background of the dropdown submenu panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-nav-menu-border-color": {
+				"description": "Border color of the dropdown submenu panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-nav-menu-radius": {
+				"description": "Border radius of the dropdown submenu panel.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-number-input": {
 		"summary": "A numeric field with optional stepper buttons.",
@@ -3461,6 +4675,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"kind": {
+				"description": "Surface treatment of the number input: outline (default), opaque filled, soft subtle, or borderless ghost.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
 			}
 		},
 		"events": {
@@ -3495,6 +4719,26 @@
 		"slots": {
 			"start": "A visual adornment before the value, inside the field box: a currency sign, an icon. It stays visible while editing, is marked inert when disabled, and is never part of the value or the accessible name.",
 			"end": "A visual adornment after the value, such as a unit (BPM, px). It stays visible while editing, is marked inert when disabled, and is never part of the value or the accessible name. Put a unit that matters in aria-label, e.g. \"Tempo in BPM\"."
+		},
+		"cssParts": {
+			"base": "Outer bordered number input container.",
+			"control": "Native spinbutton text `<input>`.",
+			"decrement": "Optional decrease stepper button.",
+			"increment": "Optional increase stepper button."
+		},
+		"cssProperties": {
+			"--z-number-input-bg": {
+				"description": "Resting background fill of the number input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-number-input-border-color": {
+				"description": "Resting border color of the number input.",
+				"default": "var(--border-default)"
+			},
+			"--z-number-input-radius": {
+				"description": "Corner radius of the number input.",
+				"default": "var(--radius-md)"
+			}
 		}
 	},
 	"z-number-range-input": {
@@ -3572,6 +4816,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"kind": {
+				"description": "Surface treatment of the range input: outline (default), opaque filled, soft subtle, or borderless ghost.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
 			}
 		},
 		"events": {
@@ -3594,7 +4848,26 @@
 				"title": "Use for range",
 				"text": "Use z-range when dragging a handle beats typing an exact number."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer bordered range-input frame.",
+			"control": "Lower and upper inner `z-number-input` controls.",
+			"separator": "Range separator glyph between the two bounds."
+		},
+		"cssProperties": {
+			"--z-number-range-input-bg": {
+				"description": "Resting background fill of the range input frame.",
+				"default": "var(--control-surface)"
+			},
+			"--z-number-range-input-border-color": {
+				"description": "Resting border color of the range input frame.",
+				"default": "var(--border-default)"
+			},
+			"--z-number-range-input-radius": {
+				"description": "Corner radius of the range input frame.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-calendar": {
 		"summary": "A month grid for picking one day or a range of days.",
@@ -3692,7 +4965,34 @@
 				"title": "Not a form field",
 				"text": "z-calendar does not submit with a form. Use z-date-input for a field that does."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Root calendar container.",
+			"header": "Month and year stepper navigation header.",
+			"title": "Month and year heading labels.",
+			"body": "Month grid container.",
+			"row": "Weekday header row and calendar week rows.",
+			"cell": "Individual day gridcell wrapper.",
+			"day": "Interactive day button inside a gridcell."
+		},
+		"cssProperties": {
+			"--z-calendar-cell-size": {
+				"description": "Height of each day cell in the month grid.",
+				"default": "2.25rem"
+			},
+			"--z-calendar-radius": {
+				"description": "Corner radius of the calendar surface.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-calendar-bg": {
+				"description": "Background fill of the calendar surface.",
+				"default": "var(--surface-default)"
+			},
+			"--z-calendar-padding": {
+				"description": "Inner padding of the calendar surface.",
+				"default": "var(--space-3)"
+			}
+		}
 	},
 	"z-date-input": {
 		"summary": "A text field for one date or a range of dates, with an optional calendar.",
@@ -3780,6 +5080,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"kind": {
+				"description": "Surface treatment of the date input: outline (default), opaque filled, soft subtle, or borderless ghost.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
 			}
 		},
 		"events": {
@@ -3818,7 +5128,29 @@
 				"title": "Keep the value ISO",
 				"text": "format changes only what is shown. Store and send the ISO value so dates stay unambiguous across locales."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer bordered date-input frame.",
+			"control": "Date text `<input>` element(s).",
+			"separator": "Range separator glyph between start and end inputs when `is-range` is set.",
+			"trigger": "Calendar popover toggle button when `has-calendar` is set.",
+			"icon": "Calendar glyph inside the trigger button.",
+			"panel": "Floating top-layer calendar popover dialog."
+		},
+		"cssProperties": {
+			"--z-date-input-bg": {
+				"description": "Resting background fill of the date input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-date-input-border-color": {
+				"description": "Resting border color of the date input.",
+				"default": "var(--border-default)"
+			},
+			"--z-date-input-radius": {
+				"description": "Corner radius of the date input.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-pagination": {
 		"summary": "Numbered page navigation with previous and next arrows.",
@@ -3867,7 +5199,34 @@
 				"action": "Goes to that page and fires change."
 			}
 		],
-		"accessibility": "A nav landmark named by label, or Pagination by default. The current page has aria-current=\"page\", and the previous and next arrows are native buttons with localised names that disable at the ends."
+		"accessibility": "A nav landmark named by label, or Pagination by default. The current page has aria-current=\"page\", and the previous and next arrows are native buttons with localised names that disable at the ends.",
+		"cssParts": {
+			"base": "Outer navigation landmark containing the pagination controls.",
+			"control": "Previous, next, and numbered page buttons.",
+			"icon": "Previous and next arrow icons."
+		},
+		"cssProperties": {
+			"--z-pagination-gap": {
+				"description": "Gap between pagination buttons.",
+				"default": "var(--space-1-5)"
+			},
+			"--z-pagination-radius": {
+				"description": "Corner radius of pagination buttons.",
+				"default": "var(--radius-md)"
+			},
+			"--z-pagination-active-bg": {
+				"description": "Background fill of the current page button.",
+				"default": "color-mix(in oklch, var(--tone) 12%, transparent)"
+			},
+			"--z-pagination-active-color": {
+				"description": "Text color of the current page button.",
+				"default": "var(--tone)"
+			},
+			"--z-pagination-active-border": {
+				"description": "Border color of the current page button.",
+				"default": "var(--tone)"
+			}
+		}
 	},
 	"z-pointer-follow": {
 		"summary": "A custom cursor that trails the pointer.",
@@ -3898,7 +5257,26 @@
 			"default": "The area the cursor follows inside."
 		},
 		"keyboard": [],
-		"accessibility": "A decorative cursor effect, hidden from assistive technology. It never replaces the real pointer or focus ring."
+		"accessibility": "A decorative cursor effect, hidden from assistive technology. It never replaces the real pointer or focus ring.",
+		"cssParts": {
+			"base": "The floating pointer-follower container.",
+			"dot": "The circular cursor dot.",
+			"label": "The optional pill label next to the cursor dot."
+		},
+		"cssProperties": {
+			"--z-pointer-follow-size": {
+				"description": "Diameter of the cursor dot.",
+				"default": "0.85rem"
+			},
+			"--z-pointer-follow-color": {
+				"description": "Fill color of the cursor dot and label pill.",
+				"default": "var(--tone)"
+			},
+			"--z-pointer-follow-radius": {
+				"description": "Border radius of the label pill.",
+				"default": "var(--radius-sm)"
+			}
+		}
 	},
 	"z-popover": {
 		"summary": "A click-triggered floating panel for rich content.",
@@ -3961,13 +5339,37 @@
 			"default": "The panel content."
 		},
 		"cssProperties": {
-			"--z-overlay-max-width": {
-				"description": "Widest the panel may grow.",
+			"--z-popover-max-width": {
+				"description": "Maximum width of the popover panel (falls back to `--z-overlay-max-width`).",
 				"default": "22rem"
 			},
+			"--z-popover-min-width": {
+				"description": "Minimum width of the popover panel.",
+				"default": "12rem"
+			},
+			"--z-popover-padding": {
+				"description": "Inner padding of the popover panel (falls back to `--z-overlay-padding`).",
+				"default": "var(--space-4)"
+			},
+			"--z-popover-bg": {
+				"description": "Background of the popover panel (falls back to `--z-overlay-bg`).",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-popover-border-color": {
+				"description": "Border color of the popover panel (falls back to `--z-overlay-border-color`).",
+				"default": "var(--border-default)"
+			},
+			"--z-popover-radius": {
+				"description": "Border radius of the popover panel (falls back to `--z-overlay-radius`).",
+				"default": "var(--radius-md)"
+			},
 			"--z-overlay-padding": {
-				"description": "Padding inside the panel.",
-				"default": "1rem"
+				"description": "Shared floating overlay padding fallback.",
+				"default": "var(--space-4)"
+			},
+			"--z-overlay-max-width": {
+				"description": "Shared floating overlay max-width fallback.",
+				"default": "22rem"
 			}
 		},
 		"keyboard": [
@@ -3990,7 +5392,11 @@
 				"title": "Choice",
 				"text": "Use for short contextual content. Do not place a destructive confirmation or essential form inside it."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary floating popover surface.",
+			"panel": "The floating top-layer popover panel."
+		}
 	},
 	"z-progress": {
 		"summary": "A slim linear progress meter, determinate or indeterminate.",
@@ -4032,7 +5438,30 @@
 			}
 		},
 		"keyboard": [],
-		"accessibility": "role=\"progressbar\". It needs a name: set aria-label or label it nearby. An indeterminate bar has no value to report."
+		"accessibility": "role=\"progressbar\". It needs a name: set aria-label or label it nearby. An indeterminate bar has no value to report.",
+		"cssParts": {
+			"base": "Outer progress bar container.",
+			"track": "Background track spanning the full progress width.",
+			"bar": "Filled progress indicator bar."
+		},
+		"cssProperties": {
+			"--z-progress-height": {
+				"description": "Height of the progress track (`0.3125rem` for `sm`, `0.75rem` for `lg`).",
+				"default": "0.5rem"
+			},
+			"--z-progress-track": {
+				"description": "Background color of the unfilled progress track.",
+				"default": "color-mix(in oklch, var(--border-default) 70%, transparent)"
+			},
+			"--z-progress-fill": {
+				"description": "Fill color of the progress bar.",
+				"default": "var(--tone)"
+			},
+			"--z-progress-radius": {
+				"description": "Corner radius of the progress track and bar.",
+				"default": "var(--radius-full)"
+			}
+		}
 	},
 	"z-radio": {
 		"summary": "A single radio option.",
@@ -4087,7 +5516,27 @@
 				"title": "change",
 				"text": "Reports event.detail.checked and value."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Root clickable label container.",
+			"control": "Circular outer radio ring.",
+			"dot": "Inner selection dot shown when checked.",
+			"label": "Visible radio option label text."
+		},
+		"cssProperties": {
+			"--z-radio-size": {
+				"description": "Diameter of the outer radio ring.",
+				"default": "1.125rem"
+			},
+			"--z-radio-dot-size": {
+				"description": "Diameter of the inner selected dot.",
+				"default": "0.55rem"
+			},
+			"--z-radio-border-color": {
+				"description": "Resting border color of the radio ring.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-radio-group": {
 		"summary": "Coordinates single selection across radio options.",
@@ -4167,7 +5616,16 @@
 				"title": "Children",
 				"text": "Direct z-radio children with unique values."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Root radiogroup container holding the radio options."
+		},
+		"cssProperties": {
+			"--z-radio-group-gap": {
+				"description": "Gap between radio options.",
+				"default": "var(--space-3)"
+			}
+		}
 	},
 	"z-range": {
 		"summary": "A slider with two handles for picking a range.",
@@ -4239,7 +5697,29 @@
 				"title": "Initialization",
 				"text": "Handles are read on mount. Remount when restoring a different initial handle set."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer dual-handle range slider container.",
+			"value": "Range value readout pill shown when `does-show-value` is set.",
+			"rail": "Interactive rail holding track layers and range inputs.",
+			"track": "Unselected reachable track bar.",
+			"bar": "Active filled bar between the lower and upper handles.",
+			"control": "Lower and upper native range inputs."
+		},
+		"cssProperties": {
+			"--z-range-track-height": {
+				"description": "Thickness of the range track and active bar.",
+				"default": "4px"
+			},
+			"--z-range-thumb-size": {
+				"description": "Diameter of each range handle thumb.",
+				"default": "1rem"
+			},
+			"--z-range-track-bg": {
+				"description": "Color of the unselected track.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-relative-time": {
 		"summary": "A small, self-updating timestamp such as \"2m\" or \"Yesterday\".",
@@ -4265,7 +5745,16 @@
 			}
 		},
 		"keyboard": [],
-		"accessibility": "Renders text such as 2m. The absolute date and time are in the title. Where the exact time matters, write it in nearby text."
+		"accessibility": "Renders text such as 2m. The absolute date and time are in the title. Where the exact time matters, write it in nearby text.",
+		"cssParts": {
+			"base": "Formatted relative `<time>` element."
+		},
+		"cssProperties": {
+			"--z-relative-time-color": {
+				"description": "Text color of the formatted timestamp.",
+				"default": "inherit"
+			}
+		}
 	},
 	"z-row": {
 		"summary": "A horizontal flex line extending the shared box-model base, with numeric gap, axis alignment, wrapping, and responsive stack-below.",
@@ -4397,7 +5886,16 @@
 			"default": "The content."
 		},
 		"keyboard": [],
-		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged."
+		"accessibility": "Layout only. It adds no role or label and passes its content through unchanged.",
+		"cssParts": {
+			"base": "Primary horizontal flex container."
+		},
+		"cssProperties": {
+			"--z-row-gap": {
+				"description": "Gap between row items (overridden by the `gap` prop).",
+				"default": "0"
+			}
+		}
 	},
 	"z-scroll-area": {
 		"summary": "An overflow container with slim themed scrollbars.",
@@ -4465,7 +5963,33 @@
 				"title": "Preserve context",
 				"text": "Use a visible title or surrounding region so people know what can scroll."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary scrollable viewport container.",
+			"viewport": "Scrollable viewport element (alias of `base`)."
+		},
+		"cssProperties": {
+			"--z-scroll-area-height": {
+				"description": "Viewport height (overridden by `height`).",
+				"default": "auto"
+			},
+			"--z-scroll-area-max-height": {
+				"description": "Viewport maximum height (overridden by `max-height`).",
+				"default": "100%"
+			},
+			"--z-scroll-area-max-width": {
+				"description": "Viewport maximum width (overridden by `max-width`).",
+				"default": "none"
+			},
+			"--z-scroll-area-thumb-color": {
+				"description": "Resting color of the themed scrollbar thumb.",
+				"default": "var(--border-default)"
+			},
+			"--z-scroll-area-thumb-hover-color": {
+				"description": "Hover color of the themed scrollbar thumb.",
+				"default": "var(--border-strong)"
+			}
+		}
 	},
 	"z-section": {
 		"summary": "A vertical page band with top and bottom spacing.",
@@ -4498,7 +6022,28 @@
 				"title": "Use semantic regions",
 				"text": "A section should group one idea, workflow phase, or page region."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Inner section content container."
+		},
+		"cssProperties": {
+			"--z-section-space-top": {
+				"description": "Top padding of the section (overridden by `space` / `space-top`).",
+				"default": "0"
+			},
+			"--z-section-space-bottom": {
+				"description": "Bottom padding of the section (overridden by `space` / `space-bottom`).",
+				"default": "0"
+			},
+			"--z-section-container": {
+				"description": "Optional max-width of the inner container (overridden by `container`).",
+				"default": "none"
+			},
+			"--z-section-gutter": {
+				"description": "Inline padding of the inner container (overridden by `gutter`).",
+				"default": "0"
+			}
+		}
 	},
 	"z-select": {
 		"summary": "A custom dropdown for picking one option.",
@@ -4558,13 +6103,15 @@
 				"default": "false"
 			},
 			"kind": {
-				"default": "outline",
-				"description": "Visual treatment of the trigger. Soft adds a tone tint. Ghost uses a background tint on hover, press, and while open. Its chevron appears on hover, visible keyboard focus, or while open.",
+				"description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost.",
 				"values": [
 					"outline",
+					"filled",
+					"subtle",
 					"soft",
 					"ghost"
-				]
+				],
+				"default": "outline"
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
@@ -4616,7 +6163,34 @@
 				"title": "Choose combobox for search",
 				"text": "Use z-combobox for large or filterable option sets."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary select trigger button.",
+			"trigger": "Interactive combobox trigger button (alias of `base`).",
+			"control": "Interactive select control (alias of `base`).",
+			"value": "Selected option label or placeholder text.",
+			"icon": "Trailing dropdown chevron icon.",
+			"panel": "Floating top-layer options listbox popover.",
+			"option": "Selectable option row inside the panel."
+		},
+		"cssProperties": {
+			"--z-select-bg": {
+				"description": "Resting background fill of the select trigger.",
+				"default": "var(--control-surface)"
+			},
+			"--z-select-border-color": {
+				"description": "Resting border color of the select trigger.",
+				"default": "var(--border-default)"
+			},
+			"--z-select-radius": {
+				"description": "Corner radius of the select trigger.",
+				"default": "var(--radius-md)"
+			},
+			"--z-select-max-height": {
+				"description": "Maximum height of the floating options panel before scrolling.",
+				"default": "16rem"
+			}
+		}
 	},
 	"z-separator": {
 		"summary": "A divider with an optional centered label.",
@@ -4636,7 +6210,30 @@
 			"default": "The centered label, when there is one."
 		},
 		"keyboard": [],
-		"accessibility": "role=\"separator\" when it stands alone. A label is shown as text and read as part of the page."
+		"accessibility": "role=\"separator\" when it stands alone. A label is shown as text and read as part of the page.",
+		"cssParts": {
+			"base": "Primary separator container.",
+			"line": "Hairline divider rule segment.",
+			"label": "Optional centered separator label."
+		},
+		"cssProperties": {
+			"--z-separator-color": {
+				"description": "Color of the divider line.",
+				"default": "var(--border-default)"
+			},
+			"--z-separator-gap": {
+				"description": "Space between the label and flanking divider lines.",
+				"default": "var(--space-4)"
+			},
+			"--z-separator-thickness": {
+				"description": "Line thickness (height when horizontal, width when vertical).",
+				"default": "var(--control-border-width)"
+			},
+			"--z-separator-label-color": {
+				"description": "Text color of the centered label.",
+				"default": "var(--text-secondary)"
+			}
+		}
 	},
 	"z-sheet": {
 		"summary": "A panel that slides in from an edge of the screen.",
@@ -4687,8 +6284,16 @@
 		},
 		"cssProperties": {
 			"--z-sheet-size": {
-				"description": "Size of the sheet along its open edge: the width for a left or right sheet, the height for a top or bottom one.",
+				"description": "Width of a left- or right-anchored sheet.",
 				"default": "22rem"
+			},
+			"--z-sheet-bg": {
+				"description": "Background of the sheet panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-sheet-border-color": {
+				"description": "Border color of the sheet panel.",
+				"default": "var(--border-default)"
 			}
 		},
 		"keyboard": [
@@ -4711,7 +6316,17 @@
 				"title": "Slots",
 				"text": "Use trigger, default content, and optional footer slots. The footer remains separate from the scrolling body."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary modal sheet surface.",
+			"panel": "The edge-anchored modal sheet container.",
+			"body": "The scrollable body region containing header, description, and content.",
+			"header": "The top header row holding the title and close button.",
+			"title": "The sheet heading element.",
+			"description": "The sheet description paragraph.",
+			"close": "The dismiss icon button in the header.",
+			"footer": "The footer action bar wrapping the footer slot."
+		}
 	},
 	"z-sidebar": {
 		"summary": "A vertical navigation rail driven by an items array.",
@@ -4756,12 +6371,28 @@
 		},
 		"cssProperties": {
 			"--z-sidebar-width": {
-				"description": "Width of the expanded rail.",
+				"description": "Expanded width of the sidebar.",
 				"default": "16rem"
 			},
 			"--z-sidebar-collapsed-width": {
-				"description": "Width of the rail when is-collapsed.",
+				"description": "Width of the sidebar when `is-collapsed` is set.",
 				"default": "4rem"
+			},
+			"--z-sidebar-gap": {
+				"description": "Vertical gap between sidebar navigation entries.",
+				"default": "var(--space-1)"
+			},
+			"--z-sidebar-bg": {
+				"description": "Background of the sidebar container.",
+				"default": "var(--surface-page)"
+			},
+			"--z-sidebar-border-color": {
+				"description": "Border color of the sidebar container.",
+				"default": "var(--border-default)"
+			},
+			"--z-sidebar-radius": {
+				"description": "Border radius of the sidebar container.",
+				"default": "var(--radius-lg)"
 			}
 		},
 		"keyboard": [
@@ -4788,7 +6419,17 @@
 				"title": "Height",
 				"text": "Give the host or an ancestor a bounded height when using header/footer, so only the navigation section scrolls."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary vertical sidebar wrapper.",
+			"header": "The pinned header region wrapping the header slot.",
+			"body": "The scrollable `<nav>` region containing links and groups.",
+			"trigger": "A collapsible group heading disclosure button.",
+			"option": "A navigation link or button item.",
+			"label": "The visible text label of a navigation item.",
+			"icon": "A leading item icon or group disclosure chevron.",
+			"footer": "The pinned footer region wrapping the footer slot."
+		}
 	},
 	"z-skeleton": {
 		"summary": "A loading placeholder with a shimmer.",
@@ -4823,7 +6464,29 @@
 			}
 		},
 		"keyboard": [],
-		"accessibility": "Sets aria-busy and aria-live=\"polite\" while it shows. It is decorative, so replace it with the real content as soon as it loads."
+		"accessibility": "Sets aria-busy and aria-live=\"polite\" while it shows. It is decorative, so replace it with the real content as soon as it loads.",
+		"cssParts": {
+			"base": "Primary placeholder element (or stack container when `lines` is greater than 1).",
+			"row": "Individual text placeholder line when `lines` is greater than 1."
+		},
+		"cssProperties": {
+			"--z-skeleton-color": {
+				"description": "Base fill color of the loading placeholder.",
+				"default": "var(--border-default)"
+			},
+			"--z-skeleton-shimmer": {
+				"description": "Highlight color of the animated shimmer sweep.",
+				"default": "oklch(from var(--z-skeleton-color, var(--border-default)) calc(l + 0.09) c h)"
+			},
+			"--z-skeleton-radius": {
+				"description": "Corner radius of the placeholder (`var(--radius-md)` for `shape=\"rect\"`).",
+				"default": "var(--radius-full)"
+			},
+			"--z-skeleton-gap": {
+				"description": "Vertical gap between placeholder lines when `lines` is greater than 1.",
+				"default": "var(--space-2-5)"
+			}
+		}
 	},
 	"z-slider": {
 		"summary": "A single-value slider built on a native range input.",
@@ -4911,6 +6574,25 @@
 		],
 		"slots": {
 			"value": "Custom value presentation rendered at the inline end of the slider track row in place of the default value pill."
+		},
+		"cssParts": {
+			"base": "Root row containing the range control and optional value readout.",
+			"control": "Native range input control.",
+			"value": "Inline value readout pill."
+		},
+		"cssProperties": {
+			"--z-slider-track-height": {
+				"description": "Thickness of the slider track.",
+				"default": "4px"
+			},
+			"--z-slider-thumb-size": {
+				"description": "Diameter of the slider thumb.",
+				"default": "1rem"
+			},
+			"--z-slider-track-bg": {
+				"description": "Color of the unfilled portion of the track.",
+				"default": "var(--border-default)"
+			}
 		}
 	},
 	"z-sortable": {
@@ -4955,7 +6637,24 @@
 			"default": "The items to reorder. Each direct child is one item."
 		},
 		"keyboard": [],
-		"accessibility": "Reordering is pointer-only. Offer another way to reorder, such as move up and down buttons, for anyone who cannot use a pointer."
+		"accessibility": "Reordering is pointer-only. Offer another way to reorder, such as move up and down buttons, for anyone who cannot use a pointer.",
+		"cssParts": {
+			"base": "Primary sortable list container."
+		},
+		"cssProperties": {
+			"--z-sortable-placeholder-bg": {
+				"description": "Background fill of the drop placeholder.",
+				"default": "color-mix(in oklch, var(--text-secondary) 8%, transparent)"
+			},
+			"--z-sortable-placeholder-border-color": {
+				"description": "Dashed border color of the drop placeholder.",
+				"default": "var(--border-default)"
+			},
+			"--z-sortable-placeholder-radius": {
+				"description": "Border radius of the drop placeholder.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-spacer": {
 		"summary": "An empty element that adds fixed or flexible space.",
@@ -4974,7 +6673,16 @@
 				"title": "Use sparingly",
 				"text": "Ordinary sibling spacing belongs on the parent via gap."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Non-semantic inner spacer box."
+		},
+		"cssProperties": {
+			"--z-spacer-size": {
+				"description": "Width and height of the spacer when not growing (overridden by `size`).",
+				"default": "0"
+			}
+		}
 	},
 	"z-stat": {
 		"summary": "A statistic: a large value over a small label.",
@@ -5042,7 +6750,18 @@
 			"label": "The label, in place of the label prop."
 		},
 		"keyboard": [],
-		"accessibility": "Plain text: a value above a label. Keep the label as real text so the number has context."
+		"accessibility": "Plain text: a value above a label. Keep the label as real text so the number has context.",
+		"cssParts": {
+			"base": "Primary stacked stat container.",
+			"value": "Prominent statistic value heading.",
+			"label": "Supporting caption label."
+		},
+		"cssProperties": {
+			"--z-stat-gap": {
+				"description": "Vertical gap between value and label.",
+				"default": "var(--space-1)"
+			}
+		}
 	},
 	"z-status-dot": {
 		"summary": "A small presence dot with an optional pulse and label.",
@@ -5081,7 +6800,26 @@
 			}
 		},
 		"keyboard": [],
-		"accessibility": "role=\"status\" named by the status (\"online\", \"away\", ...), with the dot itself hidden from assistive technology. A label adds visible text. Do not rely on color alone."
+		"accessibility": "role=\"status\" named by the status (\"online\", \"away\", ...), with the dot itself hidden from assistive technology. A label adds visible text. Do not rely on color alone.",
+		"cssParts": {
+			"base": "Primary inline status indicator wrapper.",
+			"dot": "Colored presence dot.",
+			"label": "Optional status text label."
+		},
+		"cssProperties": {
+			"--z-status-dot-size": {
+				"description": "Diameter of the status dot.",
+				"default": "0.5rem"
+			},
+			"--z-status-dot-color": {
+				"description": "Fill color of the status dot and pulse ring.",
+				"default": "var(--text-secondary)"
+			},
+			"--z-status-dot-gap": {
+				"description": "Gap between the dot and label.",
+				"default": "var(--space-1)"
+			}
+		}
 	},
 	"z-subheading": {
 		"summary": "An uppercase subheading, one step below a heading.",
@@ -5137,7 +6875,20 @@
 			"default": "The text."
 		},
 		"keyboard": [],
-		"accessibility": "Text styling for a subheading. Use tag to choose the element your page outline needs."
+		"accessibility": "Text styling for a subheading. Use tag to choose the element your page outline needs.",
+		"cssParts": {
+			"base": "Rendered subheading element (`p` or custom `tag`)."
+		},
+		"cssProperties": {
+			"--z-text-color": {
+				"description": "Default text color when `color` is `primary` or unset.",
+				"default": "var(--text-primary)"
+			},
+			"--z-text-weight": {
+				"description": "Numeric font weight override (set by the `weight` prop).",
+				"default": "600"
+			}
+		}
 	},
 	"z-surface": {
 		"summary": "A themed container panel with elevation levels, kinds and tones.",
@@ -5210,7 +6961,28 @@
 				"title": "Avoid chrome by default",
 				"text": "Do not reach for a surface when spacing and a divider already explain the relationship."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary inner content wrapper inside the surface."
+		},
+		"cssProperties": {
+			"--z-surface-bg": {
+				"description": "Background fill of the surface.",
+				"default": "transparent"
+			},
+			"--z-surface-border-color": {
+				"description": "Border color of the surface.",
+				"default": "transparent"
+			},
+			"--z-surface-radius": {
+				"description": "Corner radius of the surface (overridden by `radius`).",
+				"default": "var(--radius-lg)"
+			},
+			"--z-surface-shadow": {
+				"description": "Box shadow of the surface (`var(--shadow-card)` when `is-elevated`).",
+				"default": "var(--card-shadow)"
+			}
+		}
 	},
 	"z-swap": {
 		"summary": "Toggles between two faces, an on state and an off state.",
@@ -5255,7 +7027,25 @@
 				"action": "Flips the faces and fires change."
 			}
 		],
-		"accessibility": "A native checkbox named by label, so Space flips it and screen readers announce the state. The two faces are decorative."
+		"accessibility": "A native checkbox named by label, so Space flips it and screen readers announce the state. The two faces are decorative.",
+		"cssParts": {
+			"base": "Outer interactive swap label.",
+			"control": "Visual container holding the active and inactive swap faces."
+		},
+		"cssProperties": {
+			"--z-swap-duration": {
+				"description": "Transition duration between faces.",
+				"default": "var(--motion-base)"
+			},
+			"--z-swap-gap": {
+				"description": "Gap between faces when `kind=\"beside\"`.",
+				"default": "var(--space-2)"
+			},
+			"--z-swap-ghost-opacity": {
+				"description": "Opacity of the inactive face when `has-ghost` is enabled.",
+				"default": "0.4"
+			}
+		}
 	},
 	"z-switch": {
 		"summary": "A binary toggle with a sliding knob.",
@@ -5332,7 +7122,28 @@
 				"title": "Choose deliberately",
 				"text": "A switch changes state now; a checkbox is better for deferred form submission."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Root clickable label container.",
+			"control": "Pill-shaped switch track.",
+			"track": "Pill-shaped switch track (domain alias for `control`).",
+			"thumb": "Sliding knob inside the switch track.",
+			"label": "Visible switch label text."
+		},
+		"cssProperties": {
+			"--z-switch-width": {
+				"description": "Width of the switch track.",
+				"default": "2.5rem"
+			},
+			"--z-switch-height": {
+				"description": "Height of the switch track.",
+				"default": "1.375rem"
+			},
+			"--z-switch-radius": {
+				"description": "Corner radius of the switch track.",
+				"default": "var(--radius-full)"
+			}
+		}
 	},
 	"z-tab": {
 		"summary": "One tab in a tab list.",
@@ -5349,7 +7160,16 @@
 			"default": "The tab label."
 		},
 		"keyboard": [],
-		"accessibility": "One tab in a tab list. The tab list gives it role=\"tab\" and manages selection."
+		"accessibility": "One tab in a tab list. The tab list gives it role=\"tab\" and manages selection.",
+		"cssParts": {
+			"base": "Inline flex container wrapping the tab label content."
+		},
+		"cssProperties": {
+			"--z-tab-gap": {
+				"description": "Gap between slotted items inside the tab label.",
+				"default": "var(--space-2)"
+			}
+		}
 	},
 	"z-table": {
 		"summary": "A data table driven by columns and rows attributes.",
@@ -5397,7 +7217,40 @@
 				"action": "On a clickable row: fires rowclick."
 			}
 		],
-		"accessibility": "A native table. A clickable row is focusable and fires on Enter and Space; without is-clickable rows stay out of the tab order."
+		"accessibility": "A native table. A clickable row is focusable and fires on Enter and Space; without is-clickable rows stay out of the tab order.",
+		"cssParts": {
+			"base": "Primary bordered scroll container around the table.",
+			"header": "Table header section (`thead`).",
+			"body": "Table body section (`tbody`).",
+			"row": "Table row (`tr`).",
+			"cell": "Table header or data cell (`th` and `td`)."
+		},
+		"cssProperties": {
+			"--z-table-border-color": {
+				"description": "Outer container and row divider border color.",
+				"default": "var(--border-default)"
+			},
+			"--z-table-radius": {
+				"description": "Border radius of the table wrapper.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-table-header-bg": {
+				"description": "Background color of the table header.",
+				"default": "transparent"
+			},
+			"--z-table-row-hover-bg": {
+				"description": "Background color of a hovered body row.",
+				"default": "color-mix(in oklch, var(--text-primary) 4%, transparent)"
+			},
+			"--z-table-row-stripe-bg": {
+				"description": "Alternating row tint when `is-striped` is set.",
+				"default": "color-mix(in oklch, var(--text-primary) 3%, transparent)"
+			},
+			"--z-table-cell-padding": {
+				"description": "Inner padding of table header and body cells.",
+				"default": "var(--space-4) var(--space-5)"
+			}
+		}
 	},
 	"z-tabs": {
 		"summary": "A tab list with optional panels.",
@@ -5463,7 +7316,35 @@
 				"title": "When to use",
 				"text": "Tabs work best for a small set of related panels. Use links for destinations that need independent URLs and browser history."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer wrapper containing the tablist and panels.",
+			"header": "Horizontal tablist bar containing the tab triggers.",
+			"trigger": "Individual tab button.",
+			"panel": "Content panel associated with a tab."
+		},
+		"cssProperties": {
+			"--z-tabs-gap": {
+				"description": "Gap between tab triggers in the tablist.",
+				"default": "var(--space-1)"
+			},
+			"--z-tabs-border-color": {
+				"description": "Bottom border color of the tablist.",
+				"default": "var(--border-default)"
+			},
+			"--z-tabs-indicator-color": {
+				"description": "Active tab text and bottom indicator color.",
+				"default": "var(--tone)"
+			},
+			"--z-tabs-tab-padding": {
+				"description": "Inner padding of each tab trigger.",
+				"default": "var(--space-3) var(--space-4)"
+			},
+			"--z-tabs-panel-padding-top": {
+				"description": "Top padding of each tab panel.",
+				"default": "var(--space-5)"
+			}
+		}
 	},
 	"z-text": {
 		"summary": "Body text in six sizes, with color and weight props.",
@@ -5520,7 +7401,20 @@
 			"default": "The text."
 		},
 		"keyboard": [],
-		"accessibility": "Renders the element named by tag, so use a semantic tag where one fits."
+		"accessibility": "Renders the element named by tag, so use a semantic tag where one fits.",
+		"cssParts": {
+			"base": "Rendered text element (`p` or custom `tag`)."
+		},
+		"cssProperties": {
+			"--z-text-color": {
+				"description": "Default text color when `color` is `primary` or unset.",
+				"default": "var(--text-primary)"
+			},
+			"--z-text-weight": {
+				"description": "Numeric font weight override (set by the `weight` prop).",
+				"default": "400"
+			}
+		}
 	},
 	"z-textarea": {
 		"summary": "A multi-line text field that can grow with its content.",
@@ -5579,6 +7473,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"kind": {
+				"description": "Surface treatment of the textarea: outline (default), opaque filled, soft subtle, or borderless ghost.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
 			}
 		},
 		"events": {
@@ -5603,7 +7507,29 @@
 				"title": "Use for prose",
 				"text": "Avoid textareas for search, names, and other short structured input."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer bordered textarea container.",
+			"control": "Native `<textarea>` element."
+		},
+		"cssProperties": {
+			"--z-textarea-bg": {
+				"description": "Resting background fill of the textarea.",
+				"default": "var(--control-surface)"
+			},
+			"--z-textarea-border-color": {
+				"description": "Resting border color of the textarea.",
+				"default": "var(--border-default)"
+			},
+			"--z-textarea-radius": {
+				"description": "Corner radius of the textarea.",
+				"default": "var(--radius-md)"
+			},
+			"--z-textarea-padding": {
+				"description": "Inner padding of the textarea.",
+				"default": "var(--space-3) var(--space-3-5)"
+			}
+		}
 	},
 	"z-theme-switcher": {
 		"summary": "Switches the page between light, dark and system themes.",
@@ -5659,7 +7585,35 @@
 				"action": "Applies that theme and fires change."
 			}
 		],
-		"accessibility": "The segmented kind is a role=\"radiogroup\" named \"Color theme\" holding native buttons with aria-checked. The icon kind is one native button whose name says which theme it switches to."
+		"accessibility": "The segmented kind is a role=\"radiogroup\" named \"Color theme\" holding native buttons with aria-checked. The icon kind is one native button whose name says which theme it switches to.",
+		"cssParts": {
+			"base": "Primary switcher container (radiogroup in `segmented` mode, button in `icon` mode).",
+			"control": "Interactive theme option button (or toggle button in `icon` mode).",
+			"icon": "Theme icon wrapper.",
+			"label": "Visible text label inside each segment button."
+		},
+		"cssProperties": {
+			"--z-theme-switcher-radius": {
+				"description": "Outer border radius of the switcher.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-theme-switcher-bg": {
+				"description": "Resting background fill of the switcher.",
+				"default": "var(--control-surface)"
+			},
+			"--z-theme-switcher-border-color": {
+				"description": "Outer border color of the switcher.",
+				"default": "var(--border-default)"
+			},
+			"--z-theme-switcher-active-bg": {
+				"description": "Background and border color of the selected segment.",
+				"default": "var(--text-primary)"
+			},
+			"--z-theme-switcher-active-color": {
+				"description": "Foreground color of the selected segment.",
+				"default": "var(--on-accent)"
+			}
+		}
 	},
 	"z-toaster": {
 		"summary": "Shows toast notifications. Call the toaster singleton to add one.",
@@ -5687,7 +7641,37 @@
 				"action": "Dismisses that toast."
 			}
 		],
-		"accessibility": "A role=\"region\" named Notifications. A danger toast is announced assertively with role=\"alert\"; others are polite status messages. Every toast has a dismiss button, and a toast that vanishes on its own should not carry the only copy of important information."
+		"accessibility": "A role=\"region\" named Notifications. A danger toast is announced assertively with role=\"alert\"; others are polite status messages. Every toast has a dismiss button, and a toast that vanishes on its own should not carry the only copy of important information.",
+		"cssParts": {
+			"base": "The primary toast stack container.",
+			"panel": "An individual toast notification surface.",
+			"body": "The text container holding a toast title and description.",
+			"title": "The title text of a toast notification.",
+			"description": "The secondary description text of a toast notification.",
+			"close": "The dismiss button (with countdown ring on timed toasts)."
+		},
+		"cssProperties": {
+			"--z-toast-width": {
+				"description": "Maximum width of the toast stack.",
+				"default": "22rem"
+			},
+			"--z-toast-bg": {
+				"description": "Background of a neutral toast panel.",
+				"default": "var(--surface-overlay)"
+			},
+			"--z-toast-border-color": {
+				"description": "Border color of a toast panel.",
+				"default": "var(--border-default)"
+			},
+			"--z-toast-radius": {
+				"description": "Border radius of a toast panel.",
+				"default": "var(--radius-md)"
+			},
+			"--z-toast-padding": {
+				"description": "Inner padding of a toast panel.",
+				"default": "var(--space-3) var(--space-3) var(--space-3) var(--space-3-5)"
+			}
+		}
 	},
 	"z-toggle-button": {
 		"summary": "A button that toggles on and off.",
@@ -5753,8 +7737,44 @@
 			"default": "The label or icon."
 		},
 		"cssProperties": {
+			"--z-toggle-button-bg": {
+				"description": "Resting background fill of the toggle button.",
+				"default": "transparent"
+			},
+			"--z-toggle-button-color": {
+				"description": "Resting text and icon color of the toggle button.",
+				"default": "var(--text-primary)"
+			},
+			"--z-toggle-button-border": {
+				"description": "Resting border color of the toggle button.",
+				"default": "transparent"
+			},
+			"--z-toggle-button-radius": {
+				"description": "Corner radius of the toggle button.",
+				"default": "var(--radius-md)"
+			},
+			"--z-toggle-button-padding-inline": {
+				"description": "Horizontal inner padding of the toggle button.",
+				"default": "var(--space-4)"
+			},
+			"--z-toggle-button-hover-bg": {
+				"description": "Background fill on hover.",
+				"default": "color-mix(in oklch, var(--tone) 10%, transparent)"
+			},
 			"--z-toggle-button-hover-border": {
-				"description": "Border color while hovered.",
+				"description": "Border color on hover.",
+				"default": "var(--z-toggle-button-border)"
+			},
+			"--z-toggle-button-on-bg": {
+				"description": "Background fill when pressed.",
+				"default": "var(--tone)"
+			},
+			"--z-toggle-button-on-color": {
+				"description": "Text color when pressed.",
+				"default": "var(--on-accent)"
+			},
+			"--z-toggle-button-on-border": {
+				"description": "Border color when pressed.",
 				"default": "transparent"
 			}
 		},
@@ -5764,7 +7784,12 @@
 				"action": "Toggles it on or off and fires press."
 			}
 		],
-		"accessibility": "A native button with aria-pressed. Space and Enter toggle it. An icon-only toggle needs a name from its label or aria-label."
+		"accessibility": "A native button with aria-pressed. Space and Enter toggle it. An icon-only toggle needs a name from its label or aria-label.",
+		"cssParts": {
+			"base": "Outer toggle button element.",
+			"control": "Interactive native toggle button element.",
+			"label": "Button label wrapper."
+		}
 	},
 	"z-toggle-button-group": {
 		"summary": "A set of toggle buttons, one or several on at a time.",
@@ -5878,7 +7903,20 @@
 				"title": "Variant props",
 				"text": "Supports outlined and tone variants shared with its items."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Flex or grid container wrapping the toggle group items."
+		},
+		"cssProperties": {
+			"--z-toggle-button-group-radius": {
+				"description": "Outer corner radius applied to the group ends (or each item when `columns` is set).",
+				"default": "var(--radius-md)"
+			},
+			"--z-toggle-button-group-gap": {
+				"description": "Grid gap between items when `columns` is set.",
+				"default": "var(--space-1)"
+			}
+		}
 	},
 	"z-toggle-button-group-item": {
 		"summary": "One toggle button inside a group.",
@@ -5940,8 +7978,44 @@
 			"default": "The label or icon."
 		},
 		"cssProperties": {
+			"--z-toggle-button-bg": {
+				"description": "Resting background fill of the toggle item.",
+				"default": "transparent"
+			},
+			"--z-toggle-button-color": {
+				"description": "Resting text and icon color of the toggle item.",
+				"default": "var(--text-primary)"
+			},
+			"--z-toggle-button-border": {
+				"description": "Resting border color of the toggle item.",
+				"default": "transparent"
+			},
+			"--z-toggle-button-radius": {
+				"description": "Corner radius of the toggle item.",
+				"default": "var(--radius-md)"
+			},
+			"--z-toggle-button-padding-inline": {
+				"description": "Horizontal inner padding of the toggle item.",
+				"default": "1rem"
+			},
+			"--z-toggle-button-hover-bg": {
+				"description": "Background fill on hover.",
+				"default": "color-mix(in oklch, var(--text-primary) 8%, transparent)"
+			},
 			"--z-toggle-button-hover-border": {
-				"description": "Border color while hovered.",
+				"description": "Border color on hover.",
+				"default": "var(--z-toggle-button-border)"
+			},
+			"--z-toggle-button-on-bg": {
+				"description": "Background fill when pressed.",
+				"default": "var(--accent-primary)"
+			},
+			"--z-toggle-button-on-color": {
+				"description": "Text color when pressed.",
+				"default": "var(--on-accent)"
+			},
+			"--z-toggle-button-on-border": {
+				"description": "Border color when pressed.",
 				"default": "transparent"
 			}
 		},
@@ -5957,7 +8031,11 @@
 				"title": "Parent required",
 				"text": "See z-toggle-group for single and multiple selection behavior."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Outer toggle button element.",
+			"control": "Interactive native toggle button element."
+		}
 	},
 	"z-toolbar": {
 		"summary": "An action strip with toolbar semantics and arrow-key navigation.",
@@ -6009,7 +8087,28 @@
 				"action": "First and last control."
 			}
 		],
-		"accessibility": "role=\"toolbar\" with a roving tab stop: Tab enters once and the arrow keys move between controls. Give it a label."
+		"accessibility": "role=\"toolbar\" with a roving tab stop: Tab enters once and the arrow keys move between controls. Give it a label.",
+		"cssParts": {
+			"base": "The primary flex container arranging toolbar controls and overflow slot."
+		},
+		"cssProperties": {
+			"--z-toolbar-gap": {
+				"description": "Gap between controls in the toolbar.",
+				"default": "var(--space-2)"
+			},
+			"--z-toolbar-bg": {
+				"description": "Background of the toolbar.",
+				"default": "transparent"
+			},
+			"--z-toolbar-padding": {
+				"description": "Inner padding of the toolbar.",
+				"default": "0"
+			},
+			"--z-toolbar-radius": {
+				"description": "Border radius of the toolbar.",
+				"default": "0"
+			}
+		}
 	},
 	"z-toolbar-group": {
 		"summary": "A labeled cluster of controls inside a toolbar.",
@@ -6029,7 +8128,16 @@
 				"title": "Parent",
 				"text": "Use only within z-toolbar."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary inline-flex container for grouped toolbar controls."
+		},
+		"cssProperties": {
+			"--z-toolbar-group-gap": {
+				"description": "Gap between controls inside the toolbar group.",
+				"default": "var(--space-0-5)"
+			}
+		}
 	},
 	"z-tooltip": {
 		"summary": "A hover and focus label anchored to its trigger.",
@@ -6108,7 +8216,34 @@
 				"title": "Accessibility",
 				"text": "It opens on focus as well as hover, but it cannot replace an accessible name on an icon-only button."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "The primary floating tooltip surface.",
+			"panel": "The floating top-layer tooltip bubble.",
+			"arrow": "The directional pointer arrow attached to the tooltip."
+		},
+		"cssProperties": {
+			"--z-tooltip-bg": {
+				"description": "Background (and border) color of the tooltip bubble and arrow.",
+				"default": "var(--surface-inverse)"
+			},
+			"--z-tooltip-color": {
+				"description": "Text color inside the tooltip.",
+				"default": "var(--text-inverse)"
+			},
+			"--z-tooltip-max-width": {
+				"description": "Maximum width of the tooltip bubble.",
+				"default": "16rem"
+			},
+			"--z-tooltip-radius": {
+				"description": "Border radius of the tooltip bubble.",
+				"default": "var(--radius-md)"
+			},
+			"--z-tooltip-padding": {
+				"description": "Inner padding of the tooltip bubble.",
+				"default": "var(--space-2) var(--space-2-5)"
+			}
+		}
 	},
 	"z-tree": {
 		"summary": "A hierarchical tree with expand, collapse, selection and keyboard navigation.",
@@ -6187,7 +8322,36 @@
 				"action": "Activates the focused row and fires activate."
 			}
 		],
-		"accessibility": "role=\"tree\" with role=\"treeitem\" rows carrying aria-level, aria-selected and aria-expanded. Arrow keys, Home and End move, Right expands and Left collapses."
+		"accessibility": "role=\"tree\" with role=\"treeitem\" rows carrying aria-level, aria-selected and aria-expanded. Arrow keys, Home and End move, Right expands and Left collapses.",
+		"cssParts": {
+			"base": "Primary tree container.",
+			"row": "Individual tree item row.",
+			"trigger": "Expand/collapse disclosure button.",
+			"icon": "Optional node icon.",
+			"label": "Node label text."
+		},
+		"cssProperties": {
+			"--z-tree-indent": {
+				"description": "Indentation increment per nesting level.",
+				"default": "1.1rem"
+			},
+			"--z-tree-row-hover-bg": {
+				"description": "Background fill of a hovered tree row.",
+				"default": "color-mix(in oklch, var(--text-secondary) 8%, transparent)"
+			},
+			"--z-tree-row-selected-bg": {
+				"description": "Background fill of a selected tree row.",
+				"default": "color-mix(in oklch, var(--tone) 15%, transparent)"
+			},
+			"--z-tree-row-radius": {
+				"description": "Border radius of each tree row.",
+				"default": "var(--radius-sm)"
+			},
+			"--z-tree-guide-color": {
+				"description": "Color of vertical hierarchy guide lines when `does-show-guides` is set.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-spinner": {
 		"summary": "An animated indicator for ongoing work.",
@@ -6207,7 +8371,25 @@
 			}
 		},
 		"keyboard": [],
-		"accessibility": "Announces loading as a status. Supply a label that describes the work when helpful."
+		"accessibility": "Announces loading as a status. Supply a label that describes the work when helpful.",
+		"cssParts": {
+			"base": "Outer spinning status container.",
+			"dot": "Individual dot around the spinner ring."
+		},
+		"cssProperties": {
+			"--z-spinner-size": {
+				"description": "Width and height of the spinner (`var(--space-4)` for `sm`, `var(--control-height-lg)` for `lg`).",
+				"default": "var(--control-height-sm)"
+			},
+			"--z-spinner-color": {
+				"description": "Base color of the spinner dots.",
+				"default": "inherit"
+			},
+			"--z-spinner-duration": {
+				"description": "Duration of one full three-wave spinner animation cycle.",
+				"default": "6.15s"
+			}
+		}
 	},
 	"z-copy-field": {
 		"summary": "A read-only value with a copy button.",
@@ -6235,7 +8417,26 @@
 				"action": "Copy the value."
 			}
 		],
-		"accessibility": "The value and copy button have accessible names. If clipboard access fails, the value is selected for manual copying."
+		"accessibility": "The value and copy button have accessible names. If clipboard access fails, the value is selected for manual copying.",
+		"cssParts": {
+			"base": "Root container holding the read-only input and copy button.",
+			"control": "Read-only input displaying the copyable text.",
+			"trigger": "Button that copies the value to the clipboard."
+		},
+		"cssProperties": {
+			"--z-copy-field-bg": {
+				"description": "Resting background fill of the copy field.",
+				"default": "var(--control-surface)"
+			},
+			"--z-copy-field-radius": {
+				"description": "Corner radius of the copy field.",
+				"default": "var(--radius-md)"
+			},
+			"--z-copy-field-border-color": {
+				"description": "Border color of the copy field and its button divider.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-terminal": {
 		"summary": "A terminal window for command walkthroughs. Copy a command or any selected snippet, and play a session back with typing, fading and looping.",
@@ -6345,7 +8546,38 @@
 				"title": "Methods",
 				"text": "play(), pause() and restart() are available on the element while it animates."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary terminal window container.",
+			"header": "Top window bar with shell, cwd, and window dots.",
+			"body": "Terminal lines content area."
+		},
+		"cssProperties": {
+			"--z-terminal-width": {
+				"description": "Width of the terminal host.",
+				"default": "auto"
+			},
+			"--z-terminal-height": {
+				"description": "Fixed height of the terminal window.",
+				"default": "auto"
+			},
+			"--z-terminal-max-height": {
+				"description": "Maximum height of the terminal window before scrolling.",
+				"default": "none"
+			},
+			"--z-terminal-bg": {
+				"description": "Background color of the terminal window.",
+				"default": "var(--surface-page)"
+			},
+			"--z-terminal-border-color": {
+				"description": "Border color of the terminal window.",
+				"default": "var(--border-default)"
+			},
+			"--z-terminal-radius": {
+				"description": "Border radius of the terminal window.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-markdown": {
 		"summary": "Renders a markdown string with the Zest design system: GitHub-flavoured markdown, fenced code through z-code-block, sanitized by default.",
@@ -6395,7 +8627,24 @@
 				"title": "Sanitizing",
 				"text": "By default script-like tags, event-handler attributes and javascript: URLs are removed. This is not a full HTML sanitizer: run untrusted HTML through DOMPurify before you set does-allow-html."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Primary rendered markdown prose container."
+		},
+		"cssProperties": {
+			"--z-markdown-link-color": {
+				"description": "Color of links rendered inside markdown prose.",
+				"default": "var(--text-primary)"
+			},
+			"--z-markdown-code-bg": {
+				"description": "Background color of inline code spans.",
+				"default": "color-mix(in oklch, var(--text-primary) 10%, transparent)"
+			},
+			"--z-markdown-border-color": {
+				"description": "Border color for blockquotes, horizontal rules, and tables.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-fieldset": {
 		"summary": "A titled group of related form controls, with a group description, that can disable everything inside at once.",
@@ -6450,12 +8699,28 @@
 			"--z-fieldset-gap": {
 				"description": "Space between the controls.",
 				"default": "var(--space-4)"
+			},
+			"--z-fieldset-radius": {
+				"description": "Corner radius for outline and soft fieldset variants.",
+				"default": "var(--radius-lg)"
+			},
+			"--z-fieldset-padding": {
+				"description": "Inner padding for outline and soft fieldset variants.",
+				"default": "var(--space-5)"
+			},
+			"--z-fieldset-border-color": {
+				"description": "Border color for the outline fieldset variant.",
+				"default": "var(--border-default)"
 			}
 		},
 		"cssParts": {
-			"fieldset": "The frame around legend and content.",
-			"legend": "The legend text.",
-			"content": "The box that holds the controls."
+			"base": "Outer fieldset container.",
+			"fieldset": "Outer fieldset container (domain alias for `base`).",
+			"header": "Header block holding the legend row and optional description.",
+			"legend": "Fieldset legend heading.",
+			"description": "Optional description text under the legend.",
+			"body": "Container wrapping the grouped controls.",
+			"content": "Container wrapping the grouped controls (domain alias for `body`)."
 		},
 		"keyboard": [],
 		"accessibility": "role=\"group\", named by the legend and described by the description. Disabling it disables each control inside through the inherited group channel, so they leave the tab order and say they are disabled. Individual controls own their own validity.",
@@ -6564,7 +8829,18 @@
 				"title": "Reading the value",
 				"text": "`value` is always a string[], so `group.value.includes('sms')` works without checking the type first."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Root checkbox group container.",
+			"header": "Optional select-all header row above the checkbox list.",
+			"body": "Container holding the slotted checkbox options."
+		},
+		"cssProperties": {
+			"--z-checkbox-group-gap": {
+				"description": "Gap between checkboxes and group sections.",
+				"default": "var(--space-3)"
+			}
+		}
 	},
 	"z-chip": {
 		"summary": "A compact toggle chip. Clicking flips `is-selected`; `is-removable` adds an ×. Group them with z-chip-group.",
@@ -6637,7 +8913,11 @@
 			"end": "A trailing icon or indicator inside the chip. Marked inert when disabled."
 		},
 		"cssParts": {
-			"chip": "The pill."
+			"base": "Outer chip pill container.",
+			"chip": "Outer chip pill container (domain alias for `base`).",
+			"control": "Interactive toggle button filling the chip.",
+			"label": "Visible chip label text.",
+			"close": "Remove button shown when `is-removable` is set."
 		},
 		"keyboard": [
 			{
@@ -6655,7 +8935,21 @@
 				"title": "Chip or badge",
 				"text": "A chip is an input: it toggles or removes. For a read-only status or label, use z-badge."
 			}
-		]
+		],
+		"cssProperties": {
+			"--z-chip-bg": {
+				"description": "Resting background fill of the chip.",
+				"default": "transparent"
+			},
+			"--z-chip-radius": {
+				"description": "Corner radius of the chip.",
+				"default": "var(--radius-full)"
+			},
+			"--z-chip-padding": {
+				"description": "Inline padding of the chip.",
+				"default": "var(--space-3)"
+			}
+		}
 	},
 	"z-chip-group": {
 		"summary": "A wrapping row of z-chip toggles with one string[] value: single choice by default, several with `is-multiple`.",
@@ -6741,7 +9035,16 @@
 				"title": "Single or multiple",
 				"text": "Single for one answer (a size, a plan). Multiple for filters. In both, `value` is a string[]: read `value[0]` for the single choice."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "Root wrapping container holding the chip options."
+		},
+		"cssProperties": {
+			"--z-chip-group-gap": {
+				"description": "Gap between chips in the group.",
+				"default": "var(--space-2)"
+			}
+		}
 	},
 	"z-tag-input": {
 		"summary": "A text field that turns typed entries into removable chips. Its value is a string[].",
@@ -6814,6 +9117,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"kind": {
+				"description": "Surface treatment of the tag input: outline (default), opaque filled, soft subtle, or borderless ghost.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
 			}
 		},
 		"events": {
@@ -6839,7 +9152,11 @@
 			"end": "A trailing icon or action inside the input border. Marked inert when disabled."
 		},
 		"cssParts": {
-			"field": "The bordered field holding the tags and the text."
+			"base": "Outer bordered tag-input field box.",
+			"chip": "Rendered tag chip item.",
+			"label": "Tag chip text label.",
+			"close": "Remove button inside a tag chip.",
+			"control": "Text `<input>` for typing new tags."
 		},
 		"keyboard": [
 			{
@@ -6869,7 +9186,21 @@
 				"title": "Pasting",
 				"text": "Pasting \"a, b, c\" or a column of lines adds each entry, honouring `max` and duplicates."
 			}
-		]
+		],
+		"cssProperties": {
+			"--z-tag-input-bg": {
+				"description": "Resting background fill of the tag input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-tag-input-border-color": {
+				"description": "Resting border color of the tag input.",
+				"default": "var(--border-default)"
+			},
+			"--z-tag-input-radius": {
+				"description": "Corner radius of the tag input.",
+				"default": "var(--radius-md)"
+			}
+		}
 	},
 	"z-rating": {
 		"summary": "A row of stars, hearts or dots that picks a score, with half steps, hover preview and a read-only display mode.",
@@ -6961,10 +9292,18 @@
 			"--z-rating-empty": {
 				"description": "Color of the unfilled icons.",
 				"default": "color-mix(in oklch, var(--text-primary) 14%, transparent)"
+			},
+			"--z-rating-gap": {
+				"description": "Spacing between rating icons.",
+				"default": "calc(var(--rating-size) * 0.18)"
 			}
 		},
 		"cssParts": {
-			"icons": "The row of icons, which is also the focusable slider."
+			"base": "Root row containing the rating icons and optional numeric score.",
+			"control": "Interactive rating icon track.",
+			"icons": "Interactive rating icon track (domain alias for `control`).",
+			"icon": "Individual rating shape item.",
+			"value": "Numeric score readout shown when `does-show-value` is set."
 		},
 		"keyboard": [
 			{
@@ -7061,17 +9400,33 @@
 		},
 		"cssProperties": {
 			"--z-meter-height": {
-				"description": "Thickness of the bar.",
+				"description": "Height of the meter track (`0.3125rem` for `sm`, `0.75rem` for `lg`).",
 				"default": "0.5rem"
 			},
 			"--z-meter-track": {
-				"description": "Color of the empty track.",
+				"description": "Background color of the unfilled meter track.",
 				"default": "color-mix(in oklch, var(--border-default) 70%, transparent)"
+			},
+			"--z-meter-fill": {
+				"description": "Fill color of the meter bar.",
+				"default": "var(--tone)"
+			},
+			"--z-meter-radius": {
+				"description": "Corner radius of the meter track cells (`var(--radius-xs)` when segmented).",
+				"default": "var(--radius-full)"
+			},
+			"--z-meter-gap": {
+				"description": "Gap between cells in a segmented meter.",
+				"default": "3px"
 			}
 		},
 		"cssParts": {
-			"track": "The bar's track.",
-			"bar": "Each filled bar (one per segment)."
+			"base": "Outer meter container.",
+			"header": "Optional header row containing the label and value readout.",
+			"label": "Meter label text.",
+			"track": "Track container holding the meter cell(s).",
+			"cell": "Individual track segment cell.",
+			"bar": "Filled indicator bar inside each segment."
 		},
 		"keyboard": [],
 		"accessibility": "role=\"meter\" with aria-valuenow, -min, -max and a valuetext that includes the prefix and suffix. Color is never the only signal: the value can be shown and is always announced.",
@@ -7149,7 +9504,16 @@
 				"title": "Driving it",
 				"text": "Keep the current index in your app and set `value` when a step validates. Listen for `change` only for going back."
 			}
-		]
+		],
+		"cssParts": {
+			"base": "List container arranging the slotted `z-step` items."
+		},
+		"cssProperties": {
+			"--z-stepper-gap": {
+				"description": "Gap between step items in the stepper.",
+				"default": "0"
+			}
+		}
 	},
 	"z-step": {
 		"summary": "One stage in a z-stepper: a numbered marker, a label and an optional description.",
@@ -7188,8 +9552,12 @@
 			"icon": "Replaces the number in the marker."
 		},
 		"cssParts": {
-			"marker": "The circle with the number or check.",
-			"label": "The step's name."
+			"base": "Outer wrapper for the step.",
+			"marker": "Circular step indicator displaying the number, icon, check, or error mark.",
+			"label": "Primary step label text.",
+			"description": "Optional secondary step description text.",
+			"line": "Connector line linking this step to the next.",
+			"body": "Body region displayed below the header in vertical steppers."
 		},
 		"keyboard": [
 			{
@@ -7197,7 +9565,17 @@
 				"action": "Selects a navigable step."
 			}
 		],
-		"accessibility": "A list item. The marker is hidden from screen readers; the state is spoken after the label instead (\"Profile, Current\")."
+		"accessibility": "A list item. The marker is hidden from screen readers; the state is spoken after the label instead (\"Profile, Current\").",
+		"cssProperties": {
+			"--z-step-marker": {
+				"description": "Diameter of the circular step marker (`1.375rem` when `size=\"sm\"`).",
+				"default": "1.75rem"
+			},
+			"--z-step-line": {
+				"description": "Color of the incomplete connector line between steps.",
+				"default": "var(--border-default)"
+			}
+		}
 	},
 	"z-timeline": {
 		"summary": "Events in order down a rail, from z-timeline-item children: an activity feed, a release history, a delivery.",
@@ -7230,7 +9608,28 @@
 			"default": "The z-timeline-item children, in order."
 		},
 		"keyboard": [],
-		"accessibility": "A list of events. Markers and the rail are decoration and hidden from screen readers."
+		"accessibility": "A list of events. Markers and the rail are decoration and hidden from screen readers.",
+		"cssParts": {
+			"base": "List container wrapping the timeline items."
+		},
+		"cssProperties": {
+			"--z-timeline-gap": {
+				"description": "Vertical spacing between timeline items (`var(--space-4)` when `size=\"sm\"`).",
+				"default": "var(--space-6)"
+			},
+			"--z-timeline-line": {
+				"description": "CSS `display` value of the connector line (set to `none` on the last item).",
+				"default": "block"
+			},
+			"--z-timeline-line-color": {
+				"description": "Color of the vertical rail line connecting timeline items.",
+				"default": "var(--border-default)"
+			},
+			"--z-timeline-rail": {
+				"description": "Width of the leading marker rail column.",
+				"default": "1.5rem"
+			}
+		}
 	},
 	"z-timeline-item": {
 		"summary": "One event on a z-timeline: a marker, a heading with its time, a description and any content.",
@@ -7271,12 +9670,35 @@
 			"icon": "An icon. The marker becomes a ringed badge holding it."
 		},
 		"cssParts": {
-			"marker": "The dot or icon badge.",
-			"line": "The rail down to the next item.",
-			"heading": "The heading text."
+			"base": "Outer grid container for the timeline item.",
+			"rail": "Leading vertical column holding the marker and connector line.",
+			"marker": "Dot or ringed icon marker on the rail.",
+			"line": "Vertical connector line running to the next item.",
+			"header": "Header row containing the heading and timestamp.",
+			"heading": "Item heading text.",
+			"description": "Optional secondary description below the header.",
+			"body": "Optional slotted body content below the description."
 		},
 		"keyboard": [],
-		"accessibility": "A list item. Put the most important words in the heading; the marker and line are not announced."
+		"accessibility": "A list item. Put the most important words in the heading; the marker and line are not announced.",
+		"cssProperties": {
+			"--z-timeline-rail": {
+				"description": "Width of the leading marker rail column.",
+				"default": "1.5rem"
+			},
+			"--z-timeline-line": {
+				"description": "CSS `display` value of the connector line (set to `none` on the last item).",
+				"default": "block"
+			},
+			"--z-timeline-line-color": {
+				"description": "Color of the vertical connector line.",
+				"default": "var(--border-default)"
+			},
+			"--z-timeline-gap": {
+				"description": "Bottom spacing between this item and the next (`var(--space-4)` when `size=\"sm\"`).",
+				"default": "var(--space-6)"
+			}
+		}
 	},
 	"z-image": {
 		"summary": "An image that reserves its box, shimmers while it loads, fades in, and falls back cleanly when the file fails.",
@@ -7350,12 +9772,23 @@
 			"fallback": "Shown in place of the image when it fails or has no src."
 		},
 		"cssParts": {
-			"frame": "The box that holds the image and its placeholder.",
-			"image": "The `<img>`.",
-			"caption": "The figcaption."
+			"base": "Primary image frame container.",
+			"frame": "Aspect-ratio and radius clipping frame (alias of `base`).",
+			"image": "Native `<img>` element.",
+			"caption": "Optional `<figcaption>` below the frame."
 		},
 		"keyboard": [],
-		"accessibility": "A native img with your alt text. When the file fails, the fallback is named with the alt and \"Image unavailable\", so the meaning survives."
+		"accessibility": "A native img with your alt text. When the file fails, the fallback is named with the alt and \"Image unavailable\", so the meaning survives.",
+		"cssProperties": {
+			"--z-image-radius": {
+				"description": "Border radius of the image frame.",
+				"default": "var(--radius-md)"
+			},
+			"--z-image-bg": {
+				"description": "Placeholder background color shown while loading or failed.",
+				"default": "var(--surface-subtle)"
+			}
+		}
 	},
 	"z-image-cropper": {
 		"summary": "Frame part of an image by dragging and zooming it under a fixed crop frame, then export the crop as a canvas, blob or data URL.",
@@ -7424,11 +9857,24 @@
 			"--z-image-cropper-height": {
 				"description": "Height of the stage.",
 				"default": "20rem"
+			},
+			"--z-image-cropper-bg": {
+				"description": "Background surface of the stage.",
+				"default": "var(--surface-subtle)"
+			},
+			"--z-image-cropper-border-color": {
+				"description": "Border color of the stage.",
+				"default": "var(--border-default)"
+			},
+			"--z-image-cropper-radius": {
+				"description": "Border radius of the stage.",
+				"default": "var(--radius-lg)"
 			}
 		},
 		"cssParts": {
-			"stage": "The area holding the image and frame.",
-			"controls": "The zoom row under the stage."
+			"base": "Primary outer container wrapping stage and controls.",
+			"stage": "Interactive pan and zoom crop stage.",
+			"controls": "Zoom slider and step buttons row."
 		},
 		"keyboard": [
 			{

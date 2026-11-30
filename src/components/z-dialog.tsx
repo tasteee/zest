@@ -65,6 +65,7 @@ export const ZDialog = c(
 
 				<dialog
 					class="dialog"
+					part="base panel"
 					ref={dialogRef}
 					onclick={onDialogClick}
 					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
@@ -73,12 +74,12 @@ export const ZDialog = c(
 					aria-label={props.heading ? undefined : accessibleName}
 					aria-describedby={props.description ? 'dialog-description' : undefined}
 				>
-					<div class="body">
+					<div class="body" part="body">
 						{(props.heading || !props.isCloseHidden) && (
-							<div class="header">
-								{props.heading ? <h2 id="dialog-title" class="title">{props.heading}</h2> : <span />}
+							<div class="header" part="header">
+								{props.heading ? <h2 id="dialog-title" class="title" part="title">{props.heading}</h2> : <span />}
 								{!props.isCloseHidden && (
-									<button type="button" class="close" aria-label={t('close')} onclick={close}>
+									<button type="button" class="close" part="close" aria-label={t('close')} onclick={close}>
 										<svg viewBox="0 0 24 24">
 											<line x1="6" y1="6" x2="18" y2="18" />
 											<line x1="18" y1="6" x2="6" y2="18" />
@@ -87,10 +88,10 @@ export const ZDialog = c(
 								)}
 							</div>
 						)}
-						{props.description && <p id="dialog-description" class="description">{props.description}</p>}
+						{props.description && <p id="dialog-description" class="description" part="description">{props.description}</p>}
 						<slot />
 					</div>
-					<div class="footer" style={hasFooter ? '' : 'display: none'}>
+					<div class="footer" part="footer" style={hasFooter ? '' : 'display: none'}>
 						<slot
 							name="footer"
 							onslotchange={(e: Event) => setHasFooter((e.target as HTMLSlotElement).assignedNodes().length > 0)}

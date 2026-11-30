@@ -13,7 +13,7 @@ import { oneOf } from '../shared/prop-types'
 const styles = css`
 	:host {
 		display: block;
-		color: var(--text-primary);
+		color: var(--z-display-color, var(--text-primary));
 	}
 
 	:host([is-hidden]) {
@@ -38,8 +38,8 @@ const styles = css`
 	.display {
 		margin: 0;
 		padding: 0;
-		font-family: var(--font-heading, inherit);
-		font-weight: var(--z-text-weight, var(--font-heading-weight, 700));
+		font-family: var(--z-display-font-family, var(--font-heading, inherit));
+		font-weight: var(--z-text-weight, var(--z-display-weight, var(--font-heading-weight, 700)));
 		font-variation-settings: var(--font-heading-settings, normal);
 		line-height: var(--line-height-none);
 		letter-spacing: calc(-0.03em * var(--font-heading-tracking-scale, 1));
@@ -112,9 +112,10 @@ const resolveDisplayClass = (props: any): string => {
 export const ZDisplay = c(
 	(props) => {
 		const Tag = (props.tag || 'h1') as any
+		const weight = resolveWeightStyle(props)
 		return (
-			<host shadowDom style={{ '--z-text-weight': resolveWeightStyle(props) }}>
-				<Tag class={resolveDisplayClass(props)}>
+			<host shadowDom style={weight ? { '--z-text-weight': weight } : {}}>
+				<Tag class={resolveDisplayClass(props)} part="base">
 					<slot />
 				</Tag>
 			</host>

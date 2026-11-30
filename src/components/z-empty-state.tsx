@@ -15,8 +15,8 @@ const styles = css`
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		gap: var(--space-3);
-		padding: var(--space-12) var(--space-6);
+		gap: var(--z-empty-state-gap, var(--space-3));
+		padding: var(--z-empty-state-padding, var(--space-12) var(--space-6));
 		--tone: var(--text-secondary);
 	}
 
@@ -40,12 +40,21 @@ const styles = css`
 	}
 
 	:host([is-bordered]) {
-		border: 1px dashed var(--border-default);
-		border-radius: var(--radius-lg);
+		border: var(--control-border-width) dashed var(--z-empty-state-border-color, var(--border-default));
+		border-radius: var(--z-empty-state-radius, var(--radius-lg));
 	}
 
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	.base {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		text-align: inherit;
+		gap: inherit;
+		width: 100%;
 	}
 
 	.icon {
@@ -105,13 +114,15 @@ export const ZEmptyState = c(
 
 		return (
 			<host shadowDom>
-				<span class={hasIcon ? 'icon' : 'icon is-empty'}>
-					<slot name="icon" onslotchange={(e: Event) => setHasIcon(slotHas(e))} />
-				</span>
-				{props.heading && <p class="heading">{props.heading}</p>}
-				{props.description && <p class="description">{props.description}</p>}
-				<div class={hasActions ? 'actions' : 'actions is-empty'}>
-					<slot onslotchange={(e: Event) => setHasActions(slotHas(e))} />
+				<div class="base" part="base">
+					<span class={hasIcon ? 'icon' : 'icon is-empty'}>
+						<slot name="icon" onslotchange={(e: Event) => setHasIcon(slotHas(e))} />
+					</span>
+					{props.heading && <p class="heading" part="title">{props.heading}</p>}
+					{props.description && <p class="description" part="description">{props.description}</p>}
+					<div class={hasActions ? 'actions' : 'actions is-empty'}>
+						<slot onslotchange={(e: Event) => setHasActions(slotHas(e))} />
+					</div>
 				</div>
 			</host>
 		)

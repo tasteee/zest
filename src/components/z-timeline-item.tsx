@@ -19,7 +19,7 @@ import { oneOf } from '../shared/prop-types'
  */
 const styles = css`
 	:host {
-		--rail: 1.5rem;
+		--rail: var(--z-timeline-rail, 1.5rem);
 		display: block;
 		min-width: 0;
 	}
@@ -84,7 +84,7 @@ const styles = css`
 		width: var(--rail);
 		height: var(--rail);
 		margin-block: calc((var(--rail) - var(--font-size-sm) * 1.4) / -2);
-		border: 1px solid color-mix(in oklab, var(--tone) 40%, var(--border-default));
+		border: var(--control-border-width) solid color-mix(in oklab, var(--tone) 40%, var(--border-default));
 		border-radius: var(--radius-full);
 		background: var(--surface-default);
 		color: var(--tone);
@@ -105,11 +105,11 @@ const styles = css`
 
 	.line {
 		flex: 1 1 auto;
-		width: 1px;
+		width: var(--control-border-width);
 		min-height: var(--space-3);
 		margin-top: var(--space-1-5);
 		display: var(--z-timeline-line, block);
-		background: var(--border-default);
+		background: var(--z-timeline-line-color, var(--border-default));
 	}
 
 	.item.has-icon .line {
@@ -118,7 +118,7 @@ const styles = css`
 
 	:host([is-pending]) .line {
 		background: none;
-		border-inline-start: 1px dashed var(--border-strong);
+		border-inline-start: var(--control-border-width) dashed var(--z-timeline-line-color, var(--border-strong));
 		width: 0;
 	}
 
@@ -210,8 +210,8 @@ export const ZTimelineItem = c(
 
 		return (
 			<host shadowDom role="listitem">
-				<div class={itemClass}>
-					<div class="rail" aria-hidden="true">
+				<div class={itemClass} part="base">
+					<div class="rail" part="rail" aria-hidden="true">
 						<span class="marker" part="marker">
 							<span class="dot"></span>
 							<span class="badge">
@@ -221,7 +221,7 @@ export const ZTimelineItem = c(
 						<span class="line" part="line"></span>
 					</div>
 					<div class="content">
-						<div class="header">
+						<div class="header" part="header">
 							<span class="heading" part="heading">
 								<slot name="heading">{props.heading}</slot>
 							</span>
@@ -231,10 +231,10 @@ export const ZTimelineItem = c(
 								</slot>
 							</span>
 						</div>
-						<div class="description" hidden={!hasDescription}>
+						<div class="description" part="description" hidden={!hasDescription}>
 							{props.description}
 						</div>
-						<div class="body" hidden={!hasBody}>
+						<div class="body" part="body" hidden={!hasBody}>
 							<slot onslotchange={(slotEvent: Event) => setHasBody(hasAssignedNodes(slotEvent))} />
 						</div>
 					</div>

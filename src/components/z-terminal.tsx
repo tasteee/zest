@@ -85,9 +85,9 @@ const styles = css`
 		width: 100%;
 		height: var(--z-terminal-height, auto);
 		max-height: var(--z-terminal-max-height, none);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
-		background: var(--surface-page);
+		border: var(--control-border-width) solid var(--z-terminal-border-color, var(--border-default));
+		border-radius: var(--z-terminal-radius, var(--radius-md));
+		background: var(--z-terminal-bg, var(--surface-page));
 		overflow: hidden;
 		font-family: var(--font-mono);
 	}
@@ -155,7 +155,7 @@ const styles = css`
 		margin-inline-end: var(--space-3);
 		padding: var(--space-0-5) var(--space-2);
 		background: transparent;
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		border-radius: var(--radius-sm);
 		color: var(--text-secondary);
 		font-family: inherit;
@@ -167,7 +167,7 @@ const styles = css`
 	}
 	.copy-selection:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.scroll {
@@ -321,7 +321,7 @@ const styles = css`
 		height: 1.75rem;
 		padding: 0;
 		background: color-mix(in oklch, var(--surface-page) 82%, transparent);
-		border: 1px solid var(--border-default);
+		border: var(--control-border-width) solid var(--border-default);
 		border-radius: var(--radius-full);
 		color: var(--text-secondary);
 		cursor: pointer;
@@ -347,14 +347,14 @@ const styles = css`
 
 	.replay:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.replay svg {
 		width: 0.95rem;
 		height: 0.95rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -404,7 +404,7 @@ const styles = css`
 		width: 0.875rem;
 		height: 0.875rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -741,8 +741,8 @@ export const ZTerminal = c(
 
 		return (
 			<host shadowDom style={sizing}>
-				<div class='window'>
-					<div class='bar'>
+				<div class='window' part="base">
+					<div class='bar' part="header">
 						<div class='meta'>
 							{props.shell && <span class='shell'>{props.shell}</span>}
 							{props.cwd && <span class='cwd'>{props.cwd}</span>}
@@ -759,7 +759,7 @@ export const ZTerminal = c(
 						</div>
 					</div>
 					<div class='scroll' ref={scrollRef}>
-						<div class='body'>
+						<div class='body' part="body">
 							{model.map((line, i) => {
 								// In play mode only lines up to the playhead exist yet.
 								const isShown = !playing || i < state.shown

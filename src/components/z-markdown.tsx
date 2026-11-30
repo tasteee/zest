@@ -82,7 +82,7 @@ const styles = css`
   }
 
   a {
-    color: var(--text-primary);
+    color: var(--z-markdown-link-color, var(--text-primary));
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -106,14 +106,14 @@ const styles = css`
   blockquote {
     margin: 0 0 0.75em;
     padding: 0.1em 0 0.1em 1em;
-    border-inline-start: 3px solid var(--border-default);
+    border-inline-start: 3px solid var(--z-markdown-border-color, var(--border-default));
     color: var(--text-secondary);
   }
 
   :not(pre) > code {
     font-family: var(--font-mono);
     font-size: 0.875em;
-    background: color-mix(in oklch, var(--text-primary) 10%, transparent);
+    background: var(--z-markdown-code-bg, color-mix(in oklch, var(--text-primary) 10%, transparent));
     padding: 0.15em 0.35em;
     border-radius: var(--radius-sm);
   }
@@ -129,7 +129,7 @@ const styles = css`
 
   hr {
     border: none;
-    border-top: 1px solid var(--border-default);
+    border-top: var(--control-border-width) solid var(--z-markdown-border-color, var(--border-default));
     margin: 1.2em 0;
   }
 
@@ -146,7 +146,7 @@ const styles = css`
   }
   th,
   td {
-    border: 1px solid var(--border-default);
+    border: var(--control-border-width) solid var(--z-markdown-border-color, var(--border-default));
     padding: 0.4em 0.6em;
     text-align: start;
   }
@@ -294,7 +294,7 @@ export const ZMarkdown = c(
 
     return (
       <host shadowDom onclick={onClick}>
-        <div class="md" ref={mdRef} staticNode />
+        <div class="md" part="base" ref={mdRef} staticNode />
       </host>
     );
   },

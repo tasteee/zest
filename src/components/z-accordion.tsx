@@ -15,17 +15,21 @@ import { listOf, oneOf } from '../shared/prop-types'
 const styles = css`
 	:host {
 		display: block;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-lg);
-		padding: 0 var(--space-6);
+		border: var(--control-border-width) solid var(--z-accordion-border-color, var(--border-default));
+		border-radius: var(--z-accordion-radius, var(--radius-lg));
+		padding: 0 var(--z-accordion-padding-inline, var(--space-6));
 	}
 
 	:host([is-hidden]) {
 		display: none;
 	}
 
+	.base {
+		display: block;
+	}
+
 	::slotted(z-collapsible:not(:first-child)) {
-		border-top: 1px solid var(--border-default);
+		border-top: var(--control-border-width) solid var(--z-accordion-border-color, var(--border-default));
 	}
 `
 
@@ -63,7 +67,9 @@ export const ZAccordion = c(
 
 		return (
 			<host shadowDom>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},

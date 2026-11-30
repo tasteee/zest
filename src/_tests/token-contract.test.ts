@@ -128,7 +128,11 @@ describe('token contract', () => {
 			'line-height-h4',
 			'small-button-radius',
 			'medium-button-radius',
-			'large-button-radius'
+			'large-button-radius',
+			'z-toolbar',
+			'z-menu',
+			'z-overlay',
+			'z-toast'
 		]
 		const pattern = new RegExp(`--(${retired.join('|')})(?![A-Za-z0-9_-])`)
 		expect(filesMatching(allFiles, pattern)).toEqual([])
@@ -156,13 +160,14 @@ describe('token contract', () => {
 		expect([...unresolved]).toEqual([])
 	})
 
-	it('resting components take no shadow; only overlay and modal tokens appear', () => {
+	it('components only use tokenized shadows (card, overlay, modal) or focus rings', () => {
 		const shadow = /box-shadow:\s*([^;]+);/g
 		const offenders: string[] = []
 		for (const file of libraryFiles) {
 			for (const match of (text.get(file) ?? '').matchAll(shadow)) {
 				const value = match[1].trim()
-				const isToken = /^var\(--shadow-(overlay|modal)\)$/.test(value)
+				const isToken = /^var\(--(?:shadow-(?:card|overlay|modal)|card-shadow)\)$/.test(value)
+					|| /^var\(--z-[a-z0-9-]+-shadow,\s*var\(--(?:card-shadow|shadow-(?:card|overlay|modal))\)\)$/.test(value)
 				const isRing = /^(inset )?0 0 0 \d+px/.test(value)
 				const isReset = value === 'none'
 				if (!isToken && !isRing && !isReset) offenders.push(`${file.replace(srcRoot, 'src')}: ${value}`)
@@ -228,8 +233,19 @@ describe('token contract', () => {
 			'status-success',
 			'status-warning',
 			'status-danger',
+			'shadow-card',
 			'shadow-overlay',
 			'shadow-modal',
+			'control-surface',
+			'control-border-width',
+			'card-surface',
+			'card-shadow',
+			'focus-ring-offset',
+			'icon-stroke-width',
+			'layer-toolbar',
+			'layer-menu',
+			'layer-overlay',
+			'layer-toast',
 			'tone',
 			'space-4',
 			'font-size-md',

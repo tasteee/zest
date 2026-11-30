@@ -88,7 +88,12 @@ const draggableStyles = css`
 		touch-action: auto;
 	}
 	:host(.is-dragging) {
-		opacity: 0.4;
+		opacity: var(--z-draggable-dragging-opacity, 0.4);
+	}
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 	::slotted([slot='preview']) {
 		display: none;
@@ -114,7 +119,7 @@ export const ZDraggable = c(
 				margin: '0',
 				pointerEvents: 'none',
 				opacity: '0.85',
-				zIndex: '9999'
+				zIndex: 'var(--layer-toast)'
 			})
 			node.style.display = 'block'
 			document.body.appendChild(node)
@@ -183,8 +188,10 @@ export const ZDraggable = c(
 
 		return (
 			<host shadowDom onpointerdown={onDown} onpointermove={onMove} onpointerup={onUp} onpointercancel={onUp}>
-				<slot />
-				<slot name="preview" />
+				<div class="base" part="base">
+					<slot />
+					<slot name="preview" />
+				</div>
 			</host>
 		)
 	},
@@ -214,18 +221,23 @@ export const ZDraggable = c(
 const dropTargetStyles = css`
 	:host {
 		display: block;
-		border-radius: var(--radius-md);
+		border-radius: var(--z-drop-target-radius, var(--radius-md));
 		transition:
 			background var(--motion-fast) var(--ease-enter),
 			box-shadow var(--motion-fast) var(--ease-enter);
 	}
+	.base {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
 	:host([data-state='over']) {
-		background: color-mix(in oklch, var(--tone) 12%, transparent);
-		box-shadow: inset 0 0 0 2px var(--tone);
+		background: var(--z-drop-target-over-bg, color-mix(in oklch, var(--tone) 12%, transparent));
+		box-shadow: inset 0 0 0 2px var(--z-drop-target-over-color, var(--tone));
 	}
 	:host([data-state='reject']) {
-		background: color-mix(in oklch, var(--status-danger) 10%, transparent);
-		box-shadow: inset 0 0 0 2px var(--status-danger);
+		background: var(--z-drop-target-reject-bg, color-mix(in oklch, var(--status-danger) 10%, transparent));
+		box-shadow: inset 0 0 0 2px var(--z-drop-target-reject-color, var(--status-danger));
 	}
 `
 
@@ -240,7 +252,9 @@ export const ZDropTarget = c(
 		}, [])
 		return (
 			<host shadowDom>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},

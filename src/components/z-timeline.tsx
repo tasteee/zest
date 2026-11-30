@@ -35,6 +35,13 @@ const styles = css`
 		--z-timeline-line: none;
 		--z-timeline-gap: 0px;
 	}
+
+	.list {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		min-width: 0;
+	}
 `
 
 export const ZTimeline = c(
@@ -48,7 +55,7 @@ export const ZTimeline = c(
 
 		return (
 			<host shadowDom>
-				<div class="list" role="list" aria-label={accessibleName || t('timeline')} style="display: flex; flex-direction: column; width: 100%; min-width: 0;">
+				<div class="list" part="base" role="list" aria-label={accessibleName || t('timeline')}>
 					<slot />
 				</div>
 			</host>

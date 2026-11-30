@@ -33,7 +33,7 @@ const styles = css`
 	nav {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-1-5);
+		gap: var(--z-pagination-gap, var(--space-1-5));
 	}
 
 	button {
@@ -43,8 +43,8 @@ const styles = css`
 		min-width: var(--control-height-md);
 		height: var(--control-height-md);
 		padding: 0 var(--space-2);
-		border: 1px solid transparent;
-		border-radius: var(--radius-md);
+		border: var(--control-border-width) solid transparent;
+		border-radius: var(--z-pagination-radius, var(--radius-md));
 		background: transparent;
 		color: var(--text-primary);
 		font-family: inherit;
@@ -63,9 +63,9 @@ const styles = css`
 	}
 
 	button.is-current {
-		border-color: var(--tone);
-		color: var(--tone);
-		background: color-mix(in oklch, var(--tone) 12%, transparent);
+		border-color: var(--z-pagination-active-border, var(--tone));
+		color: var(--z-pagination-active-color, var(--tone));
+		background: var(--z-pagination-active-bg, color-mix(in oklch, var(--tone) 12%, transparent));
 		font-weight: var(--font-weight-semibold);
 		cursor: default;
 	}
@@ -77,14 +77,14 @@ const styles = css`
 
 	button:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.arrow svg {
 		width: 1rem;
 		height: 1rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -151,15 +151,16 @@ export const ZPagination = c(
 
 		return (
 			<host shadowDom>
-				<nav aria-label={accessibleName || t('pagination')}>
+				<nav part="base" aria-label={accessibleName || t('pagination')}>
 					<button
 						type="button"
 						class="arrow"
+						part="control"
 						aria-label={t('previousPage')}
 						disabled={current <= 1}
 						onclick={() => go(current - 1)}
 					>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
+						<svg part="icon" viewBox="0 0 24 24" aria-hidden="true">
 							<polyline points="15 18 9 12 15 6" />
 						</svg>
 					</button>
@@ -174,6 +175,7 @@ export const ZPagination = c(
 								type="button"
 								key={p}
 								class={p === current ? 'is-current' : ''}
+								part="control"
 								aria-current={p === current ? 'page' : undefined}
 								onclick={() => go(p)}
 							>
@@ -185,11 +187,12 @@ export const ZPagination = c(
 					<button
 						type="button"
 						class="arrow"
+						part="control"
 						aria-label={t('nextPage')}
 						disabled={current >= total}
 						onclick={() => go(current + 1)}
 					>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
+						<svg part="icon" viewBox="0 0 24 24" aria-hidden="true">
 							<polyline points="9 18 15 12 9 6" />
 						</svg>
 					</button>

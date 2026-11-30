@@ -40,7 +40,7 @@ const styles = css`
 		box-sizing: border-box;
 		background: transparent;
 		border: 0;
-		padding: var(--space-3-5) 0;
+		padding: var(--z-collapsible-padding-block, var(--space-3-5)) 0;
 		font-family: inherit;
 		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-medium);
@@ -56,7 +56,7 @@ const styles = css`
 
 	.trigger:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius-sm);
 	}
 
@@ -74,7 +74,7 @@ const styles = css`
 			transform var(--motion-fast) var(--ease-enter),
 			color var(--motion-fast) var(--ease-enter);
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -91,7 +91,7 @@ const styles = css`
 
 	.content {
 		display: none;
-		padding: 0 0 var(--space-4);
+		padding: 0 0 var(--z-collapsible-content-padding-bottom, var(--space-4));
 		color: var(--text-secondary);
 		font-size: var(--font-size-sm);
 		line-height: var(--line-height-normal);
@@ -145,21 +145,24 @@ export const ZCollapsible = c(
 
 		return (
 			<host shadowDom>
-				<button
-					type="button"
-					id="trigger"
-					class={triggerClass}
-					disabled={isDisabled}
-					aria-expanded={effectiveOpen ? 'true' : 'false'}
-					onclick={toggle}
-				>
-					<slot name="trigger">{props.label}</slot>
-					<svg class="chevron" viewBox="0 0 24 24">
-						<polyline points="6 9 12 15 18 9" />
-					</svg>
-				</button>
-				<div class={contentClass} role="region" aria-labelledby="trigger">
-					<slot />
+				<div class="base" part="base">
+					<button
+						type="button"
+						id="trigger"
+						class={triggerClass}
+						part="trigger"
+						disabled={isDisabled}
+						aria-expanded={effectiveOpen ? 'true' : 'false'}
+						onclick={toggle}
+					>
+						<slot name="trigger">{props.label}</slot>
+						<svg class="chevron" part="icon" viewBox="0 0 24 24" aria-hidden="true">
+							<polyline points="6 9 12 15 18 9" />
+						</svg>
+					</button>
+					<div class={contentClass} part="panel" role="region" aria-labelledby="trigger">
+						<slot />
+					</div>
 				</div>
 			</host>
 		)

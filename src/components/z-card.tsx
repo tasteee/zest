@@ -24,12 +24,27 @@ const styles = css`
 		flex-direction: column;
 		gap: var(--z-card-gap, 0);
 		box-sizing: border-box;
-		border-radius: var(--radius-lg);
-		padding: var(--space-6);
-		transition: border-color var(--motion-instant) linear;
-		border: 1px solid var(--border-default);
+		border-radius: var(--z-card-radius, var(--radius-lg));
+		padding: var(--z-card-padding, var(--space-6));
+		transition: border-color var(--motion-instant) linear, background-color var(--motion-instant) linear, box-shadow var(--motion-instant) linear;
+		border: var(--control-border-width) solid var(--z-card-border-color, var(--border-default));
 		color: var(--text-primary);
-		background: transparent;
+		background: var(--z-card-bg, var(--card-surface));
+		box-shadow: var(--z-card-shadow, var(--card-shadow));
+	}
+
+	:host([kind='filled']) {
+		background: var(--z-card-bg, var(--surface-default));
+	}
+
+	:host([kind='subtle']) {
+		background: var(--z-card-bg, var(--surface-subtle));
+		border-color: var(--z-card-border-color, transparent);
+	}
+
+	:host([kind='elevated']) {
+		background: var(--z-card-bg, var(--surface-overlay));
+		box-shadow: var(--z-card-shadow, var(--shadow-card));
 	}
 
 	:host([is-horizontal]),
@@ -45,6 +60,16 @@ const styles = css`
 	:host([is-reactive]:hover),
 	:host([is-reactive]:focus-within) {
 		border-color: color-mix(in oklch, var(--text-primary) 50%, transparent);
+	}
+
+	.base {
+		display: flex;
+		flex-direction: inherit;
+		align-items: inherit;
+		gap: inherit;
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 0;
 	}
 
 	/* Same title treatment as z-dialog, z-sheet, and z-drawer, from the same
@@ -87,13 +112,15 @@ export const ZCard = c(
 
 		return (
 			<host shadowDom style={hostStyle}>
-				{hasHeader && (
-					<div class="header">
-						{props.heading && <h3 class="title">{props.heading}</h3>}
-						{props.description && <p class="description">{props.description}</p>}
-					</div>
-				)}
-				<slot />
+				<div class="base" part="base">
+					{hasHeader && (
+						<div class="header" part="header">
+							{props.heading && <h3 class="title" part="title">{props.heading}</h3>}
+							{props.description && <p class="description" part="description">{props.description}</p>}
+						</div>
+					)}
+					<slot />
+				</div>
 			</host>
 		)
 	},
@@ -101,6 +128,7 @@ export const ZCard = c(
 		props: {
 			heading: String,
 			description: String,
+			kind: { type: oneOf('outline', 'filled', 'subtle', 'elevated'), reflect: true },
 			gap: sizeProp,
 			isHorizontal: { type: Boolean, reflect: true },
 			/** @deprecated use is-horizontal */

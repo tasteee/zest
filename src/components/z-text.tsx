@@ -3,7 +3,7 @@ import { oneOf } from '../shared/prop-types'
 
 const styles = css`
 	:host {
-		color: var(--text-primary);
+		color: var(--z-text-color, var(--text-primary));
 	}
 
 	:host([is-hidden]) {
@@ -48,7 +48,7 @@ const styles = css`
 	   like Fraunces gets its optical size and softness set without this
 	   component knowing either name. */
 	.text.is-heading {
-		font-family: var(--font-heading, inherit);
+		font-family: var(--z-heading-font-family, var(--font-heading, inherit));
 		font-weight: var(--z-text-weight, var(--font-heading-weight, 700));
 		font-variation-settings: var(--font-heading-settings, normal);
 	}
@@ -193,7 +193,11 @@ const styles = css`
 	--------------------------------------------- */
 
 	.text.is-primary {
-		color: var(--text-primary);
+		color: var(--z-text-color, var(--text-primary));
+	}
+
+	.text.is-heading.is-primary {
+		color: var(--z-heading-color, var(--z-text-color, var(--text-primary)));
 	}
 
 	.text.is-secondary {
@@ -287,7 +291,7 @@ const styles = css`
 	}
 
 	.inline.is-primary {
-		color: var(--text-primary);
+		color: var(--z-text-color, var(--text-primary));
 	}
 
 	.inline.is-success {
@@ -433,10 +437,11 @@ export const ZHeading = c(
 	(props) => {
 		const Tag = resolveHeadingTag(props) as any
 		const className = resolveTextClass(props, 'is-heading', 'is-md')
+		const weight = resolveWeightStyle(props)
 
 		return (
-			<host shadowDom style={{ '--z-text-weight': resolveWeightStyle(props) }}>
-				<Tag class={className}>
+			<host shadowDom style={weight ? { '--z-text-weight': weight } : {}}>
+				<Tag class={className} part="base">
 					<slot />
 				</Tag>
 			</host>
@@ -457,10 +462,11 @@ export const ZSubheading = c(
 	(props) => {
 		const Tag = (props.tag || 'p') as any
 		const className = resolveTextClass(props, 'is-subheading', 'is-md')
+		const weight = resolveWeightStyle(props)
 
 		return (
-			<host shadowDom style={{ '--z-text-weight': resolveWeightStyle(props) }}>
-				<Tag class={className}>
+			<host shadowDom style={weight ? { '--z-text-weight': weight } : {}}>
+				<Tag class={className} part="base">
 					<slot />
 				</Tag>
 			</host>
@@ -481,10 +487,11 @@ export const ZText = c(
 	(props) => {
 		const Tag = (props.tag || 'p') as any
 		const className = resolveTextClass(props, 'is-text', 'is-md')
+		const weight = resolveWeightStyle(props)
 
 		return (
-			<host shadowDom style={{ '--z-text-weight': resolveWeightStyle(props) }}>
-				<Tag class={className}>
+			<host shadowDom style={weight ? { '--z-text-weight': weight } : {}}>
+				<Tag class={className} part="base">
 					<slot />
 				</Tag>
 			</host>
@@ -500,10 +507,11 @@ export const ZLabel = c(
 	(props) => {
 		const Tag = (props.tag || 'span') as any
 		const className = resolveTextClass(props, 'is-label', 'is-md')
+		const weight = resolveWeightStyle(props)
 
 		return (
-			<host shadowDom style={{ '--z-text-weight': resolveWeightStyle(props) }}>
-				<Tag class={className}>
+			<host shadowDom style={weight ? { '--z-text-weight': weight } : {}}>
+				<Tag class={className} part="base">
 					<slot />
 				</Tag>
 			</host>
@@ -529,10 +537,11 @@ export const ZInline = c(
 	(props) => {
 		const Tag = (props.tag || 'span') as any
 		const className = resolveInlineClass(props)
+		const weight = resolveWeightStyle(props)
 
 		return (
-			<host shadowDom style={{ '--z-text-weight': resolveWeightStyle(props) }}>
-				<Tag class={className}>
+			<host shadowDom style={weight ? { '--z-text-weight': weight } : {}}>
+				<Tag class={className} part="base">
 					<slot />
 				</Tag>
 			</host>

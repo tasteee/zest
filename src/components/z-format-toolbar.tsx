@@ -28,7 +28,7 @@ const styles = css`
 		border-bottom: 1px solid var(--border-default);
 		position: sticky;
 		top: 0;
-		z-index: var(--z-toolbar, 40);
+		z-index: var(--layer-toolbar, 40);
 	}
 
 	.sep {
@@ -76,7 +76,7 @@ const styles = css`
 		position: absolute;
 		top: calc(100% + 4px);
 		left: 0;
-		z-index: var(--z-menu, 50);
+		z-index: var(--layer-menu, 50);
 		min-width: 9rem;
 		background: var(--surface-overlay);
 		border: 1px solid var(--border-default);

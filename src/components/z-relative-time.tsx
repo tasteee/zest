@@ -14,10 +14,14 @@ import { c, css, useState, useEffect } from 'atomico'
 const styles = css`
 	:host {
 		display: inline;
-		color: inherit;
+		color: var(--z-relative-time-color, inherit);
 	}
 	:host([is-hidden]) {
 		display: none;
+	}
+	.base {
+		font: inherit;
+		color: inherit;
 	}
 `
 
@@ -78,7 +82,9 @@ export const ZRelativeTime = c(
 
 		return (
 			<host shadowDom title={valid ? new Date(ms).toLocaleString() : ''}>
-				{valid ? format(ms, (props.threshold as number) || 7 * DAY) : ''}
+				<time class='base' part='base' datetime={valid ? new Date(ms).toISOString() : undefined}>
+					{valid ? format(ms, (props.threshold as number) || 7 * DAY) : ''}
+				</time>
 			</host>
 		)
 	},

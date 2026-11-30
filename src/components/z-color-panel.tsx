@@ -81,7 +81,7 @@ const styles = css`
 	.color-panel {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: var(--z-color-panel-gap, var(--space-3));
 		color: var(--text-primary);
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
@@ -89,8 +89,8 @@ const styles = css`
 
 	.color-area {
 		position: relative;
-		height: 9rem;
-		border-radius: var(--radius-sm);
+		height: var(--z-color-panel-area-height, 9rem);
+		border-radius: var(--z-color-panel-radius, var(--radius-sm));
 		background: var(--surface-subtle);
 		cursor: crosshair;
 		touch-action: none;
@@ -232,8 +232,9 @@ const styles = css`
 		display: flex;
 		align-items: center;
 		height: var(--control-height-sm);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-sm);
+		background: var(--control-surface);
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-color-panel-radius, var(--radius-sm));
 		transition: border-color var(--motion-fast) var(--ease-enter);
 	}
 
@@ -249,8 +250,8 @@ const styles = css`
 		height: 100%;
 		padding-inline: var(--space-2-5) var(--space-2);
 		border: 0;
-		border-inline-end: 1px solid var(--border-default);
-		border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+		border-inline-end: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-color-panel-radius, var(--radius-sm)) 0 0 var(--z-color-panel-radius, var(--radius-sm));
 		background: transparent;
 		color: var(--text-secondary);
 		font-family: var(--font-sans);
@@ -285,7 +286,7 @@ const styles = css`
 		height: 0.625rem;
 		fill: none;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		transition: rotate var(--motion-fast) var(--ease-enter);
@@ -326,7 +327,7 @@ const styles = css`
 		padding: var(--space-1);
 		background: var(--surface-overlay);
 		color: var(--text-primary);
-		border: 1px solid var(--border-strong);
+		border: var(--control-border-width) solid var(--border-strong);
 		border-radius: var(--radius-md);
 		opacity: 0;
 		translate: 0 calc(var(--motion-distance-sm) * var(--motion-travel) * -0.5);
@@ -413,8 +414,9 @@ const styles = css`
 		align-items: center;
 		height: var(--control-height-sm);
 		min-width: 0;
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-sm);
+		background: var(--control-surface);
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--z-color-panel-radius, var(--radius-sm));
 		transition: border-color var(--motion-fast) var(--ease-enter);
 	}
 
@@ -460,7 +462,7 @@ const styles = css`
 		aspect-ratio: 1;
 		padding: 0;
 		border: 0;
-		border-radius: var(--radius-sm);
+		border-radius: var(--z-color-panel-radius, var(--radius-sm));
 		background:
 			linear-gradient(var(--swatch-color), var(--swatch-color)),
 			repeating-conic-gradient(var(--surface-strong) 0 25%, var(--surface-default) 0 50%) 0 0 / 0.5rem 0.5rem;
@@ -1066,6 +1068,7 @@ export const ZColorPanel = c(
 				<button
 					type="button"
 					class={optionClass}
+					part="option"
 					role="option"
 					tabindex="-1"
 					aria-selected={isSelected ? 'true' : 'false'}
@@ -1136,6 +1139,7 @@ export const ZColorPanel = c(
 				<button
 					type="button"
 					class={swatchClass}
+					part="swatch"
 					style={{ '--swatch-color': swatch }}
 					aria-label={swatch}
 					aria-pressed={isSelected ? 'true' : 'false'}
@@ -1149,6 +1153,7 @@ export const ZColorPanel = c(
 			<host shadowDom={{ delegatesFocus: true }}>
 				<div
 					class="color-panel"
+					part="base"
 					role={accessibleName ? 'group' : undefined}
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
@@ -1157,6 +1162,7 @@ export const ZColorPanel = c(
 					<div
 						ref={areaRef}
 						class="color-area"
+						part="area"
 						role="slider"
 						tabindex={isDisabled ? '-1' : '0'}
 						aria-label={areaLabel}
@@ -1171,6 +1177,7 @@ export const ZColorPanel = c(
 						<canvas ref={canvasRef} class="color-area-canvas" aria-hidden="true"></canvas>
 						<span
 							class="color-thumb"
+							part="thumb"
 							style={{ left: `${areaPoint.x * 100}%`, top: `${areaPoint.y * 100}%`, '--thumb-color': opaqueHex }}
 						></span>
 					</div>
@@ -1184,6 +1191,7 @@ export const ZColorPanel = c(
 						<div class="color-sliders">
 							<div
 								class="color-track"
+								part="track"
 								style={{ '--track-fill': sliderFill }}
 								role="slider"
 								tabindex={isDisabled ? '-1' : '0'}
@@ -1198,11 +1206,12 @@ export const ZColorPanel = c(
 								onlostpointercapture={handleDragEnd}
 								onkeydown={handleSliderKeyDown}
 							>
-								<span class="color-thumb" style={{ '--position': String(sliderFraction), '--thumb-color': sliderThumbColor }}></span>
+								<span class="color-thumb" part="thumb" style={{ '--position': String(sliderFraction), '--thumb-color': sliderThumbColor }}></span>
 							</div>
 							{isAlphaShown && (
 								<div
 									class="color-track isAlpha"
+									part="track"
 									style={{ '--track-color': opaqueHex }}
 									role="slider"
 									tabindex={isDisabled ? '-1' : '0'}
@@ -1217,7 +1226,7 @@ export const ZColorPanel = c(
 									onlostpointercapture={handleDragEnd}
 									onkeydown={handleAlphaKeyDown}
 								>
-									<span class="color-thumb" style={{ '--position': String(currentState.alpha), '--thumb-color': opaqueHex }}></span>
+									<span class="color-thumb" part="thumb" style={{ '--position': String(currentState.alpha), '--thumb-color': opaqueHex }}></span>
 								</div>
 							)}
 						</div>
@@ -1228,6 +1237,7 @@ export const ZColorPanel = c(
 							ref={formatButtonRef}
 							type="button"
 							class={formatButtonClass}
+							part="trigger"
 							aria-label={formatButtonName}
 							aria-haspopup={formatButtonPopup}
 							aria-expanded={formatButtonExpanded}
@@ -1241,6 +1251,7 @@ export const ZColorPanel = c(
 						<input
 							ref={valueInputRef}
 							class="color-value-input"
+							part="control"
 							type="text"
 							spellcheck={false}
 							autocomplete="off"
@@ -1261,6 +1272,7 @@ export const ZColorPanel = c(
 						<div
 							ref={formatMenuRef}
 							class="color-format-menu"
+							part="panel"
 							popover="manual"
 							role="listbox"
 							aria-label={translate('colorFormat')}

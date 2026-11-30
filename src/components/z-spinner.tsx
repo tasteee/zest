@@ -13,20 +13,24 @@ import { oneOf } from '../shared/prop-types'
 // pause. One keyframe set drives all three waves; every dot
 // differs only by its angle and delay.
 const styles = css`
-	:host { display: inline-flex; color: inherit; }
+	:host {
+		display: inline-flex;
+		color: var(--z-spinner-color, inherit);
+	}
 	:host([is-hidden]) { display: none; }
 
 	.spinner {
-		--spinner-size: var(--control-height-sm);
-		--spinner-cycle: var(--motion-spin-duration, 6.15s);
+		--_spinner-default-size: var(--control-height-sm);
+		--spinner-size: var(--z-spinner-size, var(--_spinner-default-size));
+		--spinner-cycle: var(--z-spinner-duration, var(--motion-spin-duration, 6.15s));
 		--spinner-stagger: calc(var(--spinner-cycle) * 0.0146);
 		position: relative;
 		box-sizing: border-box;
 		width: var(--spinner-size);
 		height: var(--spinner-size);
 	}
-	:host([size='sm']) .spinner { --spinner-size: var(--space-4); }
-	:host([size='lg']) .spinner { --spinner-size: var(--control-height-lg); }
+	:host([size='sm']) .spinner { --_spinner-default-size: var(--space-4); }
+	:host([size='lg']) .spinner { --_spinner-default-size: var(--control-height-lg); }
 
 	.dot {
 		position: absolute;
@@ -89,9 +93,9 @@ export const ZSpinner = c(
 		const accessibleName = useAccessibleName() || translate('loading')
 		return (
 			<host shadowDom>
-				<span class="spinner" role="status" aria-label={accessibleName}>
-					<span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-					<span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+				<span class="spinner" part="base" role="status" aria-label={accessibleName}>
+					<span class="dot" part="dot"></span><span class="dot" part="dot"></span><span class="dot" part="dot"></span><span class="dot" part="dot"></span><span class="dot" part="dot"></span>
+					<span class="dot" part="dot"></span><span class="dot" part="dot"></span><span class="dot" part="dot"></span><span class="dot" part="dot"></span><span class="dot" part="dot"></span>
 				</span>
 			</host>
 		)

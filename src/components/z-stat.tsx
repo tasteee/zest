@@ -29,7 +29,7 @@ const styles = css`
 	.stat {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-1);
+		gap: var(--z-stat-gap, var(--space-1));
 	}
 
 	.stat.is-center {
@@ -55,12 +55,12 @@ export const ZStat = c(
 
 		return (
 			<host shadowDom>
-				<div class={className}>
-					<z-heading size={props.size || 'xs'} tag='span' color={props.color || undefined}>
+				<div class={className} part="base">
+					<z-heading part="value" size={props.size || 'xs'} tag='span' color={props.color || undefined}>
 						{props.value}
 						<slot />
 					</z-heading>
-					<z-text size={props.labelSize || 'sm'} color='muted'>
+					<z-text part="label" size={props.labelSize || 'sm'} color='muted'>
 						{props.label}
 						<slot name='label' />
 					</z-text>

@@ -35,7 +35,7 @@ const styles = css`
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--z-breadcrumbs-gap, var(--space-2));
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -45,11 +45,11 @@ const styles = css`
 	li {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--z-breadcrumbs-gap, var(--space-2));
 	}
 
 	.crumb {
-		color: var(--text-secondary);
+		color: var(--z-breadcrumbs-color, var(--text-secondary));
 		text-decoration: none;
 		background: transparent;
 		border: 0;
@@ -66,12 +66,12 @@ const styles = css`
 
 	.crumb:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 		border-radius: var(--radius-sm);
 	}
 
 	.crumb.is-current {
-		color: var(--text-primary);
+		color: var(--z-breadcrumbs-current-color, var(--text-primary));
 		font-weight: var(--font-weight-medium);
 		cursor: default;
 		pointer-events: none;
@@ -86,9 +86,9 @@ const styles = css`
 		width: 0.875rem;
 		height: 0.875rem;
 		flex-shrink: 0;
-		color: var(--text-secondary);
+		color: var(--z-breadcrumbs-separator-color, var(--text-secondary));
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
@@ -98,7 +98,7 @@ const styles = css`
 type CrumbT = { label: string; href?: string; isCurrent?: boolean }
 
 const Separator = () => (
-	<svg class="sep" viewBox="0 0 24 24" aria-hidden="true">
+	<svg class="sep" part="icon" viewBox="0 0 24 24" aria-hidden="true">
 		<polyline points="9 6 15 12 9 18" />
 	</svg>
 )
@@ -121,7 +121,7 @@ export const ZBreadcrumbs = c(
 			const cls = isCurrent ? 'crumb is-current' : 'crumb'
 			if (crumb.href && !isCurrent) {
 				return (
-					<a class={cls} href={crumb.href} aria-current={isCurrent ? 'page' : undefined}>
+					<a class={cls} part="control" href={crumb.href} aria-current={isCurrent ? 'page' : undefined}>
 						{crumb.label}
 					</a>
 				)
@@ -130,6 +130,7 @@ export const ZBreadcrumbs = c(
 				<button
 					type="button"
 					class={cls}
+					part="control"
 					aria-current={isCurrent ? 'page' : undefined}
 					onclick={() => !isCurrent && props.navigate({ value: crumb.label, index: indexOf(crumb) })}
 				>
@@ -140,7 +141,7 @@ export const ZBreadcrumbs = c(
 
 		return (
 			<host shadowDom>
-				<nav aria-label={accessibleName || t('breadcrumbs')}>
+				<nav part="base" aria-label={accessibleName || t('breadcrumbs')}>
 					<ol>
 						{visible.map((crumb, i) => (
 							<li key={crumb ? crumb.label + i : 'ellipsis'}>

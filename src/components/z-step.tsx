@@ -32,8 +32,8 @@ const styles = css`
 
 	.step {
 		--tone: var(--accent-primary);
-		--z-step-marker: 1.75rem;
-		--z-step-line: var(--border-default);
+		--_step-marker: var(--z-step-marker, 1.75rem);
+		--_step-line: var(--z-step-line, var(--border-default));
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -48,7 +48,7 @@ const styles = css`
 	.step.is-success { --tone: var(--status-success); }
 
 	.step.is-sm {
-		--z-step-marker: 1.375rem;
+		--_step-marker: var(--z-step-marker, 1.375rem);
 	}
 
 	.step.is-disabled {
@@ -81,9 +81,9 @@ const styles = css`
 		justify-content: center;
 		flex-shrink: 0;
 		box-sizing: border-box;
-		width: var(--z-step-marker);
-		height: var(--z-step-marker);
-		border: 1px solid var(--border-strong);
+		width: var(--_step-marker);
+		height: var(--_step-marker);
+		border: var(--control-border-width) solid var(--border-strong);
 		border-radius: var(--radius-full);
 		background: transparent;
 		color: var(--text-secondary);
@@ -183,8 +183,8 @@ const styles = css`
 	.connector {
 		flex: 1 1 auto;
 		min-width: var(--space-4);
-		height: 1px;
-		background: var(--z-step-line);
+		height: var(--control-border-width);
+		background: var(--_step-line);
 		transition: background-color var(--motion-base) var(--ease-enter);
 	}
 
@@ -205,7 +205,7 @@ const styles = css`
 	/* Vertical: marker column on the start side, the line drops from it. */
 	.step.is-vertical {
 		display: grid;
-		grid-template-columns: var(--z-step-marker) minmax(0, 1fr);
+		grid-template-columns: var(--_step-marker) minmax(0, 1fr);
 		column-gap: var(--space-3);
 		align-items: start;
 	}
@@ -217,7 +217,7 @@ const styles = css`
 	}
 
 	.step.is-vertical .text {
-		padding-top: calc((var(--z-step-marker) - 1.2em) / 2);
+		padding-top: calc((var(--_step-marker) - 1.2em) / 2);
 	}
 
 	.step.is-vertical .label {
@@ -228,10 +228,10 @@ const styles = css`
 	   so it meets the next marker whatever the step holds. */
 	.step.is-vertical .connector {
 		position: absolute;
-		inset-inline-start: calc(var(--z-step-marker) / 2 - 0.5px);
-		top: calc(var(--z-step-marker) + var(--space-1-5));
+		inset-inline-start: calc(var(--_step-marker) / 2 - var(--control-border-width) / 2);
+		top: calc(var(--_step-marker) + var(--space-1-5));
 		bottom: var(--space-1-5);
-		width: 1px;
+		width: var(--control-border-width);
 		height: auto;
 		min-width: 0;
 	}
@@ -364,7 +364,7 @@ export const ZStep = c(
 				<span class="label" part="label">
 					{props.label}
 				</span>
-				<span class="description" hidden={!hasDescription}>
+				<span class="description" part="description" hidden={!hasDescription}>
 					{descriptionText}
 				</span>
 				{screenReaderText && <span class="sr-only">{`, ${screenReaderText}`}</span>}
@@ -385,10 +385,10 @@ export const ZStep = c(
 
 		return (
 			<host shadowDom role="listitem" aria-current={isCurrent ? 'step' : undefined}>
-				<div class={stepClass}>
+				<div class={stepClass} part="base">
 					{hitArea}
-					<span class="connector" aria-hidden="true"></span>
-					<div class="body">
+					<span class="connector" part="line" aria-hidden="true"></span>
+					<div class="body" part="body">
 						<slot />
 					</div>
 				</div>

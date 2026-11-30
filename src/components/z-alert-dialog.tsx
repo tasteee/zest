@@ -20,6 +20,13 @@ const styles = css`
 		display: inline-flex;
 	}
 
+	.dialog {
+		width: min(var(--z-alert-dialog-width, var(--z-dialog-width, 26rem)), calc(100vw - 2rem));
+		background: var(--z-alert-dialog-bg, var(--z-dialog-bg, var(--surface-overlay)));
+		border-color: var(--z-alert-dialog-border-color, var(--z-dialog-border-color, var(--border-default)));
+		border-radius: var(--z-alert-dialog-radius, var(--z-dialog-radius, var(--radius-lg)));
+	}
+
 	.footer {
 		padding-top: var(--space-3);
 	}
@@ -49,13 +56,14 @@ export const ZAlertDialog = c(
 		const confirmAccent = props.tone || 'primary'
 
 		return (
-			<host shadowDom style={{ '--z-dialog-width': '26rem' }}>
+			<host shadowDom>
 				<div class="trigger" onclick={() => setIsOpen(true)}>
 					<slot name="trigger" />
 				</div>
 
 				<dialog
 					class="dialog"
+					part="base panel"
 					ref={dialogRef}
 					role="alertdialog"
 					aria-labelledby={props.heading ? 'alert-dialog-title' : undefined}
@@ -66,12 +74,12 @@ export const ZAlertDialog = c(
 						resolve(false)
 					}}
 				>
-					<div class="body">
-						{props.heading && <h2 id="alert-dialog-title" class="title">{props.heading}</h2>}
-						{props.description && <p id="alert-dialog-description" class="description">{props.description}</p>}
+					<div class="body" part="body">
+						{props.heading && <h2 id="alert-dialog-title" class="title" part="title">{props.heading}</h2>}
+						{props.description && <p id="alert-dialog-description" class="description" part="description">{props.description}</p>}
 						<slot />
 					</div>
-					<div class="footer">
+					<div class="footer" part="footer">
 						<z-button kind="outline" tone="primary" onclick={() => resolve(false)}>
 							{props.cancelLabel || t('cancel')}
 						</z-button>

@@ -174,11 +174,17 @@ export const toaster = {
 const styles = css`
 	:host {
 		position: fixed;
-		z-index: var(--z-toast);
+		z-index: var(--layer-toast);
 		display: flex;
 		flex-direction: column;
-		width: min(22rem, calc(100vw - 2rem));
+		width: min(var(--z-toast-width, 22rem), calc(100vw - 2rem));
 		pointer-events: none;
+	}
+
+	.base {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
 	}
 
 	:host(:not([position])),
@@ -242,12 +248,12 @@ const styles = css`
 		align-items: flex-start;
 		gap: var(--space-2-5);
 		box-sizing: border-box;
-		padding: var(--space-3) var(--space-3) var(--space-3) var(--space-3-5);
+		padding: var(--z-toast-padding, var(--space-3) var(--space-3) var(--space-3) var(--space-3-5));
 		color: var(--text-primary);
-		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
+		background: var(--z-toast-bg, var(--surface-overlay));
+		border: var(--control-border-width) solid var(--z-toast-border-color, var(--border-default));
 		border-inline-start: 2px solid var(--toast-accent, var(--border-default));
-		border-radius: var(--radius-md);
+		border-radius: var(--z-toast-radius, var(--radius-md));
 		box-shadow: var(--shadow-overlay);
 		overflow: hidden;
 		animation: toast-in var(--motion-base) var(--ease-enter);
@@ -347,14 +353,14 @@ const styles = css`
 
 	.close:focus-visible {
 		outline: 2px solid var(--border-focus);
-		outline-offset: 0;
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.close .x {
 		width: 0.875rem;
 		height: 0.875rem;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 		fill: none;
 	}
@@ -443,40 +449,43 @@ export const ZToaster = c(
 				onfocusin={pause}
 				onfocusout={resume}
 			>
-				{snapshot.toasts.map((toast) => (
-					<div key={toast.id} class={toast.state === 'closing' ? 'item is-closing' : 'item'}>
-						<div
-							class={`toast is-${toast.tone}`}
-							role={toast.tone === 'danger' ? 'alert' : 'status'}
-							aria-live={toast.tone === 'danger' ? 'assertive' : 'polite'}
-						>
-							<div class="content">
-								{toast.title && <span class="title">{toast.title}</span>}
-								{toast.description && <span class="description">{toast.description}</span>}
-							</div>
-							<button type="button" class="close" aria-label={t('dismissNotification')} onclick={() => hide(toast.id)}>
-								{isTimed(toast.duration) && [
-									// keyed by version so an update in place restarts the countdown
-									<svg key={`ring-${toast.version}`} class="ring" viewBox="0 0 28 28" aria-hidden="true">
-										<circle class="track" cx="14" cy="14" r="13" />
-										<circle
-											class="remaining"
-											cx="14"
-											cy="14"
-											r="13"
-											pathLength="100"
-											style={{ animationDuration: `${toast.duration}ms` }}
-										/>
+				<div class="base" part="base">
+					{snapshot.toasts.map((toast) => (
+						<div key={toast.id} class={toast.state === 'closing' ? 'item is-closing' : 'item'}>
+							<div
+								part="panel"
+								class={`toast is-${toast.tone}`}
+								role={toast.tone === 'danger' ? 'alert' : 'status'}
+								aria-live={toast.tone === 'danger' ? 'assertive' : 'polite'}
+							>
+								<div class="content" part="body">
+									{toast.title && <span class="title" part="title">{toast.title}</span>}
+									{toast.description && <span class="description" part="description">{toast.description}</span>}
+								</div>
+								<button type="button" class="close" part="close" aria-label={t('dismissNotification')} onclick={() => hide(toast.id)}>
+									{isTimed(toast.duration) && [
+										// keyed by version so an update in place restarts the countdown
+										<svg key={`ring-${toast.version}`} class="ring" viewBox="0 0 28 28" aria-hidden="true">
+											<circle class="track" cx="14" cy="14" r="13" />
+											<circle
+												class="remaining"
+												cx="14"
+												cy="14"
+												r="13"
+												pathLength="100"
+												style={{ animationDuration: `${toast.duration}ms` }}
+											/>
+										</svg>
+									]}
+									<svg class="x" viewBox="0 0 24 24" aria-hidden="true">
+										<line x1="6" y1="6" x2="18" y2="18" />
+										<line x1="18" y1="6" x2="6" y2="18" />
 									</svg>
-								]}
-								<svg class="x" viewBox="0 0 24 24" aria-hidden="true">
-									<line x1="6" y1="6" x2="18" y2="18" />
-									<line x1="18" y1="6" x2="6" y2="18" />
-								</svg>
-							</button>
+								</button>
+							</div>
 						</div>
-					</div>
-				))}
+					))}
+				</div>
 			</host>
 		)
 	},

@@ -26,8 +26,10 @@ const styles = css`
 		width: 100%;
 		max-width: none;
 		height: auto;
-		max-height: 90vh;
-		border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+		max-height: var(--z-drawer-size, 90vh);
+		background: var(--z-drawer-bg, var(--z-dialog-bg, var(--surface-overlay)));
+		border-color: var(--z-drawer-border-color, var(--z-dialog-border-color, var(--border-default)));
+		border-radius: var(--z-drawer-radius, var(--radius-xl)) var(--z-drawer-radius, var(--radius-xl)) 0 0;
 		scale: 1;
 		translate: 0 calc(100% * var(--motion-travel));
 		transition:
@@ -153,6 +155,7 @@ export const ZDrawer = c(
 
 				<dialog
 					class="dialog"
+					part="base panel"
 					ref={dialogRef}
 					aria-labelledby={props.heading ? 'drawer-title' : undefined}
 					aria-describedby={props.description ? 'drawer-description' : undefined}
@@ -167,18 +170,18 @@ export const ZDrawer = c(
 						onpointerup={onPointerUp}
 						onpointercancel={onPointerUp}
 					>
-						<span class="handle" aria-hidden="true" />
+						<span class="handle" part="handle" aria-hidden="true" />
 					</div>
-					<div class="body">
+					<div class="body" part="body">
 						{props.heading && (
-							<div class="header">
-								<h2 id="drawer-title" class="title">{props.heading}</h2>
+							<div class="header" part="header">
+								<h2 id="drawer-title" class="title" part="title">{props.heading}</h2>
 							</div>
 						)}
-						{props.description && <p id="drawer-description" class="description">{props.description}</p>}
+						{props.description && <p id="drawer-description" class="description" part="description">{props.description}</p>}
 						<slot />
 					</div>
-					<div class="footer" style={hasFooter ? '' : 'display: none'}>
+					<div class="footer" part="footer" style={hasFooter ? '' : 'display: none'}>
 						<slot
 							name="footer"
 							onslotchange={(e: Event) => setHasFooter((e.target as HTMLSlotElement).assignedNodes().length > 0)}
