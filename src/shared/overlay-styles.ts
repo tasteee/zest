@@ -164,9 +164,15 @@ export const dialogSurfaceStyles = css`
 			translate var(--motion-base) var(--ease-enter);
 	}
 
+	.dialog:modal {
+		overscroll-behavior: contain;
+	}
+
 	.dialog::backdrop {
 		background: var(--surface-scrim);
 		backdrop-filter: blur(3px);
+		overflow: hidden;
+		overscroll-behavior: contain;
 		opacity: 0;
 		transition: opacity var(--motion-exit-base) var(--ease-exit);
 	}
@@ -218,6 +224,7 @@ export const dialogSurfaceStyles = css`
 	}
 
 	.close {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;

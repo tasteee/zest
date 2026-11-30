@@ -129,6 +129,9 @@ const restingFixtures: Record<string, string> = {
 	'z-step': '<z-stepper value="0"><z-step label="Only"></z-step></z-stepper>',
 	'z-timeline': '<z-timeline><z-timeline-item heading="Placed" time="9:41"></z-timeline-item><z-timeline-item heading="Shipped" is-pending></z-timeline-item></z-timeline>',
 	'z-timeline-item': '<z-timeline><z-timeline-item heading="Placed" time="9:41" description="Two boxes">Body</z-timeline-item></z-timeline>',
+	'z-table-head': '<z-table caption="Files"><z-table-head><z-table-row><z-table-cell is-header column="name">Name</z-table-cell></z-table-row></z-table-head><z-table-row row-id="1"><z-table-cell column="name">index.html</z-table-cell></z-table-row></z-table>',
+	'z-table-row': '<z-table caption="Files"><z-table-head><z-table-row><z-table-cell is-header column="name">Name</z-table-cell></z-table-row></z-table-head><z-table-row row-id="1"><z-table-cell column="name">index.html</z-table-cell></z-table-row></z-table>',
+	'z-table-cell': '<z-table caption="Files"><z-table-head><z-table-row><z-table-cell is-header column="name">Name</z-table-cell></z-table-row></z-table-head><z-table-row row-id="1"><z-table-cell column="name">index.html</z-table-cell></z-table-row></z-table>',
 	'z-image': '<z-image alt="Missing photo" ratio="1"></z-image>',
 	'z-image-cropper': '<z-image-cropper alt="Photo"></z-image-cropper>'
 }

@@ -124,6 +124,14 @@ const styles = css`
 		outline: 2px solid var(--border-focus);
 		outline-offset: var(--focus-ring-offset);
 	}
+
+	@media (pointer: coarse) {
+		label::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
+	}
 `
 
 const resolveSizeClass = (size: ControlSizeT): string => {

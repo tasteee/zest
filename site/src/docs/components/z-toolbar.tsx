@@ -14,6 +14,11 @@ export const ZToolbarDoc = () => (
 			description="Use ghost controls and small gaps so the toolbar reads as one operable surface."
 		/>
 		<DocExample
+			demo="z-toolbar/collapse-overflow-into-a-menu"
+			title="Collapse overflow into a menu"
+			description="Set overflow='menu' to automatically move controls that do not fit into a trailing accessible menu popover."
+		/>
+		<DocExample
 			demo="z-toolbar/use-groups-to-name-relationships"
 			title="Use groups to name relationships"
 			description="Place z-toolbar-group around related controls so assistive technology has useful context."

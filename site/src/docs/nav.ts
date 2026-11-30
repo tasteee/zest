@@ -50,6 +50,9 @@ export const ELEMENT_PART_PARENTS: Record<string, string> = {
 	'z-dock-item': 'z-dock',
 	'z-list-row': 'z-list',
 	'z-toolbar-group': 'z-toolbar',
+	'z-table-head': 'z-table',
+	'z-table-row': 'z-table',
+	'z-table-cell': 'z-table',
 	'z-step': 'z-stepper',
 	'z-timeline-item': 'z-timeline'
 }

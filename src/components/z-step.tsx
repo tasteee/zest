@@ -65,7 +65,15 @@ const styles = css`
 	}
 
 	button.hit {
+		position: relative;
 		cursor: pointer;
+	}
+	@media (pointer: coarse) {
+		button.hit::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
 	}
 	button.hit:hover .label {
 		color: var(--text-strong);

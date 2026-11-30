@@ -2,7 +2,7 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
-import { c, css, event, useProp } from 'atomico'
+import { c, css, event, useHost, useProp } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 const styles = css`
@@ -17,6 +17,7 @@ const styles = css`
 	}
 
 	button {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -160,6 +161,15 @@ const styles = css`
 		flex-shrink: 0;
 		pointer-events: none;
 	}
+
+	@media (pointer: coarse) {
+		button.is-xs::after,
+		button.is-sm::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
+	}
 `
 
 const resolveSizeClass = (props: any): string => {
@@ -186,6 +196,7 @@ const resolveAccentClass = (props: any): string => {
 
 export const ZToggleButton = c(
 	(props) => {
+		const host = useHost()
 		const [isPressed, setIsPressed] = useProp<boolean>('isPressed')
 		const inherited = useGroupContext()
 		const isDisabled = resolveControlDisabled(props.isDisabled, inherited)
@@ -198,9 +209,21 @@ export const ZToggleButton = c(
 		const sizeClass = resolveSizeClass(props)
 
 		const buttonClass = [kindClass, toneClass, sizeClass].concat(props.isIcon ? ['is-icon'] : []).join(' ')
+		const handleToggle = () => {
+			if (isDisabled) return
+			const nextPressed = !isPressed
+			setIsPressed(nextPressed)
+			props.press({ pressed: nextPressed })
+		}
 
 		return (
-			<host shadowDom>
+			<host
+				shadowDom
+				onclick={(e: MouseEvent) => {
+					// Preserve host.click() (e.g. from toolbar overflow proxies) without double-firing on inner button clicks.
+					if (e.composedPath()[0] === host.current) handleToggle()
+				}}
+			>
 				<button
 					type="button"
 					class={buttonClass}
@@ -209,12 +232,7 @@ export const ZToggleButton = c(
 					aria-pressed={isPressed ? 'true' : 'false'}
 					aria-label={accessibleName}
 					disabled={isDisabled}
-					onclick={() => {
-						if (isDisabled) return
-						const nextPressed = !isPressed
-						setIsPressed(nextPressed)
-						props.press({ pressed: nextPressed })
-					}}
+					onclick={handleToggle}
 				>
 					<span class="label" part="label"><slot /></span>
 				</button>

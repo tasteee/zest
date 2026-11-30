@@ -85,15 +85,15 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 
 ### C. Responsive, Mobile & Touch Ergonomics
 - [x] **App-shell responsiveness (`@container` / media):** Give `z-chassis`, `z-sidebar`, and `z-nav-menu` built-in narrow-viewport collapse/drawer modes so mobile navigation works out of the box.
-- [ ] **Responsive overlays & toolbars:** Add a mobile bottom-drawer adaptation mode for `z-dialog` and automatic overflow menu collapse for `z-toolbar`.
-- [ ] **Coarse-pointer touch targets via `::after` inset expansion (WCAG 2.2):** Add `@media (pointer: coarse)` invisible `::after { inset: -6px }` hit-area expansion on `xs`/`sm` buttons, close buttons, checkboxes, switches, and steppers so dense desktop layouts stay razor-tight while touchscreens hit accessible tap sizes.
+- [x] **Responsive overlays & toolbars:** Add a mobile bottom-drawer adaptation mode for `z-dialog` and automatic overflow menu collapse for `z-toolbar`.
+- [x] **Coarse-pointer touch targets via `::after` inset expansion (WCAG 2.2):** Add `@media (pointer: coarse)` invisible `::after { inset: -6px }` hit-area expansion on `xs`/`sm` buttons, close buttons, checkboxes, switches, and steppers so dense desktop layouts stay razor-tight while touchscreens hit accessible tap sizes.
 
 ---
 
 ## Phase 3 — Composable Workhorses, Missing Core Elements & "Last 10%" Polish
 
 ### A. Fixing the JS-Only Data Trap & SPA Routing Blind Spot
-- [ ] **Composable `z-table` v2 / `z-data-grid`:** Support declarative `<z-table-head>`, `<z-table-row>`, `<z-table-cell>` and custom slotted/rendered cells (badges, avatars, action menus, links), plus column sorting (`aria-sort`), row selection, sticky headers, loading skeleton rows, expandable rows, and column visibility.
+- [x] **Composable `z-table` v2 / `z-data-grid`:** Support declarative `<z-table-head>`, `<z-table-row>`, `<z-table-cell>` and custom slotted/rendered cells (badges, avatars, action menus, links), plus column sorting (`aria-sort`), row selection, sticky headers, loading skeleton rows, expandable rows, and column visibility.
 - [ ] **Declarative `<z-option>` & `<z-option-group>`:** Add declarative child elements + custom option rendering (icons, avatars, descriptions, shortcuts) to `z-select` and `z-combobox` while keeping `.options` array support.
 - [ ] **Declarative items & SPA router `<Link>` composition:** Add declarative child items / link-slot support to `z-sidebar`, `z-breadcrumbs`, `z-nav-menu` (replacing `[data-nav-item]`), and `z-tree`, so plain HTML, SSR, and SPA routers (`react-router`, `next/link`, `vue-router`, `wouter`) work seamlessly without full page reloads.
 

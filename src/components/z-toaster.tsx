@@ -1,4 +1,5 @@
 import { defineElement } from '../shared/define-element'
+import { interactionStyles } from '../shared/interaction-styles'
 import { useLocale } from '../shared/locale'
 import { c, css, useEffect, useHost, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
@@ -493,7 +494,7 @@ export const ZToaster = c(
 		props: {
 			position: { type: oneOf('top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end'), reflect: true }
 		},
-		styles
+		styles: [styles, interactionStyles]
 	}
 )
 

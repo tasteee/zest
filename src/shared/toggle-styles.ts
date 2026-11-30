@@ -23,6 +23,7 @@ export const toggleStyles = css`
 	}
 
 	button {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -195,5 +196,14 @@ export const toggleStyles = css`
 		height: var(--z-toggle-button-icon-size, 1rem);
 		flex-shrink: 0;
 		pointer-events: none;
+	}
+
+	@media (pointer: coarse) {
+		button.is-xs::after,
+		button.is-sm::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
 	}
 `
