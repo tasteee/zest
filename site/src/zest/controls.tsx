@@ -1,61 +1,51 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import {
+	ZChip as ZestChip,
+	ZInput as ZestInput,
+	ZSelect as ZestSelect,
+	type ZInputProps as ZestInputProps,
+	type ZSelectProps as ZestSelectProps
+} from '@tasteee/zest/react'
 
-// React wrappers for the interactive zest elements. They bridge two gaps React
-// doesn't handle for custom elements: Atomico CustomEvents (input/change/select)
-// aren't auto-bound to onX props, and array/value data is best set as a property.
+// Thin site-level convenience shims on top of @tasteee/zest/react wrappers.
 
 type SelectOption = { label: string; value: string }
-
-// Attach a listener for an Atomico CustomEvent<{...}> on a custom element.
-const useCustomEvent = <D,>(
-	ref: React.RefObject<HTMLElement | null>,
-	name: string,
-	handler: (detail: D) => void
-) => {
-	const saved = useRef(handler)
-	useEffect(() => {
-		saved.current = handler
-	})
-	useEffect(() => {
-		const el = ref.current
-		if (!el) return
-		const listener = (e: Event) => saved.current((e as CustomEvent<D>).detail)
-		el.addEventListener(name, listener)
-		return () => el.removeEventListener(name, listener)
-	}, [ref, name])
-}
-
-type ZInputElementPropsT = React.JSX.IntrinsicElements['z-input']
-type ZSelectElementPropsT = React.JSX.IntrinsicElements['z-select']
 
 type ZInputProps = {
 	value: string
 	onValue: (value: string) => void
 	placeholder?: string
-	type?: ZInputElementPropsT['type']
-	size?: ZInputElementPropsT['size']
+	type?: ZestInputProps['type']
+	size?: ZestInputProps['size']
 }
 
-export const ZInput = ({ value, onValue, placeholder, type, size }: ZInputProps) => {
-	const ref = useRef<HTMLElement>(null)
-	useCustomEvent<{ value: string }>(ref, 'input', (detail) => onValue(detail.value))
-	return <z-input ref={ref} value={value} placeholder={placeholder} type={type} size={size} />
-}
+export const ZInput = ({ value, onValue, placeholder, type, size }: ZInputProps) => (
+	<ZestInput
+		value={value}
+		placeholder={placeholder}
+		type={type}
+		size={size}
+		onInput={(event) => onValue(event.detail.value)}
+	/>
+)
 
 type ZSelectProps = {
 	value: string
 	options: SelectOption[]
 	onValue: (value: string) => void
 	placeholder?: string
-	size?: ZSelectElementPropsT['size']
+	size?: ZestSelectProps['size']
 }
 
-export const ZSelect = ({ value, options, onValue, placeholder, size }: ZSelectProps) => {
-	const ref = useRef<HTMLElement>(null)
-	useCustomEvent<{ value: string }>(ref, 'change', (detail) => onValue(detail.value))
-	// `options` is an Atomico array prop; React 19 sets it as a property.
-	return <z-select ref={ref} value={value} options={options} placeholder={placeholder} size={size} />
-}
+export const ZSelect = ({ value, options, onValue, placeholder, size }: ZSelectProps) => (
+	<ZestSelect
+		value={value}
+		options={options}
+		placeholder={placeholder}
+		size={size}
+		onChange={(event) => onValue(event.detail.value)}
+	/>
+)
 
 type ZChipProps = {
 	label: string
@@ -69,23 +59,15 @@ type ZChipProps = {
 	children?: ReactNode
 }
 
-// React wrapper for an interactive z-chip (selectable/removable toggle).
-// Bridges the Atomico `select`/`remove` CustomEvents to onX callbacks.
-export const ZChip = ({ label, value, tone, kind, isSelected, onSelect, isRemovable, onRemove }: ZChipProps) => {
-	const ref = useRef<HTMLElement>(null)
-	useCustomEvent<{ value?: string; selected: boolean }>(ref, 'select', (detail) =>
-		onSelect?.(detail.selected, detail.value)
-	)
-	useCustomEvent<{ value?: string }>(ref, 'remove', (detail) => onRemove?.(detail.value))
-	return (
-		<z-chip
-			ref={ref}
-			label={label}
-			value={value}
-			tone={tone}
-			kind={kind ?? 'outline'}
-			isSelected={isSelected}
-			isRemovable={isRemovable}
-		/>
-	)
-}
+export const ZChip = ({ label, value, tone, kind, isSelected, onSelect, isRemovable, onRemove }: ZChipProps) => (
+	<ZestChip
+		label={label}
+		value={value}
+		tone={tone}
+		kind={kind ?? 'outline'}
+		isSelected={isSelected}
+		isRemovable={isRemovable}
+		onSelect={(event) => onSelect?.(event.detail.selected, event.detail.value)}
+		onRemove={(event) => onRemove?.(event.detail.value)}
+	/>
+)

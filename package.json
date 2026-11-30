@@ -61,7 +61,14 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./themes/*.css": "./dist/themes/*.css",
     "./react": {
-      "types": "./dist/react.d.ts"
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts"
     },
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"
@@ -75,7 +82,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/check-css-templates.mjs && vite build && node scripts/copy-fonts.mjs && tsc -p tsconfig.build.json && node scripts/build-element-types.mjs && node scripts/build-cem.mjs && node scripts/build-jsx-types.mjs && node scripts/build-jsr.mjs && node scripts/check-release-surface.mjs",
+    "build": "node scripts/check-css-templates.mjs && vite build && node scripts/copy-fonts.mjs && tsc -p tsconfig.build.json && node scripts/build-cem.mjs && node scripts/build-element-types.mjs && node scripts/build-jsx-types.mjs && node scripts/build-react-wrappers.mjs && node scripts/build-jsr.mjs && node scripts/check-release-surface.mjs",
     "dev": "vite build && concurrently -k -n lib,site -c blue,green \"vite build --watch\" \"pnpm --filter @tasteee/zest-site dev\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
@@ -95,15 +102,21 @@
     "check:docs": "node scripts/check-docs.mjs",
     "check:framework-demos": "node scripts/check-framework-demos.mjs"
   },
-  "comment": "Atomico is bundled into dist/zest.js; it remains a dependency because the public declaration files reference its types.",
-  "dependencies": {
-    "atomico": "^2.2.0"
+  "comment": "Atomico is bundled into dist/ and stripped from public declaration files, so @tasteee/zest ships with zero runtime dependencies. React is an optional peer dependency used only by the @tasteee/zest/react wrappers.",
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/hast": "^3.0.4",
     "@types/node": "^26.0.0",
     "@vitest/browser-playwright": "^5.0.1",
     "@vitest/coverage-v8": "^5.0.0",
+    "atomico": "^2.2.0",
     "axe-core": "^4.13.0",
     "concurrently": "^10.0.3",
     "happy-dom": "^20.13.2",

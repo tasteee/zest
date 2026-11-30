@@ -17,6 +17,7 @@ const attachSelfTypes = (jsPath, dtsRelativePath) => {
 
 attachSelfTypes(join(projectRoot, 'dist', 'zest.js'), './index.d.ts')
 attachSelfTypes(join(projectRoot, 'dist', 'languages.js'), './languages.d.ts')
+attachSelfTypes(join(projectRoot, 'dist', 'react.js'), './react.d.ts')
 for (const { tag } of entries) {
 	attachSelfTypes(join(projectRoot, 'dist', 'elements', `${tag}.js`), `./${tag}.d.ts`)
 }
@@ -37,13 +38,18 @@ const exportsMap = {
 	'.': './dist/zest.js',
 	'./languages': './dist/languages.js',
 	...Object.fromEntries(entries.map(({ tag }) => [`./${tag}`, `./dist/elements/${tag}.js`])),
-	'./react': './dist/react.d.ts'
+	'./react': './dist/react.js',
+	'./vue': './dist/vue.d.ts',
+	'./svelte': './dist/svelte.d.ts'
 }
 
 const jsrConfig = {
 	name: '@tasteink/zest',
 	version: packageJson.version,
 	license: packageJson.license,
+	imports: {
+		react: 'npm:react@^19.0.0'
+	},
 	exports: exportsMap,
 	publish: {
 		include: [
@@ -51,7 +57,10 @@ const jsrConfig = {
 			'dist/languages.js',
 			'dist/languages.d.ts',
 			'dist/index.d.ts',
+			'dist/react.js',
 			'dist/react.d.ts',
+			'dist/vue.d.ts',
+			'dist/svelte.d.ts',
 			'dist/ink.css',
 			'dist/fonts.css',
 			'dist/tokens.css',

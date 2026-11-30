@@ -59,13 +59,50 @@ export const UsageReact = () => (
 	<Article
 		eyebrow="Usage"
 		title="React"
-		lede="React 19 supports custom elements natively: camelCase props map to the element’s attributes, and arrays and objects pass straight through."
+		lede="Use the generated @tasteee/zest/react wrappers in React 18 & 19 for idiomatic onChange/onSelect handlers and safe SSR hydration, or render raw custom elements directly in React 19."
 	>
-		<h2>Props</h2>
+		<h2>React wrappers (recommended)</h2>
 		<p>
-			Write options in camelCase. React hands them to the element as-is, so array-valued options like{' '}
-			<code>items</code> arrive intact. Here the component gets <code>route</code> and <code>saving</code> from its
-			props and passes them straight on.
+			Every public element has a thin, tree-shakeable React component exported from <code>@tasteee/zest/react</code>.
+			Wrappers work in both React 18 and React 19, bind custom events to idiomatic camelCase props (<code>onChange</code>,{' '}
+			<code>onSelect</code>, <code>onRowClick</code>), sync array/object properties on mount and hydration, and render
+			cleanly on the server without touching DOM globals.
+		</p>
+		<Code
+			language="tsx"
+			filename="StylePicker.tsx"
+			code={`
+import { useState } from 'react'
+import '@tasteee/zest/ink.css'
+import { ZButton, ZSelect, type NestedOptionT } from '@tasteee/zest/react'
+
+const styleOptions: NestedOptionT[] = [
+  { value: 'calm', label: 'Calm' },
+  { value: 'electric', label: 'Electric' }
+]
+
+export const StylePicker = () => {
+  const [selectedStyle, setSelectedStyle] = useState('electric')
+
+  return (
+    <>
+      <ZSelect
+        value={selectedStyle}
+        options={styleOptions}
+        onChange={(event) => setSelectedStyle(event.detail.value)}
+      />
+      <ZButton kind="outline">Save</ZButton>
+    </>
+  )
+}
+`}
+		/>
+
+		<h2>Raw custom elements (React 19)</h2>
+		<p>
+			React 19 also supports custom elements natively. Write options in camelCase so arrays and objects pass straight
+			through, and pass lowercase event handlers (<code>onchange</code>, <code>onselect</code>) so React attaches a real
+			DOM listener instead of a synthetic event wrapper.
 		</p>
 		<Code
 			language="tsx"
@@ -95,46 +132,14 @@ export const Inbox = (props: InboxPropsT) => {
 }
 `}
 		/>
-
-		<h2>Events</h2>
 		<p>
-			Pass a lowercase handler named after the event: <code>onchange</code>, <code>onselect</code>. React 19 adds it as a
-			real event listener on the element, so the handler gets the element’s own <code>CustomEvent</code> and reads the
-			payload from <code>event.detail</code>.
-		</p>
-		<Code
-			language="tsx"
-			filename="StylePicker.tsx"
-			code={`
-import { useState } from 'react'
-import '@tasteee/zest'
-
-const styleOptions = [
-  { value: 'calm', label: 'Calm' },
-  { value: 'electric', label: 'Electric' }
-]
-
-export const StylePicker = () => {
-  const [selectedStyle, setSelectedStyle] = useState('electric')
-
-  const handleChange = (event: CustomEvent<{ value: string }>) => setSelectedStyle(event.detail.value)
-
-  return <z-select value={selectedStyle} options={styleOptions} onchange={handleChange} />
-}
-`}
-		/>
-		<p>
-			Keep it lowercase. <code>onChange</code> and <code>onSelect</code> are React’s own synthetic events: they wrap the
-			event, so <code>detail</code> is only reachable through <code>event.nativeEvent</code>.
-		</p>
-		<p>
-			On React 18 and older, custom elements get no event props at all. Attach the listener with a ref and{' '}
-			<code>addEventListener</code> instead.
+			On raw <code>&lt;z-*&gt;</code> tags, keep event handlers lowercase (<code>onchange</code>, <code>onselect</code>).{' '}
+			On <code>@tasteee/zest/react</code> wrappers, use standard camelCase (<code>onChange</code>, <code>onSelect</code>).
 		</p>
 
 		<h2>Types</h2>
 		<p>
-			See <Link href="/guide/typescript">TypeScript</Link> for declaring the z elements as JSX intrinsic elements.
+			See <Link href="/guide/typescript">TypeScript</Link> for full type setup and JSX intrinsic element declarations.
 		</p>
 	</Article>
 )
@@ -269,6 +274,12 @@ const handleSelect = (event: CustomEvent<{ value: string }>) => {
 		<p>
 			Listen with <code>@</code> and the event’s name: <code>@select</code>, <code>@change</code>,{' '}
 			<code>@linkclick</code>. Read the payload from <code>event.detail</code>.
+		</p>
+
+		<h2>Types</h2>
+		<p>
+			Reference <code>@tasteee/zest/vue</code> once for Volar template autocomplete and strict prop/event type checking. See{' '}
+			<Link href="/guide/typescript">TypeScript</Link>.
 		</p>
 	</Article>
 )
