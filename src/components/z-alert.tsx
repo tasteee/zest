@@ -1,18 +1,17 @@
 import { defineElement } from '../shared/define-element'
 import { interactionStyles } from '../shared/interaction-styles'
-import { c, css, event, useProp, useState } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
+import { c, css, event, useEffect, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 
 /*
- * z-alert, an inline, in-flow status banner (not a floating overlay). A
- * bordered box tinted by `tone` (dom / success / warning / error / neutral),
- * with a leading status icon, an optional `heading`, slotted body copy, and an
- * optional close button (`is-dismissable`). The heading prop is shorthand for
- * plain text; [slot="heading"] takes rich content instead (an inline link, a
- * badge), [slot="icon"] replaces the status icon, and [slot="actions"] adds a
- * row of buttons under the body. Red/amber/green are reserved for
- * their semantic tones, everything else reads through the neutral border.
+ * z-alert, a live, in-flow UI status notice (Rule 29 — distinct from z-callout
+ * static prose admonitions and z-toaster transient overlays). Compact single-row
+ * layout by default, expanding to two rows only when both `heading` and body
+ * copy are present, with inline trailing `actions` and optional `is-dismissable`.
+ * `role="alert"` for urgent tones (`warning`, `danger`) and `role="status"` for
+ * ambient tones.
  */
 const styles = css`
 	:host {
@@ -20,18 +19,11 @@ const styles = css`
 		--alert-color: var(--text-secondary);
 	}
 
-	:host([tone='secondary']) {
-		--alert-color: var(--accent-secondary);
-	}
-	:host([tone='success']) {
-		--alert-color: var(--status-success);
-	}
-	:host([tone='warning']) {
-		--alert-color: var(--status-warning);
-	}
-	:host([tone='danger']) {
-		--alert-color: var(--status-danger);
-	}
+	:host([tone='secondary']) { --alert-color: var(--accent-secondary); }
+	:host([tone='tertiary']) { --alert-color: var(--accent-tertiary); }
+	:host([tone='success']) { --alert-color: var(--status-success); }
+	:host([tone='warning']) { --alert-color: var(--status-warning); }
+	:host([tone='danger']) { --alert-color: var(--status-danger); }
 
 	:host([is-hidden]) {
 		display: none;
@@ -39,15 +31,19 @@ const styles = css`
 
 	.alert {
 		display: flex;
+		align-items: center;
 		gap: var(--space-3);
 		box-sizing: border-box;
-		padding: var(--space-3) var(--space-4);
-		/* srgb: oklch would drift the hue when mixing the chromatic alert colour
-		   against the hue-carrying --border-default. */
-		border: 1px solid color-mix(in srgb, var(--alert-color) 40%, var(--border-default));
+		padding: var(--space-2-5) var(--space-3-5);
+		border: 1px solid color-mix(in oklab, var(--alert-color) 40%, var(--border-default));
 		border-radius: var(--radius-md);
 		background: color-mix(in oklch, var(--alert-color) 8%, transparent);
 		color: var(--text-primary);
+	}
+
+	.alert.is-expanded {
+		align-items: flex-start;
+		padding: var(--space-3) var(--space-4);
 	}
 
 	.icon {
@@ -55,8 +51,11 @@ const styles = css`
 		flex-shrink: 0;
 		width: 1.125rem;
 		height: 1.125rem;
-		margin-top: 0.0625rem;
 		color: var(--alert-color);
+	}
+
+	.alert.is-expanded .icon {
+		margin-top: 0.0625rem;
 	}
 
 	.icon svg {
@@ -70,7 +69,7 @@ const styles = css`
 	}
 
 	.content {
-		flex: 1;
+		flex: 1 1 auto;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
@@ -85,26 +84,34 @@ const styles = css`
 		color: var(--text-primary);
 	}
 
+	.title[hidden],
+	.body[hidden],
+	.actions[hidden] {
+		display: none;
+	}
+
 	.title a,
 	::slotted(a) {
 		color: inherit;
 	}
 
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-top: var(--space-2-5);
-	}
-
-	.actions.is-empty {
-		display: none;
-	}
-
 	.body {
 		font-size: var(--font-size-sm);
-		line-height: var(--line-height-normal);
+		line-height: var(--line-height-snug);
 		color: var(--text-secondary);
+	}
+
+	.alert:not(.is-expanded) .body {
+		color: var(--text-primary);
+	}
+
+	.actions {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		flex-shrink: 0;
+		margin-inline-start: auto;
 	}
 
 	.close {
@@ -114,7 +121,7 @@ const styles = css`
 		width: 1.5rem;
 		height: 1.5rem;
 		flex-shrink: 0;
-		margin: -0.25rem -0.25rem 0 0;
+		margin-inline-end: calc(var(--space-1) * -1);
 		background: transparent;
 		border: 0;
 		border-radius: var(--radius-sm);
@@ -123,6 +130,10 @@ const styles = css`
 		transition:
 			color var(--motion-fast) var(--ease-enter),
 			background-color var(--motion-fast) var(--ease-enter);
+	}
+
+	.alert.is-expanded .close {
+		margin-top: -0.125rem;
 	}
 
 	.close:hover {
@@ -153,18 +164,34 @@ const ICONS: Record<string, any> = {
 	neutral: <circle cx="12" cy="12" r="9" />
 }
 
-// Only the two accents that carry urgency interrupt a screen reader; the
+// Only the two tones that carry urgency interrupt a screen reader; the
 // rest are ambient and announce politely.
 const URGENT_TONES = ['danger', 'warning']
 
 export const ZAlert = c(
 	(props) => {
 		const t = useLocale()
-		const [isHidden, setIsHidden] = useProp<boolean>('isHidden')
+		const [, setIsHidden] = useProp<boolean>('isHidden')
+		const headingSlotRef = useRef<HTMLSlotElement>()
+		const bodySlotRef = useRef<HTMLSlotElement>()
+		const actionsSlotRef = useRef<HTMLSlotElement>()
 		const tone = (props.tone as string) || 'neutral'
 		const [hasHeadingSlot, setHasHeadingSlot] = useState(false)
+		const [hasBodySlot, setHasBodySlot] = useState(false)
 		const [hasActions, setHasActions] = useState(false)
-		const assigned = (e: Event) => (e.target as HTMLSlotElement).assignedNodes().length > 0
+
+		const syncSlots = () => {
+			const nextHeading = hasSlottedContent(headingSlotRef.current)
+			const nextBody = hasSlottedContent(bodySlotRef.current)
+			const nextActions = hasSlottedContent(actionsSlotRef.current)
+			setHasHeadingSlot((prev) => (prev === nextHeading ? prev : nextHeading))
+			setHasBodySlot((prev) => (prev === nextBody ? prev : nextBody))
+			setHasActions((prev) => (prev === nextActions ? prev : nextActions))
+		}
+		useEffect(syncSlots, [])
+
+		const hasHeading = Boolean(props.heading) || hasHeadingSlot
+		const isExpanded = hasHeading && hasBodySlot
 		const isUrgent = URGENT_TONES.includes(tone)
 		const liveRole = isUrgent ? 'alert' : 'status'
 
@@ -175,24 +202,24 @@ export const ZAlert = c(
 
 		return (
 			<host shadowDom>
-				<div class="alert" role={liveRole}>
+				<div class={isExpanded ? 'alert is-expanded' : 'alert'} role={liveRole}>
 					<span class="icon" aria-hidden="true">
 						<slot name="icon">
 							<svg viewBox="0 0 24 24">{ICONS[tone] || ICONS.neutral}</svg>
 						</slot>
 					</span>
 					<div class="content">
-						<p class="title" style={props.heading || hasHeadingSlot ? '' : 'display: none'}>
-							<slot name="heading" onslotchange={(e: Event) => setHasHeadingSlot(assigned(e))}>
+						<p class="title" hidden={!hasHeading}>
+							<slot ref={headingSlotRef} name="heading" onslotchange={syncSlots}>
 								{props.heading}
 							</slot>
 						</p>
-						<div class="body">
-							<slot />
+						<div class="body" hidden={!hasBodySlot}>
+							<slot ref={bodySlotRef} onslotchange={syncSlots} />
 						</div>
-						<div class={hasActions ? 'actions' : 'actions is-empty'}>
-							<slot name="actions" onslotchange={(e: Event) => setHasActions(assigned(e))} />
-						</div>
+					</div>
+					<div class="actions" hidden={!hasActions}>
+						<slot ref={actionsSlotRef} name="actions" onslotchange={syncSlots} />
 					</div>
 					{props.isDismissable && (
 						<button type="button" class="close" aria-label={t('dismiss')} onclick={dismiss}>

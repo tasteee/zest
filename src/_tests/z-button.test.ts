@@ -11,7 +11,7 @@ describe('<z-button>', () => {
 		await waitForRender()
 
 		const button = getShadowRoot(element).querySelector('button')
-		const slot = button?.querySelector('slot')
+		const slot = button?.querySelector('slot:not([name])') as HTMLSlotElement | null
 		expect(slot?.assignedNodes().map((node) => node.textContent).join('')).toBe('Save')
 		expect(button?.type).toBe('button')
 	})

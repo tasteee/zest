@@ -57,11 +57,11 @@ export const ZSelect = ({ value, options, onValue, placeholder, size }: ZSelectP
 	return <z-select ref={ref} value={value} options={options} placeholder={placeholder} size={size} />
 }
 
-type ZBadgeProps = {
+type ZChipProps = {
 	label: string
 	value: string
 	tone?: 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'
-	kind?: 'soft' | 'solid' | 'outline'
+	kind?: 'soft' | 'outline'
 	isSelected?: boolean
 	onSelect?: (selected: boolean, value?: string) => void
 	isRemovable?: boolean
@@ -69,22 +69,21 @@ type ZBadgeProps = {
 	children?: ReactNode
 }
 
-// React wrapper for an interactive z-badge (selectable/removable tag, formerly
-// z-chip). Bridges the Atomico `select`/`remove` CustomEvents to onX callbacks.
-export const ZBadge = ({ label, value, tone, kind, isSelected, onSelect, isRemovable, onRemove }: ZBadgeProps) => {
+// React wrapper for an interactive z-chip (selectable/removable toggle).
+// Bridges the Atomico `select`/`remove` CustomEvents to onX callbacks.
+export const ZChip = ({ label, value, tone, kind, isSelected, onSelect, isRemovable, onRemove }: ZChipProps) => {
 	const ref = useRef<HTMLElement>(null)
 	useCustomEvent<{ value?: string; selected: boolean }>(ref, 'select', (detail) =>
 		onSelect?.(detail.selected, detail.value)
 	)
 	useCustomEvent<{ value?: string }>(ref, 'remove', (detail) => onRemove?.(detail.value))
 	return (
-		<z-badge
+		<z-chip
 			ref={ref}
 			label={label}
 			value={value}
 			tone={tone}
 			kind={kind ?? 'outline'}
-			isSelectable={!!onSelect}
 			isSelected={isSelected}
 			isRemovable={isRemovable}
 		/>

@@ -1,6 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
-import { baseStyles, padVarNames, resetInheritedVars, insetProps, insetVars, resolveEdge, resolveWidth } from '../shared/layout-schema'
+import { baseStyles, padVarNames, paddingProps, paddingVars, resetInheritedVars, resolveEdge, resolveWidth } from '../shared/layout-schema'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -48,8 +48,8 @@ const getHostStyle = (props: {
 	doesCenterBoth?: boolean
 	maxWidth?: string
 	minHeight?: string
-} & Parameters<typeof insetVars>[0]): Record<string, string> => {
-	const style: Record<string, string> = { ...insetVars(props, '--z-center') }
+} & Parameters<typeof paddingVars>[0]): Record<string, string> => {
+	const style: Record<string, string> = { ...paddingVars(props, '--z-center') }
 
 	const justify = props.doesCenterBoth ? 'center' : resolveEdge(props.alignsX)
 	const align = props.doesCenterBoth ? 'center' : resolveEdge(props.alignsY)
@@ -80,7 +80,7 @@ export const ZCenter = c(
 			minHeight: String,
 			isFullWidth: { type: Boolean, reflect: true },
 			isFullHeight: { type: Boolean, reflect: true },
-			...insetProps
+			...paddingProps
 		},
 		styles: [
 			baseStyles,

@@ -5,7 +5,7 @@ export const ZGridDoc = () => (
 	<ComponentDoc
 		tag="z-grid"
 		category="Layout"
-		description="A grid for repeated peers. Choose a known column count for a stable composition, or a minimum track width when the grid should respond naturally to available space."
+		description="A grid for repeated peers. Choose a fixed columns count, responsive small-columns through extra-large-columns tracks, or min-column-width when available space should decide."
 	>
 		<DocExample
 			demo="z-grid/use-a-known-track-count"

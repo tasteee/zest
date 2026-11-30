@@ -86,7 +86,7 @@
           "customElement": true,
           "tagName": "z-alert",
           "name": "ZAlert",
-          "description": "An inline status banner tinted by tone. It sits in the page flow and is not an overlay.",
+          "description": "A live, in-flow UI status notice. Compact single-row by default, expanding to two rows when both heading and body are set, with inline trailing actions.",
           "members": [
             {
               "kind": "field",
@@ -180,7 +180,7 @@
             },
             {
               "name": "actions",
-              "description": "Buttons or links shown with the message."
+              "description": "Inline trailing action buttons or links placed at the end of the alert before the dismiss button."
             }
           ]
         },
@@ -546,7 +546,7 @@
           "customElement": true,
           "tagName": "z-badge",
           "name": "ZBadge",
-          "description": "A compact pill for status, metadata and tags.",
+          "description": "A strictly read-only status, count, or metadata pill. Use z-chip for interactive toggles or removable tags.",
           "members": [
             {
               "kind": "field",
@@ -582,51 +582,11 @@
             },
             {
               "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value carried in `select` / `remove` events."
-            },
-            {
-              "kind": "field",
               "name": "isDot",
               "type": {
                 "text": "boolean"
               },
               "description": "Inline status: leading dot + uppercase tracked text."
-            },
-            {
-              "kind": "field",
-              "name": "isSelectable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Make it a toggle (`role=\"button\"`)."
-            },
-            {
-              "kind": "field",
-              "name": "isSelected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Selected state (with `is-selectable`)."
-            },
-            {
-              "kind": "field",
-              "name": "isRemovable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Render a × remove button."
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
             },
             {
               "kind": "field",
@@ -671,52 +631,12 @@
               "description": "Text (alternative to slotting children)."
             },
             {
-              "name": "value",
-              "fieldName": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value carried in `select` / `remove` events."
-            },
-            {
               "name": "is-dot",
               "fieldName": "isDot",
               "type": {
                 "text": "boolean"
               },
               "description": "Inline status: leading dot + uppercase tracked text."
-            },
-            {
-              "name": "is-selectable",
-              "fieldName": "isSelectable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Make it a toggle (`role=\"button\"`)."
-            },
-            {
-              "name": "is-selected",
-              "fieldName": "isSelected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Selected state (with `is-selectable`)."
-            },
-            {
-              "name": "is-removable",
-              "fieldName": "isRemovable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Render a × remove button."
-            },
-            {
-              "name": "is-disabled",
-              "fieldName": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
             },
             {
               "name": "is-hidden",
@@ -727,24 +647,7 @@
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             }
           ],
-          "events": [
-            {
-              "name": "select",
-              "type": {
-                "text": "CustomEvent<{ value?: string; selected: boolean }>"
-              },
-              "detail": "{ value?: string; selected: boolean }",
-              "description": "When an `is-selectable` badge is toggled."
-            },
-            {
-              "name": "remove",
-              "type": {
-                "text": "CustomEvent<{ value?: string }>"
-              },
-              "detail": "{ value?: string }",
-              "description": "When the × on an `is-removable` badge is clicked."
-            }
-          ],
+          "events": [],
           "slots": [
             {
               "name": "start",
@@ -953,7 +856,7 @@
           "customElement": true,
           "tagName": "z-box",
           "name": "ZBox",
-          "description": "A layout box with spacing, sizing and alignment props. Flex by default, grid with display=\"grid\".",
+          "description": "A single-purpose box-model base primitive for spacing (padding, margin) and sizing. Use z-row, z-column, or z-grid for flex or grid layout.",
           "members": [
             {
               "kind": "field",
@@ -961,23 +864,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Sets `display: inline`."
-            },
-            {
-              "kind": "field",
-              "name": "isVertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Stacks children in a column instead of a row."
-            },
-            {
-              "kind": "field",
-              "name": "doesWrap",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Lets flex children wrap onto new lines (`flex-wrap: wrap`)."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
             },
             {
               "kind": "field",
@@ -985,7 +872,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Lets text inside the box wrap instead of staying on one line."
+              "description": "Allows text inside to wrap normally."
             },
             {
               "kind": "field",
@@ -993,7 +880,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Fills the width of its container."
+              "description": "Stretches the element to 100% width."
             },
             {
               "kind": "field",
@@ -1001,31 +888,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Fills the height of its container."
-            },
-            {
-              "kind": "field",
-              "name": "gap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Space between children. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-            },
-            {
-              "kind": "field",
-              "name": "rowGap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Space between rows. Accepts a scale step from 0 to 8 or any CSS length."
-            },
-            {
-              "kind": "field",
-              "name": "columnGap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Space between columns. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Stretches the element to 100% height."
             },
             {
               "kind": "field",
@@ -1033,7 +896,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on all sides. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
@@ -1041,7 +904,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the top. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Top margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1049,7 +912,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1057,7 +920,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1065,7 +928,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the left. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1073,7 +936,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the left and right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1081,7 +944,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the top and bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1089,7 +952,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on all sides. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
@@ -1097,7 +960,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the top. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Top padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1105,7 +968,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1113,7 +976,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1121,7 +984,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the left. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1129,7 +992,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the left and right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1137,7 +1000,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the top and bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -1145,7 +1008,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Width of the box. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Explicit CSS width (pure numbers resolve as px)."
             },
             {
               "kind": "field",
@@ -1153,7 +1016,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Smallest width. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Minimum CSS width (defaults to 0)."
             },
             {
               "kind": "field",
@@ -1161,7 +1024,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Largest width. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Maximum CSS width."
             },
             {
               "kind": "field",
@@ -1169,7 +1032,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Height of the box. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Explicit CSS height (pure numbers resolve as px)."
             },
             {
               "kind": "field",
@@ -1177,7 +1040,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Smallest height. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Minimum CSS height."
             },
             {
               "kind": "field",
@@ -1185,111 +1048,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Largest height. A bare number is treated as pixels. Any other CSS length is used as given."
-            },
-            {
-              "kind": "field",
-              "name": "direction",
-              "type": {
-                "text": "'horizontal' | 'vertical'"
-              },
-              "description": "Deprecated: use `is-vertical`. Still works."
-            },
-            {
-              "kind": "field",
-              "name": "display",
-              "type": {
-                "text": "'flex' | 'grid'"
-              },
-              "description": "`flex` (default) or `grid`. Grid reads `columns`, `rows` and the per-breakpoint column props."
-            },
-            {
-              "kind": "field",
-              "name": "columns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template. A bare number `n` becomes `repeat(n, minmax(0, 1fr))`. Any other value is used as given."
-            },
-            {
-              "kind": "field",
-              "name": "rows",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid row template. A bare number `n` becomes `repeat(n, minmax(0, 1fr))`. Any other value is used as given."
-            },
-            {
-              "kind": "field",
-              "name": "smallColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on small screens and up."
-            },
-            {
-              "kind": "field",
-              "name": "mediumColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on medium screens and up."
-            },
-            {
-              "kind": "field",
-              "name": "largeColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on large screens and up."
-            },
-            {
-              "kind": "field",
-              "name": "extraLargeColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on extra-large screens and up."
-            },
-            {
-              "kind": "field",
-              "name": "alignsX",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Horizontal alignment of the children, whatever the flow direction."
-            },
-            {
-              "kind": "field",
-              "name": "alignsY",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Vertical alignment of the children, whatever the flow direction."
-            },
-            {
-              "kind": "field",
-              "name": "inset",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on all sides, from the spacing scale. Explicit padding props win."
-            },
-            {
-              "kind": "field",
-              "name": "insetX",
-              "type": {
-                "text": "string"
-              },
-              "description": "Left and right padding, from the spacing scale."
-            },
-            {
-              "kind": "field",
-              "name": "insetY",
-              "type": {
-                "text": "string"
-              },
-              "description": "Top and bottom padding, from the spacing scale."
+              "description": "Maximum CSS height."
             }
           ],
           "attributes": [
@@ -1299,23 +1058,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Sets `display: inline`."
-            },
-            {
-              "name": "is-vertical",
-              "fieldName": "isVertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Stacks children in a column instead of a row."
-            },
-            {
-              "name": "does-wrap",
-              "fieldName": "doesWrap",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Lets flex children wrap onto new lines (`flex-wrap: wrap`)."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
             },
             {
               "name": "does-wrap-text",
@@ -1323,7 +1066,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Lets text inside the box wrap instead of staying on one line."
+              "description": "Allows text inside to wrap normally."
             },
             {
               "name": "is-full-width",
@@ -1331,7 +1074,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Fills the width of its container."
+              "description": "Stretches the element to 100% width."
             },
             {
               "name": "is-full-height",
@@ -1339,31 +1082,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Fills the height of its container."
-            },
-            {
-              "name": "gap",
-              "fieldName": "gap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Space between children. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-            },
-            {
-              "name": "row-gap",
-              "fieldName": "rowGap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Space between rows. Accepts a scale step from 0 to 8 or any CSS length."
-            },
-            {
-              "name": "column-gap",
-              "fieldName": "columnGap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Space between columns. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Stretches the element to 100% height."
             },
             {
               "name": "margin",
@@ -1371,7 +1090,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on all sides. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "name": "margin-top",
@@ -1379,7 +1098,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the top. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Top margin on the numeric spacing scale or any CSS length."
             },
             {
               "name": "margin-right",
@@ -1387,7 +1106,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
             },
             {
               "name": "margin-bottom",
@@ -1395,7 +1114,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
             },
             {
               "name": "margin-left",
@@ -1403,7 +1122,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the left. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
             },
             {
               "name": "margin-x",
@@ -1411,7 +1130,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the left and right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
             },
             {
               "name": "margin-y",
@@ -1419,7 +1138,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Outer space on the top and bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
             },
             {
               "name": "padding",
@@ -1427,7 +1146,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on all sides. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "name": "padding-top",
@@ -1435,7 +1154,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the top. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Top padding on the numeric spacing scale or any CSS length."
             },
             {
               "name": "padding-right",
@@ -1443,7 +1162,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
             },
             {
               "name": "padding-bottom",
@@ -1451,7 +1170,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
             },
             {
               "name": "padding-left",
@@ -1459,7 +1178,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the left. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
             },
             {
               "name": "padding-x",
@@ -1467,7 +1186,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the left and right. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "name": "padding-y",
@@ -1475,7 +1194,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Inner space on the top and bottom. Accepts a scale step from 0 to 8 or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "name": "width",
@@ -1483,7 +1202,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Width of the box. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Explicit CSS width (pure numbers resolve as px)."
             },
             {
               "name": "min-width",
@@ -1491,7 +1210,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Smallest width. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Minimum CSS width (defaults to 0)."
             },
             {
               "name": "max-width",
@@ -1499,7 +1218,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Largest width. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Maximum CSS width."
             },
             {
               "name": "height",
@@ -1507,7 +1226,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Height of the box. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Explicit CSS height (pure numbers resolve as px)."
             },
             {
               "name": "min-height",
@@ -1515,7 +1234,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Smallest height. A bare number is treated as pixels. Any other CSS length is used as given."
+              "description": "Minimum CSS height."
             },
             {
               "name": "max-height",
@@ -1523,111 +1242,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Largest height. A bare number is treated as pixels. Any other CSS length is used as given."
-            },
-            {
-              "name": "direction",
-              "fieldName": "direction",
-              "type": {
-                "text": "'horizontal' | 'vertical'"
-              },
-              "description": "Deprecated: use `is-vertical`. Still works."
-            },
-            {
-              "name": "display",
-              "fieldName": "display",
-              "type": {
-                "text": "'flex' | 'grid'"
-              },
-              "description": "`flex` (default) or `grid`. Grid reads `columns`, `rows` and the per-breakpoint column props."
-            },
-            {
-              "name": "columns",
-              "fieldName": "columns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template. A bare number `n` becomes `repeat(n, minmax(0, 1fr))`. Any other value is used as given."
-            },
-            {
-              "name": "rows",
-              "fieldName": "rows",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid row template. A bare number `n` becomes `repeat(n, minmax(0, 1fr))`. Any other value is used as given."
-            },
-            {
-              "name": "small-columns",
-              "fieldName": "smallColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on small screens and up."
-            },
-            {
-              "name": "medium-columns",
-              "fieldName": "mediumColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on medium screens and up."
-            },
-            {
-              "name": "large-columns",
-              "fieldName": "largeColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on large screens and up."
-            },
-            {
-              "name": "extra-large-columns",
-              "fieldName": "extraLargeColumns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Grid column template that replaces `columns` on extra-large screens and up."
-            },
-            {
-              "name": "aligns-x",
-              "fieldName": "alignsX",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Horizontal alignment of the children, whatever the flow direction."
-            },
-            {
-              "name": "aligns-y",
-              "fieldName": "alignsY",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Vertical alignment of the children, whatever the flow direction."
-            },
-            {
-              "name": "inset",
-              "fieldName": "inset",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on all sides, from the spacing scale. Explicit padding props win."
-            },
-            {
-              "name": "inset-x",
-              "fieldName": "insetX",
-              "type": {
-                "text": "string"
-              },
-              "description": "Left and right padding, from the spacing scale."
-            },
-            {
-              "name": "inset-y",
-              "fieldName": "insetY",
-              "type": {
-                "text": "string"
-              },
-              "description": "Top and bottom padding, from the spacing scale."
+              "description": "Maximum CSS height."
             }
           ],
           "events": [],
@@ -1742,9 +1357,9 @@
               "kind": "field",
               "name": "kind",
               "type": {
-                "text": "'solid' | 'outline' | 'ghost' | 'soft' | 'plain' | 'chip'"
+                "text": "'solid' | 'outline' | 'ghost' | 'soft' | 'plain'"
               },
-              "description": "Visual treatment. Use chip for a labeled settings trigger: a quiet outline, small chevron, and distinct expanded state. Choose `kind` for priority first, then `tone` for meaning."
+              "description": "Visual treatment: solid fill, hairline outline, transparent ghost, tinted soft, or plain text link."
             },
             {
               "kind": "field",
@@ -1840,9 +1455,9 @@
               "name": "kind",
               "fieldName": "kind",
               "type": {
-                "text": "'solid' | 'outline' | 'ghost' | 'soft' | 'plain' | 'chip'"
+                "text": "'solid' | 'outline' | 'ghost' | 'soft' | 'plain'"
               },
-              "description": "Visual treatment. Use chip for a labeled settings trigger: a quiet outline, small chevron, and distinct expanded state. Choose `kind` for priority first, then `tone` for meaning."
+              "description": "Visual treatment: solid fill, hairline outline, transparent ghost, tinted soft, or plain text link."
             },
             {
               "name": "tone",
@@ -1928,12 +1543,16 @@
           "events": [],
           "slots": [
             {
-              "name": "",
-              "description": "The label."
+              "name": "start",
+              "description": "Leading content before the button label, such as an icon. Marked inert when disabled."
             },
             {
-              "name": "leading-icon",
-              "description": "An optional decorative SVG before the label of a chip button. Use aria-hidden on the SVG."
+              "name": "",
+              "description": "The button label."
+            },
+            {
+              "name": "end",
+              "description": "Trailing content after the button label, such as a chevron or shortcut hint. Marked inert when disabled."
             }
           ]
         },
@@ -2205,7 +1824,7 @@
           "customElement": true,
           "tagName": "z-callout",
           "name": "ZCallout",
-          "description": "An in-flow note for documentation: a tip, a warning, or something important.",
+          "description": "A static prose admonition block with a leading 3px accent bar and optional line-clamped expand toggle. Never dismissable.",
           "members": [
             {
               "kind": "field",
@@ -2327,7 +1946,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Gap between flex children."
+              "description": "Space between direct children on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
@@ -2385,7 +2004,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Gap between flex children."
+              "description": "Space between direct children on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "name": "is-horizontal",
@@ -2592,27 +2211,27 @@
             },
             {
               "kind": "field",
-              "name": "inset",
+              "name": "padding",
               "type": {
                 "text": "string"
               },
-              "description": "Adds protective padding around the centered content."
+              "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetX",
+              "name": "paddingX",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetY",
+              "name": "paddingY",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             }
           ],
           "attributes": [
@@ -2681,28 +2300,28 @@
               "description": "Stretches to fill the parent's height."
             },
             {
-              "name": "inset",
-              "fieldName": "inset",
+              "name": "padding",
+              "fieldName": "padding",
               "type": {
                 "text": "string"
               },
-              "description": "Adds protective padding around the centered content."
+              "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
-              "name": "inset-x",
-              "fieldName": "insetX",
+              "name": "padding-x",
+              "fieldName": "paddingX",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
-              "name": "inset-y",
-              "fieldName": "insetY",
+              "name": "padding-y",
+              "fieldName": "paddingY",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             }
           ],
           "events": [],
@@ -4768,55 +4387,23 @@
           "customElement": true,
           "tagName": "z-column",
           "name": "ZColumn",
-          "description": "A vertical flex line with spacing and alignment.",
+          "description": "A vertical flex stack extending the shared box-model base, with numeric gap and axis alignment.",
           "members": [
             {
               "kind": "field",
-              "name": "gap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Token, CSS length, or number between children."
-            },
-            {
-              "kind": "field",
-              "name": "padding",
-              "type": {
-                "text": "string"
-              },
-              "description": "Uniform spacing; individual inset props are supported too."
-            },
-            {
-              "kind": "field",
-              "name": "margin",
-              "type": {
-                "text": "string"
-              },
-              "description": "Uniform spacing; individual inset props are supported too."
-            },
-            {
-              "kind": "field",
-              "name": "alignsX",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Cross- and main-axis alignment respectively in a column."
-            },
-            {
-              "kind": "field",
-              "name": "alignsY",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Cross- and main-axis alignment respectively in a column."
-            },
-            {
-              "kind": "field",
-              "name": "doesWrap",
+              "name": "isInline",
               "type": {
                 "text": "boolean"
               },
-              "description": "Lets children wrap into additional columns when the column is height-constrained."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
+            },
+            {
+              "kind": "field",
+              "name": "doesWrapText",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows text inside to wrap normally."
             },
             {
               "kind": "field",
@@ -4824,7 +4411,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Opt in when the column must fill its parent."
+              "description": "Stretches the element to 100% width."
             },
             {
               "kind": "field",
@@ -4832,81 +4419,233 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Opt in when the column must fill its parent."
+              "description": "Stretches the element to 100% height."
             },
             {
               "kind": "field",
-              "name": "inset",
+              "name": "margin",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetX",
+              "name": "marginTop",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Top margin on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetY",
+              "name": "marginRight",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS width (pure numbers resolve as px)."
+            },
+            {
+              "kind": "field",
+              "name": "minWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS width (defaults to 0)."
+            },
+            {
+              "kind": "field",
+              "name": "maxWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS width."
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height (pure numbers resolve as px)."
+            },
+            {
+              "kind": "field",
+              "name": "minHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS height."
+            },
+            {
+              "kind": "field",
+              "name": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS height."
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between items on the numeric spacing scale (e.g. \"3\" -> --space-3) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "gapX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Horizontal (column) gap between items on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "gapY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Vertical (row) gap between items on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "alignsX",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
+              },
+              "description": "Horizontal alignment of items."
+            },
+            {
+              "kind": "field",
+              "name": "alignsY",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
+              },
+              "description": "Vertical alignment of items."
+            },
+            {
+              "kind": "field",
+              "name": "doesWrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows items to wrap onto multiple lines."
             }
           ],
           "attributes": [
             {
-              "name": "gap",
-              "fieldName": "gap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Token, CSS length, or number between children."
-            },
-            {
-              "name": "padding",
-              "fieldName": "padding",
-              "type": {
-                "text": "string"
-              },
-              "description": "Uniform spacing; individual inset props are supported too."
-            },
-            {
-              "name": "margin",
-              "fieldName": "margin",
-              "type": {
-                "text": "string"
-              },
-              "description": "Uniform spacing; individual inset props are supported too."
-            },
-            {
-              "name": "aligns-x",
-              "fieldName": "alignsX",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Cross- and main-axis alignment respectively in a column."
-            },
-            {
-              "name": "aligns-y",
-              "fieldName": "alignsY",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
-              },
-              "description": "Cross- and main-axis alignment respectively in a column."
-            },
-            {
-              "name": "does-wrap",
-              "fieldName": "doesWrap",
+              "name": "is-inline",
+              "fieldName": "isInline",
               "type": {
                 "text": "boolean"
               },
-              "description": "Lets children wrap into additional columns when the column is height-constrained."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
+            },
+            {
+              "name": "does-wrap-text",
+              "fieldName": "doesWrapText",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows text inside to wrap normally."
             },
             {
               "name": "is-full-width",
@@ -4914,7 +4653,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Opt in when the column must fill its parent."
+              "description": "Stretches the element to 100% width."
             },
             {
               "name": "is-full-height",
@@ -4922,31 +4661,215 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Opt in when the column must fill its parent."
+              "description": "Stretches the element to 100% height."
             },
             {
-              "name": "inset",
-              "fieldName": "inset",
+              "name": "margin",
+              "fieldName": "margin",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
-              "name": "inset-x",
-              "fieldName": "insetX",
+              "name": "margin-top",
+              "fieldName": "marginTop",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Top margin on the numeric spacing scale or any CSS length."
             },
             {
-              "name": "inset-y",
-              "fieldName": "insetY",
+              "name": "margin-right",
+              "fieldName": "marginRight",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-bottom",
+              "fieldName": "marginBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-left",
+              "fieldName": "marginLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-x",
+              "fieldName": "marginX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-y",
+              "fieldName": "marginY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding",
+              "fieldName": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "name": "padding-top",
+              "fieldName": "paddingTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-right",
+              "fieldName": "paddingRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-bottom",
+              "fieldName": "paddingBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-left",
+              "fieldName": "paddingLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-x",
+              "fieldName": "paddingX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-y",
+              "fieldName": "paddingY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "width",
+              "fieldName": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS width (pure numbers resolve as px)."
+            },
+            {
+              "name": "min-width",
+              "fieldName": "minWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS width (defaults to 0)."
+            },
+            {
+              "name": "max-width",
+              "fieldName": "maxWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS width."
+            },
+            {
+              "name": "height",
+              "fieldName": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height (pure numbers resolve as px)."
+            },
+            {
+              "name": "min-height",
+              "fieldName": "minHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS height."
+            },
+            {
+              "name": "max-height",
+              "fieldName": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS height."
+            },
+            {
+              "name": "gap",
+              "fieldName": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between items on the numeric spacing scale (e.g. \"3\" -> --space-3) or any CSS length."
+            },
+            {
+              "name": "gap-x",
+              "fieldName": "gapX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Horizontal (column) gap between items on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "gap-y",
+              "fieldName": "gapY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Vertical (row) gap between items on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "aligns-x",
+              "fieldName": "alignsX",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
+              },
+              "description": "Horizontal alignment of items."
+            },
+            {
+              "name": "aligns-y",
+              "fieldName": "alignsY",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
+              },
+              "description": "Vertical alignment of items."
+            },
+            {
+              "name": "does-wrap",
+              "fieldName": "doesWrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows items to wrap onto multiple lines."
             }
           ],
           "events": [],
@@ -5408,7 +5331,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right edges, so content never touches the viewport. Accepts a size keyword or any CSS length."
+              "description": "Inline-axis gutter padding on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
@@ -5442,7 +5365,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right edges, so content never touches the viewport. Accepts a size keyword or any CSS length."
+              "description": "Inline-axis gutter padding on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "name": "is-centered",
@@ -7580,63 +7503,23 @@
           "customElement": true,
           "tagName": "z-grid",
           "name": "ZGrid",
-          "description": "A CSS grid layout primitive.",
+          "description": "A CSS grid layout primitive extending the shared box-model base, with responsive breakpoint columns or auto-fit min-column-width.",
           "members": [
             {
               "kind": "field",
-              "name": "columns",
+              "name": "isInline",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Fixed column count → `repeat(n, minmax(0, 1fr))`."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
             },
             {
               "kind": "field",
-              "name": "minColumnWidth",
+              "name": "doesWrapText",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Responsive auto-fit min track width (overrides `columns`)."
-            },
-            {
-              "kind": "field",
-              "name": "gap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Row + column gap."
-            },
-            {
-              "kind": "field",
-              "name": "gapX",
-              "type": {
-                "text": "string"
-              },
-              "description": "Column gap. Overrides `gap` for columns only."
-            },
-            {
-              "kind": "field",
-              "name": "gapY",
-              "type": {
-                "text": "string"
-              },
-              "description": "Row gap. Overrides `gap` for rows only."
-            },
-            {
-              "kind": "field",
-              "name": "alignsX",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'stretch'"
-              },
-              "description": "Item justify within cell."
-            },
-            {
-              "kind": "field",
-              "name": "alignsY",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'stretch'"
-              },
-              "description": "Item align within cell."
+              "description": "Allows text inside to wrap normally."
             },
             {
               "kind": "field",
@@ -7644,89 +7527,289 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Stretches to fill the parent's width."
+              "description": "Stretches the element to 100% width."
             },
             {
               "kind": "field",
-              "name": "inset",
+              "name": "isFullHeight",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Stretches the element to 100% height."
             },
             {
               "kind": "field",
-              "name": "insetX",
+              "name": "margin",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetY",
+              "name": "marginTop",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Top margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS width (pure numbers resolve as px)."
+            },
+            {
+              "kind": "field",
+              "name": "minWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS width (defaults to 0)."
+            },
+            {
+              "kind": "field",
+              "name": "maxWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS width."
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height (pure numbers resolve as px)."
+            },
+            {
+              "kind": "field",
+              "name": "minHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS height."
+            },
+            {
+              "kind": "field",
+              "name": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS height."
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count (e.g. \"3\") or explicit grid-template-columns value."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "string"
+              },
+              "description": "Row count or explicit grid-template-rows value."
+            },
+            {
+              "kind": "field",
+              "name": "smallColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 40rem."
+            },
+            {
+              "kind": "field",
+              "name": "mediumColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 48rem."
+            },
+            {
+              "kind": "field",
+              "name": "largeColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 64rem."
+            },
+            {
+              "kind": "field",
+              "name": "extraLargeColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 80rem."
+            },
+            {
+              "kind": "field",
+              "name": "minColumnWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum track width for an auto-fit responsive grid (wins over columns when set)."
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Grid gap on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "gapX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Horizontal (column) gap on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "gapY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Vertical (row) gap on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "alignsX",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch'"
+              },
+              "description": "Horizontal alignment of items within their grid cells (justify-items)."
+            },
+            {
+              "kind": "field",
+              "name": "alignsY",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch'"
+              },
+              "description": "Vertical alignment of items within their grid cells (align-items)."
             }
           ],
           "attributes": [
             {
-              "name": "columns",
-              "fieldName": "columns",
+              "name": "is-inline",
+              "fieldName": "isInline",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Fixed column count → `repeat(n, minmax(0, 1fr))`."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
             },
             {
-              "name": "min-column-width",
-              "fieldName": "minColumnWidth",
+              "name": "does-wrap-text",
+              "fieldName": "doesWrapText",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Responsive auto-fit min track width (overrides `columns`)."
-            },
-            {
-              "name": "gap",
-              "fieldName": "gap",
-              "type": {
-                "text": "string"
-              },
-              "description": "Row + column gap."
-            },
-            {
-              "name": "gap-x",
-              "fieldName": "gapX",
-              "type": {
-                "text": "string"
-              },
-              "description": "Column gap. Overrides `gap` for columns only."
-            },
-            {
-              "name": "gap-y",
-              "fieldName": "gapY",
-              "type": {
-                "text": "string"
-              },
-              "description": "Row gap. Overrides `gap` for rows only."
-            },
-            {
-              "name": "aligns-x",
-              "fieldName": "alignsX",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'stretch'"
-              },
-              "description": "Item justify within cell."
-            },
-            {
-              "name": "aligns-y",
-              "fieldName": "alignsY",
-              "type": {
-                "text": "'start' | 'center' | 'end' | 'stretch'"
-              },
-              "description": "Item align within cell."
+              "description": "Allows text inside to wrap normally."
             },
             {
               "name": "is-full-width",
@@ -7734,31 +7817,271 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Stretches to fill the parent's width."
+              "description": "Stretches the element to 100% width."
             },
             {
-              "name": "inset",
-              "fieldName": "inset",
+              "name": "is-full-height",
+              "fieldName": "isFullHeight",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the element to 100% height."
+            },
+            {
+              "name": "margin",
+              "fieldName": "margin",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
-              "name": "inset-x",
-              "fieldName": "insetX",
+              "name": "margin-top",
+              "fieldName": "marginTop",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Top margin on the numeric spacing scale or any CSS length."
             },
             {
-              "name": "inset-y",
-              "fieldName": "insetY",
+              "name": "margin-right",
+              "fieldName": "marginRight",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-bottom",
+              "fieldName": "marginBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-left",
+              "fieldName": "marginLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-x",
+              "fieldName": "marginX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-y",
+              "fieldName": "marginY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding",
+              "fieldName": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "name": "padding-top",
+              "fieldName": "paddingTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-right",
+              "fieldName": "paddingRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-bottom",
+              "fieldName": "paddingBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-left",
+              "fieldName": "paddingLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-x",
+              "fieldName": "paddingX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-y",
+              "fieldName": "paddingY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "width",
+              "fieldName": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS width (pure numbers resolve as px)."
+            },
+            {
+              "name": "min-width",
+              "fieldName": "minWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS width (defaults to 0)."
+            },
+            {
+              "name": "max-width",
+              "fieldName": "maxWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS width."
+            },
+            {
+              "name": "height",
+              "fieldName": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height (pure numbers resolve as px)."
+            },
+            {
+              "name": "min-height",
+              "fieldName": "minHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS height."
+            },
+            {
+              "name": "max-height",
+              "fieldName": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS height."
+            },
+            {
+              "name": "columns",
+              "fieldName": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count (e.g. \"3\") or explicit grid-template-columns value."
+            },
+            {
+              "name": "rows",
+              "fieldName": "rows",
+              "type": {
+                "text": "string"
+              },
+              "description": "Row count or explicit grid-template-rows value."
+            },
+            {
+              "name": "small-columns",
+              "fieldName": "smallColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 40rem."
+            },
+            {
+              "name": "medium-columns",
+              "fieldName": "mediumColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 48rem."
+            },
+            {
+              "name": "large-columns",
+              "fieldName": "largeColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 64rem."
+            },
+            {
+              "name": "extra-large-columns",
+              "fieldName": "extraLargeColumns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Column count or template at >= 80rem."
+            },
+            {
+              "name": "min-column-width",
+              "fieldName": "minColumnWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum track width for an auto-fit responsive grid (wins over columns when set)."
+            },
+            {
+              "name": "gap",
+              "fieldName": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Grid gap on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "name": "gap-x",
+              "fieldName": "gapX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Horizontal (column) gap on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "gap-y",
+              "fieldName": "gapY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Vertical (row) gap on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "aligns-x",
+              "fieldName": "alignsX",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch'"
+              },
+              "description": "Horizontal alignment of items within their grid cells (justify-items)."
+            },
+            {
+              "name": "aligns-y",
+              "fieldName": "alignsY",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch'"
+              },
+              "description": "Vertical alignment of items within their grid cells (align-items)."
             }
           ],
           "events": [],
@@ -12426,23 +12749,39 @@
           "customElement": true,
           "tagName": "z-row",
           "name": "ZRow",
-          "description": "A horizontal flex line with spacing and alignment.",
+          "description": "A horizontal flex line extending the shared box-model base, with numeric gap, axis alignment, wrapping, and responsive stack-below.",
           "members": [
             {
               "kind": "field",
-              "name": "gap",
+              "name": "isInline",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Token, CSS length, or number between children."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
             },
             {
               "kind": "field",
-              "name": "padding",
+              "name": "doesWrapText",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Uniform spacing; inset props are also available for individual sides."
+              "description": "Allows text inside to wrap normally."
+            },
+            {
+              "kind": "field",
+              "name": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the element to 100% width."
+            },
+            {
+              "kind": "field",
+              "name": "isFullHeight",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the element to 100% height."
             },
             {
               "kind": "field",
@@ -12450,7 +12789,183 @@
               "type": {
                 "text": "string"
               },
-              "description": "Uniform spacing; inset props are also available for individual sides."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "marginY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "paddingY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS width (pure numbers resolve as px)."
+            },
+            {
+              "kind": "field",
+              "name": "minWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS width (defaults to 0)."
+            },
+            {
+              "kind": "field",
+              "name": "maxWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS width."
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height (pure numbers resolve as px)."
+            },
+            {
+              "kind": "field",
+              "name": "minHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS height."
+            },
+            {
+              "kind": "field",
+              "name": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS height."
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between items on the numeric spacing scale (e.g. \"3\" -> --space-3) or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "gapX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Horizontal (column) gap between items on the numeric spacing scale or any CSS length."
+            },
+            {
+              "kind": "field",
+              "name": "gapY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Vertical (row) gap between items on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -12458,7 +12973,7 @@
               "type": {
                 "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
               },
-              "description": "Main- and cross-axis alignment: start, center, end, between, or around."
+              "description": "Horizontal alignment of items."
             },
             {
               "kind": "field",
@@ -12466,7 +12981,7 @@
               "type": {
                 "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
               },
-              "description": "Main- and cross-axis alignment: start, center, end, between, or around."
+              "description": "Vertical alignment of items."
             },
             {
               "kind": "field",
@@ -12474,7 +12989,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Allows children to form new lines."
+              "description": "Allows items to wrap onto multiple lines."
             },
             {
               "kind": "field",
@@ -12483,64 +12998,40 @@
                 "text": "'small' | 'medium' | 'large' | 'extra-large'"
               },
               "description": "Turns the row into a column below a breakpoint: small (40rem), medium (48rem), large (64rem) or extra-large (80rem)."
-            },
-            {
-              "kind": "field",
-              "name": "isFullWidth",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Opt in when the row should fill its parent."
-            },
-            {
-              "kind": "field",
-              "name": "isFullHeight",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Opt in when the row should fill its parent."
-            },
-            {
-              "kind": "field",
-              "name": "inset",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-            },
-            {
-              "kind": "field",
-              "name": "insetX",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-            },
-            {
-              "kind": "field",
-              "name": "insetY",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
             }
           ],
           "attributes": [
             {
-              "name": "gap",
-              "fieldName": "gap",
+              "name": "is-inline",
+              "fieldName": "isInline",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Token, CSS length, or number between children."
+              "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content."
             },
             {
-              "name": "padding",
-              "fieldName": "padding",
+              "name": "does-wrap-text",
+              "fieldName": "doesWrapText",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Uniform spacing; inset props are also available for individual sides."
+              "description": "Allows text inside to wrap normally."
+            },
+            {
+              "name": "is-full-width",
+              "fieldName": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the element to 100% width."
+            },
+            {
+              "name": "is-full-height",
+              "fieldName": "isFullHeight",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the element to 100% height."
             },
             {
               "name": "margin",
@@ -12548,7 +13039,183 @@
               "type": {
                 "text": "string"
               },
-              "description": "Uniform spacing; inset props are also available for individual sides."
+              "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "name": "margin-top",
+              "fieldName": "marginTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-right",
+              "fieldName": "marginRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-bottom",
+              "fieldName": "marginBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-left",
+              "fieldName": "marginLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-x",
+              "fieldName": "marginX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "margin-y",
+              "fieldName": "marginY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding",
+              "fieldName": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+            },
+            {
+              "name": "padding-top",
+              "fieldName": "paddingTop",
+              "type": {
+                "text": "string"
+              },
+              "description": "Top padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-right",
+              "fieldName": "paddingRight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-bottom",
+              "fieldName": "paddingBottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Bottom padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-left",
+              "fieldName": "paddingLeft",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-x",
+              "fieldName": "paddingX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "padding-y",
+              "fieldName": "paddingY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "width",
+              "fieldName": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS width (pure numbers resolve as px)."
+            },
+            {
+              "name": "min-width",
+              "fieldName": "minWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS width (defaults to 0)."
+            },
+            {
+              "name": "max-width",
+              "fieldName": "maxWidth",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS width."
+            },
+            {
+              "name": "height",
+              "fieldName": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height (pure numbers resolve as px)."
+            },
+            {
+              "name": "min-height",
+              "fieldName": "minHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum CSS height."
+            },
+            {
+              "name": "max-height",
+              "fieldName": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum CSS height."
+            },
+            {
+              "name": "gap",
+              "fieldName": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between items on the numeric spacing scale (e.g. \"3\" -> --space-3) or any CSS length."
+            },
+            {
+              "name": "gap-x",
+              "fieldName": "gapX",
+              "type": {
+                "text": "string"
+              },
+              "description": "Horizontal (column) gap between items on the numeric spacing scale or any CSS length."
+            },
+            {
+              "name": "gap-y",
+              "fieldName": "gapY",
+              "type": {
+                "text": "string"
+              },
+              "description": "Vertical (row) gap between items on the numeric spacing scale or any CSS length."
             },
             {
               "name": "aligns-x",
@@ -12556,7 +13223,7 @@
               "type": {
                 "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
               },
-              "description": "Main- and cross-axis alignment: start, center, end, between, or around."
+              "description": "Horizontal alignment of items."
             },
             {
               "name": "aligns-y",
@@ -12564,7 +13231,7 @@
               "type": {
                 "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch'"
               },
-              "description": "Main- and cross-axis alignment: start, center, end, between, or around."
+              "description": "Vertical alignment of items."
             },
             {
               "name": "does-wrap",
@@ -12572,7 +13239,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Allows children to form new lines."
+              "description": "Allows items to wrap onto multiple lines."
             },
             {
               "name": "stack-below",
@@ -12581,46 +13248,6 @@
                 "text": "'small' | 'medium' | 'large' | 'extra-large'"
               },
               "description": "Turns the row into a column below a breakpoint: small (40rem), medium (48rem), large (64rem) or extra-large (80rem)."
-            },
-            {
-              "name": "is-full-width",
-              "fieldName": "isFullWidth",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Opt in when the row should fill its parent."
-            },
-            {
-              "name": "is-full-height",
-              "fieldName": "isFullHeight",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Opt in when the row should fill its parent."
-            },
-            {
-              "name": "inset",
-              "fieldName": "inset",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-            },
-            {
-              "name": "inset-x",
-              "fieldName": "insetX",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-            },
-            {
-              "name": "inset-y",
-              "fieldName": "insetY",
-              "type": {
-                "text": "string"
-              },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
             }
           ],
           "events": [],
@@ -12696,27 +13323,27 @@
             },
             {
               "kind": "field",
-              "name": "inset",
+              "name": "padding",
               "type": {
                 "text": "string"
               },
-              "description": "Padding inside the scrolling viewport."
+              "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetX",
+              "name": "paddingX",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetY",
+              "name": "paddingY",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             }
           ],
           "attributes": [
@@ -12777,28 +13404,28 @@
               "description": "Scrollbar treatment."
             },
             {
-              "name": "inset",
-              "fieldName": "inset",
+              "name": "padding",
+              "fieldName": "padding",
               "type": {
                 "text": "string"
               },
-              "description": "Padding inside the scrolling viewport."
+              "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
-              "name": "inset-x",
-              "fieldName": "insetX",
+              "name": "padding-x",
+              "fieldName": "paddingX",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
-              "name": "inset-y",
-              "fieldName": "insetY",
+              "name": "padding-y",
+              "fieldName": "paddingY",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             }
           ],
           "events": [],
@@ -12822,7 +13449,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Top + bottom padding."
+              "description": "Top and bottom section padding on the numeric spacing scale (e.g. \"8\" -> --space-8) or any CSS length."
             },
             {
               "kind": "field",
@@ -12830,7 +13457,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Padding above the section. Accepts a size keyword (2xs to 4xl) or any CSS length."
+              "description": "Top section padding override on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -12838,7 +13465,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Padding below the section. Accepts a size keyword (2xs to 4xl) or any CSS length."
+              "description": "Bottom section padding override on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
@@ -12854,7 +13481,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Side padding (with `container`)."
+              "description": "Inline-axis gutter padding on the numeric spacing scale or any CSS length."
             }
           ],
           "attributes": [
@@ -12864,7 +13491,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Top + bottom padding."
+              "description": "Top and bottom section padding on the numeric spacing scale (e.g. \"8\" -> --space-8) or any CSS length."
             },
             {
               "name": "space-top",
@@ -12872,7 +13499,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Padding above the section. Accepts a size keyword (2xs to 4xl) or any CSS length."
+              "description": "Top section padding override on the numeric spacing scale or any CSS length."
             },
             {
               "name": "space-bottom",
@@ -12880,7 +13507,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Padding below the section. Accepts a size keyword (2xs to 4xl) or any CSS length."
+              "description": "Bottom section padding override on the numeric spacing scale or any CSS length."
             },
             {
               "name": "container",
@@ -12896,7 +13523,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Side padding (with `container`)."
+              "description": "Inline-axis gutter padding on the numeric spacing scale or any CSS length."
             }
           ],
           "events": [],
@@ -13974,7 +14601,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Fixed size on both axes."
+              "description": "Fixed size on both axes on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
@@ -13992,7 +14619,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Fixed size on both axes."
+              "description": "Fixed size on both axes on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "name": "can-grow",
@@ -14754,27 +15381,27 @@
             },
             {
               "kind": "field",
-              "name": "inset",
+              "name": "padding",
               "type": {
                 "text": "string"
               },
-              "description": "Inner padding and corner shape."
+              "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetX",
+              "name": "paddingX",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
               "kind": "field",
-              "name": "insetY",
+              "name": "paddingY",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             }
           ],
           "attributes": [
@@ -14843,28 +15470,28 @@
               "description": "Stretches to fill the parent's width."
             },
             {
-              "name": "inset",
-              "fieldName": "inset",
+              "name": "padding",
+              "fieldName": "padding",
               "type": {
                 "text": "string"
               },
-              "description": "Inner padding and corner shape."
+              "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
             },
             {
-              "name": "inset-x",
-              "fieldName": "insetX",
+              "name": "padding-x",
+              "fieldName": "paddingX",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
             },
             {
-              "name": "inset-y",
-              "fieldName": "insetY",
+              "name": "padding-y",
+              "fieldName": "paddingY",
               "type": {
                 "text": "string"
               },
-              "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+              "description": "Block-axis padding on the numeric spacing scale or any CSS length."
             }
           ],
           "events": [],

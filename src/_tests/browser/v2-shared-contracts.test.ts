@@ -723,3 +723,79 @@ describe('Phase 1A unified slot vocabulary & rich error UX in Chromium (Rules 18
 		}
 	})
 })
+
+describe('Phase 1B vocabulary & feedback taxonomy in Chromium (Rules 28-30)', () => {
+	it('keeps z-badge strictly read-only with no interactive roles or remove button (Rule 28)', async () => {
+		const wrapper = await mount('<z-badge tone="success" is-dot>Live</z-badge>')
+		const badge = wrapper.querySelector<HTMLElement>('z-badge')!
+		const root = badge.shadowRoot!
+		expect(root.querySelector('button')).toBeNull()
+		expect(root.querySelector('[role="button"]')).toBeNull()
+		expect(root.querySelector('[tabindex]')).toBeNull()
+		expect(root.querySelector('.dot')).not.toBeNull()
+		await expectNoA11yViolations(wrapper)
+	})
+
+	it('collapses empty z-button start/end slots and marks them inert when disabled (Rules 26-28)', async () => {
+		const wrapper = await mount(`
+			<z-button id="plain">Plain</z-button>
+			<z-button id="slotted" kind="outline" is-disabled>
+				<span slot="start">S</span>
+				Settings
+				<span slot="end">E</span>
+			</z-button>
+		`)
+		const plain = wrapper.querySelector<HTMLElement>('#plain')!
+		const slotted = wrapper.querySelector<HTMLElement & { isDisabled?: boolean }>('#slotted')!
+		const plainWraps = [...plain.shadowRoot!.querySelectorAll<HTMLElement>('.adornment')]
+		const slottedWraps = [...slotted.shadowRoot!.querySelectorAll<HTMLElement>('.adornment')]
+
+		expect(plainWraps).toHaveLength(2)
+		expect(plainWraps.every((w) => w.hidden && w.getBoundingClientRect().width === 0)).toBe(true)
+		expect(slottedWraps).toHaveLength(2)
+		expect(slottedWraps.every((w) => !w.hidden && w.getBoundingClientRect().width > 0)).toBe(true)
+		expect(slottedWraps.every((w) => w.inert)).toBe(true)
+
+		slotted.isDisabled = false
+		await settle(wrapper)
+		expect(slottedWraps.every((w) => !w.inert)).toBe(true)
+	})
+
+	it('renders z-alert compact by default, expands with heading + body, places actions inline, and uses role="status"/"alert" (Rule 29)', async () => {
+		const wrapper = await mount(`
+			<z-alert id="compact" tone="primary">Saved draft.<z-button slot="actions" size="xs" kind="outline">Undo</z-button></z-alert>
+			<z-alert id="expanded" tone="danger" heading="Sync failed" is-dismissable>Check your connection.<z-button slot="actions" size="xs" kind="outline">Retry</z-button></z-alert>
+		`)
+		const compact = wrapper.querySelector<HTMLElement>('#compact')!
+		const expanded = wrapper.querySelector<HTMLElement>('#expanded')!
+		const compactEl = compact.shadowRoot!.querySelector<HTMLElement>('.alert')!
+		const expandedEl = expanded.shadowRoot!.querySelector<HTMLElement>('.alert')!
+
+		expect(compactEl.getAttribute('role')).toBe('status')
+		expect(compactEl.classList.contains('is-expanded')).toBe(false)
+		expect(expandedEl.getAttribute('role')).toBe('alert')
+		expect(expandedEl.classList.contains('is-expanded')).toBe(true)
+
+		// Actions sit inline before the close button.
+		const children = [...expandedEl.children]
+		const actionsIdx = children.findIndex((el) => el.classList.contains('actions'))
+		const closeIdx = children.findIndex((el) => el.classList.contains('close'))
+		expect(actionsIdx).toBeGreaterThan(-1)
+		expect(closeIdx).toBeGreaterThan(actionsIdx)
+		await expectNoA11yViolations(wrapper)
+	})
+
+	it('always gives z-callout role="note" across every tone including warning and danger (Rule 29)', async () => {
+		const wrapper = await mount(`
+			<z-callout tone="secondary" heading="Note">Info</z-callout>
+			<z-callout tone="warning" heading="Warning">Heads up</z-callout>
+			<z-callout tone="danger" heading="Caution">Careful</z-callout>
+		`)
+		const callouts = [...wrapper.querySelectorAll<HTMLElement>('z-callout')]
+		for (const callout of callouts) {
+			const box = callout.shadowRoot!.querySelector('.callout')!
+			expect(box.getAttribute('role')).toBe('note')
+		}
+		await expectNoA11yViolations(wrapper)
+	})
+})

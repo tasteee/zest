@@ -10,7 +10,7 @@ export const Example = () => {
   return (
     <z-column gap="3" alignsX="center">
       <z-context-menu tone="tertiary" onselect={handleSelect}>
-        <z-surface kind="soft" inset="lg" radius="lg" style={{ width: 'min(22rem, 100%)', textAlign: 'center' }}>
+        <z-surface kind="soft" padding="6" radius="lg" style={{ width: 'min(22rem, 100%)', textAlign: 'center' }}>
           <z-text size="sm" color="muted">Right-click this card</z-text>
         </z-surface>
         <z-menu-item value="rename" shortcut="Ctrl+R">Rename</z-menu-item>

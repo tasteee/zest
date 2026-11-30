@@ -52,9 +52,7 @@ const styles = css`
 		gap: var(--space-3);
 		box-sizing: border-box;
 		padding: var(--space-3) var(--space-4);
-		/* srgb: oklch would drift the chromatic accent when mixed against the
-		   hue-carrying --border-default (matches z-alert). */
-		border: 1px solid color-mix(in srgb, var(--callout-color) 25%, var(--border-default));
+		border: 1px solid color-mix(in oklab, var(--callout-color) 25%, var(--border-default));
 		border-inline-start: 3px solid var(--callout-color);
 		border-radius: var(--radius-md);
 		background: color-mix(in oklch, var(--callout-color) 7%, transparent);
@@ -139,10 +137,13 @@ const styles = css`
 	   and floated right with a fade so it reads as trailing the truncated copy. */
 	.body.is-clamped .toggle {
 		position: absolute;
-		right: 0;
+		inset-inline-end: 0;
 		bottom: 0;
 		padding-inline-start: 2.75rem;
 		background: linear-gradient(to right, transparent, var(--callout-fade) 45%);
+	}
+	:host(:dir(rtl)) .body.is-clamped .toggle {
+		background: linear-gradient(to left, transparent, var(--callout-fade) 45%);
 	}
 
 	/* Expanded toggle drops to its own line beneath the full copy. */
@@ -214,8 +215,6 @@ export const ZCallout = c(
 		const tone = (props.tone as string) || 'primary'
 		const icon = ICONS[tone] || ICONS.primary
 		const heading = props.heading as string | undefined
-		// Only the two accents that carry urgency interrupt a screen reader.
-		const isAlert = tone === 'warning' || tone === 'danger'
 
 		// Measure whether the slotted copy runs past two lines. scrollHeight
 		// reports the full content height even while the box is line-clamped, so
@@ -249,7 +248,7 @@ export const ZCallout = c(
 
 		return (
 			<host shadowDom>
-				<div class={`callout${isCompact ? ' is-compact' : ''}`} role={isAlert ? 'alert' : 'note'}>
+				<div class={`callout${isCompact ? ' is-compact' : ''}`} role="note">
 					<span class="icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24">{icon}</svg>
 					</span>

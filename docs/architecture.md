@@ -586,6 +586,52 @@ Hover, press, and open or focused editing states use a background fill and
 keep the border transparent. Preserve a visible focus indicator for
 keyboard navigation and make validation feedback visible.
 
+### Rule 28 — Badge, chip, and button have distinct roles
+
+Action controls, interactive option pills, and read-only status indicators
+never duplicate each other's API:
+
+- **`z-badge`** is strictly read-only status or metadata (no selection, no
+  removal, no interactive button role).
+- **`z-chip`** is the interactive toggle, filter, or removable pill
+  (standalone or inside `z-chip-group`).
+- **`z-button`** is an action or overlay trigger with universal `start` and
+  `end` slots (Rule 26); no one-off `kind="chip"` or `leading-icon` slot.
+
+### Rule 29 — Four-element feedback taxonomy
+
+Feedback elements are separated by persistence, placement, and live-region
+semantics so each job has one element:
+
+- **`z-alert`** — live, in-flow UI status (`role="status"`, or `role="alert"`
+  for `warning` and `danger`). Compact single-row layout by default
+  (expanding to two rows only when both `heading` and body copy are present),
+  with inline trailing `actions` and optional `is-dismissable`.
+- **`z-callout`** — static prose admonition (`role="note"`), with a leading
+  3px accent bar, optional `heading`, and `is-expandable` line clamping.
+  Never dismissable and never carries an action footer or live alert role.
+- **`z-banner`** — full-bleed page-level announcement or status strip.
+- **`z-toaster`** — transient floating confirmation overlays.
+
+### Rule 30 — Layout primitives compose one box model and one numeric spacing scale
+
+- **`z-box`** is a single-purpose box-model base primitive owning only
+  spacing (`padding*`, `margin*`) and sizing (`width`, `height`, `min-*`,
+  `max-*`, `is-inline`, `is-full-width`, `is-full-height`, `does-wrap-text`).
+  It does not own flex direction or grid tracks.
+- **`z-row`**, **`z-column`**, and **`z-grid`** compose the shared box-model
+  props with their dedicated flex (`gap`, `gap-x`, `gap-y`, `aligns-x`,
+  `aligns-y`, `does-wrap`, plus `stack-below` on `z-row`) or grid (`columns`,
+  `rows`, `small-columns`..`extra-large-columns`, `min-column-width`, `gap*`,
+  `aligns-x`, `aligns-y`) props.
+- **No `inset*` aliases.** Padding uses `padding`, `padding-x`, and
+  `padding-y` everywhere.
+- **One numeric spacing scale.** Spacing attributes (`gap`, `gap-x`, `gap-y`,
+  `padding*`, `margin*`, `gutter`, `space*`, `z-spacer` `size`) take numeric
+  steps mapping 1:1 to `--space-N` (`0`, `1`, `2`, `3`, `4`, `6`, `8`, `12`,
+  `16`, `24`, or half-steps like `1-5`) or an explicit CSS length — never
+  `xs..xl` spacing keywords.
+
 ---
 
 ## 6. Accessibility is a system invariant
@@ -759,3 +805,6 @@ component.
 | Rule 18 SPA custom-validity & `error-action` | 2026-11-29 | Non-empty `custom-validity` activates `:state(user-invalid)` immediately; `z-field` `error-action` slot renders actionable links only while `user-invalid`. |
 | 26 One slot vocabulary | 2026-11-29 | Approved slot proposal (`docs/proposals/slots.md` + `slots-review.md`): `start`, `end`, `center`, `below`, `value`. |
 | 27 Slot hard rules | 2026-11-29 | Slot invariants (logical direction, empty hidden, inert when control disabled, non-leaking focus/events). |
+| 28 Badge, chip, and button roles | 2026-11-29 | Phase 1B: read-only `z-badge`, interactive `z-chip`, universal `start`/`end` on `z-button` (drop `kind="chip"`). |
+| 29 Four-element feedback taxonomy | 2026-11-29 | Phase 1B: `z-alert` (live compact in-flow), `z-callout` (static prose `role="note"`), `z-banner`, `z-toaster`. |
+| 30 Box model & numeric spacing scale | 2026-11-29 | Phase 1B: single-purpose `z-box`, drop `inset*`, numeric-only `--space-N` spacing attributes. |

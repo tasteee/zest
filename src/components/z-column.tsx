@@ -1,13 +1,13 @@
 import { defineElement } from '../shared/define-element'
 import { c } from 'atomico'
-import { baseStyles, insetProps, sizeProp } from '../shared/layout-schema'
-import { flexLineResetStyles, flexLineStyles, flexLineVars } from '../shared/flex-line'
-import { oneOf } from '../shared/prop-types'
+import { boxProps } from '../shared/box-schema'
+import { baseStyles } from '../shared/layout-schema'
+import { flexLineResetStyles, flexLineStyles, flexLineVars, flexProps } from '../shared/flex-line'
 
 /*
- * z-column, a vertical flex line with spacing and the axis-based alignment
- * model (`aligns-y` along the column, `aligns-x` across it). The default
- * vertical stack for reading groups, forms, and panels.
+ * z-column, a vertical flex stack extending the shared box-model base
+ * (`boxProps` + `flexProps`, Rule 30). `aligns-y` aligns along the column and
+ * `aligns-x` across it.
  */
 export const ZColumn = c(
 	(props) => (
@@ -17,17 +17,10 @@ export const ZColumn = c(
 	),
 	{
 		props: {
-			gap: sizeProp,
-			padding: sizeProp,
-			margin: sizeProp,
-			alignsX: { type: oneOf('start', 'center', 'end', 'between', 'around', 'evenly', 'stretch') },
-			alignsY: { type: oneOf('start', 'center', 'end', 'between', 'around', 'evenly', 'stretch') },
-			doesWrap: { type: Boolean, reflect: true },
-			isFullWidth: { type: Boolean, reflect: true },
-			isFullHeight: { type: Boolean, reflect: true },
-			...insetProps
+			...boxProps,
+			...flexProps
 		},
-		styles: [baseStyles, flexLineResetStyles('--z-column'), flexLineStyles('--z-column', 'column')]
+		styles: [baseStyles, flexLineResetStyles('--z-column'), ...flexLineStyles('--z-column', 'column')]
 	}
 )
 

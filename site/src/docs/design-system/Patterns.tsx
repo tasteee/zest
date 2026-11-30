@@ -47,19 +47,15 @@ export const Patterns = () => (
 			title="Labeled field"
 			sub={
 				<>
-					A plain <code className="inline">.field</code> column (a native label plus an input) is all zest expects. It
-					doesn't ship a form-field wrapper component; compose one from <code className="inline">z-box</code>.
+					Wrap any form control in <DocsLink href="/elements/z-field">z-field</DocsLink>. The field owns the visible
+					label, description, and error display; the control owns its value, constraints, and validity.
 				</>
 			}
 		>
 			<DocsDemo>
-				<z-box isVertical gap="2" style={{ maxWidth: '20rem' }}>
-					<z-label>Email</z-label>
+				<z-field label="Email" description="We'll never share this." style={{ maxWidth: '20rem' }}>
 					<z-input type="email" placeholder="you@example.com" />
-					<z-text size="xs" color="muted">
-						We'll never share this.
-					</z-text>
-				</z-box>
+				</z-field>
 			</DocsDemo>
 		</DocsSection>
 
@@ -69,13 +65,13 @@ export const Patterns = () => (
 			title="Card grid"
 			sub={
 				<>
-					<code className="inline">z-box isGrid</code> (or <DocsLink href="/elements/z-grid">z-grid</DocsLink>) plus{' '}
-					<code className="inline">z-card isReactive</code>, the shape behind this site's own doc index cards.
+					<DocsLink href="/elements/z-grid">z-grid</DocsLink> plus <code className="inline">z-card isReactive</code>, the
+					shape behind this site's own doc index cards.
 				</>
 			}
 		>
 			<DocsDemo>
-				<z-box display="grid" columns="2" gap="3">
+				<z-grid columns="2" gap="3">
 					<z-card isReactive gap="2">
 						<z-heading size="xs" tag="h3">
 							One
@@ -92,7 +88,7 @@ export const Patterns = () => (
 							Card content
 						</z-text>
 					</z-card>
-				</z-box>
+				</z-grid>
 			</DocsDemo>
 		</DocsSection>
 
@@ -108,7 +104,7 @@ export const Patterns = () => (
 			}
 		>
 			<DocsDemo>
-				<z-row gap="sm" alignsY="center">
+				<z-row gap="3" alignsY="center">
 					<z-heading size="xs" tag="h3">
 						Project Alpha
 					</z-heading>

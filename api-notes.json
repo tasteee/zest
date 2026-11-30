@@ -50,7 +50,7 @@
     }
   },
   "z-alert": {
-    "summary": "An inline status banner tinted by tone. It sits in the page flow and is not an overlay.",
+    "summary": "A live, in-flow UI status notice. Compact single-row by default, expanding to two rows when both heading and body are set, with inline trailing actions.",
     "props": {
       "tone": {
         "values": [
@@ -85,7 +85,7 @@
       "icon": "A leading icon.",
       "heading": "The heading, when you need more than the heading prop.",
       "default": "The message.",
-      "actions": "Buttons or links shown with the message."
+      "actions": "Inline trailing action buttons or links placed at the end of the alert before the dismiss button."
     },
     "keyboard": [
       {
@@ -260,7 +260,7 @@
     "accessibility": "A visual cluster only. It adds no role, so name the people in nearby text when who is in the group matters."
   },
   "z-badge": {
-    "summary": "A compact pill for status, metadata and tags.",
+    "summary": "A strictly read-only status, count, or metadata pill. Use z-chip for interactive toggles or removable tags.",
     "props": {
       "tone": {
         "values": [
@@ -294,36 +294,12 @@
       "label": {
         "description": "Text (alternative to slotting children)."
       },
-      "value": {
-        "description": "Value carried in `select` / `remove` events."
-      },
       "is-dot": {
         "description": "Inline status: leading dot + uppercase tracked text."
-      },
-      "is-selectable": {
-        "description": "Make it a toggle (`role=\"button\"`)."
-      },
-      "is-selected": {
-        "description": "Selected state (with `is-selectable`)."
-      },
-      "is-removable": {
-        "description": "Render a × remove button."
-      },
-      "is-disabled": {
-        "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
-        "default": "false"
       },
       "is-hidden": {
         "description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
         "default": "false"
-      }
-    },
-    "events": {
-      "select": {
-        "description": "When an `is-selectable` badge is toggled."
-      },
-      "remove": {
-        "description": "When the × on an `is-removable` badge is clicked."
       }
     },
     "slots": {
@@ -331,13 +307,8 @@
       "default": "The badge text.",
       "end": "Content after the text, such as a trailing icon or count."
     },
-    "keyboard": [
-      {
-        "keys": "Enter / Space",
-        "action": "When selectable: toggles it. A removable badge has its own remove button."
-      }
-    ],
-    "accessibility": "Plain text by default. With is-selectable it becomes a focusable role=\"button\" with aria-pressed. A removable badge adds a native remove button with a localised name."
+    "keyboard": [],
+    "accessibility": "Purely presentational status or metadata (no interactive role or tab stop). For selectable or removable items, use z-chip."
   },
   "z-bento-grid": {
     "summary": "A grid with fixed row heights for bento cells.",
@@ -407,196 +378,83 @@
     "accessibility": "Layout and content. Its decorative layers are hidden from assistive technology."
   },
   "z-box": {
-    "summary": "A layout box with spacing, sizing and alignment props. Flex by default, grid with display=\"grid\".",
+    "summary": "A single-purpose box-model base primitive for spacing (padding, margin) and sizing. Use z-row, z-column, or z-grid for flex or grid layout.",
     "props": {
-      "does-wrap": {
-        "description": "Lets flex children wrap onto new lines (`flex-wrap: wrap`).",
+      "padding": {
+        "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-top": {
+        "description": "Top padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-right": {
+        "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-bottom": {
+        "description": "Bottom padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-left": {
+        "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+      },
+      "margin": {
+        "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "margin-x": {
+        "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-y": {
+        "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-top": {
+        "description": "Top margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-right": {
+        "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-bottom": {
+        "description": "Bottom margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-left": {
+        "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+      },
+      "width": {
+        "description": "Explicit CSS width (pure numbers resolve as px)."
+      },
+      "min-width": {
+        "description": "Minimum CSS width (defaults to 0)."
+      },
+      "max-width": {
+        "description": "Maximum CSS width."
+      },
+      "height": {
+        "description": "Explicit CSS height (pure numbers resolve as px)."
+      },
+      "min-height": {
+        "description": "Minimum CSS height."
+      },
+      "max-height": {
+        "description": "Maximum CSS height."
+      },
+      "is-inline": {
+        "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content.",
         "default": "false"
       },
       "does-wrap-text": {
-        "description": "Lets text inside the box wrap instead of staying on one line.",
+        "description": "Allows text inside to wrap normally.",
         "default": "false"
-      },
-      "gap": {
-        "description": "Space between children. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
-      "is-vertical": {
-        "description": "Stacks children in a column instead of a row.",
-        "default": "false"
-      },
-      "direction": {
-        "description": "Deprecated: use `is-vertical`. Still works.",
-        "values": [
-          "horizontal",
-          "vertical"
-        ],
-        "default": "horizontal"
-      },
-      "display": {
-        "description": "`flex` (default) or `grid`. Grid reads `columns`, `rows` and the per-breakpoint column props.",
-        "values": [
-          "flex",
-          "grid"
-        ],
-        "default": "flex"
-      },
-      "is-inline": {
-        "description": "Sets `display: inline`.",
-        "default": "false"
-      },
-      "aligns-x": {
-        "description": "Horizontal alignment of the children, whatever the flow direction.",
-        "values": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly",
-          "stretch"
-        ]
-      },
-      "aligns-y": {
-        "description": "Vertical alignment of the children, whatever the flow direction.",
-        "values": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly",
-          "stretch"
-        ]
-      },
-      "row-gap": {
-        "description": "Space between rows. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "column-gap": {
-        "description": "Space between columns. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin": {
-        "description": "Outer space on all sides. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin-top": {
-        "description": "Outer space on the top. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin-right": {
-        "description": "Outer space on the right. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin-bottom": {
-        "description": "Outer space on the bottom. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin-left": {
-        "description": "Outer space on the left. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin-x": {
-        "description": "Outer space on the left and right. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "margin-y": {
-        "description": "Outer space on the top and bottom. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding": {
-        "description": "Inner space on all sides. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding-top": {
-        "description": "Inner space on the top. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding-right": {
-        "description": "Inner space on the right. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding-bottom": {
-        "description": "Inner space on the bottom. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding-left": {
-        "description": "Inner space on the left. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding-x": {
-        "description": "Inner space on the left and right. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "padding-y": {
-        "description": "Inner space on the top and bottom. Accepts a scale step from 0 to 8 or any CSS length.",
-        "default": "none"
-      },
-      "width": {
-        "description": "Width of the box. A bare number is treated as pixels. Any other CSS length is used as given.",
-        "default": "auto"
-      },
-      "min-width": {
-        "description": "Smallest width. A bare number is treated as pixels. Any other CSS length is used as given.",
-        "default": "none"
-      },
-      "max-width": {
-        "description": "Largest width. A bare number is treated as pixels. Any other CSS length is used as given.",
-        "default": "none"
-      },
-      "height": {
-        "description": "Height of the box. A bare number is treated as pixels. Any other CSS length is used as given.",
-        "default": "auto"
-      },
-      "min-height": {
-        "description": "Smallest height. A bare number is treated as pixels. Any other CSS length is used as given.",
-        "default": "none"
-      },
-      "max-height": {
-        "description": "Largest height. A bare number is treated as pixels. Any other CSS length is used as given.",
-        "default": "none"
-      },
-      "columns": {
-        "description": "Grid column template. A bare number `n` becomes `repeat(n, minmax(0, 1fr))`. Any other value is used as given.",
-        "default": "none",
-        "example": "<z-box is-grid columns=\"3\" gap=\"3\">…</z-box>"
-      },
-      "rows": {
-        "description": "Grid row template. A bare number `n` becomes `repeat(n, minmax(0, 1fr))`. Any other value is used as given.",
-        "default": "none"
-      },
-      "small-columns": {
-        "description": "Grid column template that replaces `columns` on small screens and up.",
-        "default": "none"
-      },
-      "medium-columns": {
-        "description": "Grid column template that replaces `columns` on medium screens and up.",
-        "default": "none"
-      },
-      "large-columns": {
-        "description": "Grid column template that replaces `columns` on large screens and up.",
-        "default": "none"
-      },
-      "extra-large-columns": {
-        "description": "Grid column template that replaces `columns` on extra-large screens and up.",
-        "default": "none"
       },
       "is-full-width": {
-        "description": "Fills the width of its container.",
+        "description": "Stretches the element to 100% width.",
         "default": "false"
       },
       "is-full-height": {
-        "description": "Fills the height of its container.",
+        "description": "Stretches the element to 100% height.",
         "default": "false"
-      },
-      "inset": {
-        "description": "Padding on all sides, from the spacing scale. Explicit padding props win."
-      },
-      "inset-x": {
-        "description": "Left and right padding, from the spacing scale."
-      },
-      "inset-y": {
-        "description": "Top and bottom padding, from the spacing scale."
       }
     },
     "slots": {
@@ -664,14 +522,13 @@
       "kind": {
         "values": [
           "solid",
-          "soft",
           "outline",
           "ghost",
-          "plain",
-          "chip"
+          "soft",
+          "plain"
         ],
         "default": "solid",
-        "description": "Visual treatment. Use chip for a labeled settings trigger: a quiet outline, small chevron, and distinct expanded state. Choose `kind` for priority first, then `tone` for meaning."
+        "description": "Visual treatment: solid fill, hairline outline, transparent ghost, tinted soft, or plain text link."
       },
       "tone": {
         "values": [
@@ -724,8 +581,9 @@
       }
     },
     "slots": {
-      "default": "The label.",
-      "leading-icon": "An optional decorative SVG before the label of a chip button. Use aria-hidden on the SVG."
+      "start": "Leading content before the button label, such as an icon. Marked inert when disabled.",
+      "default": "The button label.",
+      "end": "Trailing content after the button label, such as a chevron or shortcut hint. Marked inert when disabled."
     },
     "keyboard": [
       {
@@ -764,7 +622,7 @@
     ]
   },
   "z-callout": {
-    "summary": "An in-flow note for documentation: a tip, a warning, or something important.",
+    "summary": "A static prose admonition block with a leading 3px accent bar and optional line-clamped expand toggle. Never dismissable.",
     "props": {
       "is-hidden": {
         "description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
@@ -803,7 +661,7 @@
         "action": "When it can expand: shows more or less."
       }
     ],
-    "accessibility": "role=\"note\". The icon is hidden from assistive technology. Do not rely on tone alone: say what kind of note it is in its text."
+    "accessibility": "Always rendered with role=\"note\" as static prose context (never a live alert; use z-alert for live UI status). When is-expandable clamps the body, the toggle exposes aria-expanded."
   },
   "z-card": {
     "summary": "A bordered surface, optionally with a heading and description.",
@@ -828,7 +686,7 @@
         "description": "Brighten the border on hover / focus-within."
       },
       "gap": {
-        "description": "Gap between flex children."
+        "description": "Space between direct children on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
       },
       "description": {
         "description": "Secondary line under the heading."
@@ -927,15 +785,6 @@
       "min-height": {
         "description": "Minimum height (e.g. `100dvh`)."
       },
-      "inset": {
-        "description": "Adds protective padding around the centered content."
-      },
-      "inset-x": {
-        "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
-      "inset-y": {
-        "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
       "is-full-width": {
         "description": "Stretches to fill the parent's width.",
         "default": "false"
@@ -943,6 +792,15 @@
       "is-full-height": {
         "description": "Stretches to fill the parent's height.",
         "default": "false"
+      },
+      "padding": {
+        "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
       }
     },
     "slots": {
@@ -1554,58 +1412,119 @@
     "accessibility": "Not focusable. With text shown, the text is read and the chip is hidden from assistive tech. With is-value-hidden, the chip is role=\"img\" named by label or value."
   },
   "z-column": {
-    "summary": "A vertical flex line with spacing and alignment.",
+    "summary": "A vertical flex stack extending the shared box-model base, with numeric gap and axis alignment.",
     "props": {
-      "gap": {
-        "description": "Token, CSS length, or number between children."
-      },
       "padding": {
-        "description": "Uniform spacing; individual inset props are supported too."
+        "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-top": {
+        "description": "Top padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-right": {
+        "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-bottom": {
+        "description": "Bottom padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-left": {
+        "description": "Inline-start padding on the numeric spacing scale or any CSS length."
       },
       "margin": {
-        "description": "Uniform spacing; individual inset props are supported too."
+        "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
       },
-      "aligns-x": {
-        "description": "Cross- and main-axis alignment respectively in a column.",
-        "values": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly",
-          "stretch"
-        ]
+      "margin-x": {
+        "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
       },
-      "aligns-y": {
-        "description": "Cross- and main-axis alignment respectively in a column.",
-        "values": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly",
-          "stretch"
-        ]
+      "margin-y": {
+        "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-top": {
+        "description": "Top margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-right": {
+        "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-bottom": {
+        "description": "Bottom margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-left": {
+        "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+      },
+      "width": {
+        "description": "Explicit CSS width (pure numbers resolve as px)."
+      },
+      "min-width": {
+        "description": "Minimum CSS width (defaults to 0)."
+      },
+      "max-width": {
+        "description": "Maximum CSS width."
+      },
+      "height": {
+        "description": "Explicit CSS height (pure numbers resolve as px)."
+      },
+      "min-height": {
+        "description": "Minimum CSS height."
+      },
+      "max-height": {
+        "description": "Maximum CSS height."
+      },
+      "is-inline": {
+        "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content.",
+        "default": "false"
+      },
+      "does-wrap-text": {
+        "description": "Allows text inside to wrap normally.",
+        "default": "false"
       },
       "is-full-width": {
-        "description": "Opt in when the column must fill its parent."
+        "description": "Stretches the element to 100% width.",
+        "default": "false"
       },
       "is-full-height": {
-        "description": "Opt in when the column must fill its parent."
+        "description": "Stretches the element to 100% height.",
+        "default": "false"
       },
-      "inset": {
-        "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "gap": {
+        "description": "Space between items on the numeric spacing scale (e.g. \"3\" -> --space-3) or any CSS length."
       },
-      "inset-x": {
-        "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "gap-x": {
+        "description": "Horizontal (column) gap between items on the numeric spacing scale or any CSS length."
       },
-      "inset-y": {
-        "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "gap-y": {
+        "description": "Vertical (row) gap between items on the numeric spacing scale or any CSS length."
+      },
+      "aligns-x": {
+        "values": [
+          "start",
+          "center",
+          "end",
+          "between",
+          "around",
+          "evenly",
+          "stretch"
+        ],
+        "description": "Horizontal alignment of items."
+      },
+      "aligns-y": {
+        "values": [
+          "start",
+          "center",
+          "end",
+          "between",
+          "around",
+          "evenly",
+          "stretch"
+        ],
+        "description": "Vertical alignment of items."
       },
       "does-wrap": {
-        "description": "Lets children wrap into additional columns when the column is height-constrained.",
+        "description": "Allows items to wrap onto multiple lines.",
         "default": "false"
       }
     },
@@ -1821,7 +1740,7 @@
         "open": true
       },
       "gutter": {
-        "description": "Padding on the left and right edges, so content never touches the viewport. Accepts a size keyword or any CSS length.",
+        "description": "Inline-axis gutter padding on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length.",
         "default": "0"
       },
       "is-centered": {
@@ -2481,24 +2400,113 @@
     "accessibility": "role=\"group\" named by label, holding native buttons for the options. The reset control has a localised name."
   },
   "z-grid": {
-    "summary": "A CSS grid layout primitive.",
+    "summary": "A CSS grid layout primitive extending the shared box-model base, with responsive breakpoint columns or auto-fit min-column-width.",
     "props": {
+      "padding": {
+        "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-top": {
+        "description": "Top padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-right": {
+        "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-bottom": {
+        "description": "Bottom padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-left": {
+        "description": "Inline-start padding on the numeric spacing scale or any CSS length."
+      },
+      "margin": {
+        "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "margin-x": {
+        "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-y": {
+        "description": "Block-axis margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-top": {
+        "description": "Top margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-right": {
+        "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-bottom": {
+        "description": "Bottom margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-left": {
+        "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+      },
+      "width": {
+        "description": "Explicit CSS width (pure numbers resolve as px)."
+      },
+      "min-width": {
+        "description": "Minimum CSS width (defaults to 0)."
+      },
+      "max-width": {
+        "description": "Maximum CSS width."
+      },
+      "height": {
+        "description": "Explicit CSS height (pure numbers resolve as px)."
+      },
+      "min-height": {
+        "description": "Minimum CSS height."
+      },
+      "max-height": {
+        "description": "Maximum CSS height."
+      },
+      "is-inline": {
+        "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content.",
+        "default": "false"
+      },
+      "does-wrap-text": {
+        "description": "Allows text inside to wrap normally.",
+        "default": "false"
+      },
+      "is-full-width": {
+        "description": "Stretches the element to 100% width.",
+        "default": "false"
+      },
+      "is-full-height": {
+        "description": "Stretches the element to 100% height.",
+        "default": "false"
+      },
       "columns": {
-        "description": "Fixed column count → `repeat(n, minmax(0, 1fr))`."
+        "description": "Column count (e.g. \"3\") or explicit grid-template-columns value."
+      },
+      "rows": {
+        "description": "Row count or explicit grid-template-rows value."
+      },
+      "small-columns": {
+        "description": "Column count or template at >= 40rem."
+      },
+      "medium-columns": {
+        "description": "Column count or template at >= 48rem."
+      },
+      "large-columns": {
+        "description": "Column count or template at >= 64rem."
+      },
+      "extra-large-columns": {
+        "description": "Column count or template at >= 80rem."
       },
       "min-column-width": {
-        "description": "Responsive auto-fit min track width (overrides `columns`)."
+        "description": "Minimum track width for an auto-fit responsive grid (wins over columns when set)."
       },
       "gap": {
-        "description": "Row + column gap."
+        "description": "Grid gap on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
       },
       "gap-x": {
-        "description": "Column gap. Overrides `gap` for columns only.",
-        "default": "gap"
+        "description": "Horizontal (column) gap on the numeric spacing scale or any CSS length."
       },
       "gap-y": {
-        "description": "Row gap. Overrides `gap` for rows only.",
-        "default": "gap"
+        "description": "Vertical (row) gap on the numeric spacing scale or any CSS length."
       },
       "aligns-x": {
         "values": [
@@ -2507,8 +2515,7 @@
           "end",
           "stretch"
         ],
-        "default": "stretch",
-        "description": "Item justify within cell."
+        "description": "Horizontal alignment of items within their grid cells (justify-items)."
       },
       "aligns-y": {
         "values": [
@@ -2517,21 +2524,7 @@
           "end",
           "stretch"
         ],
-        "default": "stretch",
-        "description": "Item align within cell."
-      },
-      "is-full-width": {
-        "description": "Stretches to fill the parent's width.",
-        "default": "false"
-      },
-      "inset": {
-        "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
-      "inset-x": {
-        "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
-      "inset-y": {
-        "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+        "description": "Vertical alignment of items within their grid cells (align-items)."
       }
     },
     "slots": {
@@ -4253,58 +4246,120 @@
     "accessibility": "Renders text such as 2m. The absolute date and time are in the title. Where the exact time matters, write it in nearby text."
   },
   "z-row": {
-    "summary": "A horizontal flex line with spacing and alignment.",
+    "summary": "A horizontal flex line extending the shared box-model base, with numeric gap, axis alignment, wrapping, and responsive stack-below.",
     "props": {
-      "gap": {
-        "description": "Token, CSS length, or number between children."
-      },
       "padding": {
-        "description": "Uniform spacing; inset props are also available for individual sides."
+        "description": "Padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-top": {
+        "description": "Top padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-right": {
+        "description": "Inline-end padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-bottom": {
+        "description": "Bottom padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-left": {
+        "description": "Inline-start padding on the numeric spacing scale or any CSS length."
       },
       "margin": {
-        "description": "Uniform spacing; inset props are also available for individual sides."
+        "description": "Margin on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
       },
-      "aligns-x": {
-        "description": "Main- and cross-axis alignment: start, center, end, between, or around.",
-        "values": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly",
-          "stretch"
-        ]
+      "margin-x": {
+        "description": "Inline-axis margin on the numeric spacing scale or any CSS length."
       },
-      "aligns-y": {
-        "description": "Main- and cross-axis alignment: start, center, end, between, or around.",
-        "values": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly",
-          "stretch"
-        ]
+      "margin-y": {
+        "description": "Block-axis margin on the numeric spacing scale or any CSS length."
       },
-      "does-wrap": {
-        "description": "Allows children to form new lines."
+      "margin-top": {
+        "description": "Top margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-right": {
+        "description": "Inline-end margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-bottom": {
+        "description": "Bottom margin on the numeric spacing scale or any CSS length."
+      },
+      "margin-left": {
+        "description": "Inline-start margin on the numeric spacing scale or any CSS length."
+      },
+      "width": {
+        "description": "Explicit CSS width (pure numbers resolve as px)."
+      },
+      "min-width": {
+        "description": "Minimum CSS width (defaults to 0)."
+      },
+      "max-width": {
+        "description": "Maximum CSS width."
+      },
+      "height": {
+        "description": "Explicit CSS height (pure numbers resolve as px)."
+      },
+      "min-height": {
+        "description": "Minimum CSS height."
+      },
+      "max-height": {
+        "description": "Maximum CSS height."
+      },
+      "is-inline": {
+        "description": "Uses inline display (`inline-block`, `inline-flex`, or `inline-grid`) so the element sizes to its content.",
+        "default": "false"
+      },
+      "does-wrap-text": {
+        "description": "Allows text inside to wrap normally.",
+        "default": "false"
       },
       "is-full-width": {
-        "description": "Opt in when the row should fill its parent."
+        "description": "Stretches the element to 100% width.",
+        "default": "false"
       },
       "is-full-height": {
-        "description": "Opt in when the row should fill its parent."
+        "description": "Stretches the element to 100% height.",
+        "default": "false"
       },
-      "inset": {
-        "description": "Padding on all sides. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "gap": {
+        "description": "Space between items on the numeric spacing scale (e.g. \"3\" -> --space-3) or any CSS length."
       },
-      "inset-x": {
-        "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "gap-x": {
+        "description": "Horizontal (column) gap between items on the numeric spacing scale or any CSS length."
       },
-      "inset-y": {
-        "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "gap-y": {
+        "description": "Vertical (row) gap between items on the numeric spacing scale or any CSS length."
+      },
+      "aligns-x": {
+        "values": [
+          "start",
+          "center",
+          "end",
+          "between",
+          "around",
+          "evenly",
+          "stretch"
+        ],
+        "description": "Horizontal alignment of items."
+      },
+      "aligns-y": {
+        "values": [
+          "start",
+          "center",
+          "end",
+          "between",
+          "around",
+          "evenly",
+          "stretch"
+        ],
+        "description": "Vertical alignment of items."
+      },
+      "does-wrap": {
+        "description": "Allows items to wrap onto multiple lines.",
+        "default": "false"
       },
       "stack-below": {
         "description": "Turns the row into a column below a breakpoint: small (40rem), medium (48rem), large (64rem) or extra-large (80rem).",
@@ -4360,15 +4415,6 @@
         "default": "thin",
         "description": "Scrollbar treatment."
       },
-      "inset": {
-        "description": "Padding inside the scrolling viewport."
-      },
-      "inset-x": {
-        "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
-      "inset-y": {
-        "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
-      },
       "height": {
         "description": "Fixed height. Any CSS length.",
         "default": "none"
@@ -4376,6 +4422,15 @@
       "is-hidden": {
         "description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
         "default": "false"
+      },
+      "padding": {
+        "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
+      },
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
+      },
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
       }
     },
     "slots": {
@@ -4394,21 +4449,21 @@
     "summary": "A vertical page band with top and bottom spacing.",
     "props": {
       "space": {
-        "description": "Top + bottom padding."
+        "description": "Top and bottom section padding on the numeric spacing scale (e.g. \"8\" -> --space-8) or any CSS length."
       },
       "space-top": {
-        "description": "Padding above the section. Accepts a size keyword (2xs to 4xl) or any CSS length.",
+        "description": "Top section padding override on the numeric spacing scale or any CSS length.",
         "default": "none"
       },
       "space-bottom": {
-        "description": "Padding below the section. Accepts a size keyword (2xs to 4xl) or any CSS length.",
+        "description": "Bottom section padding override on the numeric spacing scale or any CSS length.",
         "default": "none"
       },
       "container": {
         "description": "Center content to this max-width (folds in z-container)."
       },
       "gutter": {
-        "description": "Side padding (with `container`)."
+        "description": "Inline-axis gutter padding on the numeric spacing scale or any CSS length."
       }
     },
     "slots": {
@@ -4884,7 +4939,7 @@
     "summary": "An empty element that adds fixed or flexible space.",
     "props": {
       "size": {
-        "description": "Fixed size on both axes."
+        "description": "Fixed size on both axes on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
       },
       "can-grow": {
         "description": "Flex-grow to fill remaining space."
@@ -5113,14 +5168,14 @@
         "description": "Stretches to fill the parent's width.",
         "default": "false"
       },
-      "inset": {
-        "description": "Inner padding and corner shape."
+      "padding": {
+        "description": "Inner padding on all four sides on the numeric spacing scale (e.g. \"4\" -> --space-4) or any CSS length."
       },
-      "inset-x": {
-        "description": "Padding on the left and right. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "padding-x": {
+        "description": "Inline-axis padding on the numeric spacing scale or any CSS length."
       },
-      "inset-y": {
-        "description": "Padding on the top and bottom. Accepts a size keyword (2xs to 4xl), a scale step, or any CSS length."
+      "padding-y": {
+        "description": "Block-axis padding on the numeric spacing scale or any CSS length."
       }
     },
     "slots": {

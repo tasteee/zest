@@ -1,7 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
-import { sizeProp } from '../shared/layout-schema'
-import { resolveBoxSpacing } from '../shared/box-schema'
+import { coerceSize, sizeProp } from '../shared/layout-schema'
 import { oneOf } from '../shared/prop-types'
 import { warnLegacyOrientation } from '../shared/deprecate'
 
@@ -83,8 +82,7 @@ export const ZCard = c(
 	(props) => {
 		warnLegacyOrientation({ tag: 'z-card', attribute: 'direction', value: props.direction, flag: 'is-horizontal', flagValue: 'horizontal' })
 		const hasHeader = Boolean(props.heading) || Boolean(props.description)
-		// Same scale as z-box: gap="3" is a step on the space scale.
-		const gap = resolveBoxSpacing(props.gap)
+		const gap = coerceSize(props.gap)
 		const hostStyle = gap ? { '--z-card-gap': gap } : {}
 
 		return (
