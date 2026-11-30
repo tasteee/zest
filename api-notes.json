@@ -2139,11 +2139,47 @@
 					"ghost"
 				],
 				"default": "outline"
+			},
+			"values": {
+				"description": "Selected values array when is-multiple is enabled.",
+				"type": "string[]"
+			},
+			"filter": {
+				"description": "Client-side filtering strategy: \"contains\" (default) or \"none\" for remote/async search.",
+				"values": [
+					"contains",
+					"none"
+				],
+				"default": "contains"
+			},
+			"is-multiple": {
+				"description": "Allows selecting multiple options displayed as removable chips.",
+				"default": "false"
+			},
+			"can-clear": {
+				"description": "Shows an inline clear button when a selection exists.",
+				"default": "false"
+			},
+			"can-create": {
+				"description": "Offers a \"Create …\" row when the typed query does not match an existing option.",
+				"default": "false"
+			},
+			"is-loading": {
+				"description": "Displays a loading state inside the panel during async/remote search.",
+				"default": "false"
 			}
 		},
 		"events": {
 			"change": {
 				"description": "Fired when an option is chosen.",
+				"detail": "{ value: string }"
+			},
+			"search": {
+				"description": "Fired whenever the user types a new search query (useful for async/remote search).",
+				"detail": "{ query: string }"
+			},
+			"create": {
+				"description": "Fired when the user confirms creating a new option via can-create.",
 				"detail": "{ value: string }"
 			}
 		},
@@ -2177,7 +2213,8 @@
 			"control": "Searchable combobox text `<input>`.",
 			"icon": "Dropdown chevron icon.",
 			"panel": "Floating top-layer options listbox popover.",
-			"option": "Selectable option row inside the panel."
+			"option": "Selectable option row inside the panel.",
+			"close": "Inline clear button shown when can-clear is set and a selection exists."
 		},
 		"cssProperties": {
 			"--z-combobox-bg": {
@@ -3022,6 +3059,14 @@
 				"description": "Files currently held by the zone. Set it from JavaScript.",
 				"type": "File[]",
 				"default": "[]"
+			},
+			"does-show-list": {
+				"description": "Renders a per-file list with image thumbnails, file sizes, upload progress bars, and individual remove buttons.",
+				"default": "false"
+			},
+			"progress": {
+				"description": "Optional map of file name to upload percentage (0–100) rendered as a progress bar per row when does-show-list is set.",
+				"type": "Record<string, number>"
 			}
 		},
 		"events": {
@@ -3035,6 +3080,10 @@
 			"reject": {
 				"description": "Fired with files that failed validation. `reason` says which rule they broke.",
 				"detail": "{ files: File[]; reason: string }"
+			},
+			"remove": {
+				"description": "Fired when an individual file is removed from the file list.",
+				"detail": "{ file: File; files: File[] }"
 			}
 		},
 		"slots": {
@@ -3046,7 +3095,8 @@
 			"selected": "Summary bar shown when one or more files are selected.",
 			"label": "Selected file name or file count text.",
 			"close": "Button that clears the selected files.",
-			"description": "Accepted file types hint text."
+			"description": "Accepted file types hint text.",
+			"row": "Individual file row when does-show-list is enabled."
 		},
 		"keyboard": [
 			{
@@ -3837,6 +3887,21 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"maxlength": {
+				"description": "Maximum allowed character length forwarded to the native input."
+			},
+			"can-clear": {
+				"description": "Shows an inline clear button when the input has a non-empty value.",
+				"default": "false"
+			},
+			"can-reveal": {
+				"description": "Shows a password visibility toggle button when type=\"password\".",
+				"default": "false"
+			},
+			"does-show-count": {
+				"description": "Shows a live character counter (or length/maxlength when maxlength is set).",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -3862,7 +3927,8 @@
 		"accessibility": "A native input with a visible label. Description and error text are linked with aria-describedby, and an error marks the field invalid. Use label, or wrap it in z-field.",
 		"cssParts": {
 			"base": "Outer bordered input container.",
-			"control": "Native `<input>` element."
+			"control": "Native `<input>` element.",
+			"close": "Inline clear button shown when can-clear is set and the input has a value."
 		},
 		"cssProperties": {
 			"--z-input-bg": {
@@ -4742,6 +4808,10 @@
 					"ghost"
 				],
 				"default": "outline"
+			},
+			"can-scrub": {
+				"description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision).",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -5147,6 +5217,10 @@
 					"ghost"
 				],
 				"default": "outline"
+			},
+			"has-presets": {
+				"description": "Shows quick range presets (Today, Last 7 days, Last 30 days, This month) beside the calendar when is-range and has-calendar are set.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -6172,6 +6246,18 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"values": {
+				"description": "Selected values array when is-multiple is enabled.",
+				"type": "string[]"
+			},
+			"is-multiple": {
+				"description": "Allows selecting multiple options displayed as removable chips in the trigger.",
+				"default": "false"
+			},
+			"can-clear": {
+				"description": "Shows an inline clear button when one or more options are selected.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -6228,7 +6314,8 @@
 			"value": "Selected option label or placeholder text.",
 			"icon": "Trailing dropdown chevron icon.",
 			"panel": "Floating top-layer options listbox popover.",
-			"option": "Selectable option row inside the panel."
+			"option": "Selectable option row inside the panel.",
+			"close": "Inline clear button shown when can-clear is set and a selection exists."
 		},
 		"cssProperties": {
 			"--z-select-bg": {

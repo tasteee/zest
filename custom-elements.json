@@ -6260,6 +6260,14 @@
             },
             {
               "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string"
@@ -6284,6 +6292,14 @@
             },
             {
               "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "'contains' | 'none'"
+              },
+              "description": "Client-side filtering strategy: \"contains\" (default) or \"none\" for remote/async search."
+            },
+            {
+              "kind": "field",
               "name": "kind",
               "type": {
                 "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
@@ -6305,6 +6321,38 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focused field and active option."
+            },
+            {
+              "kind": "field",
+              "name": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips."
+            },
+            {
+              "kind": "field",
+              "name": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when a selection exists."
+            },
+            {
+              "kind": "field",
+              "name": "canCreate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Offers a \"Create …\" row when the typed query does not match an existing option."
+            },
+            {
+              "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Displays a loading state inside the panel during async/remote search."
             },
             {
               "kind": "field",
@@ -6357,6 +6405,14 @@
               "description": "Value of the selected option. Reflected."
             },
             {
+              "name": "values",
+              "fieldName": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
+            },
+            {
               "name": "name",
               "fieldName": "name",
               "type": {
@@ -6381,6 +6437,14 @@
               "description": "The list to filter and choose from. Set it from JavaScript."
             },
             {
+              "name": "filter",
+              "fieldName": "filter",
+              "type": {
+                "text": "'contains' | 'none'"
+              },
+              "description": "Client-side filtering strategy: \"contains\" (default) or \"none\" for remote/async search."
+            },
+            {
               "name": "kind",
               "fieldName": "kind",
               "type": {
@@ -6403,6 +6467,38 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focused field and active option."
+            },
+            {
+              "name": "is-multiple",
+              "fieldName": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips."
+            },
+            {
+              "name": "can-clear",
+              "fieldName": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when a selection exists."
+            },
+            {
+              "name": "can-create",
+              "fieldName": "canCreate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Offers a \"Create …\" row when the typed query does not match an existing option."
+            },
+            {
+              "name": "is-loading",
+              "fieldName": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Displays a loading state inside the panel during async/remote search."
             },
             {
               "name": "is-required",
@@ -6441,10 +6537,26 @@
             {
               "name": "change",
               "type": {
+                "text": "CustomEvent<{ value: string; values?: string[] }>"
+              },
+              "detail": "{ value: string; values?: string[] }",
+              "description": "Fired when an option is chosen."
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "detail": "{ query: string }",
+              "description": "Fired whenever the user types a new search query (useful for async/remote search)."
+            },
+            {
+              "name": "create",
+              "type": {
                 "text": "CustomEvent<{ value: string }>"
               },
               "detail": "{ value: string }",
-              "description": "Fired when an option is chosen."
+              "description": "Fired when the user confirms creating a new option via can-create."
             }
           ],
           "slots": [
@@ -6495,6 +6607,10 @@
             {
               "name": "option",
               "description": "Selectable option row inside the panel."
+            },
+            {
+              "name": "close",
+              "description": "Inline clear button shown when can-clear is set and a selection exists."
             }
           ]
         },
@@ -7264,6 +7380,14 @@
             },
             {
               "kind": "field",
+              "name": "hasPresets",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows quick range presets (Today, Last 7 days, Last 30 days, This month) beside the calendar when is-range and has-calendar are set."
+            },
+            {
+              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -7431,6 +7555,14 @@
                 "text": "boolean"
               },
               "description": "Adds a calendar button that opens a calendar below the field."
+            },
+            {
+              "name": "has-presets",
+              "fieldName": "hasPresets",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows quick range presets (Today, Last 7 days, Last 30 days, This month) beside the calendar when is-range and has-calendar are set."
             },
             {
               "name": "is-disabled",
@@ -8998,6 +9130,14 @@
             },
             {
               "kind": "field",
+              "name": "doesShowList",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a per-file list with image thumbnails, file sizes, upload progress bars, and individual remove buttons."
+            },
+            {
+              "kind": "field",
               "name": "customValidity",
               "type": {
                 "text": "string"
@@ -9011,6 +9151,14 @@
                 "text": "File[]"
               },
               "description": "Files currently held by the zone. Set it from JavaScript."
+            },
+            {
+              "kind": "field",
+              "name": "progress",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "description": "Optional map of file name to upload percentage (0–100) rendered as a progress bar per row when does-show-list is set."
             }
           ],
           "attributes": [
@@ -9071,6 +9219,14 @@
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
             },
             {
+              "name": "does-show-list",
+              "fieldName": "doesShowList",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a per-file list with image thumbnails, file sizes, upload progress bars, and individual remove buttons."
+            },
+            {
               "name": "custom-validity",
               "fieldName": "customValidity",
               "type": {
@@ -9085,6 +9241,14 @@
                 "text": "File[]"
               },
               "description": "Files currently held by the zone. Set it from JavaScript."
+            },
+            {
+              "name": "progress",
+              "fieldName": "progress",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "description": "Optional map of file name to upload percentage (0–100) rendered as a progress bar per row when does-show-list is set."
             }
           ],
           "events": [
@@ -9095,6 +9259,14 @@
               },
               "detail": "{ files: File[] }",
               "description": "Fired with the files that passed validation."
+            },
+            {
+              "name": "remove",
+              "type": {
+                "text": "CustomEvent<{ file: File; files: File[] }>"
+              },
+              "detail": "{ file: File; files: File[] }",
+              "description": "Fired when an individual file is removed from the file list."
             },
             {
               "name": "clear",
@@ -9165,6 +9337,10 @@
             {
               "name": "description",
               "description": "Accepted file types hint text."
+            },
+            {
+              "name": "row",
+              "description": "Individual file row when does-show-list is enabled."
             }
           ]
         },
@@ -11806,6 +11982,38 @@
             },
             {
               "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum allowed character length forwarded to the native input."
+            },
+            {
+              "kind": "field",
+              "name": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when the input has a non-empty value."
+            },
+            {
+              "kind": "field",
+              "name": "canReveal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a password visibility toggle button when type=\"password\"."
+            },
+            {
+              "kind": "field",
+              "name": "doesShowCount",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a live character counter (or length/maxlength when maxlength is set)."
+            },
+            {
+              "kind": "field",
               "name": "kind",
               "type": {
                 "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
@@ -11925,6 +12133,38 @@
                 "text": "string"
               },
               "description": "Hint for the on-screen keyboard, such as `numeric` or `email`."
+            },
+            {
+              "name": "maxlength",
+              "fieldName": "maxlength",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum allowed character length forwarded to the native input."
+            },
+            {
+              "name": "can-clear",
+              "fieldName": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when the input has a non-empty value."
+            },
+            {
+              "name": "can-reveal",
+              "fieldName": "canReveal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a password visibility toggle button when type=\"password\"."
+            },
+            {
+              "name": "does-show-count",
+              "fieldName": "doesShowCount",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a live character counter (or length/maxlength when maxlength is set)."
             },
             {
               "name": "kind",
@@ -12049,6 +12289,10 @@
             {
               "name": "control",
               "description": "Native `<input>` element."
+            },
+            {
+              "name": "close",
+              "description": "Inline clear button shown when can-clear is set and the input has a value."
             }
           ]
         },
@@ -14421,6 +14665,14 @@
             },
             {
               "kind": "field",
+              "name": "canScrub",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision)."
+            },
+            {
+              "kind": "field",
               "name": "isFullWidth",
               "type": {
                 "text": "boolean"
@@ -14580,6 +14832,14 @@
                 "text": "boolean"
               },
               "description": "Shows ghost decrement/increment buttons inside the field."
+            },
+            {
+              "name": "can-scrub",
+              "fieldName": "canScrub",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision)."
             },
             {
               "name": "is-full-width",
@@ -17745,6 +18005,14 @@
             },
             {
               "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string"
@@ -17801,6 +18069,22 @@
             },
             {
               "kind": "field",
+              "name": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips in the trigger."
+            },
+            {
+              "kind": "field",
+              "name": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when one or more options are selected."
+            },
+            {
+              "kind": "field",
               "name": "isRequired",
               "type": {
                 "text": "boolean"
@@ -17848,6 +18132,14 @@
                 "text": "string"
               },
               "description": "Value of the selected option. Reflected."
+            },
+            {
+              "name": "values",
+              "fieldName": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
             },
             {
               "name": "name",
@@ -17906,6 +18198,22 @@
               "description": "Accent color of the focus ring and highlighted option."
             },
             {
+              "name": "is-multiple",
+              "fieldName": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips in the trigger."
+            },
+            {
+              "name": "can-clear",
+              "fieldName": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when one or more options are selected."
+            },
+            {
               "name": "is-required",
               "fieldName": "isRequired",
               "type": {
@@ -17942,9 +18250,9 @@
             {
               "name": "change",
               "type": {
-                "text": "CustomEvent<{ value: string; path: string[] }>"
+                "text": "CustomEvent<{ value: string; values?: string[]; path: string[] }>"
               },
-              "detail": "{ value: string; path: string[] }",
+              "detail": "{ value: string; values?: string[]; path: string[] }",
               "description": "Fired when an option is chosen. `path` lists the option values from the root down to the chosen leaf."
             }
           ],
@@ -18004,6 +18312,10 @@
             {
               "name": "option",
               "description": "Selectable option row inside the panel."
+            },
+            {
+              "name": "close",
+              "description": "Inline clear button shown when can-clear is set and a selection exists."
             }
           ]
         },

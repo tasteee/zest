@@ -5,7 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { c, css, event, useHost, useProp, useRef, useState } from 'atomico'
 import { useLocale } from '../shared/locale'
-import { listOf } from '../shared/prop-types'
+import { listOf, objectOf } from '../shared/prop-types'
 
 /*
  * z-dropzone, a file drop area with click-to-browse and validation. Unlike the
@@ -101,7 +101,69 @@ const styles = css`
 	.hint {
 		font-size: var(--font-size-xs);
 	}
+	.file-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1-5);
+		margin-top: var(--space-2);
+	}
+	.file-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2-5);
+		padding: var(--space-2) var(--space-2-5);
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--radius-md);
+		background: var(--control-surface);
+	}
+	.thumb {
+		width: 2rem;
+		height: 2rem;
+		border-radius: var(--radius-sm);
+		object-fit: cover;
+		flex-shrink: 0;
+		background: var(--surface-subtle);
+	}
+	.file-meta {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		flex: 1 1 auto;
+		gap: 2px;
+	}
+	.file-name {
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
+		color: var(--text-primary);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.file-size {
+		font-size: var(--font-size-xs);
+		color: var(--text-secondary);
+		font-variant-numeric: tabular-nums;
+	}
+	.progress-track {
+		height: 3px;
+		width: 100%;
+		border-radius: var(--radius-full);
+		background: color-mix(in oklch, var(--text-primary) 10%, transparent);
+		overflow: hidden;
+		margin-top: 2px;
+	}
+	.progress-bar {
+		height: 100%;
+		background: var(--accent-primary);
+		transition: width var(--motion-fast) var(--ease-enter);
+	}
 `
+
+const formatFileSize = (bytes: number): string => {
+	if (bytes < 1024) return `${bytes} B`
+	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+	return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
 
 const matchesAccept = (file: File, accept: string): boolean => {
 	const tokens = accept
@@ -240,6 +302,18 @@ export const ZDropzone = c(
 			setFilesProp([])
 			props.clear()
 		}
+		const removeOne = (index: number) => {
+			if (isDisabled) return
+			const target = selectedFiles[index]
+			if (!target) return
+			markInteracted()
+			const next = selectedFiles.filter((_, i) => i !== index)
+			setFilesProp(next)
+			props.remove({ file: target, files: next })
+			if (next.length === 0) props.clear()
+		}
+		const progressMap = (props.progress && typeof props.progress === 'object' ? props.progress : {}) as Record<string, number>
+		const showList = Boolean(props.doesShowList)
 
 		return (
 			<host
@@ -249,7 +323,7 @@ export const ZDropzone = c(
 				ondragleave={onDragLeave}
 				ondrop={onDrop}
 			>
-				{selectedFiles.length ? (
+				{selectedFiles.length && !showList ? (
 					<div class="selected" part="base selected">
 						<span class="selected-name" part="label" title={selectedFiles.map((file) => file.name).join(', ')}>
 							{selectedFiles.length === 1 ? selectedFiles[0].name : t('filesSelected', { count: selectedFiles.length })}
@@ -278,6 +352,40 @@ export const ZDropzone = c(
 						</slot>
 					</div>
 				)}
+				{showList && selectedFiles.length > 0 && (
+					<div class="file-list" role="list">
+						{selectedFiles.map((file, idx) => {
+							const pct = progressMap[file.name]
+							const thumbUrl = typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' && file.type.startsWith('image/')
+								? URL.createObjectURL(file)
+								: null
+							return (
+								<div key={`${file.name}-${idx}`} class="file-row" part="row" role="listitem">
+									{thumbUrl && <img class="thumb" src={thumbUrl} alt="" onload={() => URL.revokeObjectURL(thumbUrl)} />}
+									<div class="file-meta">
+										<span class="file-name">{file.name}</span>
+										<span class="file-size">{formatFileSize(file.size)}</span>
+										{typeof pct === 'number' && (
+											<div class="progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+												<div class="progress-bar" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+											</div>
+										)}
+									</div>
+									<button
+										class="clear"
+										part="close"
+										type="button"
+										disabled={isDisabled}
+										aria-label={t('removeItem', { label: file.name })}
+										onclick={() => removeOne(idx)}
+									>
+										×
+									</button>
+								</div>
+							)
+						})}
+					</div>
+				)}
 				<input
 					ref={inputRef}
 					type="file"
@@ -300,9 +408,12 @@ export const ZDropzone = c(
 			maxFiles: { type: Number, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
+			doesShowList: { type: Boolean, reflect: true },
 			...customValidityProp,
 			files: { type: listOf<File>() },
+			progress: { type: objectOf<Record<string, number>>() },
 			drop: event<{ files: File[] }>({ bubbles: true, composed: true }),
+			remove: event<{ file: File; files: File[] }>({ bubbles: true, composed: true }),
 			clear: event<void>({ bubbles: true, composed: true }),
 			reject: event<{ files: File[]; reason: string }>({ bubbles: true, composed: true })
 		},

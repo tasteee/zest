@@ -106,17 +106,17 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **`z-visually-hidden`:** Standard accessible screen-reader-only utility element.
 
 ### C. "Last 10%" Production Upgrades to Existing Elements
-- [ ] **`z-input`:** Password visibility toggle (`can-reveal` on `type="password"`), clear button (`can-clear`), and optional `maxlength` character counter.
-- [ ] **`z-select` & `z-combobox`:** Multi-select (`is-multiple`) with removable chips, `can-clear`, async/remote search (`search` event, `is-loading`, `filter="none"`), and creatable options.
+- [x] **`z-input`:** Password visibility toggle (`can-reveal` on `type="password"`), clear button (`can-clear`), and optional `maxlength` character counter.
+- [x] **`z-select` & `z-combobox`:** Multi-select (`is-multiple`) with removable chips, `can-clear`, async/remote search (`search` event, `is-loading`, `filter="none"`), and creatable options.
 - [ ] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
 - [ ] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
 - [ ] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
 - [ ] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
 - [ ] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
 - [ ] **`z-command`:** Fuzzy scoring + match highlighting, nested sub-pages (drill-down), async search (`is-loading` + `search`), and opt-in `⌘K`/`Ctrl+K` shortcut helper.
-- [ ] **`z-date-input`:** Range presets ("Today", "Last 7 days", "Last 30 days", "This month") in calendar popover.
-- [ ] **`z-number-input`:** Optional drag-to-scrub interaction (with `Shift` fine precision) for studio/editor UIs.
-- [ ] **`z-dropzone`:** Multi-file item list with thumbnails, per-file remove, and upload progress (integrating `z-file-attachment` / `z-attachment-chip`).
+- [x] **`z-date-input`:** Range presets ("Today", "Last 7 days", "Last 30 days", "This month") in calendar popover.
+- [x] **`z-number-input`:** Optional drag-to-scrub interaction (with `Shift` fine precision) for studio/editor UIs.
+- [x] **`z-dropzone`:** Multi-file item list with thumbnails, per-file remove, and upload progress (integrating `z-file-attachment` / `z-attachment-chip`).
 
 ---
 

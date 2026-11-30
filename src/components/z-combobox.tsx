@@ -245,6 +245,73 @@ const styles = css`
 		color: var(--text-secondary);
 		text-align: center;
 	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1);
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		padding: 0 var(--space-1-5);
+		border-radius: var(--radius-sm);
+		background: color-mix(in oklch, var(--tone) 12%, transparent);
+		color: var(--tone);
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-medium);
+		line-height: 1.5;
+	}
+
+	.chip-remove {
+		border: 0;
+		padding: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font-size: 0.875em;
+		line-height: 1;
+	}
+
+	.clear-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25rem;
+		height: 1.25rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-secondary);
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+	.clear-btn:hover { color: var(--text-primary); background: color-mix(in oklch, var(--text-primary) 8%, transparent); }
+	.clear-btn svg { width: 0.875rem; height: 0.875rem; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+	.create-opt {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2) var(--space-2-5);
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--tone);
+		font: inherit;
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
+		text-align: start;
+		cursor: pointer;
+		width: 100%;
+	}
+	.create-opt:hover { background: color-mix(in oklch, var(--tone) 12%, transparent); }
 `
 
 export type ComboboxOptionT = { value: string; label: string; isDisabled?: boolean }
@@ -264,6 +331,11 @@ export const ZCombobox = c(
 		const inputRef = useRef<HTMLInputElement>()
 		const panelRef = useRef<HTMLDivElement>()
 		const [value, setValue] = useProp<string>('value')
+		const [valuesProp, setValuesProp] = useProp<string[]>('values')
+		const isMultiple = Boolean(props.isMultiple)
+		const selectedValues: string[] = isMultiple
+			? (Array.isArray(valuesProp) ? valuesProp : (value ? value.split(',').map((s) => s.trim()).filter(Boolean) : []))
+			: (value != null && value !== '' ? [value] : [])
 		const defaultValue = useRef(value)
 		const [isOpen, setIsOpen] = useState(false)
 		const [query, setQuery] = useState('')
@@ -292,7 +364,7 @@ export const ZCombobox = c(
 			? declarativeOptions.map((o) => ({ value: o.value, label: o.label, isDisabled: o.isDisabled }))
 			: rawOptions
 		const selected = options.find((o) => o.value === value)
-		const hasValue = value != null && value !== ''
+		const hasValue = selectedValues.length > 0
 		// The inner input holds the search text, not the selection, so its
 		// native validity is not what the form should see; `required` is decided
 		// here against the chosen option.
@@ -316,13 +388,20 @@ export const ZCombobox = c(
 			validationMessage
 		})
 
-		const filtered = query
+		const disableFilter = props.filter === 'none'
+		const filtered = query && !disableFilter
 			? (isDeclarative
 				? declarativeOptions
 					.filter((o) => matchesOptionQuery(o.label, query, o.description, o.keywords))
 					.map((o) => ({ value: o.value, label: o.label, isDisabled: o.isDisabled }))
 				: options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase())))
 			: options
+		const trimmedQuery = query.trim()
+		const canCreateCurrent = Boolean(
+			props.canCreate &&
+			trimmedQuery &&
+			!options.some((o) => o.label.toLowerCase() === trimmedQuery.toLowerCase() || o.value.toLowerCase() === trimmedQuery.toLowerCase())
+		)
 
 		useEffect(() => {
 			if (!isOpen) return
@@ -350,17 +429,52 @@ export const ZCombobox = c(
 
 		const commit = (opt: OptionT) => {
 			if (isDisabled || opt.isDisabled) return
-			if (opt.value !== value) { setValue(opt.value); props.change({ value: opt.value }) }
+			if (isMultiple) {
+				const exists = selectedValues.includes(opt.value)
+				const next = exists ? selectedValues.filter((v) => v !== opt.value) : [...selectedValues, opt.value]
+				setValuesProp(next)
+				setValue(next.join(','))
+				props.change({ value: next.join(','), values: next })
+				setQuery('')
+				return
+			}
+			if (opt.value !== value) { setValue(opt.value); props.change({ value: opt.value, values: [opt.value] }) }
 			setIsOpen(false)
 			setQuery('')
 		}
 
+		const createCurrent = () => {
+			if (!canCreateCurrent || isDisabled) return
+			props.create({ value: trimmedQuery })
+			if (isMultiple) {
+				const next = selectedValues.includes(trimmedQuery) ? selectedValues : [...selectedValues, trimmedQuery]
+				setValuesProp(next)
+				setValue(next.join(','))
+				props.change({ value: next.join(','), values: next })
+			} else {
+				setValue(trimmedQuery)
+				props.change({ value: trimmedQuery, values: [trimmedQuery] })
+				setIsOpen(false)
+			}
+			setQuery('')
+		}
+
+		const clearSelection = (e: MouseEvent) => {
+			e.stopPropagation()
+			if (isDisabled) return
+			setValue('')
+			if (isMultiple) setValuesProp([])
+			setQuery('')
+			props.change({ value: '', values: [] })
+			inputRef.current?.focus()
+		}
+
 		OptionListContext.useProvider({
 			inList: isDeclarative,
-			selectedValuesKey: serializeSelectedValues(hasValue ? [value] : []),
+			selectedValuesKey: serializeSelectedValues(selectedValues),
 			activeValue: isOpen && filtered[activeIndex] ? filtered[activeIndex].value : undefined,
 			query,
-			isFiltering: true,
+			isFiltering: !disableFilter,
 			isDisabled,
 			selectOption: (val: string) => {
 				const opt = filtered.find((o) => o.value === val) ?? options.find((o) => o.value === val)
@@ -409,11 +523,39 @@ export const ZCombobox = c(
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
-		const displayValue = isOpen ? query : selected ? selected.label : ''
+		const displayValue = isMultiple ? query : (isOpen ? query : selected ? selected.label : '')
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
 				<div part="base" class={fieldClass}>
+					{isMultiple && selectedValues.length > 0 && (
+						<span class="chips">
+							{selectedValues.map((val) => {
+								const opt = options.find((o) => o.value === val)
+								const label = opt?.label ?? val
+								return (
+									<span key={val} class="chip">
+										<span>{label}</span>
+										<button
+											type="button"
+											tabindex={-1}
+											class="chip-remove"
+											aria-label={t('removeItem', { label })}
+											onmousedown={(e: MouseEvent) => e.preventDefault()}
+											onclick={() => {
+												const next = selectedValues.filter((v) => v !== val)
+												setValuesProp(next)
+												setValue(next.join(','))
+												props.change({ value: next.join(','), values: next })
+											}}
+										>
+											×
+										</button>
+									</span>
+								)
+							})}
+						</span>
+					)}
 					<input
 						ref={inputRef}
 						part="control"
@@ -433,12 +575,29 @@ export const ZCombobox = c(
 						onblur={() => { setIsOpen(false); setQuery('') }}
 						onfocus={() => { if (!isDisabled) { setIsOpen(true); setActiveIndex(enabled[0] ?? -1) } }}
 						oninput={(e: any) => {
-							setQuery(e.target.value)
+							const q = e.target.value
+							setQuery(q)
 							setActiveIndex(-1)
 							setIsOpen(true)
+							props.search({ query: q })
 						}}
 						onkeydown={onKeyDown}
 					/>
+					{props.canClear && hasValue && !isDisabled && (
+						<button
+							type="button"
+							part="close"
+							class="clear-btn"
+							aria-label={t('clearInput')}
+							onmousedown={(e: MouseEvent) => e.preventDefault()}
+							onclick={clearSelection}
+						>
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<line x1="18" y1="6" x2="6" y2="18" />
+								<line x1="6" y1="6" x2="18" y2="18" />
+							</svg>
+						</button>
+					)}
 					<svg
 						part="icon"
 						class="chevron"
@@ -464,8 +623,9 @@ export const ZCombobox = c(
 					aria-label={filtered.length > 0 ? (accessibleName || t('options')) : undefined}
 				>
 						<slot onslotchange={() => setSlotVersion((v) => v + 1)} />
-						{filtered.length === 0 && <div class="empty" role="status">{t('noMatches')}</div>}
-						{!isDeclarative && filtered.map((opt, index) => {
+						{props.isLoading && <div class="empty" role="status">{t('loading')}…</div>}
+						{!props.isLoading && filtered.length === 0 && !canCreateCurrent && <div class="empty" role="status">{t('noMatches')}</div>}
+						{!isDeclarative && !props.isLoading && filtered.map((opt, index) => {
 							const optClass = ['option']
 								.concat(index === activeIndex ? ['is-active'] : [])
 								.concat(opt.value === value ? ['is-selected'] : [])
@@ -488,6 +648,16 @@ export const ZCombobox = c(
 								</div>
 							)
 						})}
+						{!props.isLoading && canCreateCurrent && (
+							<button
+								type="button"
+								class="create-opt"
+								onmousedown={(e: MouseEvent) => e.preventDefault()}
+								onclick={createCurrent}
+							>
+								{t('createOption', { value: trimmedQuery })}
+							</button>
+						)}
 					</div>
 				{renderDescriptions(descriptionText, errorText)}
 			</host>
@@ -497,17 +667,25 @@ export const ZCombobox = c(
 		props: {
 			...customValidityProp,
 			value: { type: String, reflect: true },
+			values: { type: listOf<string>() },
 			name: { type: String, reflect: true },
 			placeholder: String,
 			options: { type: listOf<ComboboxOptionT>() },
+			filter: { type: oneOf('contains', 'none'), reflect: true },
 			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
+			isMultiple: { type: Boolean, reflect: true },
+			canClear: { type: Boolean, reflect: true },
+			canCreate: { type: Boolean, reflect: true },
+			isLoading: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			change: event<{ value: string }>({ bubbles: true, composed: true })
+			change: event<{ value: string; values?: string[] }>({ bubbles: true, composed: true }),
+			search: event<{ query: string }>({ bubbles: true, composed: true }),
+			create: event<{ value: string }>({ bubbles: true, composed: true })
 		},
 		styles: [themedScrollbarStyles, styles, interactionStyles, srOnlyStyles],
 		form: true
