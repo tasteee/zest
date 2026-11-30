@@ -9,5 +9,5 @@ const FRAMEWORKS = [
 </script>
 
 <template>
-  <z-combobox label="Filter framework" placeholder="Filter" :options="FRAMEWORKS"></z-combobox>
+  <z-combobox aria-label="Filter framework" placeholder="Filter" :options="FRAMEWORKS"></z-combobox>
 </template>

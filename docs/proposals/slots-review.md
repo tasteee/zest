@@ -10,7 +10,7 @@ wording or list work the proposal implies.
 
 When the proposal is approved with these changes, record the vocabulary and
 the hard rules in `architecture.md` as new numbered rules (§10 process).
-Until then they are not rules.
+**Status:** Recorded in [`../architecture.md`](../architecture.md) as Rules 26–27.
 
 ---
 

@@ -20,7 +20,7 @@ export const ZFieldDoc = () => (
 		<DocExample
 			demo="z-field/make-required-state-and-errors"
 			title="Make required state and errors clear"
-			description="Use the required marker to set expectation. Replace supporting guidance with the specific next action when validation fails."
+			description="Declare is-required and custom-validity on the control; z-field reflects the marker and shows the control’s validationMessage, with an optional error-action slot for follow-up links."
 		/>
 		<DocExample
 			demo="z-field/hide-a-label-only-when"
@@ -34,8 +34,8 @@ export const ZFieldDoc = () => (
 		/>
 		<DocExample
 			demo="z-field/use-label-directly-for-compact"
-			title="Use label directly for compact contextual controls"
-			description="When surrounding UI already makes the purpose obvious, skip z-field and give the control its accessible label directly. A placeholder is never its label."
+			title="Use aria-label directly for compact contextual controls"
+			description="When surrounding UI already makes the purpose obvious, skip z-field and give the control its accessible name with aria-label. A placeholder is never its label."
 		/>
 	</ComponentDoc>
 )

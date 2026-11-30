@@ -7,13 +7,13 @@ export const Example = () => {
   return (
     <z-row gap="3" aligns-y="center">
       <z-slider
-        label="Brightness"
+        aria-label="Brightness"
         min={0}
         max={100}
         prop:value={brightness()}
         onInput={(event: CustomEvent<{ value: number }>) => setBrightness(event.detail.value)}
       />
-      <z-text style={{ width: '3rem' }}>{brightness()}%</z-text>
+      <z-text style="width: 3rem">{brightness()}%</z-text>
     </z-row>
   )
 }

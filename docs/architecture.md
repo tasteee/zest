@@ -393,6 +393,38 @@ For example:
 
 The placement, presentation, and state responsibilities remain distinct.
 
+### Rule 26 — One slot vocabulary
+
+Row-edge and field-region slots come from five names only:
+
+| Slot | Where it renders | Used on |
+|------|------------------|---------|
+| `start` | Before the content of a row, on the inline-start side | Controls (inside the border), badges, chips, `z-field` label row |
+| `end` | After the content of a row, on the inline-end side | Controls (inside the border), badges, chips, `z-field` label row |
+| `center` | The flexible middle of a label row | `z-field` label row |
+| `below` | Under the control, in the field's own block | `z-field` only (replaces the `description` slot; `description` prop stays as plain-text shorthand; never holds errors) |
+| `value` | Where a control prints its current value | `z-slider`, `z-meter` (at the inline end of the control's own row; the control still owns the value per Rule 16) |
+
+- **Not row-edge slot names:** `prefix`, `suffix`, `leading`, `trailing`, `left`, `right`, `header-left`.
+- **Structural slots are separate.** Structural regions such as `trigger`, `footer`, `legend`, `actions`, `error-action`, and icon wells (`icon` on `z-alert`, `z-bento-item`, `z-empty-state`, `z-step`, `z-timeline-item`) are not row-edge slots and keep their structural names.
+- Adding a new row-edge slot name requires a design review and an update to this rule.
+
+### Rule 27 — Slot hard rules
+
+Every slot obeys these invariants:
+
+1. **Add around, never replace inside.** Slots sit at row edges; they never open internal anatomy (track, thumb, caret, checkbox box).
+2. **Logical direction only.** `start` and `end` follow writing direction (`inline-start` / `inline-end`), never physical `left` / `right`.
+3. **The component owns the wrapper.** The slot renders inside a component-owned container that controls gap, alignment, padding, and sizing.
+4. **Empty means invisible.** An empty slot renders no box, no gap, and no padding, updating dynamically on `slotchange`.
+5. **Bounded by the row.** Slotted content is cross-axis centered and capped to the row's inner height; input text areas shrink and field labels truncate before edge slots wrap.
+6. **Public APIs only.** Slotted content changes component state only through the component's public API, never private state (Rule 15).
+7. **Disabled interior slots are inert.** When a control is disabled, slots inside its border are marked `inert` (blocking pointer, keyboard, and assistive tech). Read-only keeps slotted content live. Field-level slots (`z-field`) never become disabled because the control is disabled (Rule 8).
+8. **Events and focus do not leak.** Clicking slotted content does not focus or activate the control by default (Rule 9). Label-row slots on `z-field` are siblings of the label element — outside its click target and outside the control's accessible name (Rules 4, 15). With `is-label-hidden`, only the label text hides; label-row slots remain visible.
+9. **No private slot hooks.** No `::part` for slot internals and no slot-only CSS custom properties beyond documented sizing tokens.
+10. **Shared accessibility ownership.** The component owns container semantics; consumers own accessibility for slotted content (e.g. `aria-hidden` on decorative icons, `aria-label` on slotted buttons).
+11. **Documented and demonstrated.** Every slot is documented in `api-notes.json` and demonstrated in the component docs.
+
 ## 5. State, validity, and naming
 
 ### Rule 17 — Names promise only what they do
@@ -429,15 +461,28 @@ Validity has exactly one source: the control.
 
 - **There is no `is-invalid` flag.** A flag that can say "invalid" while
   validity says "valid" is a second source of truth.
-- **Invalid is shown only when it is the user's concern:** the control is
-  invalid **and** the user has interacted with it or tried to submit. A
-  required empty field is invalid on load but not shown as invalid.
+- **Invalid is shown only when it is the user's concern:**
+  - Native constraints (`is-required`, `min`, `max`, `pattern`, ...) become
+    `user-invalid` once the control is invalid **and** the user has
+    interacted with it or tried to submit. A required empty field is invalid
+    on load but not shown as invalid.
+  - A non-empty `custom-validity` is an explicit error asserted by the
+    application (such as an async/SPA server validation error or cross-field
+    rule) and activates `user-invalid` immediately (unless the control is
+    disabled or read-only), without requiring a prior blur or native submit.
+    Clearing `custom-validity` returns the control to interaction-gated
+    constraint validity.
 - **The shown state is public.** Controls expose `:state(invalid)` and
   `:state(user-invalid)` through `ElementInternals`, and the inner control's
   `aria-invalid` follows `user-invalid`.
 - **Fields hold no error text.** `z-field` shows the control's
   `validationMessage` while the control is `user-invalid`. Custom wording is
-  the application's call, made through `custom-validity`.
+  the application's call, made through `custom-validity`. For actionable
+  follow-ups (such as a "Sign in" link alongside `"Email already registered."`),
+  `z-field` provides a validity-gated `error-action` slot rendered inline
+  beside the control's `validationMessage` **only** while the control is
+  `user-invalid`; it never creates or alters validity state and holds no
+  competing error copy.
 - Groups (`z-radio-group`, `z-checkbox-group`, `z-chip-group`) follow the
   same model.
 
@@ -493,7 +538,7 @@ silently choosing.
   `columns` and `is-vertical`; a menu item with an unknown `type`, or with
   `is-checked` on an action row; a `z-select` group with no children; and a
   `z-number-input` with both a `value-prefix`/`value-suffix` and the
-  matching slot.
+  matching `start`/`end` slot.
 
 ### Rule 22 — Size and shape are one vocabulary
 
@@ -605,9 +650,10 @@ No field wrapper is required because no visible field composition is needed.
 
 ### Custom field-header content
 
-`z-field` exposes a documented field-header extension point. The consumer may
-place a custom value readout there without altering the control's accessible
-name or transferring value ownership to the field.
+`z-field` exposes `start`, `center`, and `end` label-row slots (Rule 26). The
+consumer may place badges, help actions, or a custom value readout there
+without altering the control's accessible name or transferring value ownership
+to the field.
 
 ### Sized field
 
@@ -624,13 +670,15 @@ and spacing (Rule 19).
 
 ```html
 <z-field label="Email">
-	<z-input name="email" custom-validity="That email is taken"></z-input>
+	<z-input name="email" custom-validity="That email is taken."></z-input>
+	<z-link slot="error-action" href="/sign-in">Sign in</z-link>
 </z-field>
 ```
 
 The control receives or computes its invalid state through its public
-validation contract. The field presents the corresponding message and
-establishes its accessible relationship (Rule 18).
+validation contract. A non-empty `custom-validity` immediately enters
+`:state(user-invalid)`, and the field presents the control's
+`validationMessage` alongside any optional `error-action` (Rule 18).
 
 The consumer must not be required to duplicate validity state across
 multiple independently controlled components.
@@ -708,3 +756,6 @@ component.
 | 24 Tints never rotate hue | 2026-11-22 | oklch mixes against neutrals turned tones grey-green. |
 | 25 Ghost controls use fill for interaction | 2026-11-28 | Match ghost input and select interactions to ghost buttons. |
 | Rule 21 shared reporter and case list | 2026-11-22 | `src/shared/misuse.ts`; new reported cases. |
+| Rule 18 SPA custom-validity & `error-action` | 2026-11-29 | Non-empty `custom-validity` activates `:state(user-invalid)` immediately; `z-field` `error-action` slot renders actionable links only while `user-invalid`. |
+| 26 One slot vocabulary | 2026-11-29 | Approved slot proposal (`docs/proposals/slots.md` + `slots-review.md`): `start`, `end`, `center`, `below`, `value`. |
+| 27 Slot hard rules | 2026-11-29 | Slot invariants (logical direction, empty hidden, inert when control disabled, non-leaking focus/events). |

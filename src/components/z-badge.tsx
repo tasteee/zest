@@ -1,6 +1,7 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
-import { c, css, event } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
+import { c, css, event, useEffect, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 
@@ -14,7 +15,7 @@ import { useLocale } from '../shared/locale'
  *   - `is-selectable` / `selected` makes it a toggle (role=button), emitting
  *     `select` with { value, selected }.
  *   - `is-removable` renders a × that emits `remove` with { value }.
- *   - the `prefix` slot holds a leading avatar/icon.
+ *   - `start` and `end` slots hold leading/trailing icons or avatars (Rule 26).
  * A badge with none of these stays purely presentational (no role, no tabstop).
  */
 const styles = css`
@@ -199,15 +200,33 @@ const styles = css`
 		margin-inline-end: -0.125rem;
 	}
 
+	.adornment {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		flex-shrink: 0;
+		max-height: 100%;
+	}
+	.adornment[hidden] {
+		display: none;
+	}
+
 	::slotted(svg) {
 		width: 0.875em;
 		height: 0.875em;
 	}
-	::slotted(img) {
+	.adornment.is-start ::slotted(img) {
 		width: 1.125rem;
 		height: 1.125rem;
 		border-radius: var(--radius-full);
 		margin-inline-start: -0.25rem;
+		object-fit: cover;
+	}
+	.adornment.is-end ::slotted(img) {
+		width: 1.125rem;
+		height: 1.125rem;
+		border-radius: var(--radius-full);
+		margin-inline-end: -0.25rem;
 		object-fit: cover;
 	}
 `
@@ -230,6 +249,17 @@ const resolveKindClass = (props: any): string => {
 export const ZBadge = c(
 	(props) => {
 		const t = useLocale()
+		const startSlotRef = useRef<HTMLSlotElement>()
+		const endSlotRef = useRef<HTMLSlotElement>()
+		const [hasStart, setHasStart] = useState(false)
+		const [hasEnd, setHasEnd] = useState(false)
+		const syncSlots = () => {
+			const nextStart = hasSlottedContent(startSlotRef.current)
+			const nextEnd = hasSlottedContent(endSlotRef.current)
+			setHasStart((prev) => (prev === nextStart ? prev : nextStart))
+			setHasEnd((prev) => (prev === nextEnd ? prev : nextEnd))
+		}
+		useEffect(syncSlots, [])
 		const sizeClass = props.size === 'sm' ? 'is-sm' : 'is-md'
 		const isClickable = props.isSelectable && !props.isDisabled
 
@@ -264,8 +294,13 @@ export const ZBadge = c(
 					}}
 				>
 					{props.isDot && <span class='dot' aria-hidden='true'></span>}
-					<slot name='prefix' />
+					<span class="adornment is-start" hidden={!hasStart}>
+						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
+					</span>
 					<span class='label'>{props.label ? props.label : <slot />}</span>
+					<span class="adornment is-end" hidden={!hasEnd}>
+						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
+					</span>
 					{props.isRemovable && (
 						<button
 							class="remove"

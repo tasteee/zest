@@ -4,7 +4,8 @@ import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessi
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
 import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
-import { c, css, event, useProp, useRef, useState } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
+import { c, css, event, useEffect, useProp, useRef, useState } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import { RemoveIcon, chipStyles, resolveChipToneClass } from '../shared/chip-styles'
@@ -120,16 +121,20 @@ const styles = css`
 	.adornment {
 		display: inline-flex;
 		align-items: center;
+		gap: var(--space-1-5);
+		max-height: 100%;
+		overflow: hidden;
 		flex-shrink: 0;
 		color: var(--text-secondary);
+		cursor: default;
 	}
-	.adornment.is-empty {
+	.adornment[hidden] {
 		display: none;
 	}
-	.adornment.is-prefix {
+	.adornment.is-start {
 		padding-inline-start: calc(var(--field-inset) - var(--field-pad));
 	}
-	.adornment.is-suffix {
+	.adornment.is-end {
 		margin-inline-start: auto;
 		padding-inline-end: calc(var(--field-inset) - var(--field-pad));
 	}
@@ -172,10 +177,10 @@ const styles = css`
 		line-height: var(--line-height-none);
 	}
 
-	/* Lines the text up with z-input's: its padding plus the gap
-	   after its (empty) prefix adornment. */
+	/* Lines the text up with z-input's inline padding when no chips or start
+	   adornment precede the input. */
 	input.is-leading {
-		padding-inline-start: calc(var(--field-inset) + var(--space-2-5) - var(--field-pad));
+		padding-inline-start: calc(var(--field-inset) - var(--field-pad));
 	}
 
 	input::placeholder {
@@ -228,10 +233,12 @@ export const ZTagInput = c(
 		const t = useLocale()
 		const inputRef = useRef<HTMLInputElement>()
 		const fieldRef = useRef<HTMLDivElement>()
+		const startSlotRef = useRef<HTMLSlotElement>()
+		const endSlotRef = useRef<HTMLSlotElement>()
 		const [value, setValue] = useProp<string[]>('value')
 		const [draft, setDraft] = useState('')
-		const [hasPrefix, setHasPrefix] = useState(false)
-		const [hasSuffix, setHasSuffix] = useState(false)
+		const [hasStart, setHasStart] = useState(false)
+		const [hasEnd, setHasEnd] = useState(false)
 		const initialTags = Array.isArray(value) ? value : []
 		const defaultValue = useRef<string[]>(initialTags)
 		const inherited = useGroupContext()
@@ -435,24 +442,21 @@ export const ZTagInput = c(
 			focusInput()
 		}
 
-		const handlePrefixSlotChange = (slotEvent: Event) => {
-			const slot = slotEvent.target as HTMLSlotElement
-			setHasPrefix(slot.assignedNodes().length > 0)
+		const syncSlots = () => {
+			const nextStart = hasSlottedContent(startSlotRef.current)
+			const nextEnd = hasSlottedContent(endSlotRef.current)
+			setHasStart((prev) => (prev === nextStart ? prev : nextStart))
+			setHasEnd((prev) => (prev === nextEnd ? prev : nextEnd))
 		}
 
-		const handleSuffixSlotChange = (slotEvent: Event) => {
-			const slot = slotEvent.target as HTMLSlotElement
-			setHasSuffix(slot.assignedNodes().length > 0)
-		}
+		useEffect(syncSlots, [])
 
 		const isUserInvalid = formControl.isUserInvalid
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
-		const prefixClass = hasPrefix ? 'adornment is-prefix' : 'adornment is-prefix is-empty'
-		const suffixClass = hasSuffix ? 'adornment is-suffix' : 'adornment is-suffix is-empty'
-		const isInputLeading = !hasTags && !hasPrefix
+		const isInputLeading = !hasTags && !hasStart
 		const inputClass = isInputLeading ? 'is-leading' : ''
 		const placeholder = hasTags ? undefined : props.placeholder
 		const suggestions = Array.isArray(props.suggestions) ? (props.suggestions as string[]) : []
@@ -468,8 +472,8 @@ export const ZTagInput = c(
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
 				<div ref={fieldRef} class={fieldClass} part="field" onpointerdown={handleFieldPointerDown}>
-					<span class={prefixClass}>
-						<slot name="prefix" onslotchange={handlePrefixSlotChange} />
+					<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}>
+						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 					</span>
 					<ul class="tags" role="list">
 						{tags.map((tag, position) => (
@@ -518,8 +522,8 @@ export const ZTagInput = c(
 							))}
 						</datalist>
 					)}
-					<span class={suffixClass}>
-						<slot name="suffix" onslotchange={handleSuffixSlotChange} />
+					<span class="adornment is-end" hidden={!hasEnd} inert={isDisabled || undefined}>
+						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
 					</span>
 				</div>
 				{renderDescriptions(descriptionText, errorText)}

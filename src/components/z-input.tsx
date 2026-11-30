@@ -4,14 +4,15 @@ import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessi
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
 import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
+import { hasSlottedContent } from '../shared/slot'
 import { c, css, event, useEffect, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
  * z-input, single-line text field. Transparent fill, hairline border that
  * lifts to the accent on focus (theme primary by default, with explicit
- * `dom` and `sub` accents). Optional
- * leading/trailing slots for icons or adornments. No shadows.
+ * `dom` and `sub` accents). Optional `start` and `end` slots inside the border
+ * for icons or adornments (Rules 26, 27). No shadows.
  *
  * Form-associated: the host carries `name`, submits `value`, mirrors the
  * inner input's validity, resets to its initial value, and Enter submits the
@@ -46,8 +47,6 @@ const styles = css`
 		border-radius: var(--radius-md);
 		color: var(--text-primary);
 		font-family: inherit;
-		/* a <label> wrapper: clicking the padding or empty adornments focuses the
-		   input natively, so there are no dead zones on the sides. */
 		cursor: text;
 		transition:
 			border-color var(--motion-fast) var(--ease-enter),
@@ -159,8 +158,16 @@ const styles = css`
 	.adornment {
 		display: inline-flex;
 		align-items: center;
+		gap: var(--space-1-5);
+		max-height: 100%;
+		overflow: hidden;
 		color: var(--text-secondary);
 		flex-shrink: 0;
+		cursor: default;
+	}
+
+	.adornment[hidden] {
+		display: none;
 	}
 
 	.field.is-focused .adornment {
@@ -182,11 +189,16 @@ const resolveSizeClass = (size: ControlSizeT): string => {
 
 export const ZInput = c(
 	(props) => {
+		const fieldRef = useRef<HTMLDivElement>()
 		const inputRef = useRef<HTMLInputElement>()
+		const startSlotRef = useRef<HTMLSlotElement>()
+		const endSlotRef = useRef<HTMLSlotElement>()
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value ?? '')
 		const committedValue = useRef(value ?? '')
 		const [isFocused, setIsFocused] = useState(false)
+		const [hasStart, setHasStart] = useState(false)
+		const [hasEnd, setHasEnd] = useState(false)
 		const inherited = useGroupContext()
 		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 		const { internals, isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
@@ -209,12 +221,29 @@ export const ZInput = c(
 			validationMessage
 		})
 
+		const syncSlots = () => {
+			const nextStart = hasSlottedContent(startSlotRef.current)
+			const nextEnd = hasSlottedContent(endSlotRef.current)
+			setHasStart((prev) => (prev === nextStart ? prev : nextStart))
+			setHasEnd((prev) => (prev === nextEnd ? prev : nextEnd))
+		}
+
+		useEffect(syncSlots, [])
+
 		useEffect(() => {
 			const states = internals?.states
 			if (!states) return
 			if (isFocused) states.add('focused')
 			else states.delete('focused')
 		}, [internals, isFocused])
+
+		// Clicking empty padding inside the border focuses the input; clicking
+		// slotted content does not (Rule 27).
+		const handleFieldPointerDown = (pointerEvent: PointerEvent) => {
+			if (pointerEvent.target !== fieldRef.current) return
+			pointerEvent.preventDefault()
+			inputRef.current?.focus()
+		}
 
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(props.kind === 'ghost' ? ['is-ghost'] : [])
@@ -225,9 +254,9 @@ export const ZInput = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<label class={fieldClass}>
-					<span class="adornment">
-						<slot name="prefix" />
+				<div ref={fieldRef} class={fieldClass} onpointerdown={handleFieldPointerDown}>
+					<span class="adornment" hidden={!hasStart} inert={isDisabled || undefined}>
+						<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
 					</span>
 					<input
 						ref={inputRef}
@@ -258,10 +287,10 @@ export const ZInput = c(
 							props.input({ value: next })
 						}}
 					/>
-					<span class="adornment">
-						<slot name="suffix" />
+					<span class="adornment" hidden={!hasEnd} inert={isDisabled || undefined}>
+						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
 					</span>
-				</label>
+				</div>
 				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)

@@ -290,7 +290,16 @@ const main = async () => {
 	if (!existsSync(join(distDir, 'index.html'))) throw new Error('Build the site first: pnpm build')
 	const server = await serve()
 	const base = `http://127.0.0.1:${server.address().port}`
-	const browser = await chromium.launch()
+	const edgePaths = [
+		'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+		'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
+	]
+	const hasEdge = process.platform === 'win32' && edgePaths.some((path) => existsSync(path))
+	const channel = process.env.ZEST_BROWSER_CHANNEL ?? (hasEdge ? 'msedge' : undefined)
+	const browser = await chromium.launch({
+		channel: channel === 'chromium' ? undefined : channel,
+		executablePath: process.env.ZEST_BROWSER_PATH || undefined
+	})
 
 	const queue = ['/', '/docs/setup/introduction', '/docs/elements', '/docs/blocks']
 	const seen = new Set()

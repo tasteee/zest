@@ -7,7 +7,7 @@ export const Example = () => {
   return (
     <z-row gap="3" aligns-y="center">
       <z-slider
-        label="Brightness"
+        aria-label="Brightness"
         min={0}
         max={100}
         value={brightness}

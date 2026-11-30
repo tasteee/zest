@@ -47,11 +47,11 @@
       style="flex: 1; min-width: 10rem"
       oninput={handleSearch}
     ></z-input>
-    <z-select label="Status" size="sm" placeholder="Status" options={STATUS_OPTIONS} onchange={handleStatus}></z-select>
+    <z-select aria-label="Status" size="sm" placeholder="Status" options={STATUS_OPTIONS} onchange={handleStatus}></z-select>
   </z-row>
   <z-table columns={COLUMNS} rows={visibleRows}></z-table>
   <z-row aligns-x="between" aligns-y="center">
     <z-text size="sm" color="muted">{visibleRows.length} of {ROWS.length} projects</z-text>
-    <z-pagination label="Projects" page="1" total="3"></z-pagination>
+    <z-pagination aria-label="Projects" page="1" total="3"></z-pagination>
   </z-row>
 </z-card>

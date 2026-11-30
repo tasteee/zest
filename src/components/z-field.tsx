@@ -8,14 +8,17 @@ import {
 } from '../shared/field-link'
 import type { FieldControlStateT, FieldLinkedControlT } from '../shared/field-link'
 import { interactionStyles } from '../shared/interaction-styles'
+import { hasSlottedContent, readSlottedText } from '../shared/slot'
 
 /*
  * z-field, the standard visible label, guidance, and validation-message
- * treatment for a single form control (Rules 1-13, 18, 19, 21).
+ * treatment for a single form control (Rules 1-13, 18, 19, 21, 26, 27).
  *
  * A field composes. A control operates.
- *   - z-field owns visible field labeling, field-header placement, help
- *     description, and validation-message presentation.
+ *   - z-field owns visible field labeling, label-row slots (`start`, `center`,
+ *     `end`), help guidance (`description` prop / `below` slot), and
+ *     validation-message presentation (plus optional validity-gated
+ *     `error-action` follow-up).
  *   - z-field communicates with its single slotted control exclusively through
  *     the public field-link contract (`src/shared/field-link.ts`): it never
  *     writes into child props and never queries another element's shadow root.
@@ -48,13 +51,16 @@ const styles = css`
 	   works on every surface and for every control shape without painting a
 	   theme-dependent patch or shadow over a border. The fixed height keeps
 	   mixed rows aligned even when a theme uses different font metrics. */
-	.header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); height: var(--field-label-height); min-width: 0; }
+	.header { display: flex; align-items: center; gap: var(--space-2); height: var(--field-label-height); min-width: 0; }
 	.header[hidden] { display: none; }
 
-	.header-extra { display: inline-flex; align-items: center; gap: var(--space-2); flex-shrink: 0; min-width: 0; }
-	.header-extra[hidden] { display: none; }
+	.slot-start, .slot-center, .slot-end { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; max-height: 100%; }
+	.slot-start, .slot-end { flex-shrink: 0; }
+	.slot-center { flex: 1 1 auto; }
+	.slot-end { margin-inline-start: auto; }
+	.slot-start[hidden], .slot-center[hidden], .slot-end[hidden] { display: none; }
 
-	.label { color: var(--text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; -webkit-user-select: none; }
+	.label { min-width: 0; color: var(--text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; -webkit-user-select: none; }
 	.required { color: var(--status-danger); }
 
 	/* The band. Whatever is slotted sits vertically centred in a row of the
@@ -70,7 +76,12 @@ const styles = css`
 	.description, .error { font-size: var(--font-size-sm); line-height: var(--line-height-snug); }
 	.description { color: var(--text-secondary); }
 	.description ::slotted(*) { color: var(--text-secondary); }
-	.error { color: var(--status-danger); }
+	.description[hidden] { display: none; }
+
+	.error { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1-5); color: var(--status-danger); }
+	.error[hidden] { display: none; }
+	.error-action { display: inline-flex; align-items: baseline; gap: var(--space-1-5); }
+	.error-action[hidden] { display: none; }
 
 	/* Horizontal puts the label in its own column left of the control. The
 	   label band takes the control's height so the text centres on it, and
@@ -82,23 +93,26 @@ const styles = css`
 	:host([is-space-between]) .control { justify-content: flex-end; }
 	:host([is-horizontal]) .error, :host([is-horizontal]) .description { grid-column: 2; }
 
-	:host([is-label-hidden]) .header { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+	.is-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 `
-
-const slottedText = (slot?: HTMLSlotElement): string | undefined =>
-	slot?.assignedNodes({ flatten: true }).map((node) => node.textContent ?? '').join(' ').trim() || undefined
 
 export const ZField = c(
 	(props) => {
 		const host = useHost()
 		const slotRef = useRef<HTMLSlotElement>()
-		const headerSlotRef = useRef<HTMLSlotElement>()
-		const descriptionSlotRef = useRef<HTMLSlotElement>()
+		const startSlotRef = useRef<HTMLSlotElement>()
+		const centerSlotRef = useRef<HTMLSlotElement>()
+		const endSlotRef = useRef<HTMLSlotElement>()
+		const belowSlotRef = useRef<HTMLSlotElement>()
+		const errorActionSlotRef = useRef<HTMLSlotElement>()
 		const controlRef = useRef<FieldLinkedControlT | null>(null)
 		const stateListenerRef = useRef<{ control: FieldLinkedControlT; listener: () => void } | null>(null)
 
-		const [hasHeader, setHasHeader] = useState(false)
-		const [hasDescription, setHasDescription] = useState(false)
+		const [hasStart, setHasStart] = useState(false)
+		const [hasCenter, setHasCenter] = useState(false)
+		const [hasEnd, setHasEnd] = useState(false)
+		const [hasBelow, setHasBelow] = useState(false)
+		const [hasErrorAction, setHasErrorAction] = useState(false)
 		const [controlState, setControlState] = useState<FieldControlStateT | null>(null)
 
 		const detachControl = () => {
@@ -134,22 +148,29 @@ export const ZField = c(
 				stateListenerRef.current = { control: nextControl, listener: onStateChange }
 			}
 
-			const descriptionText = props.description || slottedText(descriptionSlotRef.current)
+			// Rule 26 (C2): `below` overrides the `description` prop shorthand.
+			const descriptionText = readSlottedText(belowSlotRef.current) || props.description
 			nextControl.linkField({ labelText: props.label, descriptionText })
 			setControlState(readFieldControlState(nextControl))
 		}
 
 		const syncSlotPresence = () => {
-			const nextHeader = (headerSlotRef.current?.assignedNodes().length ?? 0) > 0
-			const nextDescription = (descriptionSlotRef.current?.assignedNodes().length ?? 0) > 0
-			setHasHeader((prev) => (prev === nextHeader ? prev : nextHeader))
-			setHasDescription((prev) => (prev === nextDescription ? prev : nextDescription))
+			const nextStart = hasSlottedContent(startSlotRef.current)
+			const nextCenter = hasSlottedContent(centerSlotRef.current)
+			const nextEnd = hasSlottedContent(endSlotRef.current)
+			const nextBelow = hasSlottedContent(belowSlotRef.current)
+			const nextErrorAction = hasSlottedContent(errorActionSlotRef.current)
+			setHasStart((prev) => (prev === nextStart ? prev : nextStart))
+			setHasCenter((prev) => (prev === nextCenter ? prev : nextCenter))
+			setHasEnd((prev) => (prev === nextEnd ? prev : nextEnd))
+			setHasBelow((prev) => (prev === nextBelow ? prev : nextBelow))
+			setHasErrorAction((prev) => (prev === nextErrorAction ? prev : nextErrorAction))
 		}
 
 		useEffect(() => {
 			syncSlotPresence()
 			syncLink()
-		}, [props.label, props.description, hasDescription])
+		}, [props.label, props.description, hasBelow])
 
 		useEffect(() => () => detachControl(), [])
 
@@ -161,37 +182,53 @@ export const ZField = c(
 		const isRequired = Boolean(controlState?.isRequired)
 		const errorMessage = controlState?.isUserInvalid ? controlState.validationMessage : ''
 		const showError = Boolean(errorMessage)
-		const shouldReserveLabel = !props.label && !hasHeader && props.isLabelReserved
-		const showHeader = Boolean(props.label) || hasHeader || shouldReserveLabel
+		const hasLabelRowSlots = hasStart || hasCenter || hasEnd
+		const shouldReserveLabel = !props.label && !hasLabelRowSlots && props.isLabelReserved
+		const showHeader = Boolean(props.label) || hasLabelRowSlots || shouldReserveLabel
+		// Rule 27 (C7): with `is-label-hidden`, only the label text hides;
+		// label-row slots stay visible. Hide the whole row only when no label-row slots exist.
+		const hideHeaderRow = Boolean(props.isLabelHidden) && !hasLabelRowSlots
+		const hideLabelOnly = Boolean(props.isLabelHidden) && hasLabelRowSlots
 
 		return (
 			<host shadowDom>
 				<div class={`field size-${size}`}>
-					<div class="header" hidden={!showHeader} aria-hidden={shouldReserveLabel ? 'true' : undefined}>
+					<div
+						class={hideHeaderRow ? 'header is-visually-hidden' : 'header'}
+						hidden={!showHeader}
+						aria-hidden={shouldReserveLabel ? 'true' : undefined}
+					>
+						<span class="slot-start" hidden={!hasStart}>
+							<slot ref={startSlotRef} name="start" onslotchange={syncSlotPresence} />
+						</span>
 						{props.label && (
-							<span class="label" onclick={activateControl}>
+							<span class={hideLabelOnly ? 'label is-visually-hidden' : 'label'} onclick={activateControl}>
 								{props.label}
 								{isRequired && <span class="required" aria-hidden="true"> *</span>}
 							</span>
 						)}
-						<span class="header-extra" hidden={!hasHeader}>
-							<slot
-								ref={headerSlotRef}
-								name="header"
-								onslotchange={(event: Event) => setHasHeader((event.target as HTMLSlotElement).assignedNodes().length > 0)}
-							/>
+						<span class="slot-center" hidden={!hasCenter}>
+							<slot ref={centerSlotRef} name="center" onslotchange={syncSlotPresence} />
+						</span>
+						<span class="slot-end" hidden={!hasEnd}>
+							<slot ref={endSlotRef} name="end" onslotchange={syncSlotPresence} />
 						</span>
 					</div>
 					<div class="control">
 						<slot ref={slotRef} onslotchange={syncLink} />
 					</div>
-					<div class="error" aria-live="polite" hidden={!showError}>{errorMessage}</div>
-					<div class="description" hidden={showError || (!props.description && !hasDescription)}>
+					<div class="error" aria-live="polite" hidden={!showError}>
+						<span class="error-message">{errorMessage}</span>
+						<span class="error-action" hidden={!hasErrorAction}>
+							<slot ref={errorActionSlotRef} name="error-action" onslotchange={syncSlotPresence} />
+						</span>
+					</div>
+					<div class="description" hidden={showError || (!props.description && !hasBelow)}>
 						<slot
-							ref={descriptionSlotRef}
-							name="description"
-							onslotchange={(event: Event) => {
-								setHasDescription((event.target as HTMLSlotElement).assignedNodes().length > 0)
+							ref={belowSlotRef}
+							name="below"
+							onslotchange={() => {
+								syncSlotPresence()
 								syncLink()
 							}}
 						>

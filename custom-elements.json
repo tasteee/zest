@@ -747,12 +747,16 @@
           ],
           "slots": [
             {
-              "name": "prefix",
-              "description": "Content before the text, such as an icon or a dot."
+              "name": "start",
+              "description": "Content before the text, such as an icon or avatar."
             },
             {
               "name": "",
               "description": "The badge text."
+            },
+            {
+              "name": "end",
+              "description": "Content after the text, such as a trailing icon or count."
             }
           ]
         },
@@ -2874,7 +2878,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -2964,7 +2968,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "is-checked",
@@ -3077,7 +3081,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -3183,7 +3187,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -3477,8 +3481,12 @@
               "description": "The chip text."
             },
             {
-              "name": "prefix",
-              "description": "A leading icon or tiny avatar."
+              "name": "start",
+              "description": "A leading icon or tiny avatar inside the chip. Marked inert when disabled."
+            },
+            {
+              "name": "end",
+              "description": "A trailing icon or indicator inside the chip. Marked inert when disabled."
             }
           ],
           "cssParts": [
@@ -3501,7 +3509,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -3583,7 +3591,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -4060,7 +4068,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -4166,7 +4174,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -4345,7 +4353,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -4483,7 +4491,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -4962,7 +4970,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -5052,7 +5060,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -5606,7 +5614,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -5768,7 +5776,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -7202,12 +7210,24 @@
               "description": "The single form control being labelled."
             },
             {
-              "name": "header",
-              "description": "Optional content placed beside the label in the field header (for example a live value readout or help action)."
+              "name": "start",
+              "description": "Content before the label in the field label row (for example an icon or badge). Does not join the control accessible name or click target."
             },
             {
-              "name": "description",
-              "description": "Guidance text, in place of the description prop."
+              "name": "center",
+              "description": "Flexible middle region of the field label row (for example a status badge or hint). Does not join the control accessible name or click target."
+            },
+            {
+              "name": "end",
+              "description": "Content at the inline end of the field label row (for example a live value readout or help action). Does not join the control accessible name or click target."
+            },
+            {
+              "name": "below",
+              "description": "Guidance text under the control, overriding the description prop. Linked to the control via aria-describedby. Never holds errors."
+            },
+            {
+              "name": "error-action",
+              "description": "Optional interactive follow-up (such as a sign-in or retry link) rendered inline beside the control validationMessage only while the control is user-invalid."
             }
           ]
         },
@@ -7216,7 +7236,7 @@
           "customElement": true,
           "tagName": "z-fieldset",
           "name": "ZFieldset",
-          "description": "A titled group of related form controls, with a group description and error, that can disable everything inside at once.",
+          "description": "A titled group of related form controls, with a group description, that can disable everything inside at once.",
           "members": [
             {
               "kind": "field",
@@ -7233,14 +7253,6 @@
                 "text": "string"
               },
               "description": "Guidance under the legend, for the group as a whole."
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "A group-level error shown under the controls, such as \"Pick at least one plan\". Announced as an alert."
             },
             {
               "kind": "field",
@@ -7309,14 +7321,6 @@
               "description": "Guidance under the legend, for the group as a whole."
             },
             {
-              "name": "error",
-              "fieldName": "error",
-              "type": {
-                "text": "string"
-              },
-              "description": "A group-level error shown under the controls, such as \"Pick at least one plan\". Announced as an alert."
-            },
-            {
               "name": "kind",
               "fieldName": "kind",
               "type": {
@@ -7380,10 +7384,6 @@
               "description": "Rich description content."
             },
             {
-              "name": "error",
-              "description": "Rich error content."
-            },
-            {
               "name": "actions",
               "description": "Content at the end of the legend row, such as a reset link."
             }
@@ -7398,7 +7398,7 @@
           "cssParts": [
             {
               "name": "fieldset",
-              "description": "The frame around legend, content and error."
+              "description": "The frame around legend and content."
             },
             {
               "name": "legend",
@@ -7423,7 +7423,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -7497,7 +7497,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "options",
@@ -8631,7 +8631,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -8753,7 +8753,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -8888,12 +8888,12 @@
           ],
           "slots": [
             {
-              "name": "prefix",
-              "description": "Content before the text, such as an icon."
+              "name": "start",
+              "description": "Content before the text inside the input border, such as an icon. Marked inert when disabled; clicking it does not focus the input."
             },
             {
-              "name": "suffix",
-              "description": "Content after the text, such as a unit or button."
+              "name": "end",
+              "description": "Content after the text inside the input border, such as a unit or action button. Marked inert when disabled; clicking it does not focus the input."
             }
           ]
         },
@@ -8910,7 +8910,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -8992,7 +8992,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -10490,7 +10490,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -10546,7 +10546,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Text shown before each value while the field is not focused, such as `$`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the prefix slot instead. Setting both reports a console warning."
+              "description": "Text shown before each value while the field is not focused, such as `$`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the start slot instead. Setting both reports a console warning."
             },
             {
               "kind": "field",
@@ -10554,7 +10554,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Text shown after each value while the field is not focused, such as `bpm`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the suffix slot instead. Setting both reports a console warning."
+              "description": "Text shown after each value while the field is not focused, such as `bpm`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the end slot instead. Setting both reports a console warning."
             },
             {
               "kind": "field",
@@ -10644,7 +10644,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -10700,7 +10700,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Text shown before each value while the field is not focused, such as `$`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the prefix slot instead. Setting both reports a console warning."
+              "description": "Text shown before each value while the field is not focused, such as `$`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the start slot instead. Setting both reports a console warning."
             },
             {
               "name": "value-suffix",
@@ -10708,7 +10708,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Text shown after each value while the field is not focused, such as `bpm`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the suffix slot instead. Setting both reports a console warning."
+              "description": "Text shown after each value while the field is not focused, such as `bpm`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the end slot instead. Setting both reports a console warning."
             },
             {
               "name": "size",
@@ -10811,12 +10811,12 @@
           ],
           "slots": [
             {
-              "name": "prefix",
-              "description": "A visual adornment before the value, inside the field box: a currency sign, an icon. It stays visible while editing and is never part of the value or the accessible name."
+              "name": "start",
+              "description": "A visual adornment before the value, inside the field box: a currency sign, an icon. It stays visible while editing, is marked inert when disabled, and is never part of the value or the accessible name."
             },
             {
-              "name": "suffix",
-              "description": "A visual adornment after the value, such as a unit (BPM, px). It stays visible while editing and is never part of the value or the accessible name. Put a unit that matters in aria-label, e.g. \"Tempo in BPM\"."
+              "name": "end",
+              "description": "A visual adornment after the value, such as a unit (BPM, px). It stays visible while editing, is marked inert when disabled, and is never part of the value or the accessible name. Put a unit that matters in aria-label, e.g. \"Tempo in BPM\"."
             }
           ]
         },
@@ -10833,7 +10833,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -10979,7 +10979,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -11703,7 +11703,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -11777,7 +11777,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -11874,7 +11874,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -11972,7 +11972,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "min",
@@ -12095,7 +12095,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -12209,7 +12209,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -12920,7 +12920,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -13026,7 +13026,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -13624,7 +13624,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -13672,7 +13672,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the live value as an accent-tinted pill above the track. For custom placement beside a label, use z-field header slot."
+              "description": "Shows the live value as an accent-tinted pill at the inline end of the track row. Use the value slot for custom readout markup, or z-field end slot to place it in the label row."
             },
             {
               "kind": "field",
@@ -13730,7 +13730,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -13778,7 +13778,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the live value as an accent-tinted pill above the track. For custom placement beside a label, use z-field header slot."
+              "description": "Shows the live value as an accent-tinted pill at the inline end of the track row. Use the value slot for custom readout markup, or z-field end slot to place it in the label row."
             },
             {
               "name": "can-reset",
@@ -13845,6 +13845,12 @@
               },
               "detail": "{ value: number }",
               "description": "Fired when the thumb is released."
+            }
+          ],
+          "slots": [
+            {
+              "name": "value",
+              "description": "Custom value presentation rendered at the inline end of the slider track row in place of the default value pill."
             }
           ]
         },
@@ -15009,7 +15015,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -15099,7 +15105,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "is-checked",
@@ -15480,7 +15486,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -15602,7 +15608,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -15753,12 +15759,12 @@
           ],
           "slots": [
             {
-              "name": "prefix",
-              "description": "A leading icon."
+              "name": "start",
+              "description": "A leading icon or adornment inside the input border. Marked inert when disabled."
             },
             {
-              "name": "suffix",
-              "description": "A trailing icon or action."
+              "name": "end",
+              "description": "A trailing icon or action inside the input border. Marked inert when disabled."
             }
           ],
           "cssParts": [
@@ -16276,7 +16282,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -16374,7 +16380,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",
@@ -17026,7 +17032,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "kind": "field",
@@ -17132,7 +17138,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+              "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
             },
             {
               "name": "value",

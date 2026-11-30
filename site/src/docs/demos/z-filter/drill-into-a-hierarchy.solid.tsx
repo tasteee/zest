@@ -12,4 +12,4 @@ const AREAS = [
   { value: 'life', label: 'Life', children: [{ value: 'travel', label: 'Travel' }] }
 ]
 
-export const Example = () => <z-filter is-drilldown="" label="Area" tone="secondary" prop:options={AREAS} />
+export const Example = () => <z-filter is-drilldown="" aria-label="Area" tone="secondary" prop:options={AREAS} />

@@ -22,7 +22,7 @@
   </z-column>
   <form onsubmit={handleSubmit}>
     <z-column gap="4">
-      <z-input label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
+      <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
       <z-button type="submit" tone="secondary" is-full-width isLoading={isSending}>Send reset link</z-button>
     </z-column>
   </form>

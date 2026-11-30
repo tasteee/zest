@@ -1,13 +1,13 @@
 <z-grid min-column-width="18rem" gap="4" style="width: min(52rem, 100%)">
   <z-card gap="4" style="padding: 1.5rem">
     <z-heading size="xs" tag="h2">Shipping</z-heading>
-    <z-input label="Full name" autocomplete="name"></z-input>
-    <z-input label="Address" autocomplete="street-address"></z-input>
+    <z-input aria-label="Full name" autocomplete="name"></z-input>
+    <z-input aria-label="Address" autocomplete="street-address"></z-input>
     <z-row gap="3">
-      <z-input label="City" autocomplete="address-level2" style="flex: 1"></z-input>
-      <z-input label="Postcode" autocomplete="postal-code" style="flex: 1"></z-input>
+      <z-input aria-label="City" autocomplete="address-level2" style="flex: 1"></z-input>
+      <z-input aria-label="Postcode" autocomplete="postal-code" style="flex: 1"></z-input>
     </z-row>
-    <z-radio-group label="Delivery" value="standard">
+    <z-radio-group aria-label="Delivery" value="standard">
       <z-radio value="standard">Standard · $5.00 · 3–5 days</z-radio>
       <z-radio value="express">Express · $12.00 · next day</z-radio>
     </z-radio-group>

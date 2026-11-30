@@ -16,7 +16,7 @@ export const Example = () => {
       </z-button>
       <z-toggle-button size="xs" kind="ghost">Loop</z-toggle-button>
       <z-number-input size="xs" value={120} min={20} max={300} isBorderless aria-label="Tempo">
-        <span slot="suffix">BPM</span>
+        <span slot="end">BPM</span>
       </z-number-input>
       <z-separator is-vertical></z-separator>
       <z-menu onselect={handleGridSelect}>
@@ -30,7 +30,7 @@ export const Example = () => {
         <z-menu-item type="radio" value="1/16" isChecked={grid === '1/16'}>1/16</z-menu-item>
         <z-menu-item type="radio" value="1/32" isChecked={grid === '1/32'}>1/32</z-menu-item>
       </z-menu>
-      <z-popover placement="bottom-end" label="Output settings">
+      <z-popover placement="bottom-end" aria-label="Output settings">
         <z-button slot="trigger" size="xs" kind="chip" label="Output"></z-button>
         <z-column gap="2">
           <z-switch>Metronome</z-switch>

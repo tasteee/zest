@@ -263,7 +263,7 @@ describe('D3 / Rule 18 single validity model in Chromium', () => {
 		expect(host.isUserInvalid).toBe(false)
 	})
 
-	it('treats custom-validity, customValidity, and setCustomValidity() as one slot', async () => {
+	it('treats custom-validity, customValidity, and setCustomValidity() as one slot and activates user-invalid immediately for SPA/AJAX errors', async () => {
 		const form = await mountForm(`
 			<z-contract-field label="Email">
 				<z-contract-input name="email" value="taken@zest.dev" custom-validity="That email is taken"></z-contract-input>
@@ -276,11 +276,8 @@ describe('D3 / Rule 18 single validity model in Chromium', () => {
 		expect(host.validity.customError).toBe(true)
 		expect(host.validationMessage).toBe('That email is taken')
 		expect(host.matches(':state(invalid)')).toBe(true)
-		expect(host.matches(':state(user-invalid)')).toBe(false)
-
-		expect(host.reportValidity()).toBe(false)
-		await settle(form)
 		expect(host.matches(':state(user-invalid)')).toBe(true)
+		expect(host.isUserInvalid).toBe(true)
 		expect(field.shadowRoot!.querySelector('.error')?.textContent).toBe('That email is taken')
 
 		// Clearing via setCustomValidity('') removes the attribute and restores validity.
@@ -292,6 +289,30 @@ describe('D3 / Rule 18 single validity model in Chromium', () => {
 		expect(host.matches(':state(invalid)')).toBe(false)
 		expect(host.matches(':state(user-invalid)')).toBe(false)
 		expect(field.shadowRoot!.querySelector('.error')).toBeNull()
+	})
+
+	it('returns an untouched required control to quiet invalid state when custom-validity is cleared', async () => {
+		const form = await mountForm(`
+			<z-field label="Handle">
+				<z-input name="handle" is-required></z-input>
+			</z-field>
+		`)
+		const host = form.querySelector<HTMLElement & FormControlHostT>('z-input')!
+
+		// Untouched required input is invalid but quiet.
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
+
+		// Async server error appears immediately without blur or submit.
+		host.customValidity = 'Server unavailable'
+		await settle(form)
+		expect(host.matches(':state(user-invalid)')).toBe(true)
+
+		// Clearing custom error does not falsely mark the control as interacted.
+		host.customValidity = ''
+		await settle(form)
+		expect(host.matches(':state(invalid)')).toBe(true)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
 	})
 
 	it('clears invalid and user-invalid states when disabled or read-only', async () => {
@@ -309,7 +330,7 @@ describe('D3 / Rule 18 single validity model in Chromium', () => {
 		expect(host.matches(':state(user-invalid)')).toBe(false)
 	})
 
-	it('keeps custom-validity, customValidity, and setCustomValidity() unified on existing 1.x controls too', async () => {
+	it('keeps custom-validity, customValidity, and setCustomValidity() unified on shipped controls too', async () => {
 		const form = await mountForm('<z-input name="email" value="a@b.co" custom-validity="Already registered"></z-input>')
 		const host = form.querySelector<HTMLElement & FormControlHostT>('z-input')!
 
@@ -317,7 +338,7 @@ describe('D3 / Rule 18 single validity model in Chromium', () => {
 		expect(host.validity.customError).toBe(true)
 		expect(host.validationMessage).toBe('Already registered')
 		expect(host.matches(':state(invalid)')).toBe(true)
-		expect(host.matches(':state(user-invalid)')).toBe(false)
+		expect(host.matches(':state(user-invalid)')).toBe(true)
 
 		host.setCustomValidity('')
 		await settle(form)
@@ -325,6 +346,7 @@ describe('D3 / Rule 18 single validity model in Chromium', () => {
 		expect(host.hasAttribute('custom-validity')).toBe(false)
 		expect(host.validity.valid).toBe(true)
 		expect(host.matches(':state(invalid)')).toBe(false)
+		expect(host.matches(':state(user-invalid)')).toBe(false)
 	})
 })
 
@@ -397,7 +419,7 @@ describe('real z-field and migrated controls in Chromium (Phase 2)', () => {
 	it('focuses z-number-input through delegatesFocus, activates z-switch through activateFromLabel, and keeps header actions independent', async () => {
 		const wrapper = await mount(`
 			<z-field label="Seats">
-				<button slot="header" id="help-btn" type="button">Help</button>
+				<button slot="end" id="help-btn" type="button">Help</button>
 				<z-number-input min="1" value="1" has-stepper-buttons></z-number-input>
 			</z-field>
 			<z-field label="Alerts">
@@ -580,5 +602,124 @@ describe('Phase 3 group & coordinator ownership in Chromium', () => {
 		expect(accordion.value).toEqual(['a', 'b'])
 		expect(innerOf<HTMLButtonElement>(a, 'button').getAttribute('aria-expanded')).toBe('true')
 		expect(innerOf<HTMLButtonElement>(b, 'button').getAttribute('aria-expanded')).toBe('true')
+	})
+})
+
+describe('Phase 1A unified slot vocabulary & rich error UX in Chromium (Rules 18, 26, 27)', () => {
+	it('renders z-field error-action only while the control is user-invalid without holding error text (Rule 18)', async () => {
+		const wrapper = await mount(`
+			<z-field label="Email" description="Work email">
+				<z-input name="email" value="taken@zest.dev"></z-input>
+				<button slot="error-action" id="sign-in-action" type="button">Sign in</button>
+			</z-field>
+		`)
+		const field = wrapper.querySelector<HTMLElement>('z-field')!
+		const input = wrapper.querySelector<HTMLElement & FormControlHostT>('z-input')!
+		const actionBtn = wrapper.querySelector<HTMLButtonElement>('#sign-in-action')!
+		const errorBox = field.shadowRoot!.querySelector<HTMLElement>('.error')!
+		let actionClicks = 0
+		actionBtn.addEventListener('click', () => { actionClicks += 1 })
+
+		// Valid control: error box and error-action stay hidden.
+		expect(errorBox.hidden).toBe(true)
+		expect(actionBtn.getBoundingClientRect().width).toBe(0)
+
+		// Async server error via custom-validity shows both validationMessage and error-action immediately.
+		input.customValidity = 'Email already registered.'
+		await settle(wrapper)
+		expect(errorBox.hidden).toBe(false)
+		expect(field.shadowRoot!.querySelector('.error-message')?.textContent).toBe('Email already registered.')
+		expect(actionBtn.getBoundingClientRect().width).toBeGreaterThan(0)
+		actionBtn.click()
+		expect(actionClicks).toBe(1)
+		await expectNoA11yViolations(wrapper)
+
+		// Clearing custom-validity hides both again.
+		input.customValidity = ''
+		await settle(wrapper)
+		expect(errorBox.hidden).toBe(true)
+		expect(actionBtn.getBoundingClientRect().width).toBe(0)
+	})
+
+	it('keeps z-field start/center/end outside accessible name & click target, lets below override description, and keeps field slots live when disabled (C2, C5, C6, C7)', async () => {
+		const wrapper = await mount(`
+			<z-field label="API token" description="Prop fallback">
+				<span slot="start" id="lead">Key</span>
+				<span slot="center" id="mid">Optional</span>
+				<button slot="end" id="docs-btn" type="button">Docs</button>
+				<z-input name="token" is-disabled></z-input>
+				<span slot="below">Rotate every 90 days</span>
+			</z-field>
+		`)
+		const field = wrapper.querySelector<HTMLElement & { isLabelHidden?: boolean }>('z-field')!
+		const input = wrapper.querySelector<HTMLElement>('z-input')!
+		const docsBtn = wrapper.querySelector<HTMLButtonElement>('#docs-btn')!
+		let docsClicks = 0
+		docsBtn.addEventListener('click', () => { docsClicks += 1 })
+
+		// Accessible name comes only from label, never start/center/end (C6).
+		await expect.element(page.getByRole('textbox', { name: 'API token' })).toBeInTheDocument()
+		// `below` overrides `description` prop (C2).
+		expect(describedText(input, 'input')).toBe('Rotate every 90 days')
+		// Field slots stay interactive even when the control is disabled (Rule 8 / C5).
+		docsBtn.click()
+		expect(docsClicks).toBe(1)
+
+		// With is-label-hidden, only the label hides; label-row slots stay visible (C7).
+		field.isLabelHidden = true
+		await settle(wrapper)
+		expect(field.shadowRoot!.querySelector('.label')?.classList.contains('is-visually-hidden')).toBe(true)
+		expect(field.shadowRoot!.querySelector('.header')?.classList.contains('is-visually-hidden')).toBe(false)
+		expect(docsBtn.getBoundingClientRect().width).toBeGreaterThan(0)
+	})
+
+	it('collapses empty z-input start/end slots, keeps clicks on slotted content from focusing input, and marks them inert when disabled (Rule 27 / C5)', async () => {
+		const wrapper = await mount(`
+			<z-input aria-label="Search">
+				<button slot="end" id="end-btn" type="button">Go</button>
+			</z-input>
+		`)
+		const host = wrapper.querySelector<HTMLElement & { isDisabled?: boolean }>('z-input')!
+		const input = innerOf<HTMLInputElement>(host, 'input')
+		const endBtn = wrapper.querySelector<HTMLButtonElement>('#end-btn')!
+		const [startWrap, endWrap] = [...host.shadowRoot!.querySelectorAll<HTMLElement>('.adornment')]
+
+		// Empty start slot collapses; populated end slot renders.
+		expect(startWrap.hidden).toBe(true)
+		expect(startWrap.getBoundingClientRect().width).toBe(0)
+		expect(endWrap.hidden).toBe(false)
+		expect(endWrap.getBoundingClientRect().width).toBeGreaterThan(0)
+
+		// Clicking slotted button does not steal focus to the input (Rule 27 #8).
+		let clicks = 0
+		endBtn.addEventListener('click', () => { clicks += 1 })
+		endBtn.click()
+		expect(clicks).toBe(1)
+		expect(deepActiveElement()).not.toBe(input)
+
+		// Disabled control marks interior slot wrappers inert (Rule 27 #7 / C5).
+		host.isDisabled = true
+		await settle(wrapper)
+		expect(endWrap.inert).toBe(true)
+		host.isDisabled = false
+		await settle(wrapper)
+		expect(endWrap.inert).toBe(false)
+	})
+
+	it('supports start and end slots on z-badge, z-chip, and z-tag-input and collapses when empty (Rule 26)', async () => {
+		const wrapper = await mount(`
+			<z-badge><span slot="start">S</span>Tag<span slot="end">E</span></z-badge>
+			<z-chip><span slot="start">S</span>Filter<span slot="end">E</span></z-chip>
+			<z-tag-input aria-label="Tags"><span slot="start">#</span><span slot="end">max 5</span></z-tag-input>
+		`)
+		const badge = wrapper.querySelector<HTMLElement>('z-badge')!
+		const chip = wrapper.querySelector<HTMLElement>('z-chip')!
+		const tagInput = wrapper.querySelector<HTMLElement>('z-tag-input')!
+
+		for (const el of [badge, chip, tagInput]) {
+			const wraps = [...el.shadowRoot!.querySelectorAll<HTMLElement>('.adornment')]
+			expect(wraps).toHaveLength(2)
+			expect(wraps.every((w) => !w.hidden && w.getBoundingClientRect().width > 0)).toBe(true)
+		}
 	})
 })

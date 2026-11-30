@@ -7,4 +7,4 @@ const TOPICS = [
   { value: 'research', label: 'Research' }
 ]
 
-export const Example = () => <z-filter label="Topic" prop:options={TOPICS} />
+export const Example = () => <z-filter aria-label="Topic" prop:options={TOPICS} />

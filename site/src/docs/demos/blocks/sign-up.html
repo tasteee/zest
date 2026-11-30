@@ -6,11 +6,11 @@
   <form id="sign-up">
     <z-column gap="4">
       <z-row gap="3">
-        <z-input label="First name" name="first" autocomplete="given-name" style="flex: 1"></z-input>
-        <z-input label="Last name" name="last" autocomplete="family-name" style="flex: 1"></z-input>
+        <z-input aria-label="First name" name="first" autocomplete="given-name" style="flex: 1"></z-input>
+        <z-input aria-label="Last name" name="last" autocomplete="family-name" style="flex: 1"></z-input>
       </z-row>
-      <z-input label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
-      <z-input label="Password" type="password" name="password" description="At least 8 characters." autocomplete="new-password"></z-input>
+      <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
+      <z-input aria-label="Password" type="password" name="password" description="At least 8 characters." autocomplete="new-password"></z-input>
       <z-checkbox name="terms" is-required>I agree to the terms and privacy policy</z-checkbox>
       <z-button type="submit" tone="secondary" is-full-width>Create account</z-button>
     </z-column>

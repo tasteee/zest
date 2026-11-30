@@ -1,6 +1,8 @@
 import { createSignal } from 'solid-js'
 import '@tasteee/zest'
 
+const INITIAL_VALUE = ['bold']
+
 export const Example = () => {
   const [log, setLog] = createSignal('change → ["bold"]')
 
@@ -11,8 +13,8 @@ export const Example = () => {
 
   return (
     <z-column gap="3" aligns-x="center">
-      <z-toggle-button-group is-multiple="" kind="outline" onChange={handleChange}>
-        <z-toggle-button-group-item value="bold" is-pressed="">Bold</z-toggle-button-group-item>
+      <z-toggle-button-group is-multiple="" kind="outline" prop:value={INITIAL_VALUE} onChange={handleChange}>
+        <z-toggle-button-group-item value="bold">Bold</z-toggle-button-group-item>
         <z-toggle-button-group-item value="italic">Italic</z-toggle-button-group-item>
         <z-toggle-button-group-item value="underline">Underline</z-toggle-button-group-item>
       </z-toggle-button-group>

@@ -3,7 +3,8 @@ import { customValidityProp, defineFormElement, useFormControl } from '../shared
 import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
-import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
+import { c, css, event, useEffect, useHost, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -13,8 +14,9 @@ import { oneOf } from '../shared/prop-types'
  * --fill custom property computed from the current value.
  *
  * Visible field labels and custom header content belong to z-field (Rules 2,
- * 13). z-slider keeps value presentation (`does-show-value`, `value-prefix`,
- * `value-suffix`), thumb double-click reset (`can-reset`), and a public
+ * 13). z-slider owns its value presentation (`does-show-value`, `value-prefix`,
+ * `value-suffix`, and the `value` slot at the inline end of the track row,
+ * Rules 16, 26), thumb double-click reset (`can-reset`), and a public
  * `reset()` method a header button can call.
  */
 const styles = css`
@@ -24,14 +26,16 @@ const styles = css`
 		--tone: var(--accent-primary);
 	}
 
-	.value-row {
+	.track-row {
 		display: flex;
 		align-items: center;
-		justify-content: flex-end;
-		margin-bottom: var(--space-1-5);
+		gap: var(--space-2-5);
+		width: 100%;
+		min-width: 0;
 	}
 
 	.value {
+		flex-shrink: 0;
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-semibold);
 		font-variant-numeric: tabular-nums;
@@ -41,6 +45,10 @@ const styles = css`
 		border-radius: var(--radius-full);
 		line-height: var(--line-height-snug);
 		white-space: nowrap;
+	}
+
+	.value[hidden] {
+		display: none;
 	}
 
 	:host([tone='secondary']) {
@@ -61,6 +69,8 @@ const styles = css`
 	}
 
 	input {
+		flex: 1 1 auto;
+		min-width: 0;
 		appearance: none;
 		width: 100%;
 		height: 1rem;
@@ -134,6 +144,8 @@ export const ZSlider = c(
 		const host = useHost() as unknown as { current: HTMLElement & { [SLIDER_RESET]?: () => void } }
 		const [value, setValue] = useProp<number>('value')
 		const inputRef = useRef<HTMLInputElement>()
+		const valueSlotRef = useRef<HTMLSlotElement>()
+		const [hasSlottedValue, setHasSlottedValue] = useState(false)
 		const defaultValue = useRef(value)
 		// Where the thumb sat before the current click sequence began. A first click
 		// on the track moves the thumb under the pointer, so the second click of a
@@ -187,41 +199,50 @@ export const ZSlider = c(
 			if (Math.abs(e.offsetX - center) <= thumb) resetToDefault()
 		}
 
+		const syncValueSlot = () => {
+			const next = hasSlottedContent(valueSlotRef.current)
+			setHasSlottedValue((prev) => (prev === next ? prev : next))
+		}
+		useEffect(syncValueSlot, [])
+
 		const formattedValue = `${props.valuePrefix ?? ''}${current}${props.valueSuffix ?? ''}`
 		const hasAffix = Boolean(props.valuePrefix || props.valueSuffix)
+		const showValue = Boolean(props.doesShowValue) || hasSlottedValue
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }} style={{ '--fill': `${fill}%` }}>
-				{props.doesShowValue && (
-					<div class="value-row">
-						<span class="value" part="value">{formattedValue}</span>
-					</div>
-				)}
-				<input
-					ref={inputRef}
-					type="range"
-					min={min}
-					max={max}
-					step={props.step ?? 1}
-					value={current}
-					disabled={isDisabled}
-					aria-label={accessibleName}
-					aria-valuetext={hasAffix ? formattedValue : undefined}
-					aria-describedby={describedBy(descriptionText, errorText)}
-					aria-invalid={isUserInvalid ? 'true' : undefined}
-					onpointerdown={props.canReset ? rememberThumb : undefined}
-					ondblclick={props.canReset ? resetFromThumb : undefined}
-					oninput={(e: any) => {
-						e.stopPropagation()
-						const next = Number(e.target.value)
-						setValue(next)
-						props.input({ value: next })
-					}}
-					onchange={(e: any) => {
-						e.stopPropagation()
-						props.change({ value: Number(e.target.value) })
-					}}
-				/>
+				<div class="track-row">
+					<input
+						ref={inputRef}
+						type="range"
+						min={min}
+						max={max}
+						step={props.step ?? 1}
+						value={current}
+						disabled={isDisabled}
+						aria-label={accessibleName}
+						aria-valuetext={hasAffix ? formattedValue : undefined}
+						aria-describedby={describedBy(descriptionText, errorText)}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
+						onpointerdown={props.canReset ? rememberThumb : undefined}
+						ondblclick={props.canReset ? resetFromThumb : undefined}
+						oninput={(e: any) => {
+							e.stopPropagation()
+							const next = Number(e.target.value)
+							setValue(next)
+							props.input({ value: next })
+						}}
+						onchange={(e: any) => {
+							e.stopPropagation()
+							props.change({ value: Number(e.target.value) })
+						}}
+					/>
+					<span class="value" part="value" hidden={!showValue}>
+						<slot ref={valueSlotRef} name="value" onslotchange={syncValueSlot}>
+							{formattedValue}
+						</slot>
+					</span>
+				</div>
 				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)

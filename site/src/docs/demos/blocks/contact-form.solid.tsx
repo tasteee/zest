@@ -29,10 +29,10 @@ export const Example = () => {
       </z-column>
       <form onSubmit={handleSubmit}>
         <z-column gap="4">
-          <z-input label="Name" name="name" autocomplete="name" />
-          <z-input label="Email" type="email" name="email" autocomplete="email" />
-          <z-select label="Topic" placeholder="Choose a topic" prop:options={TOPICS} />
-          <z-textarea label="Message" name="message" rows="4" />
+          <z-input aria-label="Name" name="name" autocomplete="name" />
+          <z-input aria-label="Email" type="email" name="email" autocomplete="email" />
+          <z-select aria-label="Topic" placeholder="Choose a topic" prop:options={TOPICS} />
+          <z-textarea aria-label="Message" name="message" rows="4" />
           <z-button type="submit" tone="secondary" is-full-width="" prop:isLoading={isSending()}>
             Send message
           </z-button>

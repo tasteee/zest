@@ -19,7 +19,7 @@ const handleChange = (event: CustomEvent<{ value: string }>) => (code.value = St
       <z-text size="sm" color="muted">We sent a 6-digit code to ada@example.com.</z-text>
     </z-column>
     <z-row aligns-x="center">
-      <z-input-otp :length="CODE_LENGTH" is-numeric label="Verification code" @change="handleChange"></z-input-otp>
+      <z-input-otp :length="CODE_LENGTH" is-numeric aria-label="Verification code" @change="handleChange"></z-input-otp>
     </z-row>
     <z-button tone="secondary" is-full-width :isDisabled="isCodeIncomplete">Verify</z-button>
     <z-text size="sm" color="muted">Didn’t get it? <z-link href="#">Resend code</z-link></z-text>

@@ -23,22 +23,23 @@ const handleConfirmChange = (event: CustomEvent<{ value: string }>) => {
     </z-column>
     <form @submit.prevent>
       <z-column gap="4">
-        <z-input
-          label="New password"
-          type="password"
-          name="password"
-          autocomplete="new-password"
-          @input="handlePasswordInput"
-        ></z-input>
-        <z-input
-          label="Confirm password"
-          type="password"
-          name="confirm"
-          autocomplete="new-password"
-          :isInvalid="isMismatched"
-          :error="isMismatched ? MISMATCH_MESSAGE : ''"
-          @change="handleConfirmChange"
-        ></z-input>
+        <z-field label="New password">
+          <z-input
+            type="password"
+            name="password"
+            autocomplete="new-password"
+            @input="handlePasswordInput"
+          ></z-input>
+        </z-field>
+        <z-field label="Confirm password">
+          <z-input
+            type="password"
+            name="confirm"
+            autocomplete="new-password"
+            :customValidity="isMismatched ? MISMATCH_MESSAGE : ''"
+            @change="handleConfirmChange"
+          ></z-input>
+        </z-field>
         <z-button type="submit" tone="secondary" is-full-width>Update password</z-button>
       </z-column>
     </form>

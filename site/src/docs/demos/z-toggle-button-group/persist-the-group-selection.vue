@@ -2,6 +2,7 @@
 import '@tasteee/zest'
 import { ref } from 'vue'
 
+const INITIAL_VALUE = ['bold']
 const log = ref('change → ["bold"]')
 
 // a string for a single-choice group, a string[] with is-multiple
@@ -12,8 +13,8 @@ const handleChange = (event: CustomEvent<{ value?: string | string[] }>) => {
 
 <template>
   <z-column gap="3" aligns-x="center">
-    <z-toggle-button-group is-multiple kind="outline" @change="handleChange">
-      <z-toggle-button-group-item value="bold" is-pressed>Bold</z-toggle-button-group-item>
+    <z-toggle-button-group is-multiple kind="outline" :value="INITIAL_VALUE" @change="handleChange">
+      <z-toggle-button-group-item value="bold">Bold</z-toggle-button-group-item>
       <z-toggle-button-group-item value="italic">Italic</z-toggle-button-group-item>
       <z-toggle-button-group-item value="underline">Underline</z-toggle-button-group-item>
     </z-toggle-button-group>

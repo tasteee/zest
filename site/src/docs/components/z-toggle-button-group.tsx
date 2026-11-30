@@ -35,7 +35,7 @@ export const ZToggleButtonGroupDoc = () => (
 			<DocExample
 				demo="z-toggle-button-group-item/set-initial-state-declaratively"
 				title="Set initial state declaratively"
-				description="The group reconciles is-pressed as the user changes selection."
+				description="Set value on the group to choose initial pressed items; each item exposes read-only pressed state."
 			/>
 		</ComponentPart>
 	</ComponentDoc>

@@ -7,8 +7,8 @@ import { oneOf } from '../shared/prop-types'
 
 /*
  * z-fieldset, a titled group of related controls. A legend names the
- * group, an optional description sits under it, the controls stack in
- * the body, and a group-level error closes it.
+ * group, an optional description sits under it, and the controls stack in
+ * the body. Individual controls own their own validity (Rule 18 / C10).
  *
  * `is-disabled` disables every Zest control inside through the inherited
  * group channel (Rule 20) without ever writing a child's `isDisabled` prop.
@@ -58,8 +58,7 @@ const styles = css`
 	}
 
 	.header[hidden],
-	.description[hidden],
-	.error[hidden] {
+	.description[hidden] {
 		display: none;
 	}
 
@@ -117,16 +116,6 @@ const styles = css`
 		flex: 1 1 12rem;
 	}
 
-	.error {
-		color: var(--status-danger);
-		font-size: var(--font-size-sm);
-		line-height: var(--line-height-snug);
-	}
-
-	.fieldset.is-invalid.is-outline {
-		border-color: color-mix(in oklab, var(--status-danger) 55%, var(--border-default));
-	}
-
 	:host([is-legend-hidden]) .header {
 		position: absolute;
 		width: 1px;
@@ -175,12 +164,10 @@ export const ZFieldset = c(
 		const host = useHost()
 		const legendSlotRef = useRef<HTMLSlotElement>()
 		const descriptionSlotRef = useRef<HTMLSlotElement>()
-		const errorSlotRef = useRef<HTMLSlotElement>()
 		const actionsSlotRef = useRef<HTMLSlotElement>()
 		const disabledNativeControls = useRef(new Set<NativeControlT>())
 		const [slottedLegend, setSlottedLegend] = useState('')
 		const [hasSlottedDescription, setHasSlottedDescription] = useState(false)
-		const [hasSlottedError, setHasSlottedError] = useState(false)
 		const [hasActions, setHasActions] = useState(false)
 		const [isRequired, setIsRequired] = useState(false)
 
@@ -236,7 +223,6 @@ export const ZFieldset = c(
 		useEffect(() => {
 			setSlottedLegend(readSlotText(legendSlotRef.current))
 			setHasSlottedDescription((descriptionSlotRef.current?.assignedNodes().length ?? 0) > 0)
-			setHasSlottedError((errorSlotRef.current?.assignedNodes().length ?? 0) > 0)
 			setHasActions((actionsSlotRef.current?.assignedNodes().length ?? 0) > 0)
 		}, [])
 
@@ -245,11 +231,6 @@ export const ZFieldset = c(
 		const handleDescriptionSlotChange = (slotEvent: Event) => {
 			const slot = slotEvent.target as HTMLSlotElement
 			setHasSlottedDescription(slot.assignedNodes().length > 0)
-		}
-
-		const handleErrorSlotChange = (slotEvent: Event) => {
-			const slot = slotEvent.target as HTMLSlotElement
-			setHasSlottedError(slot.assignedNodes().length > 0)
 		}
 
 		const handleActionsSlotChange = (slotEvent: Event) => {
@@ -265,17 +246,13 @@ export const ZFieldset = c(
 		const legendText = props.legend || slottedLegend
 		const hasLegend = Boolean(legendText)
 		const hasDescription = Boolean(props.description) || hasSlottedDescription
-		const hasError = Boolean(props.error) || hasSlottedError
 		const hasHeader = hasLegend || hasDescription || hasActions
 
 		const isNamedByAuthor = host.current.hasAttribute('aria-labelledby')
 		const accessibleName = isNamedByAuthor ? undefined : legendText || undefined
-		const descriptionParts = [props.description, props.error].filter(Boolean)
-		const accessibleDescription = descriptionParts.join(' ') || undefined
+		const accessibleDescription = props.description || undefined
 
-		const fieldsetClass = ['fieldset', resolveKindClass(props.kind)]
-			.concat(hasError ? ['is-invalid'] : [])
-			.join(' ')
+		const fieldsetClass = ['fieldset', resolveKindClass(props.kind)].join(' ')
 
 		return (
 			<host
@@ -284,7 +261,6 @@ export const ZFieldset = c(
 				aria-label={accessibleName}
 				aria-description={accessibleDescription}
 				aria-disabled={isDisabled ? 'true' : undefined}
-				aria-invalid={hasError ? 'true' : undefined}
 			>
 				<div class={fieldsetClass} part="fieldset">
 					<div class="header" hidden={!hasHeader}>
@@ -312,11 +288,6 @@ export const ZFieldset = c(
 					<div class="content" part="content">
 						<slot onslotchange={handleContentSlotChange} />
 					</div>
-					<div class="error" role="alert" hidden={!hasError}>
-						<slot ref={errorSlotRef} name="error" onslotchange={handleErrorSlotChange}>
-							{props.error}
-						</slot>
-					</div>
 				</div>
 			</host>
 		)
@@ -325,7 +296,6 @@ export const ZFieldset = c(
 		props: {
 			legend: String,
 			description: String,
-			error: String,
 			kind: { type: oneOf('plain', 'outline', 'soft'), reflect: true },
 			size: { type: oneOf('md', 'lg'), reflect: true },
 			isDisabled: { type: Boolean, reflect: true },

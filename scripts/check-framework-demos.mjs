@@ -94,7 +94,7 @@ const checkCoverage = (files) => {
 // ── 2. patterns ───────────────────────────────────────────────
 
 const REACT_SYNTHETIC_HANDLER = /<z-[a-z-]+\b[^>]*\son(Change|Select|Input|Toggle)=/s
-const VUE_KEBAB_BINDING = /\s:[a-z]+-[a-z-]+="/
+const VUE_KEBAB_BINDING = /\s:(?!(?:aria|data)-)[a-z]+-[a-z-]+="/
 const SOLID_REMOVED_PREFIX = /\s(attr|on):[a-zA-Z]/
 
 const stripComments = (source) => source.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')
