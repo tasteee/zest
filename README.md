@@ -30,22 +30,55 @@ pnpm add github:tasteee/zest#build
 
 ## Usage
 
+### Tree-shaken per-element imports (recommended)
+
+Import only the elements you use. Every public element has its own subpath
+export that self-registers itself and any sibling elements rendered inside its
+shadow DOM:
+
+```js
+import '@tasteee/zest/ink.css'  // design tokens: CSS custom properties (~3.1 kB gz)
+import '@tasteee/zest/z-button' // ~3.6 kB gz (+ ~5.4 kB shared core once)
+import '@tasteee/zest/z-input'  // ~2.7 kB gz
+import '@tasteee/zest/z-field'
+```
+
+### All-in-one import
+
+For quick prototypes or apps using most of the catalog, one import registers
+all 119 public elements:
+
 ```js
 import '@tasteee/zest'          // registers every z element
 import '@tasteee/zest/ink.css'  // design tokens: CSS custom properties
 ```
 
-- **`@tasteee/zest`** runs the side-effectful registration. Importing it calls
-  `customElements.define(...)` for all elements. There's nothing else to wire
-  up. Each component carries its own encapsulated styles inside its shadow DOM.
+### Stylesheets & SSR
 
-- **`@tasteee/zest/ink.css`** defines the document-level design tokens (colors,
-  spacing, typography custom properties) that the components read via
-  `var(--token)`. Fonts are opt-in: add `import '@tasteee/zest/fonts.css'` for Google Sans / DM Mono.
+- **`@tasteee/zest/ink.css`** (`~3.1 kB` gz) — document-level design tokens
+  plus page surface, scrollbar, and theme-fade styles. Use
+  `@tasteee/zest/tokens.css` for custom properties only. Fonts are opt-in via
+  `@tasteee/zest/fonts.css`.
+- **`@tasteee/zest/tailwind.css`** (`~1.7 kB` gz) — maps Zest's semantic tokens
+  into Tailwind CSS v4 `@theme inline` utility classes.
+- **`@tasteee/zest/ssr.css`** (`~1.2 kB` gz) — zero-CLS / zero-FOUC
+  `:not(:defined)` rules reserving control heights and concealing un-upgraded
+  overlay bodies on SSR pages.
+- **`@tasteee/zest/ssr`** — pure, DOM-free Declarative Shadow DOM helpers
+  (`injectDeclarativeShadowDom`, `renderDeclarativeShadowDom`,
+  `getFoucStyleTag`) for Node, Edge, Next.js, Remix, and Astro SSR.
 
-- **`@tasteee/zest/tailwind.css`** maps Zest's semantic surface, text, border,
-  accent, status, radius, spacing, typography, and shadow tokens into Tailwind
-  CSS v4 `@theme inline` utility classes.
+### Bundle budgets
+
+| Entry | Gzipped | Notes |
+| --- | --- | --- |
+| `@tasteee/zest/ink.css` | ~3.1 kB | Complete token + document stylesheet |
+| `@tasteee/zest/z-button` | ~3.6 kB | + ~5.4 kB shared core runtime loaded once |
+| `@tasteee/zest/z-input` | ~2.7 kB | Form-associated input with native validity |
+| `@tasteee/zest/z-dialog` | ~1.2 kB | Modal `<dialog>` with focus trap |
+| `@tasteee/zest/z-select` | ~6.1 kB | Searchable top-layer popover select |
+| `@tasteee/zest` | ~314 kB | Full 119-element catalog + markdown & highlight core |
+| `@tasteee/zest/languages` | ~43.9 kB | Opt-in extra syntax-highlighting grammars |
 
 ### React
 

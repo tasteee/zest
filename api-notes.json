@@ -1186,6 +1186,19 @@
 			"does-expand-on-hover": {
 				"description": "Collapses the rail to a slim width and expands it while the pointer is over the rail.",
 				"default": "false"
+			},
+			"collapse-below": {
+				"description": "Container width below which the rail collapses into an off-canvas mobile drawer with a built-in toggle button.",
+				"values": [
+					"small",
+					"medium",
+					"large",
+					"extra-large"
+				]
+			},
+			"is-drawer-open": {
+				"description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below`.",
+				"default": "false"
 			}
 		},
 		"slots": {
@@ -1197,7 +1210,10 @@
 		"cssParts": {
 			"base": "The primary inner layout container holding the rail and screen.",
 			"rail": "The sidebar navigation rail column.",
-			"screen": "The inset scrollable main content screen."
+			"screen": "The inset scrollable main content screen.",
+			"trigger": "The mobile menu toggle button shown when collapsed below `collapse-below`.",
+			"panel": "The off-canvas slide-over drawer panel wrapping the rail in compact mode.",
+			"close": "The close button inside the mobile navigation drawer."
 		},
 		"keyboard": [],
 		"accessibility": "A frame for an application layout. It adds no landmark roles, so put your own nav, main and header elements inside its slots.",
@@ -1241,6 +1257,11 @@
 			"--z-chassis-screen-radius": {
 				"description": "Border radius of the inset screen surface.",
 				"default": "var(--radius-lg)"
+			}
+		},
+		"events": {
+			"toggle": {
+				"description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
 			}
 		}
 	},
@@ -4520,11 +4541,27 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
+			},
+			"collapse-below": {
+				"description": "Viewport width below which the horizontal nav bar collapses into a mobile toggle button and slide-over drawer.",
+				"values": [
+					"small",
+					"medium",
+					"large",
+					"extra-large"
+				]
+			},
+			"is-drawer-open": {
+				"description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below`.",
+				"default": "false"
 			}
 		},
 		"events": {
 			"select": {
 				"description": "When an item without an `href` is chosen."
+			},
+			"toggle": {
+				"description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
 			}
 		},
 		"keyboard": [
@@ -4567,7 +4604,8 @@
 			"panel": "The floating top-layer submenu popover.",
 			"option": "An interactive item link or button inside the submenu.",
 			"label": "The primary label of a submenu item.",
-			"description": "The secondary description of a submenu item."
+			"description": "The secondary description of a submenu item.",
+			"close": "The close button inside the mobile navigation drawer."
 		},
 		"cssProperties": {
 			"--z-nav-menu-gap": {
@@ -6358,11 +6396,35 @@
 			},
 			"is-docked": {
 				"description": "Flush rail (no background/border/radius/inline padding), hairline trailing border, for docking to a page edge."
+			},
+			"collapse-below": {
+				"description": "Viewport width below which the sidebar automatically collapses into a mobile drawer or icon rail.",
+				"values": [
+					"small",
+					"medium",
+					"large",
+					"extra-large"
+				]
+			},
+			"collapse-mode": {
+				"description": "How the sidebar adapts below `collapse-below`: a slide-over `drawer` with a toggle button (default), or an icon `rail`.",
+				"values": [
+					"drawer",
+					"rail"
+				],
+				"default": "drawer"
+			},
+			"is-drawer-open": {
+				"description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below` in `drawer` mode.",
+				"default": "false"
 			}
 		},
 		"events": {
 			"select": {
 				"description": "When a link without an `href` is chosen."
+			},
+			"toggle": {
+				"description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
 			}
 		},
 		"slots": {
@@ -6428,7 +6490,9 @@
 			"option": "A navigation link or button item.",
 			"label": "The visible text label of a navigation item.",
 			"icon": "A leading item icon or group disclosure chevron.",
-			"footer": "The pinned footer region wrapping the footer slot."
+			"footer": "The pinned footer region wrapping the footer slot.",
+			"panel": "The slide-over mobile drawer container when collapsed below `collapse-below`.",
+			"close": "The close button inside the mobile navigation drawer."
 		}
 	},
 	"z-skeleton": {

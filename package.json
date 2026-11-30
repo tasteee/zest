@@ -33,6 +33,7 @@
     "./dist/tokens.css",
     "./dist/document.css",
     "./dist/tailwind.css",
+    "./dist/ssr.css",
     "./dist/themes/*.css",
     "./src/**"
   ],
@@ -59,6 +60,11 @@
     "./tokens.css": "./dist/tokens.css",
     "./document.css": "./dist/document.css",
     "./tailwind.css": "./dist/tailwind.css",
+    "./ssr.css": "./dist/ssr.css",
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "import": "./dist/ssr.js"
+    },
     "./themes/*.css": "./dist/themes/*.css",
     "./react": {
       "types": "./dist/react.d.ts",

@@ -303,10 +303,15 @@ if (!packageJson.peerDependencies?.react || !packageJson.peerDependenciesMeta?.r
 if (packageJson.dependencies?.['@tasteee/wired']) failures.push('@tasteee/wired is internalized; it must not be a dependency')
 if (packageJson.exports?.['./fonts.css'] !== './dist/fonts.css') failures.push('package fonts.css subpath is missing')
 if (!existsSync(join(root, 'dist', 'fonts.css'))) failures.push('dist/fonts.css is missing')
-for (const name of ['tokens.css', 'document.css', 'tailwind.css']) {
+for (const name of ['tokens.css', 'document.css', 'tailwind.css', 'ssr.css']) {
 	if (packageJson.exports?.[`./${name}`] !== `./dist/${name}`) failures.push(`package ${name} subpath is missing`)
 	if (!existsSync(join(root, 'dist', name))) failures.push(`dist/${name} is missing`)
 }
+if (packageJson.exports?.['./ssr']?.import !== './dist/ssr.js') failures.push('package ssr runtime subpath is missing')
+if (packageJson.exports?.['./ssr']?.types !== './dist/ssr.d.ts') failures.push('package ssr typings subpath is missing')
+if (!existsSync(join(root, 'dist', 'ssr.js'))) failures.push('dist/ssr.js is missing')
+else if (!readFileSync(join(root, 'dist', 'ssr.js'), 'utf8').startsWith('// @ts-self-types="./ssr.d.ts"')) failures.push('dist/ssr.js is missing @ts-self-types pragma')
+if (!existsSync(join(root, 'dist', 'ssr.d.ts'))) failures.push('dist/ssr.d.ts is missing')
 if (packageJson.exports?.['./themes/*.css'] !== './dist/themes/*.css') failures.push('package themes/*.css subpath is missing')
 const srcThemesDir = join(root, 'src', 'themes')
 if (existsSync(srcThemesDir)) {
@@ -371,6 +376,7 @@ if (!existsSync(join(root, 'jsr.json'))) {
 	if (jsrJson.name !== '@tasteink/zest') failures.push(`jsr.json name must be @tasteink/zest (found ${jsrJson.name})`)
 	if (jsrJson.version !== packageJson.version) failures.push(`jsr.json version (${jsrJson.version}) does not match package.json (${packageJson.version})`)
 	if (jsrJson.exports?.['.'] !== './dist/zest.js') failures.push('jsr.json root export is missing')
+	if (jsrJson.exports?.['./ssr'] !== './dist/ssr.js') failures.push('jsr.json ./ssr export is missing')
 	if (jsrJson.exports?.['./react'] !== './dist/react.js') failures.push('jsr.json ./react export must point to ./dist/react.js')
 	if (jsrJson.exports?.['./vue'] !== './dist/vue.d.ts') failures.push('jsr.json ./vue export is missing')
 	if (jsrJson.exports?.['./svelte'] !== './dist/svelte.d.ts') failures.push('jsr.json ./svelte export is missing')

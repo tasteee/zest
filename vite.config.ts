@@ -19,7 +19,7 @@ const elementEntries = Object.fromEntries(
 //                    fonts) extracted from src/ink.css. Consumers import this
 //                    separately: `import '@tasteee/zest/ink.css'`.
 const copyStylesheets = () => {
-	const stylesheetNames = ['fonts.css', 'tokens.css', 'document.css', 'tailwind.css']
+	const stylesheetNames = ['fonts.css', 'tokens.css', 'document.css', 'tailwind.css', 'ssr.css']
 
 	return {
 		name: 'copy-stylesheets',
@@ -46,6 +46,7 @@ export default defineConfig({
 			entry: {
 				zest: resolve(__dirname, 'src/index.ts'),
 				languages: resolve(__dirname, 'src/languages.ts'),
+				ssr: resolve(__dirname, 'src/ssr.ts'),
 				...elementEntries
 			},
 			name: 'Zest',

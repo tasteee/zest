@@ -17,6 +17,7 @@ const attachSelfTypes = (jsPath, dtsRelativePath) => {
 
 attachSelfTypes(join(projectRoot, 'dist', 'zest.js'), './index.d.ts')
 attachSelfTypes(join(projectRoot, 'dist', 'languages.js'), './languages.d.ts')
+attachSelfTypes(join(projectRoot, 'dist', 'ssr.js'), './ssr.d.ts')
 attachSelfTypes(join(projectRoot, 'dist', 'react.js'), './react.d.ts')
 for (const { tag } of entries) {
 	attachSelfTypes(join(projectRoot, 'dist', 'elements', `${tag}.js`), `./${tag}.d.ts`)
@@ -37,6 +38,7 @@ for (const name of readdirSync(chunksDir).filter((entry) => entry.endsWith('.js'
 const exportsMap = {
 	'.': './dist/zest.js',
 	'./languages': './dist/languages.js',
+	'./ssr': './dist/ssr.js',
 	...Object.fromEntries(entries.map(({ tag }) => [`./${tag}`, `./dist/elements/${tag}.js`])),
 	'./react': './dist/react.js',
 	'./vue': './dist/vue.d.ts',
@@ -56,6 +58,8 @@ const jsrConfig = {
 			'dist/zest.js',
 			'dist/languages.js',
 			'dist/languages.d.ts',
+			'dist/ssr.js',
+			'dist/ssr.d.ts',
 			'dist/index.d.ts',
 			'dist/react.js',
 			'dist/react.d.ts',
@@ -66,6 +70,7 @@ const jsrConfig = {
 			'dist/tokens.css',
 			'dist/document.css',
 			'dist/tailwind.css',
+			'dist/ssr.css',
 			'dist/themes',
 			'dist/chunks',
 			'dist/elements',
