@@ -95,7 +95,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 ### A. Fixing the JS-Only Data Trap & SPA Routing Blind Spot
 - [x] **Composable `z-table` v2 / `z-data-grid`:** Support declarative `<z-table-head>`, `<z-table-row>`, `<z-table-cell>` and custom slotted/rendered cells (badges, avatars, action menus, links), plus column sorting (`aria-sort`), row selection, sticky headers, loading skeleton rows, expandable rows, and column visibility.
 - [x] **Declarative `<z-option>` & `<z-option-group>`:** Add declarative child elements + custom option rendering (icons, avatars, descriptions, shortcuts) to `z-select` and `z-combobox` while keeping `.options` array support.
-- [ ] **Declarative items & SPA router `<Link>` composition:** Add declarative child items / link-slot support to `z-sidebar`, `z-breadcrumbs`, `z-nav-menu` (replacing `[data-nav-item]`), and `z-tree`, so plain HTML, SSR, and SPA routers (`react-router`, `next/link`, `vue-router`, `wouter`) work seamlessly without full page reloads.
+- [x] **Declarative items & SPA router `<Link>` composition:** Add declarative child items / link-slot support to `z-sidebar`, `z-breadcrumbs`, `z-nav-menu` (replacing `[data-nav-item]`), and `z-tree`, so plain HTML, SSR, and SPA routers (`react-router`, `next/link`, `vue-router`, `wouter`) work seamlessly without full page reloads.
 
 ### B. New Core Elements
 - [ ] **`z-icon` + `registerIconLibrary()` registry:** Zero bundled icons by default; plug in Lucide, Phosphor, Tabler, Heroicons, or custom 16px SVGs with unified size & `--icon-stroke-width` tokens; eliminate every raw `innerHTML` icon string across `z-sidebar`, `z-menu`, etc.

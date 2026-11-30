@@ -5,6 +5,7 @@ import { listOf, oneOf } from '../shared/prop-types'
 import { useCompactBreakpoint } from '../shared/responsive'
 import { useLocale } from '../shared/locale'
 import { trapModalTab } from '../shared/modal'
+import { SidebarContext } from '../shared/nav-context'
 
 /*
  * z-sidebar, a vertical navigation rail driven by an `items` array property.
@@ -582,6 +583,16 @@ export const ZSidebar = c(
 			.filter(Boolean)
 			.join(' ')
 
+		SidebarContext.useProvider({
+			inSidebar: true,
+			value: props.value,
+			isCollapsed: Boolean(isEffectiveRail && !isDrawerMode),
+			select: (val: string) => {
+				props.select({ value: val })
+				if (isDrawerMode && isDrawerOpen) setDrawer(false)
+			}
+		})
+
 		return (
 			<host shadowDom>
 				{isDrawerMode && (
@@ -637,7 +648,10 @@ export const ZSidebar = c(
 							onslotchange={(e: Event) => setHasHeader((e.target as HTMLSlotElement).assignedNodes().length > 0)}
 						/>
 					</div>
-					<nav part="body">{entries.map((entry, index) => renderEntry(entry, `${index}`))}</nav>
+					<nav part="body">
+						<slot />
+						{entries.map((entry, index) => renderEntry(entry, `${index}`))}
+					</nav>
 					<div class={hasFooter ? 'foot has-content' : 'foot'} part="footer">
 						<slot
 							name="footer"

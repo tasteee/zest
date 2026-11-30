@@ -32,7 +32,7 @@ describe('declarative <z-option> and <z-option-group>', () => {
 				</z-option-group>
 			</z-select>
 		`
-		const select = document.querySelector('z-select')!
+		const select = document.querySelector<HTMLElement>('z-select')!
 		const entries = collectDeclarativeOptions(select)
 		expect(entries.map((e) => ({ value: e.value, label: e.label, isDisabled: e.isDisabled }))).toEqual([
 			{ value: 'free', label: 'Free', isDisabled: false },

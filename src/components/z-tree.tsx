@@ -3,6 +3,7 @@ import { useAccessibleName } from '../shared/accessible'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useHost, useRef, useState, useEffect } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
+import { TreeContext } from '../shared/nav-context'
 
 /*
  * z-tree, a data-driven hierarchical tree with expand/collapse, selection, and
@@ -271,6 +272,17 @@ export const ZTree = c(
 		const hostHasLabelledBy = (host.current as HTMLElement).hasAttribute('aria-labelledby')
 		const treeAriaLabel = hostHasLabelledBy ? undefined : (accessibleName || t('tree'))
 
+		TreeContext.useProvider({
+			inTree: true,
+			selectionMode: (mode === 'multiple' || mode === 'none' ? mode : 'single') as 'single' | 'multiple' | 'none',
+			selectedIdsKey: JSON.stringify(selected),
+			expandedIdsKey: JSON.stringify(expanded),
+			doesShowGuides: Boolean(props.doesShowGuides),
+			toggleExpand: (id: string) => setOpen(id, !openSet.has(id)),
+			selectNode: (id: string, additive: boolean, label: string) => doSelect({ id, label }, additive),
+			activateNode: (id: string, label: string) => props.activate({ id, node: { id, label } })
+		})
+
 		return (
 			<host
 				shadowDom
@@ -280,6 +292,7 @@ export const ZTree = c(
 				onkeydown={onKeyDown}
 			>
 				<div class="base" part="base" role="none">
+					<slot />
 					{flat.map((r) => {
 						const isFocused = r.node.id === focusId || (focusId === null && r === flat[0])
 						const cls = ['row']

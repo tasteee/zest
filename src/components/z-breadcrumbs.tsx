@@ -1,6 +1,7 @@
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
 import { useLocale } from '../shared/locale'
+import { BreadcrumbContext } from '../shared/nav-context'
 import { c, css, event } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 
@@ -108,6 +109,10 @@ export const ZBreadcrumbs = c(
 	(props) => {
 		const t = useLocale()
 		const accessibleName = useAccessibleName()
+		BreadcrumbContext.useProvider({
+			inBreadcrumbs: true,
+			navigate: (value, index) => props.navigate({ value, index })
+		})
 		const all: CrumbT[] = Array.isArray(props.items) ? (props.items as CrumbT[]) : []
 		const max = typeof props.max === 'number' && props.max > 0 ? props.max : 0
 
@@ -144,6 +149,7 @@ export const ZBreadcrumbs = c(
 			<host shadowDom>
 				<nav part="base" aria-label={accessibleName || t('breadcrumbs')}>
 					<ol>
+						<slot />
 						{visible.map((crumb, i) => (
 							<li key={crumb ? crumb.label + i : 'ellipsis'}>
 								{crumb ? renderCrumb(crumb) : <span class="ellipsis">…</span>}

@@ -1545,6 +1545,102 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-breadcrumb-item",
+          "name": "ZBreadcrumbItem",
+          "description": "A declarative crumb inside z-breadcrumbs supporting href, slotted SPA router links, or navigate events.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting a router <Link> or using imperative navigate."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier emitted in z-breadcrumbs navigate when clicked without an href."
+            },
+            {
+              "kind": "field",
+              "name": "isCurrent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this crumb as the active page (aria-current=\"page\") and hides its trailing separator."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the breadcrumb item with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting a router <Link> or using imperative navigate."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier emitted in z-breadcrumbs navigate when clicked without an href."
+            },
+            {
+              "name": "is-current",
+              "fieldName": "isCurrent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this crumb as the active page (aria-current=\"page\") and hides its trailing separator."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the breadcrumb item with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Crumb label text or an SPA router <a> / <z-link> element."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Wrapper containing the crumb control and separator."
+            },
+            {
+              "name": "control",
+              "description": "Link, button, or current-page text element."
+            },
+            {
+              "name": "icon",
+              "description": "Trailing chevron separator icon."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-breadcrumbs",
           "name": "ZBreadcrumbs",
           "description": "A breadcrumb trail driven by an items array.",
@@ -1624,6 +1720,12 @@
               },
               "detail": "{ value: string; index: number }",
               "description": "When a crumb without an `href` is clicked."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-breadcrumb-item> children (supporting href or slotted SPA router links)."
             }
           ],
           "cssProperties": [
@@ -13070,6 +13172,126 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-nav-item",
+          "name": "ZNavItem",
+          "description": "A declarative top-level navigation item inside z-nav-menu supporting href, SPA router links, and popover dropdown panels.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-nav-menu value for active state and panel coordination. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link> or panel."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and dims the item."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-nav-menu value for active state and panel coordination. Reflected."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link> or panel."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and dims the item."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Visible label text or slotted SPA router <a> / <z-link>."
+            },
+            {
+              "name": "panel",
+              "description": "Optional dropdown menu content rendered in a top-layer popover."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Top-level nav item trigger."
+            },
+            {
+              "name": "trigger",
+              "description": "Interactive link or menu trigger button (alias of base)."
+            },
+            {
+              "name": "icon",
+              "description": "Dropdown caret icon shown when a panel is slotted."
+            },
+            {
+              "name": "panel",
+              "description": "Floating top-layer dropdown popover."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-nav-menu",
           "name": "ZNavMenu",
           "description": "A horizontal navigation bar driven by an items array.",
@@ -13189,6 +13411,12 @@
               },
               "detail": "{ isOpen: boolean }",
               "description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-nav-item> children (supporting href, dropdown panels, or slotted SPA router links)."
             }
           ],
           "cssProperties": [
@@ -17469,6 +17697,10 @@
             {
               "name": "footer",
               "description": "Content at the bottom of the rail."
+            },
+            {
+              "name": "",
+              "description": "Declarative <z-sidebar-item> and <z-sidebar-group> navigation children."
             }
           ],
           "cssProperties": [
@@ -17543,6 +17775,230 @@
             {
               "name": "close",
               "description": "The close button inside the mobile navigation drawer."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-sidebar-group",
+          "name": "ZSidebarGroup",
+          "description": "A collapsible declarative group of z-sidebar-item elements inside z-sidebar.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible uppercase group heading that toggles collapse. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isCollapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the group items are collapsed. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the group with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible uppercase group heading that toggles collapse. Reflected."
+            },
+            {
+              "name": "is-collapsed",
+              "fieldName": "isCollapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the group items are collapsed. Reflected."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the group with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Child <z-sidebar-item> or nested <z-sidebar-group> elements."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer group container."
+            },
+            {
+              "name": "trigger",
+              "description": "Disclosure heading button."
+            },
+            {
+              "name": "label",
+              "description": "Heading text span."
+            },
+            {
+              "name": "icon",
+              "description": "Chevron disclosure icon."
+            },
+            {
+              "name": "body",
+              "description": "Container for grouped items."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-sidebar-item",
+          "name": "ZSidebarItem",
+          "description": "A declarative navigation item inside z-sidebar or z-sidebar-group supporting href, SPA router links, icons, and badges.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-sidebar value for active highlighting. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting an SPA router <Link>."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "kind": "field",
+              "name": "badge",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional trailing pill text such as a counter or status."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation and dims the item."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-sidebar value for active highlighting. Reflected."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting an SPA router <Link>."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "name": "badge",
+              "fieldName": "badge",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional trailing pill text such as a counter or status."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation and dims the item."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Item label text or slotted SPA router <a> / <z-link>."
+            },
+            {
+              "name": "start",
+              "description": "Leading icon before the label."
+            },
+            {
+              "name": "end",
+              "description": "Trailing badge or indicator after the label."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Interactive sidebar item container."
+            },
+            {
+              "name": "control",
+              "description": "Link or button control (alias of base)."
+            },
+            {
+              "name": "label",
+              "description": "Item label wrapper."
             }
           ]
         },
@@ -23391,6 +23847,12 @@
               "description": "Fired when a node is activated with Enter or a double-click."
             }
           ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-tree-item> children for HTML/SSR and SPA router link trees."
+            }
+          ],
           "cssProperties": [
             {
               "name": "--z-tree-indent",
@@ -23438,6 +23900,166 @@
             {
               "name": "label",
               "description": "Node label text."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-tree-item",
+          "name": "ZTreeItem",
+          "description": "A declarative hierarchical node inside z-tree supporting nested children, icons, href, and slotted SPA router links.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Unique node identifier emitted in z-tree select, expand, collapse, and activate events. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link>."
+            },
+            {
+              "kind": "field",
+              "name": "isExpanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether nested children are expanded. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isSelected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this node is selected. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and dims the node."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the node with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Unique node identifier emitted in z-tree select, expand, collapse, and activate events. Reflected."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link>."
+            },
+            {
+              "name": "is-expanded",
+              "fieldName": "isExpanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether nested children are expanded. Reflected."
+            },
+            {
+              "name": "is-selected",
+              "fieldName": "isSelected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this node is selected. Reflected."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and dims the node."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the node with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Node label text or slotted SPA router <a> / <z-link>."
+            },
+            {
+              "name": "start",
+              "description": "Leading node icon before the label."
+            },
+            {
+              "name": "children",
+              "description": "Nested <z-tree-item> children."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Interactive tree row container."
+            },
+            {
+              "name": "row",
+              "description": "Tree row container (alias of base)."
+            },
+            {
+              "name": "icon",
+              "description": "Expand/collapse chevron icon."
+            },
+            {
+              "name": "label",
+              "description": "Node label or link wrapper."
+            },
+            {
+              "name": "body",
+              "description": "Indented container for nested children."
             }
           ]
         }
@@ -23512,6 +24134,14 @@
           "name": "z-box",
           "declaration": {
             "name": "ZBox",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-breadcrumb-item",
+          "declaration": {
+            "name": "ZBreadcrumbItem",
             "module": "dist/zest.js"
           }
         },
@@ -23997,6 +24627,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-nav-item",
+          "declaration": {
+            "name": "ZNavItem",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-nav-menu",
           "declaration": {
             "name": "ZNavMenu",
@@ -24160,6 +24798,22 @@
           "name": "z-sidebar",
           "declaration": {
             "name": "ZSidebar",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-sidebar-group",
+          "declaration": {
+            "name": "ZSidebarGroup",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-sidebar-item",
+          "declaration": {
+            "name": "ZSidebarItem",
             "module": "dist/zest.js"
           }
         },
@@ -24432,6 +25086,14 @@
           "name": "z-tree",
           "declaration": {
             "name": "ZTree",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-tree-item",
+          "declaration": {
+            "name": "ZTreeItem",
             "module": "dist/zest.js"
           }
         }

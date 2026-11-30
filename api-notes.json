@@ -710,6 +710,9 @@
 				"description": "Color of the chevron separator between items.",
 				"default": "var(--text-secondary)"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-breadcrumb-item> children (supporting href or slotted SPA router links)."
 		}
 	},
 	"z-button": {
@@ -4645,6 +4648,9 @@
 				"description": "Border radius of the dropdown submenu panel.",
 				"default": "var(--radius-md)"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-nav-item> children (supporting href, dropdown panels, or slotted SPA router links)."
 		}
 	},
 	"z-number-input": {
@@ -6445,7 +6451,8 @@
 		},
 		"slots": {
 			"header": "Content at the top of the rail, such as a logo.",
-			"footer": "Content at the bottom of the rail."
+			"footer": "Content at the bottom of the rail.",
+			"default": "Declarative <z-sidebar-item> and <z-sidebar-group> navigation children."
 		},
 		"cssProperties": {
 			"--z-sidebar-width": {
@@ -8516,6 +8523,9 @@
 				"description": "Color of vertical hierarchy guide lines when `does-show-guides` is set.",
 				"default": "var(--border-default)"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-tree-item> children for HTML/SSR and SPA router link trees."
 		}
 	},
 	"z-spinner": {
@@ -10265,6 +10275,192 @@
 		"cssParts": {
 			"base": "Outer group container.",
 			"label": "Visible group heading above the options."
+		}
+	},
+	"z-breadcrumb-item": {
+		"summary": "A declarative crumb inside z-breadcrumbs supporting href, slotted SPA router links, or navigate events.",
+		"props": {
+			"href": {
+				"description": "Optional link URL. Omitted when slotting a router <Link> or using imperative navigate."
+			},
+			"value": {
+				"description": "Identifier emitted in z-breadcrumbs navigate when clicked without an href."
+			},
+			"is-current": {
+				"description": "Marks this crumb as the active page (aria-current=\"page\") and hides its trailing separator.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the breadcrumb item with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Crumb label text or an SPA router <a> / <z-link> element."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets role=\"listitem\" on the host and aria-current=\"page\" when is-current is set.",
+		"cssParts": {
+			"base": "Wrapper containing the crumb control and separator.",
+			"control": "Link, button, or current-page text element.",
+			"icon": "Trailing chevron separator icon."
+		}
+	},
+	"z-sidebar-item": {
+		"summary": "A declarative navigation item inside z-sidebar or z-sidebar-group supporting href, SPA router links, icons, and badges.",
+		"props": {
+			"value": {
+				"description": "Item identifier matched against z-sidebar value for active highlighting. Reflected."
+			},
+			"href": {
+				"description": "Optional link URL. Omitted when slotting an SPA router <Link>."
+			},
+			"label": {
+				"description": "Optional visible label fallback when default slot is empty."
+			},
+			"badge": {
+				"description": "Optional trailing pill text such as a counter or status."
+			},
+			"is-disabled": {
+				"description": "Prevents activation and dims the item.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the item with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Item label text or slotted SPA router <a> / <z-link>.",
+			"start": "Leading icon before the label.",
+			"end": "Trailing badge or indicator after the label."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets aria-current=\"page\" when active in its parent z-sidebar.",
+		"cssParts": {
+			"base": "Interactive sidebar item container.",
+			"control": "Link or button control (alias of base).",
+			"label": "Item label wrapper."
+		}
+	},
+	"z-sidebar-group": {
+		"summary": "A collapsible declarative group of z-sidebar-item elements inside z-sidebar.",
+		"props": {
+			"label": {
+				"description": "Visible uppercase group heading that toggles collapse. Reflected."
+			},
+			"is-collapsed": {
+				"description": "Whether the group items are collapsed. Reflected.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the group with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Child <z-sidebar-item> or nested <z-sidebar-group> elements."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Group heading is a native button with aria-expanded.",
+		"cssParts": {
+			"base": "Outer group container.",
+			"trigger": "Disclosure heading button.",
+			"label": "Heading text span.",
+			"icon": "Chevron disclosure icon.",
+			"body": "Container for grouped items."
+		}
+	},
+	"z-nav-item": {
+		"summary": "A declarative top-level navigation item inside z-nav-menu supporting href, SPA router links, and popover dropdown panels.",
+		"props": {
+			"value": {
+				"description": "Item identifier matched against z-nav-menu value for active state and panel coordination. Reflected."
+			},
+			"href": {
+				"description": "Optional link URL when not slotting an SPA router <Link> or panel."
+			},
+			"label": {
+				"description": "Optional visible label fallback when default slot is empty."
+			},
+			"is-disabled": {
+				"description": "Disables interaction and dims the item.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the item with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Visible label text or slotted SPA router <a> / <z-link>.",
+			"panel": "Optional dropdown menu content rendered in a top-layer popover."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Uses aria-current=\"page\" for active links and aria-haspopup=\"menu\" + aria-expanded when a panel slot is present.",
+		"cssParts": {
+			"base": "Top-level nav item trigger.",
+			"trigger": "Interactive link or menu trigger button (alias of base).",
+			"icon": "Dropdown caret icon shown when a panel is slotted.",
+			"panel": "Floating top-layer dropdown popover."
+		}
+	},
+	"z-tree-item": {
+		"summary": "A declarative hierarchical node inside z-tree supporting nested children, icons, href, and slotted SPA router links.",
+		"props": {
+			"value": {
+				"description": "Unique node identifier emitted in z-tree select, expand, collapse, and activate events. Reflected."
+			},
+			"label": {
+				"description": "Optional visible label fallback when default slot is empty."
+			},
+			"href": {
+				"description": "Optional link URL when not slotting an SPA router <Link>."
+			},
+			"is-expanded": {
+				"description": "Whether nested children are expanded. Reflected.",
+				"default": "false"
+			},
+			"is-selected": {
+				"description": "Whether this node is selected. Reflected.",
+				"default": "false"
+			},
+			"is-disabled": {
+				"description": "Prevents selection and dims the node.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the node with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Node label text or slotted SPA router <a> / <z-link>.",
+			"start": "Leading node icon before the label.",
+			"children": "Nested <z-tree-item> children."
+		},
+		"events": {},
+		"keyboard": [
+			{
+				"keys": "→ / ←",
+				"action": "Expand or collapse nested children."
+			},
+			{
+				"keys": "Enter / Space",
+				"action": "Select and activate the node."
+			}
+		],
+		"accessibility": "Sets role=\"treeitem\", aria-expanded (when children exist), aria-selected, and aria-disabled on the host.",
+		"cssParts": {
+			"base": "Interactive tree row container.",
+			"row": "Tree row container (alias of base).",
+			"icon": "Expand/collapse chevron icon.",
+			"label": "Node label or link wrapper.",
+			"body": "Indented container for nested children."
 		}
 	}
 }
