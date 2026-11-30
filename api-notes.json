@@ -2193,6 +2193,9 @@
 				"description": "Maximum height of the floating options panel before scrolling.",
 				"default": "16rem"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-option> and <z-option-group> children rendered and filtered inside the listbox panel."
 		}
 	},
 	"z-command": {
@@ -6238,6 +6241,9 @@
 				"description": "Maximum height of the floating options panel before scrolling.",
 				"default": "16rem"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-option> and <z-option-group> children rendered inside the listbox panel."
 		}
 	},
 	"z-separator": {
@@ -10176,6 +10182,89 @@
 			"cell": "Cell content container.",
 			"trigger": "Native sort button inside sortable header cells.",
 			"icon": "Decorative sort direction indicator icon."
+		}
+	},
+	"z-option": {
+		"summary": "A declarative option item for z-select and z-combobox with support for icons, avatars, descriptions, and shortcuts.",
+		"props": {
+			"value": {
+				"description": "Option value submitted when selected. Reflected."
+			},
+			"label": {
+				"description": "Optional plain-text label fallback and trigger display text. Defaults to the default slot text."
+			},
+			"description": {
+				"description": "Optional secondary description rendered below the option label."
+			},
+			"shortcut": {
+				"description": "Optional keyboard shortcut hint rendered at the inline end."
+			},
+			"keywords": {
+				"description": "Optional space-separated search keywords matched by z-combobox filtering."
+			},
+			"is-disabled": {
+				"description": "Prevents selecting this option and dims it.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the option with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"start": "Leading decorative icon, avatar, or swatch before the label.",
+			"end": "Trailing badge, metadata, or secondary cue after the label.",
+			"default": "Custom option label content. Falls back to the label or value attribute when empty."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets role=\"option\", aria-selected, and aria-disabled on the host so it participates directly in the parent listbox. Keyboard navigation is owned by the enclosing z-select or z-combobox.",
+		"cssParts": {
+			"base": "Primary option row container.",
+			"option": "Interactive option row container (alias of base).",
+			"label": "Primary option label text wrapper.",
+			"description": "Secondary description text below the label.",
+			"icon": "Trailing checkmark icon shown when the option is selected."
+		},
+		"cssProperties": {
+			"--z-option-bg": {
+				"description": "Resting background fill of the option row.",
+				"default": "transparent"
+			},
+			"--z-option-color": {
+				"description": "Resting text color of the option row.",
+				"default": "var(--text-primary)"
+			},
+			"--z-option-radius": {
+				"description": "Corner radius of the option row.",
+				"default": "var(--radius-sm)"
+			}
+		}
+	},
+	"z-option-group": {
+		"summary": "A declarative headed group for z-option elements inside z-select and z-combobox.",
+		"props": {
+			"label": {
+				"description": "Visible heading rendered above the grouped options. Reflected."
+			},
+			"is-disabled": {
+				"description": "Disables all z-option children in this group via inherited context.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the option group with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Grouped <z-option> children."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets role=\"group\" and aria-label from the label prop so assistive technology announces the group around its options.",
+		"cssParts": {
+			"base": "Outer group container.",
+			"label": "Visible group heading above the options."
 		}
 	}
 }

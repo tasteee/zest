@@ -9,6 +9,7 @@ import { c, css, event, useProp, useState, useHost, useEffect, useRef } from 'at
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
+import { OptionListContext, collectDeclarativeOptions, matchesOptionQuery, serializeSelectedValues } from '../shared/option-context'
 
 /*
  * z-combobox, a select you can type into. The trigger is a text input that
@@ -267,10 +268,29 @@ export const ZCombobox = c(
 		const [isOpen, setIsOpen] = useState(false)
 		const [query, setQuery] = useState('')
 		const [activeIndex, setActiveIndex] = useState(-1)
+		const [slotVersion, setSlotVersion] = useState(0)
 		const inherited = useGroupContext()
 		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 
-		const options: OptionT[] = Array.isArray(props.options) ? (props.options as OptionT[]) : []
+		useEffect(() => {
+			const el = host.current
+			const observer = new MutationObserver(() => setSlotVersion((v) => v + 1))
+			observer.observe(el, {
+				childList: true,
+				subtree: true,
+				characterData: true,
+				attributes: true,
+				attributeFilter: ['value', 'label', 'description', 'keywords', 'is-disabled', 'is-hidden']
+			})
+			return () => observer.disconnect()
+		}, [])
+
+		const rawOptions: OptionT[] = Array.isArray(props.options) ? (props.options as OptionT[]) : []
+		const declarativeOptions = collectDeclarativeOptions(host.current)
+		const isDeclarative = declarativeOptions.length > 0 && rawOptions.length === 0
+		const options: OptionT[] = isDeclarative
+			? declarativeOptions.map((o) => ({ value: o.value, label: o.label, isDisabled: o.isDisabled }))
+			: rawOptions
 		const selected = options.find((o) => o.value === value)
 		const hasValue = value != null && value !== ''
 		// The inner input holds the search text, not the selection, so its
@@ -296,7 +316,13 @@ export const ZCombobox = c(
 			validationMessage
 		})
 
-		const filtered = query ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase())) : options
+		const filtered = query
+			? (isDeclarative
+				? declarativeOptions
+					.filter((o) => matchesOptionQuery(o.label, query, o.description, o.keywords))
+					.map((o) => ({ value: o.value, label: o.label, isDisabled: o.isDisabled }))
+				: options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase())))
+			: options
 
 		useEffect(() => {
 			if (!isOpen) return
@@ -329,6 +355,23 @@ export const ZCombobox = c(
 			setQuery('')
 		}
 
+		OptionListContext.useProvider({
+			inList: isDeclarative,
+			selectedValuesKey: serializeSelectedValues(hasValue ? [value] : []),
+			activeValue: isOpen && filtered[activeIndex] ? filtered[activeIndex].value : undefined,
+			query,
+			isFiltering: true,
+			isDisabled,
+			selectOption: (val: string) => {
+				const opt = filtered.find((o) => o.value === val) ?? options.find((o) => o.value === val)
+				if (opt) commit(opt)
+			},
+			highlightOption: (val: string) => {
+				const idx = filtered.findIndex((o) => o.value === val)
+				if (idx >= 0) setActiveIndex(idx)
+			}
+		})
+
 		const enabled = filtered.flatMap((option, index) => option.isDisabled ? [] : [index])
 		useEffect(() => {
 			if (isDisabled) { setIsOpen(false); setQuery('') }
@@ -336,8 +379,8 @@ export const ZCombobox = c(
 		useEffect(() => {
 			if (!isOpen) return
 			if (!filtered[activeIndex] || filtered[activeIndex].isDisabled) setActiveIndex(enabled[0] ?? -1)
-			else host.current.shadowRoot?.querySelector<HTMLElement>(`#option-${activeIndex}`)?.scrollIntoView({ block: 'nearest' })
-		}, [isOpen, activeIndex, query, props.options])
+			else if (!isDeclarative) host.current.shadowRoot?.querySelector<HTMLElement>(`#option-${activeIndex}`)?.scrollIntoView({ block: 'nearest' })
+		}, [isOpen, activeIndex, query, props.options, slotVersion])
 		const onKeyDown = (e: KeyboardEvent) => {
 			if (isDisabled) return
 			if (e.key === 'Escape' || e.key === 'Tab') {
@@ -386,7 +429,7 @@ export const ZCombobox = c(
 						aria-expanded={isOpen ? 'true' : 'false'}
 						aria-autocomplete="list"
 						aria-controls="combobox-options"
-						aria-activedescendant={isOpen && activeIndex >= 0 ? `option-${activeIndex}` : undefined}
+						aria-activedescendant={isOpen && activeIndex >= 0 && !isDeclarative ? `option-${activeIndex}` : undefined}
 						onblur={() => { setIsOpen(false); setQuery('') }}
 						onfocus={() => { if (!isDisabled) { setIsOpen(true); setActiveIndex(enabled[0] ?? -1) } }}
 						oninput={(e: any) => {
@@ -420,8 +463,9 @@ export const ZCombobox = c(
 					role={filtered.length > 0 ? 'listbox' : undefined}
 					aria-label={filtered.length > 0 ? (accessibleName || t('options')) : undefined}
 				>
+						<slot onslotchange={() => setSlotVersion((v) => v + 1)} />
 						{filtered.length === 0 && <div class="empty" role="status">{t('noMatches')}</div>}
-						{filtered.map((opt, index) => {
+						{!isDeclarative && filtered.map((opt, index) => {
 							const optClass = ['option']
 								.concat(index === activeIndex ? ['is-active'] : [])
 								.concat(opt.value === value ? ['is-selected'] : [])

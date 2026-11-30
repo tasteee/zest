@@ -13,6 +13,7 @@ import { enabledIndicesOf, findPath, flattenOptionGroups, hasChildren, nodeAt, s
 import type { FlatOptionT, NestedOptionT } from '../shared/nested-options'
 export type { NestedOptionT } from '../shared/nested-options'
 import { reportMisuse } from '../shared/misuse'
+import { OptionListContext, collectDeclarativeOptions, serializeSelectedValues } from '../shared/option-context'
 
 /*
  * z-select, a custom dropdown. Trigger shows the selected label (or a
@@ -332,11 +333,32 @@ export const ZSelect = c(
 		// `isSubOpen` says the branch itself was just opened (hover/click/→).
 		const [activePath, setActivePath] = useState<number[]>([])
 		const [isSubOpen, setIsSubOpen] = useState(false)
+		const [slotVersion, setSlotVersion] = useState(0)
+
+		useEffect(() => {
+			const el = host.current
+			const observer = new MutationObserver(() => setSlotVersion((v) => v + 1))
+			observer.observe(el, {
+				childList: true,
+				subtree: true,
+				characterData: true,
+				attributes: true,
+				attributeFilter: ['value', 'label', 'description', 'keywords', 'is-disabled', 'is-hidden']
+			})
+			return () => observer.disconnect()
+		}, [])
 
 		const rawOptions: NestedOptionT[] = Array.isArray(props.options) ? (props.options as NestedOptionT[]) : []
+		const declarativeOptions = collectDeclarativeOptions(host.current)
+		const isDeclarative = declarativeOptions.length > 0 && rawOptions.length === 0
 		// Headed groups are flattened into their level up front, so every path,
 		// key and typeahead below works on plain levels.
-		const flattened = flattenOptionGroups(rawOptions)
+		const flattened = isDeclarative
+			? {
+				options: declarativeOptions.map((o) => ({ value: o.value, label: o.label, isDisabled: o.isDisabled })),
+				hasEmptyGroup: false
+			}
+			: flattenOptionGroups(rawOptions)
 		const options: OptionT[] = flattened.options
 		useEffect(() => {
 			if (!flattened.hasEmptyGroup) return
@@ -445,6 +467,26 @@ export const ZSelect = c(
 		}
 		const activate = (opt: OptionT, path: number[]) => hasChildren(opt) ? enterBranch(path) : commit(opt, path)
 
+		OptionListContext.useProvider({
+			inList: isDeclarative,
+			selectedValuesKey: serializeSelectedValues(hasValue ? [value] : []),
+			activeValue: isOpen && activeNode ? activeNode.value : undefined,
+			query: '',
+			isFiltering: false,
+			isDisabled,
+			selectOption: (val: string) => {
+				const idx = options.findIndex((o) => o.value === val)
+				if (idx >= 0) commit(options[idx], [idx])
+			},
+			highlightOption: (val: string) => {
+				const idx = options.findIndex((o) => o.value === val)
+				if (idx >= 0) {
+					setActivePath([idx])
+					setIsSubOpen(false)
+				}
+			}
+		})
+
 		useEffect(() => {
 			if (isDisabled) setIsOpen(false)
 		}, [isDisabled])
@@ -455,8 +497,10 @@ export const ZSelect = c(
 				setActivePath([rootEnabled[0] ?? -1])
 				return
 			}
-			host.current.shadowRoot?.querySelector<HTMLElement>(`#option-${activePath.join('-')}`)?.scrollIntoView({ block: 'nearest' })
-		}, [isOpen, activePath.join('-'), props.options])
+			if (!isDeclarative) {
+				host.current.shadowRoot?.querySelector<HTMLElement>(`#option-${activePath.join('-')}`)?.scrollIntoView({ block: 'nearest' })
+			}
+		}, [isOpen, activePath.join('-'), props.options, slotVersion])
 
 		// Submenus are their own top-layer panels, each anchored to its parent row.
 		// They leave the top layer when they leave the DOM, so only the autoUpdate
@@ -605,7 +649,7 @@ export const ZSelect = c(
 					aria-required={props.isRequired ? 'true' : undefined}
 					aria-haspopup="listbox"
 					aria-controls="select-options"
-					aria-activedescendant={isOpen && activeNode ? activeId : undefined}
+					aria-activedescendant={isOpen && activeNode && !isDeclarative ? activeId : undefined}
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
 					aria-invalid={isUserInvalid ? 'true' : undefined}
@@ -638,8 +682,9 @@ export const ZSelect = c(
 							data-parent={isRoot ? undefined : `option-${level.parentPath.join('-')}`}
 							popover="manual"
 						>
+							{isRoot && <slot onslotchange={() => setSlotVersion((v) => v + 1)} />}
 							{isRoot && options.length === 0 && <div class="empty">{t('noOptions')}</div>}
-							{segmentByGroup(level.nodes).map((segment) => {
+							{!isDeclarative && segmentByGroup(level.nodes).map((segment) => {
 								const renderedOptions = segment.entries.map((entry) => renderOption(entry.option, entry.index, level, depth, levelActive))
 								if (!segment.groupId) return renderedOptions
 								const headingId = `${segment.groupId}-heading`

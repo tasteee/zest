@@ -6094,6 +6094,12 @@
               "description": "Fired when an option is chosen."
             }
           ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-option> and <z-option-group> children rendered and filtered inside the listbox panel."
+            }
+          ],
           "cssProperties": [
             {
               "name": "--z-combobox-bg",
@@ -14013,6 +14019,259 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-option",
+          "name": "ZOption",
+          "description": "A declarative option item for z-select and z-combobox with support for icons, avatars, descriptions, and shortcuts.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Option value submitted when selected. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional plain-text label fallback and trigger display text. Defaults to the default slot text."
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional secondary description rendered below the option label."
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional keyboard shortcut hint rendered at the inline end."
+            },
+            {
+              "kind": "field",
+              "name": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional space-separated search keywords matched by z-combobox filtering."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selecting this option and dims it."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Option value submitted when selected. Reflected."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional plain-text label fallback and trigger display text. Defaults to the default slot text."
+            },
+            {
+              "name": "description",
+              "fieldName": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional secondary description rendered below the option label."
+            },
+            {
+              "name": "shortcut",
+              "fieldName": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional keyboard shortcut hint rendered at the inline end."
+            },
+            {
+              "name": "keywords",
+              "fieldName": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional space-separated search keywords matched by z-combobox filtering."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selecting this option and dims it."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "start",
+              "description": "Leading decorative icon, avatar, or swatch before the label."
+            },
+            {
+              "name": "end",
+              "description": "Trailing badge, metadata, or secondary cue after the label."
+            },
+            {
+              "name": "",
+              "description": "Custom option label content. Falls back to the label or value attribute when empty."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-option-bg",
+              "description": "Resting background fill of the option row.",
+              "default": "transparent"
+            },
+            {
+              "name": "--z-option-color",
+              "description": "Resting text color of the option row.",
+              "default": "var(--text-primary)"
+            },
+            {
+              "name": "--z-option-radius",
+              "description": "Corner radius of the option row.",
+              "default": "var(--radius-sm)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Primary option row container."
+            },
+            {
+              "name": "option",
+              "description": "Interactive option row container (alias of base)."
+            },
+            {
+              "name": "label",
+              "description": "Primary option label text wrapper."
+            },
+            {
+              "name": "description",
+              "description": "Secondary description text below the label."
+            },
+            {
+              "name": "icon",
+              "description": "Trailing checkmark icon shown when the option is selected."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-option-group",
+          "name": "ZOptionGroup",
+          "description": "A declarative headed group for z-option elements inside z-select and z-combobox.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible heading rendered above the grouped options. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables all z-option children in this group via inherited context."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option group with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible heading rendered above the grouped options. Reflected."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables all z-option children in this group via inherited context."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option group with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Grouped <z-option> children."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer group container."
+            },
+            {
+              "name": "label",
+              "description": "Visible group heading above the options."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-pagination",
           "name": "ZPagination",
           "description": "Numbered page navigation with previous and next arrows.",
@@ -16661,6 +16920,12 @@
               },
               "detail": "{ value: string; path: string[] }",
               "description": "Fired when an option is chosen. `path` lists the option values from the root down to the chosen leaf."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-option> and <z-option-group> children rendered inside the listbox panel."
             }
           ],
           "cssProperties": [
@@ -23751,6 +24016,22 @@
           "name": "z-number-range-input",
           "declaration": {
             "name": "ZNumberRangeInput",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-option",
+          "declaration": {
+            "name": "ZOption",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-option-group",
+          "declaration": {
+            "name": "ZOptionGroup",
             "module": "dist/zest.js"
           }
         },

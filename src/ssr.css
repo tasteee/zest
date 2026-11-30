@@ -12,7 +12,8 @@
 
 /* Elements explicitly hidden stay hidden before upgrade. */
 :is([is-hidden]):not(:defined),
-z-table-row:not(:defined) > [slot='detail'] {
+z-table-row:not(:defined) > [slot='detail'],
+:is(z-select, z-combobox):not(:defined) > :is(z-option, z-option-group) {
 	display: none;
 }
 

@@ -116,6 +116,8 @@ const restingFixtures: Record<string, string> = {
 	'z-number-input': '<z-number-input aria-label="Quantity" value="1"></z-number-input>',
 	'z-progress': '<z-progress aria-label="Upload" value="40"></z-progress>',
 	'z-select': '<z-select aria-label="Fruit"></z-select>',
+	'z-option': '<z-select aria-label="Fruit"><z-option value="apple">Apple</z-option></z-select>',
+	'z-option-group': '<z-select aria-label="Fruit"><z-option-group label="Citrus"><z-option value="orange">Orange</z-option></z-option-group></z-select>',
 	'z-slider': '<z-slider aria-label="Volume"></z-slider>',
 	'z-swap': '<z-swap aria-label="Mute"></z-swap>',
 	'z-textarea': '<z-textarea aria-label="Notes"></z-textarea>',

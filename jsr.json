@@ -81,6 +81,8 @@
 		"./z-nav-menu": "./dist/elements/z-nav-menu.js",
 		"./z-number-input": "./dist/elements/z-number-input.js",
 		"./z-number-range-input": "./dist/elements/z-number-range-input.js",
+		"./z-option": "./dist/elements/z-option.js",
+		"./z-option-group": "./dist/elements/z-option-group.js",
 		"./z-pagination": "./dist/elements/z-pagination.js",
 		"./z-pointer-follow": "./dist/elements/z-pointer-follow.js",
 		"./z-popover": "./dist/elements/z-popover.js",
