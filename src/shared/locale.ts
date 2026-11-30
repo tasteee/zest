@@ -144,7 +144,10 @@ export const englishStrings = {
 	zoom: 'Zoom',
 	zoomIn: 'Zoom in',
 	zoomOut: 'Zoom out',
-	cropPosition: 'Crop {x}% across, {y}% down, {zoom}× zoom'
+	cropPosition: 'Crop {x}% across, {y}% down, {zoom}× zoom',
+	navigation: 'Navigation',
+	openNavigation: 'Open navigation',
+	closeNavigation: 'Close navigation'
 } as const
 
 export type LocaleStringsT = { [Key in keyof typeof englishStrings]: string }

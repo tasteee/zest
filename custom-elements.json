@@ -2987,6 +2987,22 @@
             },
             {
               "kind": "field",
+              "name": "collapseBelow",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large'"
+              },
+              "description": "Container width below which the rail collapses into an off-canvas mobile drawer with a built-in toggle button."
+            },
+            {
+              "kind": "field",
+              "name": "isDrawerOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below`."
+            },
+            {
+              "kind": "field",
               "name": "isHidden",
               "type": {
                 "text": "boolean"
@@ -3044,6 +3060,22 @@
               "description": "Collapses the rail to a slim width and expands it while the pointer is over the rail."
             },
             {
+              "name": "collapse-below",
+              "fieldName": "collapseBelow",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large'"
+              },
+              "description": "Container width below which the rail collapses into an off-canvas mobile drawer with a built-in toggle button."
+            },
+            {
+              "name": "is-drawer-open",
+              "fieldName": "isDrawerOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below`."
+            },
+            {
               "name": "is-hidden",
               "fieldName": "isHidden",
               "type": {
@@ -3052,7 +3084,16 @@
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ isOpen: boolean }>"
+              },
+              "detail": "{ isOpen: boolean }",
+              "description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
+            }
+          ],
           "slots": [
             {
               "name": "sidebar-header",
@@ -3135,6 +3176,18 @@
             {
               "name": "screen",
               "description": "The inset scrollable main content screen."
+            },
+            {
+              "name": "trigger",
+              "description": "The mobile menu toggle button shown when collapsed below `collapse-below`."
+            },
+            {
+              "name": "panel",
+              "description": "The off-canvas slide-over drawer panel wrapping the rail in compact mode."
+            },
+            {
+              "name": "close",
+              "description": "The close button inside the mobile navigation drawer."
             }
           ]
         },
@@ -13021,6 +13074,22 @@
             },
             {
               "kind": "field",
+              "name": "collapseBelow",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large'"
+              },
+              "description": "Viewport width below which the horizontal nav bar collapses into a mobile toggle button and slide-over drawer."
+            },
+            {
+              "kind": "field",
+              "name": "isDrawerOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below`."
+            },
+            {
+              "kind": "field",
               "name": "isHidden",
               "type": {
                 "text": "boolean"
@@ -13054,6 +13123,22 @@
               "description": "Accent color of the active entry."
             },
             {
+              "name": "collapse-below",
+              "fieldName": "collapseBelow",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large'"
+              },
+              "description": "Viewport width below which the horizontal nav bar collapses into a mobile toggle button and slide-over drawer."
+            },
+            {
+              "name": "is-drawer-open",
+              "fieldName": "isDrawerOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below`."
+            },
+            {
               "name": "is-hidden",
               "fieldName": "isHidden",
               "type": {
@@ -13070,6 +13155,14 @@
               },
               "detail": "{ value: string }",
               "description": "When an item without an `href` is chosen."
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ isOpen: boolean }>"
+              },
+              "detail": "{ isOpen: boolean }",
+              "description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
             }
           ],
           "cssProperties": [
@@ -13132,6 +13225,10 @@
             {
               "name": "description",
               "description": "The secondary description of a submenu item."
+            },
+            {
+              "name": "close",
+              "description": "The close button inside the mobile navigation drawer."
             }
           ]
         },
@@ -16961,6 +17058,30 @@
                 "text": "boolean"
               },
               "description": "Flush rail (no background/border/radius/inline padding), hairline trailing border, for docking to a page edge."
+            },
+            {
+              "kind": "field",
+              "name": "collapseBelow",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large'"
+              },
+              "description": "Viewport width below which the sidebar automatically collapses into a mobile drawer or icon rail."
+            },
+            {
+              "kind": "field",
+              "name": "collapseMode",
+              "type": {
+                "text": "'drawer' | 'rail'"
+              },
+              "description": "How the sidebar adapts below `collapse-below`: a slide-over `drawer` with a toggle button (default), or an icon `rail`."
+            },
+            {
+              "kind": "field",
+              "name": "isDrawerOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below` in `drawer` mode."
             }
           ],
           "attributes": [
@@ -17011,6 +17132,30 @@
                 "text": "boolean"
               },
               "description": "Flush rail (no background/border/radius/inline padding), hairline trailing border, for docking to a page edge."
+            },
+            {
+              "name": "collapse-below",
+              "fieldName": "collapseBelow",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large'"
+              },
+              "description": "Viewport width below which the sidebar automatically collapses into a mobile drawer or icon rail."
+            },
+            {
+              "name": "collapse-mode",
+              "fieldName": "collapseMode",
+              "type": {
+                "text": "'drawer' | 'rail'"
+              },
+              "description": "How the sidebar adapts below `collapse-below`: a slide-over `drawer` with a toggle button (default), or an icon `rail`."
+            },
+            {
+              "name": "is-drawer-open",
+              "fieldName": "isDrawerOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens or closes the mobile navigation drawer when collapsed below `collapse-below` in `drawer` mode."
             }
           ],
           "events": [
@@ -17021,6 +17166,14 @@
               },
               "detail": "{ value: string }",
               "description": "When a link without an `href` is chosen."
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ isOpen: boolean }>"
+              },
+              "detail": "{ isOpen: boolean }",
+              "description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
             }
           ],
           "slots": [
@@ -17097,6 +17250,14 @@
             {
               "name": "footer",
               "description": "The pinned footer region wrapping the footer slot."
+            },
+            {
+              "name": "panel",
+              "description": "The slide-over mobile drawer container when collapsed below `collapse-below`."
+            },
+            {
+              "name": "close",
+              "description": "The close button inside the mobile navigation drawer."
             }
           ]
         },

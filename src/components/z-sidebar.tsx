@@ -1,7 +1,10 @@
 import { defineElement } from '../shared/define-element'
-import { c, css, event, useState, useEffect, useHost } from 'atomico'
+import { c, css, event, useState, useEffect, useHost, useProp, useRef } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { listOf, oneOf } from '../shared/prop-types'
+import { useCompactBreakpoint } from '../shared/responsive'
+import { useLocale } from '../shared/locale'
+import { trapModalTab } from '../shared/modal'
 
 /*
  * z-sidebar, a vertical navigation rail driven by an `items` array property.
@@ -17,14 +20,13 @@ import { listOf, oneOf } from '../shared/prop-types'
  * marked active with an accent tint and rule. A `header` slot and `footer`
  * slot bracket the nav, put a logo up top, a settings/account row at the
  * bottom, so this can double as a full site nav bar; their reserved
- * padding/border only appears once something is actually slotted in. Only
- * the nav in between scrolls (header/footer stay put) provided the host
- * itself has a bounded height (e.g. height: 100% inside a fixed-height
- * ancestor). `is-collapsed` shrinks it to an icon rail. `is-docked` strips
- * the card look (background, border, radius, inline padding) down to a
- * flush rail with a hairline trailing border, for docking flush against a
- * page edge instead of sitting inset as a panel. Fires `select` with
- * { value }.
+ * padding/border only appears once something is actually slotted in.
+ *
+ * `collapse-below="small | medium | large | extra-large"` adds built-in narrow
+ * viewport responsiveness: `collapse-mode="drawer"` (default) collapses the
+ * sidebar into a toggle button + slide-over modal drawer (`is-drawer-open`,
+ * `toggle` event), while `collapse-mode="rail"` collapses to an icon rail
+ * without mutating the consumer's `is-collapsed` prop.
  */
 const styles = css`
 	:host {
@@ -32,9 +34,6 @@ const styles = css`
 		flex-direction: column;
 		width: var(--z-sidebar-width, 16rem);
 		box-sizing: border-box;
-		/* fills a parent with a definite height (app shells), falls back to its
-		   natural content height inline; min-height: 0 lets it shrink and scroll
-		   its nav inside flex/grid parents. */
 		height: 100%;
 		min-height: 0;
 		max-height: 100%;
@@ -57,8 +56,19 @@ const styles = css`
 		--tone: var(--accent-tertiary);
 	}
 
-	:host([is-collapsed]) {
+	:host([is-collapsed]),
+	:host([data-compact-mode='rail']) {
 		width: var(--z-sidebar-collapsed-width, 4rem);
+	}
+
+	:host([data-compact-mode='drawer']) {
+		width: auto;
+		height: auto;
+		max-height: none;
+		padding: 0;
+		border: none;
+		background: transparent;
+		border-radius: 0;
 	}
 
 	:host([is-hidden]) {
@@ -73,12 +83,95 @@ const styles = css`
 		padding: var(--space-2) 0 var(--space-3);
 	}
 
+	:host([is-docked][data-compact-mode='drawer']) {
+		border-inline-end: none;
+		padding: 0;
+	}
+
+	.mobile-trigger,
+	.drawer-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--control-height-sm, 2rem);
+		height: var(--control-height-sm, 2rem);
+		padding: 0;
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--radius-md);
+		background: var(--control-surface, transparent);
+		color: var(--text-primary);
+		cursor: pointer;
+		transition: background-color var(--motion-fast) var(--ease-enter);
+	}
+
+	.mobile-trigger:hover,
+	.drawer-close:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+	}
+
+	.mobile-trigger:focus-visible,
+	.drawer-close:focus-visible {
+		outline: 2px solid var(--border-focus);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.mobile-trigger svg,
+	.drawer-close svg {
+		width: 1rem;
+		height: 1rem;
+		stroke: currentColor;
+		stroke-width: var(--icon-stroke-width);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		fill: none;
+	}
+
+	.backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: calc(var(--layer-overlay, 300) - 1);
+		background: color-mix(in oklch, var(--surface-page) 65%, transparent);
+	}
+
+	.drawer-close-row {
+		display: flex;
+		justify-content: flex-end;
+		padding-bottom: var(--space-2);
+	}
+
 	.base {
 		display: flex;
 		flex-direction: column;
 		flex: 1 1 auto;
 		min-height: 0;
 		width: 100%;
+	}
+
+	.base.is-drawer-panel {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-start: 0;
+		z-index: var(--layer-overlay, 300);
+		width: min(var(--z-sidebar-width, 16rem), 85vw);
+		max-width: 20rem;
+		box-sizing: border-box;
+		padding: var(--space-3);
+		background: var(--z-sidebar-bg, var(--surface-overlay));
+		border-inline-end: var(--control-border-width) solid var(--z-sidebar-border-color, var(--border-default));
+		box-shadow: var(--shadow-overlay);
+		transition: translate var(--motion-slow) var(--ease-enter);
+	}
+
+	.base.is-drawer-panel.is-closed {
+		visibility: hidden;
+		pointer-events: none;
+		translate: -105% 0;
+	}
+
+	.base.is-drawer-panel.is-open {
+		visibility: visible;
+		pointer-events: auto;
+		translate: 0 0;
 	}
 
 	.head.has-content {
@@ -98,14 +191,9 @@ const styles = css`
 		min-height: 0;
 		gap: var(--z-sidebar-gap, var(--space-1));
 		overflow-y: auto;
-		/* keeps rows off the scrollbar; padding sits between content and bar */
 		padding-inline-end: var(--space-2);
 	}
 
-	/* Firefox has no ::-webkit-scrollbar and never draws arrows, give it the
-	   standard thin themed bar. Chromium must NOT get scrollbar-width: with it set,
-	   Chrome falls back to the OS scrollbar (stepper arrows on Windows) and ignores
-	   the custom rules below. */
 	@supports not selector(::-webkit-scrollbar) {
 		nav {
 			scrollbar-width: thin;
@@ -113,7 +201,6 @@ const styles = css`
 		}
 	}
 
-	/* WebKit / Chromium, slim, track-less, arrow-less */
 	nav::-webkit-scrollbar {
 		width: 6px;
 	}
@@ -127,14 +214,12 @@ const styles = css`
 	nav::-webkit-scrollbar-thumb:hover {
 		background: var(--border-strong);
 	}
-	/* No stepper arrows: Windows Chromium renders them otherwise. */
 	nav::-webkit-scrollbar-button {
 		display: none;
 		width: 0;
 		height: 0;
 	}
 
-	/* links inside a group keep the same rhythm as top-level links */
 	.group {
 		display: flex;
 		flex-direction: column;
@@ -148,7 +233,6 @@ const styles = css`
 		gap: var(--space-2);
 		width: 100%;
 		box-sizing: border-box;
-		/* bottom is 4px short of the 14px it reads as: the group gap adds the rest */
 		padding: var(--space-1-5) var(--space-2-5) var(--space-2-5);
 		font-family: inherit;
 		font-size: var(--font-size-xs);
@@ -169,7 +253,6 @@ const styles = css`
 		padding-top: var(--space-2);
 	}
 
-	/* a group nested inside a group: a quieter, sentence-case sub-heading */
 	.group .group .group-label {
 		padding: var(--space-2) var(--space-2-5) var(--space-0-5) var(--space-5);
 		font-weight: var(--font-weight-semibold);
@@ -213,7 +296,7 @@ const styles = css`
 		transform: rotate(0deg);
 	}
 
-	:host([is-collapsed]) .group-label {
+	.base.is-rail .group-label {
 		visibility: hidden;
 		height: 0.5rem;
 		padding: 0;
@@ -252,7 +335,7 @@ const styles = css`
 		background: color-mix(in oklch, var(--tone) 12%, transparent);
 	}
 
-	:host(:not([is-collapsed])) .group .link {
+	.base:not(.is-rail) .group .link {
 		margin-inline-start: var(--space-2);
 		width: calc(100% - 0.5rem);
 	}
@@ -266,7 +349,7 @@ const styles = css`
 		margin-bottom: var(--space-2);
 	}
 
-	:host(:not([is-collapsed])) .group .group .link {
+	.base:not(.is-rail) .group .group .link {
 		margin-inline-start: var(--space-4);
 		width: calc(100% - 1rem);
 	}
@@ -286,14 +369,12 @@ const styles = css`
 		flex-shrink: 0;
 	}
 
-	/* the initial is a collapsed-only fallback for links without an icon, so the
-	   rail never renders an empty row when labels are hidden. */
 	.initial {
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-semibold);
 	}
 
-	:host(:not([is-collapsed])) .initial {
+	.base:not(.is-rail) .initial {
 		display: none;
 	}
 
@@ -306,18 +387,16 @@ const styles = css`
 			max-width var(--motion-fast) var(--ease-enter);
 	}
 
-	/* Collapsed rail: labels fade + slide away (rather than snap) so the width
-	   animation reads as a smooth expand/collapse. */
-	:host([is-collapsed]) .link-label {
+	.base.is-rail .link-label {
 		opacity: 0;
 		max-width: 0;
 		pointer-events: none;
 	}
-	:host([is-collapsed]) .badge {
+	.base.is-rail .badge {
 		display: none;
 	}
 
-	:host([is-collapsed]) .link {
+	.base.is-rail .link {
 		justify-content: center;
 		gap: 0;
 		padding-inline: 0;
@@ -330,6 +409,13 @@ const styles = css`
 		border-radius: var(--radius-full);
 		background: color-mix(in oklch, var(--tone) 18%, transparent);
 		color: var(--tone);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:host,
+		.base.is-drawer-panel {
+			transition: none;
+		}
 	}
 `
 
@@ -348,11 +434,56 @@ export const ZSidebar = c(
 		const [hasHeader, setHasHeader] = useState(false)
 		const [hasFooter, setHasFooter] = useState(false)
 		const [closedGroups, setClosedGroups] = useState<string[]>([])
+		const [isDrawerOpen, setIsDrawerOpen] = useProp<boolean>('isDrawerOpen')
 		const host = useHost()
+		const t = useLocale()
+		const panelRef = useRef<HTMLDivElement>()
+		const triggerRef = useRef<HTMLButtonElement>()
 
-		// keep the active entry in view when the value changes (e.g. arriving on
-		// a deep link whose entry sits far down a long nav). Only the nav scrolls,
-		// never the page around the sidebar.
+		const isCompact = useCompactBreakpoint(
+			host as unknown as { current: HTMLElement | null },
+			props.collapseBelow as string | undefined,
+			'viewport'
+		)
+		const compactMode = isCompact ? ((props.collapseMode as string) === 'rail' ? 'rail' : 'drawer') : undefined
+		const isDrawerMode = compactMode === 'drawer'
+		const isEffectiveRail = Boolean(props.isCollapsed) || compactMode === 'rail'
+
+		const setDrawer = (next: boolean) => {
+			if (Boolean(isDrawerOpen) === next) return
+			setIsDrawerOpen(next)
+			props.toggle({ isOpen: next })
+			if (!next && isDrawerMode) {
+				triggerRef.current?.focus()
+			}
+		}
+
+		useEffect(() => {
+			const el = host.current as HTMLElement | null
+			if (!el) return
+			if (compactMode) el.dataset.compactMode = compactMode
+			else delete el.dataset.compactMode
+		}, [compactMode])
+
+		useEffect(() => {
+			if (!isDrawerMode && isDrawerOpen) {
+				setIsDrawerOpen(false)
+				props.toggle({ isOpen: false })
+			}
+		}, [isDrawerMode])
+
+		useEffect(() => {
+			if (!isDrawerMode || !isDrawerOpen) return
+			const onKeyDown = (e: KeyboardEvent) => {
+				if (e.key === 'Escape') {
+					e.preventDefault()
+					setDrawer(false)
+				}
+			}
+			document.addEventListener('keydown', onKeyDown)
+			return () => document.removeEventListener('keydown', onKeyDown)
+		}, [isDrawerMode, isDrawerOpen])
+
 		useEffect(() => {
 			const root = (host.current as HTMLElement).shadowRoot
 			const nav = root?.querySelector('nav')
@@ -369,6 +500,7 @@ export const ZSidebar = c(
 		}
 
 		const pick = (link: LinkT) => {
+			if (isDrawerMode && isDrawerOpen) setDrawer(false)
 			if (!link.href) props.select({ value: link.value || link.label })
 		}
 
@@ -389,7 +521,17 @@ export const ZSidebar = c(
 				</>
 			)
 			return link.href ? (
-				<a key={key} part="option" class={cls} href={link.href} aria-current={isActive ? 'page' : undefined} title={link.label}>
+				<a
+					key={key}
+					part="option"
+					class={cls}
+					href={link.href}
+					aria-current={isActive ? 'page' : undefined}
+					title={link.label}
+					onclick={() => {
+						if (isDrawerMode && isDrawerOpen) setDrawer(false)
+					}}
+				>
 					{inner}
 				</a>
 			) : (
@@ -407,8 +549,6 @@ export const ZSidebar = c(
 			)
 		}
 
-		// Groups nest one level deep: a top-level group may hold links and
-		// sub-groups (rendered as quieter sub-headings). Order is the author's.
 		const renderEntry = (entry: EntryT, key: string): unknown => {
 			if (!isGroup(entry)) return renderLink(entry, `l-${key}`)
 			const isClosed = closedGroups.includes(key)
@@ -433,9 +573,64 @@ export const ZSidebar = c(
 			)
 		}
 
+		const baseClass = [
+			'base',
+			isEffectiveRail && !isDrawerMode ? 'is-rail' : '',
+			isDrawerMode ? 'is-drawer-panel' : '',
+			isDrawerMode ? (isDrawerOpen ? 'is-open' : 'is-closed') : ''
+		]
+			.filter(Boolean)
+			.join(' ')
+
 		return (
 			<host shadowDom>
-				<div class="base" part="base">
+				{isDrawerMode && (
+					<button
+						ref={triggerRef}
+						type="button"
+						class="mobile-trigger"
+						part="trigger"
+						aria-expanded={isDrawerOpen ? 'true' : 'false'}
+						aria-label={isDrawerOpen ? t('closeNavigation') : t('openNavigation')}
+						onclick={() => setDrawer(!isDrawerOpen)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<line x1="4" y1="6" x2="20" y2="6" />
+							<line x1="4" y1="12" x2="20" y2="12" />
+							<line x1="4" y1="18" x2="20" y2="18" />
+						</svg>
+					</button>
+				)}
+				{isDrawerMode && isDrawerOpen && (
+					<div class="backdrop" aria-hidden="true" onclick={() => setDrawer(false)} />
+				)}
+				<div
+					ref={panelRef}
+					class={baseClass}
+					part={isDrawerMode ? 'base panel' : 'base'}
+					role={isDrawerMode && isDrawerOpen ? 'dialog' : undefined}
+					aria-modal={isDrawerMode && isDrawerOpen ? 'true' : undefined}
+					aria-label={isDrawerMode && isDrawerOpen ? t('navigation') : undefined}
+					onkeydown={(e: KeyboardEvent) => {
+						if (isDrawerMode && isDrawerOpen) trapModalTab(e, panelRef.current)
+					}}
+				>
+					{isDrawerMode && (
+						<div class="drawer-close-row">
+							<button
+								type="button"
+								class="drawer-close"
+								part="close"
+								aria-label={t('closeNavigation')}
+								onclick={() => setDrawer(false)}
+							>
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<line x1="18" y1="6" x2="6" y2="18" />
+									<line x1="6" y1="6" x2="18" y2="18" />
+								</svg>
+							</button>
+						</div>
+					)}
 					<div class={hasHeader ? 'head has-content' : 'head'} part="header">
 						<slot
 							name="header"
@@ -461,7 +656,11 @@ export const ZSidebar = c(
 			isCollapsed: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			isDocked: { type: Boolean, reflect: true },
-			select: event<{ value: string }>({ bubbles: true, composed: true })
+			collapseBelow: { type: oneOf('small', 'medium', 'large', 'extra-large'), reflect: true },
+			collapseMode: { type: oneOf('drawer', 'rail'), reflect: true },
+			isDrawerOpen: { type: Boolean, reflect: true },
+			select: event<{ value: string }>({ bubbles: true, composed: true }),
+			toggle: event<{ isOpen: boolean }>({ bubbles: true, composed: true })
 		},
 		styles: [themedScrollbarStyles, styles]
 	}

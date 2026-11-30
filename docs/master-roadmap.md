@@ -80,11 +80,11 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **Auto-generated React Wrappers (`@tasteee/zest/react`):** Generate thin, strongly typed React component wrappers (`<ZButton>`, `<ZSelect>`, `<ZTable>`, etc.) straight from `custom-elements.json` so React 18 & 19 users get idiomatic `onChange`/`onSelect`, full generic/prop autocomplete, and **safe SSR hydration** (syncing properties and listeners on mount/hydrate without hand-rolled hooks like `site/src/zest/controls.tsx`).
 - [x] **Strip Atomico types from public `.d.ts` & drop `atomico` from `dependencies`:** Emit self-contained public declaration files so Atomico stays a pure internal build detail with zero footprint in consumer projects.
 - [x] **Vue (Volar) & Svelte IDE template typings:** Auto-generate `@tasteee/zest/vue` and `@tasteee/zest/svelte` type declarations from CEM.
-- [ ] **Document tree-shaken subpath imports prominently:** Highlight `@tasteee/zest/z-button` per-element imports and bundle budgets alongside the all-in-one import in `Installation.tsx` and `README.md`.
-- [ ] **Declarative Shadow DOM (DSD) SSR story:** Investigate and build an SSR/DSD path (since `atomico@2.2.0` removed `./ssr` from core) plus zero-FOUC `:not(:defined)` CSS rules so Next.js, Remix, and Astro SSR pages render cleanly without layout shift.
+- [x] **Document tree-shaken subpath imports prominently:** Highlight `@tasteee/zest/z-button` per-element imports and bundle budgets alongside the all-in-one import in `Installation.tsx` and `README.md`.
+- [x] **Declarative Shadow DOM (DSD) SSR story:** Investigate and build an SSR/DSD path (since `atomico@2.2.0` removed `./ssr` from core) plus zero-FOUC `:not(:defined)` CSS rules so Next.js, Remix, and Astro SSR pages render cleanly without layout shift.
 
 ### C. Responsive, Mobile & Touch Ergonomics
-- [ ] **App-shell responsiveness (`@container` / media):** Give `z-chassis`, `z-sidebar`, and `z-nav-menu` built-in narrow-viewport collapse/drawer modes so mobile navigation works out of the box.
+- [x] **App-shell responsiveness (`@container` / media):** Give `z-chassis`, `z-sidebar`, and `z-nav-menu` built-in narrow-viewport collapse/drawer modes so mobile navigation works out of the box.
 - [ ] **Responsive overlays & toolbars:** Add a mobile bottom-drawer adaptation mode for `z-dialog` and automatic overflow menu collapse for `z-toolbar`.
 - [ ] **Coarse-pointer touch targets via `::after` inset expansion (WCAG 2.2):** Add `@media (pointer: coarse)` invisible `::after { inset: -6px }` hit-area expansion on `xs`/`sm` buttons, close buttons, checkboxes, switches, and steppers so dense desktop layouts stay razor-tight while touchscreens hit accessible tap sizes.
 

@@ -38,11 +38,11 @@ tarball, installs it into a clean project, builds that project, clicks a
 
 | Framework | Status | Notes |
 | --- | --- | --- |
-| Plain HTML / ES modules | Supported, tested | `dist/zest.js` bundles Atomico, so no import map is needed. Fonts are opt-in (`fonts.css`). |
-| React 19 + TypeScript | Supported, tested | JSX typings ship with the package: add `/// <reference types="@tasteee/zest/react" />`. Props are camelCase properties, events are lowercase handlers (`onchange`). On hydration React applies neither properties nor `on*` listeners to custom elements; bind those through refs. |
-| Vue 3 | Supported, tested | Set `isCustomElement` for `z-*` tags; listen with `@change`; use `.prop` for rich bindings. No template typings. |
-| Svelte 5 | Supported, tested | Listen with `onchange`. No template typings. |
-| SSR | Markup only | The bundle needs DOM globals and cannot be imported in Node. Server output is the tags; elements upgrade in the browser. |
+| Plain HTML / ES modules | Supported, tested | `dist/zest.js` bundles Atomico with zero runtime dependencies; per-element subpaths (`@tasteee/zest/z-button`) tree-shake cleanly. Fonts are opt-in (`fonts.css`). |
+| React 18 & 19 + TypeScript | Supported, tested | Generated wrappers (`@tasteee/zest/react`) provide idiomatic `onChange`/`onSelect` handlers, typed refs, and SSR/hydration safety. Raw `<z-*>` JSX is also supported in React 19 via `/// <reference types="@tasteee/zest/react" />`. |
+| Vue 3 + Volar | Supported, tested | Set `isCustomElement` for `z-*` tags; add `/// <reference types="@tasteee/zest/vue" />` for Volar / `vue-tsc` template autocomplete and strict prop/event checking. |
+| Svelte 5 + svelte-check | Supported, tested | Listen with `onchange`; add `/// <reference types="@tasteee/zest/svelte" />` for `SvelteHTMLElements` template autocomplete and strict checking. |
+| SSR & Declarative Shadow DOM | Supported, tested | `@tasteee/zest/ssr.css` prevents FOUC and CLS via `:not(:defined)` rules; `@tasteee/zest/ssr` injects Declarative Shadow DOM (`<template shadowrootmode="open">`) in Node/Edge without DOM globals, and `defineElement` upgrades DSD shells cleanly in place. |
 
 ## Stability
 
