@@ -90,7 +90,7 @@ const styles = css`
 	}
 `
 
-export const gridProps = {
+const gridProps = {
 	columns: String,
 	rows: String,
 	smallColumns: String,

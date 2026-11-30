@@ -264,16 +264,42 @@ for (const entry of elementEntries) {
 	}
 }
 
-const declarationDir = join(root, 'dist', 'components')
-if (existsSync(declarationDir)) {
-	const declarationNames = new Set(readdirSync(declarationDir).filter((name) => name.endsWith('.d.ts')).map((name) => name.slice(0, -5)))
+const elementDeclarationDir = join(root, 'dist', 'elements')
+if (existsSync(elementDeclarationDir)) {
+	const declarationNames = new Set(readdirSync(elementDeclarationDir).filter((name) => name.endsWith('.d.ts')).map((name) => name.slice(0, -5)))
 	for (const tag of heldBackTags) {
 		if (declarationNames.has(tag)) failures.push(`${tag}.d.ts leaked into the public declaration output`)
 	}
 }
+if (existsSync(join(root, 'dist', 'components')) || existsSync(join(root, 'dist', 'shared'))) {
+	failures.push('intermediate dist/components or dist/shared declaration folders must be removed before publish')
+}
+
+// Every public .d.ts file under dist/ must be 100% free of Atomico type references.
+const collectDtsFiles = (dir) => {
+	const files = []
+	for (const entry of readdirSync(dir, { withFileTypes: true })) {
+		const full = join(dir, entry.name)
+		if (entry.isDirectory()) files.push(...collectDtsFiles(full))
+		else if (entry.name.endsWith('.d.ts')) files.push(full)
+	}
+	return files
+}
+for (const dtsPath of collectDtsFiles(join(root, 'dist'))) {
+	const content = readFileSync(dtsPath, 'utf8')
+	if (/atomico/i.test(content)) {
+		failures.push(`${dtsPath.slice(root.length + 1)} references atomico; public declarations must be self-contained`)
+	}
+}
 
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-if (!packageJson.dependencies?.atomico) failures.push('atomico must be a dependency because public declarations reference its types')
+if (packageJson.dependencies?.atomico) failures.push('atomico must not be a runtime dependency; public declarations are self-contained')
+if (packageJson.dependencies && Object.keys(packageJson.dependencies).length > 0) {
+	failures.push(`@tasteee/zest should have zero runtime dependencies (found: ${Object.keys(packageJson.dependencies).join(', ')})`)
+}
+if (!packageJson.peerDependencies?.react || !packageJson.peerDependenciesMeta?.react?.optional) {
+	failures.push('react must be listed as an optional peerDependency for @tasteee/zest/react')
+}
 if (packageJson.dependencies?.['@tasteee/wired']) failures.push('@tasteee/wired is internalized; it must not be a dependency')
 if (packageJson.exports?.['./fonts.css'] !== './dist/fonts.css') failures.push('package fonts.css subpath is missing')
 if (!existsSync(join(root, 'dist', 'fonts.css'))) failures.push('dist/fonts.css is missing')
@@ -296,15 +322,43 @@ const tokenRules = readFileSync(join(root, 'src', 'tokens.css'), 'utf8').replace
 if (/(^|\})\s*(html|body|button|input|label|::)/m.test(tokenRules)) failures.push('tokens.css must not contain element selectors; move them to document.css')
 if (readFileSync(join(root, 'dist', 'ink.css'), 'utf8').includes('fonts.googleapis.com')) failures.push('ink.css loads fonts from Google; that belongs to fonts.css')
 if (packageJson.exports?.['./react']?.types !== './dist/react.d.ts') failures.push('package react typings subpath is missing')
+if (packageJson.exports?.['./react']?.import !== './dist/react.js') failures.push('package react wrappers runtime subpath is missing')
+if (!existsSync(join(root, 'dist', 'react.js'))) {
+	failures.push('dist/react.js is missing')
+} else {
+	const reactJs = readFileSync(join(root, 'dist', 'react.js'), 'utf8')
+	if (!reactJs.startsWith('// @ts-self-types="./react.d.ts"')) failures.push('dist/react.js is missing @ts-self-types pragma')
+	for (const entry of elementEntries) {
+		if (!reactJs.includes(`export const ${entry.className} =`)) failures.push(`dist/react.js has no wrapper export for ${entry.className}`)
+	}
+}
 if (!existsSync(join(root, 'dist', 'react.d.ts'))) {
 	failures.push('dist/react.d.ts is missing')
 } else {
 	const reactTypes = readFileSync(join(root, 'dist', 'react.d.ts'), 'utf8')
-	for (const tag of entryTags) {
-		if (!reactTypes.includes(`'${tag}':`)) failures.push(`dist/react.d.ts has no typing for ${tag}`)
+	for (const entry of elementEntries) {
+		if (!reactTypes.includes(`'${entry.tag}':`)) failures.push(`dist/react.d.ts has no intrinsic typing for ${entry.tag}`)
+		if (!reactTypes.includes(`export declare const ${entry.className}:`)) failures.push(`dist/react.d.ts has no React wrapper typing for ${entry.className}`)
 	}
 	if (/\?:\s*unknown\b/.test(reactTypes) || /CustomEvent<unknown>/.test(reactTypes)) {
 		failures.push('dist/react.d.ts contains fallback unknown prop or event types')
+	}
+}
+for (const framework of ['vue', 'svelte']) {
+	if (packageJson.exports?.[`./${framework}`]?.types !== `./dist/${framework}.d.ts`) {
+		failures.push(`package ${framework} typings subpath is missing`)
+	}
+	const dtsPath = join(root, 'dist', `${framework}.d.ts`)
+	if (!existsSync(dtsPath)) {
+		failures.push(`dist/${framework}.d.ts is missing`)
+	} else {
+		const content = readFileSync(dtsPath, 'utf8')
+		for (const tag of entryTags) {
+			if (!content.includes(`'${tag}':`)) failures.push(`dist/${framework}.d.ts has no typing for ${tag}`)
+		}
+		if (/\?:\s*unknown\b/.test(content) || /CustomEvent<unknown>/.test(content)) {
+			failures.push(`dist/${framework}.d.ts contains fallback unknown prop or event types`)
+		}
 	}
 }
 if (packageJson.exports?.['./*']?.import !== './dist/elements/*.js') failures.push('package element import wildcard is missing')
@@ -317,7 +371,9 @@ if (!existsSync(join(root, 'jsr.json'))) {
 	if (jsrJson.name !== '@tasteink/zest') failures.push(`jsr.json name must be @tasteink/zest (found ${jsrJson.name})`)
 	if (jsrJson.version !== packageJson.version) failures.push(`jsr.json version (${jsrJson.version}) does not match package.json (${packageJson.version})`)
 	if (jsrJson.exports?.['.'] !== './dist/zest.js') failures.push('jsr.json root export is missing')
-	if (jsrJson.exports?.['./react'] !== './dist/react.d.ts') failures.push('jsr.json ./react export is missing')
+	if (jsrJson.exports?.['./react'] !== './dist/react.js') failures.push('jsr.json ./react export must point to ./dist/react.js')
+	if (jsrJson.exports?.['./vue'] !== './dist/vue.d.ts') failures.push('jsr.json ./vue export is missing')
+	if (jsrJson.exports?.['./svelte'] !== './dist/svelte.d.ts') failures.push('jsr.json ./svelte export is missing')
 	for (const tag of entryTags) {
 		if (jsrJson.exports?.[`./${tag}`] !== `./dist/elements/${tag}.js`) failures.push(`jsr.json missing export for ./${tag}`)
 		const elementJs = readFileSync(join(root, 'dist', 'elements', `${tag}.js`), 'utf8')

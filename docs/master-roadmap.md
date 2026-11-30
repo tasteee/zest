@@ -77,9 +77,9 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 
 ### B. React, TypeScript, Vue, Svelte & SSR DX
 - [x] **Fix [`scripts/build-jsx-types.mjs`](../scripts/build-jsx-types.mjs):** Export real TypeScript types for all array/object props and event payloads — bring the 49 `unknown` types in `dist/react.d.ts` down to **0**.
-- [ ] **Auto-generated React Wrappers (`@tasteee/zest/react`):** Generate thin, strongly typed React component wrappers (`<ZButton>`, `<ZSelect>`, `<ZTable>`, etc.) straight from `custom-elements.json` so React 18 & 19 users get idiomatic `onChange`/`onSelect`, full generic/prop autocomplete, and **safe SSR hydration** (syncing properties and listeners on mount/hydrate without hand-rolled hooks like `site/src/zest/controls.tsx`).
-- [ ] **Strip Atomico types from public `.d.ts` & drop `atomico` from `dependencies`:** Emit self-contained public declaration files so Atomico stays a pure internal build detail with zero footprint in consumer projects.
-- [ ] **Vue (Volar) & Svelte IDE template typings:** Auto-generate `@tasteee/zest/vue` and `@tasteee/zest/svelte` type declarations from CEM.
+- [x] **Auto-generated React Wrappers (`@tasteee/zest/react`):** Generate thin, strongly typed React component wrappers (`<ZButton>`, `<ZSelect>`, `<ZTable>`, etc.) straight from `custom-elements.json` so React 18 & 19 users get idiomatic `onChange`/`onSelect`, full generic/prop autocomplete, and **safe SSR hydration** (syncing properties and listeners on mount/hydrate without hand-rolled hooks like `site/src/zest/controls.tsx`).
+- [x] **Strip Atomico types from public `.d.ts` & drop `atomico` from `dependencies`:** Emit self-contained public declaration files so Atomico stays a pure internal build detail with zero footprint in consumer projects.
+- [x] **Vue (Volar) & Svelte IDE template typings:** Auto-generate `@tasteee/zest/vue` and `@tasteee/zest/svelte` type declarations from CEM.
 - [ ] **Document tree-shaken subpath imports prominently:** Highlight `@tasteee/zest/z-button` per-element imports and bundle budgets alongside the all-in-one import in `Installation.tsx` and `README.md`.
 - [ ] **Declarative Shadow DOM (DSD) SSR story:** Investigate and build an SSR/DSD path (since `atomico@2.2.0` removed `./ssr` from core) plus zero-FOUC `:not(:defined)` CSS rules so Next.js, Remix, and Astro SSR pages render cleanly without layout shift.
 

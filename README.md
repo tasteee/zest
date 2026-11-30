@@ -3,9 +3,9 @@
 A framework-agnostic web component library with dark and light themes. Use it in plain HTML, React, Vue, or Svelte.
 
 The components are built with [Atomico](https://atomicojs.dev) and ship as a
-self-contained bundle. Atomico and the syntax highlighter are bundled in at
-build time. `atomico` is still listed as a dependency, but only because the
-public type declarations reference its types.
+self-contained bundle with **zero runtime dependencies**. Atomico and the syntax
+highlighter are bundled in at build time, and all public `.d.ts` declarations
+are self-contained with no Atomico type references.
 
 ## Install
 
@@ -49,18 +49,28 @@ import '@tasteee/zest/ink.css'  // design tokens: CSS custom properties
 
 ### React
 
-```jsx
-import '@tasteee/zest'
+Use the auto-generated React 18 & 19 wrappers from `@tasteee/zest/react` for
+idiomatic camelCase event handlers (`onChange`, `onSelect`, `onRowClick`),
+typed refs, and SSR/hydration safety:
+
+```tsx
 import '@tasteee/zest/ink.css'
+import { ZButton, ZSwitch } from '@tasteee/zest/react'
 
 export function App() {
   return (
-    <z-button tone="primary" onClick={() => console.log('clicked')}>
-      Click me
-    </z-button>
+    <>
+      <ZSwitch label="Dark mode" onChange={(e) => console.log(e.detail.checked)} />
+      <ZButton tone="primary" onClick={() => console.log('clicked')}>
+        Click me
+      </ZButton>
+    </>
   )
 }
 ```
+
+Or use the raw custom elements directly in React 19 (`import '@tasteee/zest'` +
+`/// <reference types="@tasteee/zest/react" />`).
 
 ### Plain HTML
 
@@ -92,15 +102,23 @@ at `custom-elements.json` (referenced via the `customElements` field in
 editors that read the manifest show tag-name and attribute autocompletion with
 docs on hover.
 
-In React, one line turns on typed JSX for every element:
+In React, import the typed component wrappers from `@tasteee/zest/react`, or
+reference the typings once to enable raw `<z-*>` JSX across your project:
 
 ```ts
 /// <reference types="@tasteee/zest/react" />
 ```
 
-Props are camelCase properties, a wrong value such as `kind="huge"` is a
-compile error, and events are lowercase handlers (`onchange`) with a typed
-`detail`.
+For **Vue 3 (Volar / `vue-tsc`)** and **Svelte 5 (`svelte-check`)**, add one
+reference line for full template autocomplete and strict prop/event checking:
+
+```ts
+/// <reference types="@tasteee/zest/vue" />
+/// <reference types="@tasteee/zest/svelte" />
+```
+
+Wrong values such as `kind="huge"` are compile errors, and custom events carry
+their typed `detail` payload across React, Vue, and Svelte.
 
 ## Documentation
 

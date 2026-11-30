@@ -1,21 +1,21 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /*
- * The public API has two generated descriptions — custom-elements.json (what
- * the docs, the README catalog and editors read) and dist/components/*.d.ts
- * (what TypeScript consumers read). Both come from the source, by different
- * tools, so they can disagree without anything else noticing. This holds
- * them to each other: every field and event in the manifest is a prop in the
- * declaration with the same type, and every declared prop is in the manifest.
+ * The public API has two generated surfaces — custom-elements.json (what the
+ * docs, the README catalog, and editors read) and the shipped declaration files
+ * (dist/elements/<tag>.d.ts, dist/react.d.ts, dist/vue.d.ts, dist/svelte.d.ts).
+ * This contract holds them in sync: every public element's fields and types
+ * match its element interface, and every event is declared across all three
+ * framework typing files.
  *
- * Needs a build: `npm run build` produces both files.
+ * Needs a build: `pnpm build` produces these files.
  */
 
 const root = join(__dirname, '..', '..')
 const manifestPath = join(root, 'custom-elements.json')
-const declarationsDir = join(root, 'dist', 'components')
+const elementsDir = join(root, 'dist', 'elements')
 
 type ManifestElementT = {
 	tagName: string
@@ -24,108 +24,87 @@ type ManifestElementT = {
 	events: Array<{ name: string }>
 }
 
-const CONSTRUCTOR_TYPES: Record<string, string> = {
-	StringConstructor: 'string',
-	BooleanConstructor: 'boolean',
-	NumberConstructor: 'number',
-	ArrayConstructor: 'array',
-	ObjectConstructor: 'object',
-	FunctionConstructor: 'function',
-	PromiseConstructor: 'promise'
+const normalizeType = (text: string): string => {
+	const trimmed = text.replace(/;$/, '').replace(/\s+/g, ' ').trim()
+	if (/^'[^']+'(\s*\|\s*'[^']+')*$/.test(trimmed)) {
+		return `union:${trimmed
+			.split('|')
+			.map((member) => member.trim().replace(/^["']|["']$/g, ''))
+			.sort()
+			.join('|')}`
+	}
+	return trimmed
 }
 
-// `'sm' | 'md' | 'lg'` (manifest) and `"lg" | "md" | "sm"` (declaration) are
-// the same union; both become `union:lg|md|sm`.
-const unionKey = (text: string): string =>
-	`union:${text.split('|').map((member) => member.trim().replace(/^["']|["']$/g, '')).sort().join('|')}`
-
-// CustomType<'a' | 'b'> is a string union; CustomType<string[]> (listOf) is
-// kept as written.
-const customTypeKey = (inner: string): string => (/['"]/.test(inner) ? unionKey(inner) : inner.trim())
-
-// Reads `export declare const ZName: ...<{ props: { ... } }>` out of a
-// declaration file and returns each prop's name and coarse type.
-const readDeclaredProps = (source: string, name: string): Map<string, string> | null => {
-	const start = source.indexOf(`export declare const ${name}:`)
+const readElementInterfaceProps = (source: string, className: string): Map<string, string> | null => {
+	const header = `export interface ${className}Element extends `
+	const start = source.indexOf(header)
 	if (start < 0) return null
-	const propsStart = source.indexOf('props: {', start)
-	if (propsStart < 0) return null
-	let depth = 0
-	let end = propsStart + 'props: '.length
-	for (; end < source.length; end += 1) {
-		if (source[end] === '{') depth += 1
-		if (source[end] === '}') { depth -= 1; if (depth === 0) break }
+	const braceStart = source.indexOf('{', start)
+	if (braceStart < 0) return null
+	const braceEnd = source.indexOf('\n}', braceStart)
+	if (braceEnd < 0) {
+		if (source.slice(braceStart, braceStart + 2) === '{}') return new Map()
+		return null
 	}
-	const block = source.slice(propsStart + 'props: {'.length, end)
+	const block = source.slice(braceStart + 1, braceEnd)
 	const props = new Map<string, string>()
-	// Top-level entries only: `name: XConstructor;`, `name: {` or `name: import(...)`.
-	let nesting = 0
 	for (const rawLine of block.split('\n')) {
 		const line = rawLine.trim()
-		if (nesting === 0) {
-			const match = /^(\w+)\??: (.*)$/.exec(line)
-			if (match) {
-				const [, propName, rest] = match
-				const constructor = /(\w+Constructor)/.exec(rest)?.[1]
-				const isEvent = /EventProp|CustomEvent|EventInit/.test(rest)
-				const union = /CustomType<([^>]+)>/.exec(rest)?.[1]
-				props.set(propName, isEvent ? 'event' : union ? customTypeKey(union) : constructor ? CONSTRUCTOR_TYPES[constructor] ?? constructor : 'custom')
-			}
-		}
-		nesting += (line.match(/{/g) ?? []).length - (line.match(/}/g) ?? []).length
-	}
-	// A nested `{ type: XConstructor; ... }` entry was recorded as its constructor above
-	// only when the constructor sat on the same line; resolve the rest by re-scanning.
-	for (const [propName, type] of props) {
-		if (type !== 'custom') continue
-		const entry = new RegExp(`\\n\\s*${propName}\\??: \\{[^}]*`, 'm').exec(block)?.[0] ?? ''
-		const union = /CustomType<([^>]+)>/.exec(entry)?.[1]
-		const constructor = /type: (\w+Constructor)/.exec(entry)?.[1]
-		if (union) props.set(propName, customTypeKey(union))
-		else if (constructor) props.set(propName, CONSTRUCTOR_TYPES[constructor] ?? constructor)
-		else if (/EventProp|CustomEvent/.test(entry)) props.set(propName, 'event')
+		if (!line || line.startsWith('/**') || line.startsWith('*') || line.startsWith('readonly ')) continue
+		if (/^\w+\s*\(/.test(line)) continue // imperative methods like checkValidity(), reset()
+		const match = /^(\w+)\?:\s*(.+);$/.exec(line)
+		if (match) props.set(match[1], normalizeType(match[2]))
 	}
 	return props
 }
 
-const loadDeclarations = (): string => {
-	if (!existsSync(declarationsDir)) throw new Error('dist/components is missing — run `npm run build` first')
-	return readdirSync(declarationsDir)
-		.filter((file) => file.endsWith('.d.ts'))
-		.map((file) => readFileSync(join(declarationsDir, file), 'utf8'))
-		.join('\n')
-}
-
-describe('custom-elements.json agrees with the declarations', () => {
-	if (!existsSync(manifestPath)) throw new Error('custom-elements.json is missing — run `npm run build` first')
+describe('custom-elements.json agrees with the public declarations', () => {
+	if (!existsSync(manifestPath)) throw new Error('custom-elements.json is missing — run `pnpm build` first')
 	const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { modules: Array<{ declarations?: ManifestElementT[] }> }
 	const elements = manifest.modules.flatMap((module) => module.declarations ?? []).filter((declaration) => declaration.tagName)
-	const declarations = loadDeclarations()
+	const reactDts = readFileSync(join(root, 'dist', 'react.d.ts'), 'utf8')
+	const vueDts = readFileSync(join(root, 'dist', 'vue.d.ts'), 'utf8')
+	const svelteDts = readFileSync(join(root, 'dist', 'svelte.d.ts'), 'utf8')
 
 	it('has elements to check', () => {
 		expect(elements.length).toBeGreaterThan(0)
 	})
 
-	it.each(elements.map((element) => [element.tagName, element] as const))('<%s>', (_tag, element) => {
-		const declared = readDeclaredProps(declarations, element.name)
-		expect(declared, `no declaration found for ${element.name}`).not.toBeNull()
+	it.each(elements.map((element) => [element.tagName, element] as const))('<%s>', (tag, element) => {
+		const dtsPath = join(elementsDir, `${tag}.d.ts`)
+		expect(existsSync(dtsPath), `missing ${tag}.d.ts`).toBe(true)
+		const source = readFileSync(dtsPath, 'utf8')
+		expect(source).toContain(`export declare const ${element.name}:`)
+
+		const declared = readElementInterfaceProps(source, element.name)
+		expect(declared, `no interface ${element.name}Element found in ${tag}.d.ts`).not.toBeNull()
 
 		const problems: string[] = []
 		for (const member of element.members) {
 			const declaredType = declared!.get(member.name)
-			if (declaredType === undefined) { problems.push(`manifest field "${member.name}" is not a declared prop`); continue }
-			const rawManifestType = member.type?.text ?? ''
-			const manifestType = rawManifestType.includes('|') ? unionKey(rawManifestType) : rawManifestType
-			const comparable = ['string', 'boolean', 'number', 'array', 'object', 'function', 'promise'].includes(declaredType) || declaredType.startsWith('union:') || declaredType.endsWith('[]')
-			if (comparable && manifestType && manifestType !== declaredType) problems.push(`"${member.name}" is ${rawManifestType} in the manifest but ${declaredType} in the declaration`)
+			if (declaredType === undefined) {
+				problems.push(`manifest field "${member.name}" is not on ${element.name}Element`)
+				continue
+			}
+			const manifestType = normalizeType(member.type?.text ?? '')
+			if (manifestType && manifestType !== declaredType) {
+				problems.push(`"${member.name}" is ${manifestType} in manifest but ${declaredType} on ${element.name}Element`)
+			}
 		}
-		for (const event of element.events) {
-			if (declared!.get(event.name) !== 'event') problems.push(`manifest event "${event.name}" is not a declared event prop`)
-		}
-		const known = new Set([...element.members.map((member) => member.name), ...element.events.map((event) => event.name)])
+
+		const known = new Set(element.members.map((member) => member.name))
 		for (const propName of declared!.keys()) {
-			if (!known.has(propName)) problems.push(`declared prop "${propName}" is not in the manifest`)
+			if (!known.has(propName)) problems.push(`declared property "${propName}" is not in the manifest`)
 		}
+
+		for (const event of element.events) {
+			if (!reactDts.includes(`on${event.name}?:`)) problems.push(`react.d.ts missing intrinsic event on${event.name}`)
+			const vueHandler = `on${event.name[0].toUpperCase()}${event.name.slice(1)}?:`
+			if (!vueDts.includes(vueHandler)) problems.push(`vue.d.ts missing event ${vueHandler}`)
+			if (!svelteDts.includes(`on${event.name}?:`)) problems.push(`svelte.d.ts missing event on${event.name}`)
+		}
+
 		expect(problems).toEqual([])
 	})
 })

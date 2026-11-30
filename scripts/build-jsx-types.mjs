@@ -1,274 +1,361 @@
-// Generates dist/react.d.ts: JSX typings so a React + TypeScript app can use
-// every public zest element with its real props and typed event payloads, with
-// no hand-written declarations and zero `unknown` fallbacks.
+// Generates framework IDE & TypeScript declaration files straight from
+// custom-elements.json + the TypeScript AST of src/, with zero `unknown`
+// fallbacks and zero Atomico references:
 //
-// Built from custom-elements.json + the TypeScript AST of src/, so every
-// referenced prop/event type is emitted self-contained right in dist/react.d.ts
-// and can also be imported directly from `@tasteee/zest/react`.
-//
-// Use it from the app:
-//
-//   /// <reference types="@tasteee/zest/react" />
-//
-// or import types directly:
-//
-//   import type { TableColumnT, ColorDetailT } from '@tasteee/zest/react'
+//   dist/react.d.ts   — Typed React 18/19 wrappers (`ZButton`, `ZSelect`, …),
+//                       prop/element types, and React JSX IntrinsicElements.
+//   dist/vue.d.ts     — Vue 3 / Volar `GlobalComponents` + `IntrinsicElementAttributes`.
+//   dist/svelte.d.ts  — Svelte 5 `SvelteHTMLElements` template typings.
 
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import ts from 'typescript'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+	createTypeResolver,
+	eventToReactProp,
+	eventToVueProp,
+	formatJsDoc,
+	isAttributeType,
+	loadManifestElements,
+	projectRoot
+} from './lib-types.mjs'
 
-const here = dirname(fileURLToPath(import.meta.url))
-const root = join(here, '..')
-const srcDir = join(root, 'src')
-const manifest = JSON.parse(readFileSync(join(root, 'custom-elements.json'), 'utf8'))
-const elements = manifest.modules.flatMap((module) => module.declarations ?? []).filter((declaration) => declaration.customElement)
+const elements = loadManifestElements()
+const resolver = createTypeResolver()
 
-// --- 1. Index exported types and `as const` objects across src/ ---------------
-
-const sourceFiles = []
-const walk = (dir) => {
-	for (const entry of readdirSync(dir, { withFileTypes: true })) {
-		if (entry.name === '_tests') continue
-		const full = join(dir, entry.name)
-		if (entry.isDirectory()) walk(full)
-		else if (/\.tsx?$/.test(entry.name)) sourceFiles.push(full)
-	}
-}
-walk(srcDir)
-
-const unwrap = (node) => {
-	let current = node
-	while (current && (ts.isAsExpression(current) || ts.isParenthesizedExpression(current) || ts.isSatisfiesExpression?.(current))) {
-		current = current.expression
-	}
-	return current
-}
-
-const constObjects = new Map()
-const rawTypeDecls = new Map()
-
-for (const file of sourceFiles) {
-	const sourceText = readFileSync(file, 'utf8')
-	const sf = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
-
-	sf.forEachChild((node) => {
-		if (ts.isVariableStatement(node)) {
-			for (const decl of node.declarationList.declarations) {
-				if (!decl.initializer || !ts.isIdentifier(decl.name)) continue
-				const init = unwrap(decl.initializer)
-				if (init && ts.isObjectLiteralExpression(init)) {
-					constObjects.set(decl.name.text, init)
-				}
-			}
-			return
-		}
-
-		const isExported = Boolean(node.modifiers?.some((mod) => mod.kind === ts.SyntaxKind.ExportKeyword))
-		if (!isExported) return
-
-		if (ts.isTypeAliasDeclaration(node)) {
-			const name = node.name.text
-			rawTypeDecls.set(name, { kind: 'type', name, node, sf })
-		} else if (ts.isInterfaceDeclaration(node)) {
-			const name = node.name.text
-			rawTypeDecls.set(name, { kind: 'interface', name, node, sf })
+const resolvedElements = elements.map((element) => {
+	const attrs = (element.attributes ?? []).map((attr) => {
+		const typeText = resolver.ensureTypeResolved(attr.type?.text ?? '', `${element.tagName}.${attr.fieldName}`)
+		return {
+			...attr,
+			typeText,
+			isAttr: isAttributeType(typeText),
+			isBoolean: typeText === 'boolean'
 		}
 	})
-}
 
-// Resolve string values of a `const Foo = { a: 'a', ...Other } as const` object
-// so `(typeof Foo)[keyof typeof Foo]` collapses cleanly to `'a' | ...`.
-const collectConstStringValues = (name, seen = new Set()) => {
-	if (seen.has(name)) return null
-	seen.add(name)
-	const obj = constObjects.get(name)
-	if (!obj) return null
-	const values = []
-	for (const prop of obj.properties) {
-		if (ts.isSpreadAssignment(prop) && ts.isIdentifier(prop.expression)) {
-			const nested = collectConstStringValues(prop.expression.text, seen)
-			if (!nested) return null
-			values.push(...nested)
-		} else if (ts.isPropertyAssignment(prop) && ts.isStringLiteral(prop.initializer)) {
-			values.push(`'${prop.initializer.text}'`)
-		} else {
-			return null
+	const events = (element.events ?? []).map((evt) => {
+		const rawDetail = (evt.detail ?? 'void').replace(/\s+/g, ' ').trim()
+		const detailType =
+			rawDetail === 'void' ? 'null' : resolver.ensureTypeResolved(rawDetail, `${element.tagName}.on${evt.name}`)
+		return {
+			...evt,
+			detailType,
+			reactProp: eventToReactProp(evt.name),
+			vueProp: eventToVueProp(evt.name)
 		}
+	})
+
+	return {
+		...element,
+		elementInterface: `${element.name}Element`,
+		propsInterface: `${element.name}Props`,
+		resolvedAttrs: attrs,
+		resolvedEvents: events
 	}
-	return values.length ? [...new Set(values)] : null
-}
+})
 
-const printer = ts.createPrinter({ removeComments: true })
-
-const formatTypeNode = (node, sf) =>
-	printer
-		.printNode(ts.EmitHint.Unspecified, node, sf)
-		.replace(/\s*\n\s*/g, ' ')
-		.replace(/\{\s+/g, '{ ')
-		.replace(/\s+\}/g, ' }')
-		.replace(/;\s+/g, '; ')
-		.replace(/^\|\s*/, '')
-		.trim()
-
-const resolveTypeBody = (entry) => {
-	if (entry.kind === 'interface') {
-		return formatTypeNode(entry.node, entry.sf)
-	}
-	const typeNode = entry.node.type
-	// Detect `(typeof Name)[keyof typeof Name]`
-	if (ts.isIndexedAccessTypeNode(typeNode)) {
-		const obj = ts.isParenthesizedTypeNode(typeNode.objectType) ? typeNode.objectType.type : typeNode.objectType
-		const idx = typeNode.indexType
-		if (
-			ts.isTypeQueryNode(obj) &&
-			ts.isIdentifier(obj.exprName) &&
-			ts.isTypeOperatorNode(idx) &&
-			idx.operator === ts.SyntaxKind.KeyOfKeyword &&
-			ts.isTypeQueryNode(idx.type) &&
-			ts.isIdentifier(idx.type.exprName) &&
-			obj.exprName.text === idx.type.exprName.text
-		) {
-			const unionValues = collectConstStringValues(obj.exprName.text)
-			if (unionValues) return `export type ${entry.name} = ${unionValues.join(' | ')}`
-		}
-	}
-	const bodyText = formatTypeNode(typeNode, entry.sf)
-	return `export type ${entry.name} = ${bodyText}`
-}
-
-// --- 2. Extract referenced type identifiers via TypeScript AST ----------------
-
-const BUILTIN_TYPES = new Set([
-	'Array',
-	'ReadonlyArray',
-	'Record',
-	'Partial',
-	'Required',
-	'Readonly',
-	'Pick',
-	'Omit',
-	'File',
-	'Element',
-	'HTMLElement',
-	'Event',
-	'CustomEvent'
-])
-
-const getReferencedTypeNames = (typeExprText) => {
-	const sf = ts.createSourceFile('__expr.ts', `type __Probe = ${typeExprText}`, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
-	const refs = new Set()
-	const visit = (node) => {
-		if (ts.isTypeReferenceNode(node)) {
-			const name = ts.isIdentifier(node.typeName) ? node.typeName.text : node.typeName.getText(sf)
-			if (!BUILTIN_TYPES.has(name)) refs.add(name)
-		}
-		ts.forEachChild(node, visit)
-	}
-	visit(sf)
-	return [...refs]
-}
-
-// --- 3. Resolve all element prop & event types (fail on any unknown/missing) --
-
-const usedTypes = new Map()
-const unresolvedErrors = []
-
-const ensureTypeResolved = (typeText, contextLabel) => {
-	const normalized = typeText.replace(/\s+/g, ' ').trim()
-	if (!normalized || normalized === 'unknown' || normalized === 'array' || normalized === 'object') {
-		unresolvedErrors.push(`${contextLabel}: untyped "${normalized || '(empty)'}" — use listOf<T>(), tupleOf<T>(), objectOf<T>(), or event<DetailT>()`)
-		return 'unknown'
-	}
-
-	const queue = getReferencedTypeNames(normalized)
-	while (queue.length) {
-		const typeName = queue.shift()
-		if (usedTypes.has(typeName)) continue
-		const entry = rawTypeDecls.get(typeName)
-		if (!entry) {
-			unresolvedErrors.push(`${contextLabel}: unresolved type "${typeName}" in "${normalized}" (export the type from src/)`)
-			continue
-		}
-		const resolvedDecl = resolveTypeBody(entry)
-		usedTypes.set(typeName, resolvedDecl)
-		const rhs = entry.kind === 'type' ? resolvedDecl.slice(resolvedDecl.indexOf('=') + 1).trim() : resolvedDecl
-		for (const nestedRef of getReferencedTypeNames(rhs)) {
-			if (!usedTypes.has(nestedRef)) queue.push(nestedRef)
-		}
-	}
-
-	return normalized
-}
-
-const getPropType = (tagName, attribute) => {
-	const typeText = attribute.type?.text ?? ''
-	return ensureTypeResolved(typeText, `${tagName}.${attribute.fieldName}`)
-}
-
-const getEventDetail = (tagName, event) => {
-	const detail = (event.detail ?? 'void').replace(/\s+/g, ' ').trim()
-	if (detail === 'void') return 'null'
-	return ensureTypeResolved(detail, `${tagName}.on${event.name}`)
-}
-
-const renderElement = (declaration) => {
-	const propLines = (declaration.attributes ?? []).map(
-		(attribute) => `\t\t${attribute.fieldName}?: ${getPropType(declaration.tagName, attribute)}`
-	)
-	const eventLines = (declaration.events ?? []).map(
-		(event) => `\t\ton${event.name}?: (event: CustomEvent<${getEventDetail(declaration.tagName, event)}>) => void`
-	)
-	const lines = [...propLines, ...eventLines]
-	const body = lines.length ? `{\n${lines.join('\n')}\n\t}` : '{}'
-	return `\t\t\t\t'${declaration.tagName}': ZestProps<${body.replace(/\n\t/g, '\n\t\t\t\t')}>`
-}
-
-const body = elements.map(renderElement).join('\n')
-
-if (unresolvedErrors.length) {
-	console.error(`build-jsx-types: ${unresolvedErrors.length} unresolved or untyped prop/event(s):`)
-	for (const error of unresolvedErrors) console.error(`  - ${error}`)
+if (resolver.unresolvedErrors.length) {
+	console.error(`build-jsx-types: ${resolver.unresolvedErrors.length} unresolved or untyped prop/event(s):`)
+	for (const error of resolver.unresolvedErrors) console.error(`  - ${error}`)
 	process.exit(1)
 }
 
-const exportedTypeDecls = [...usedTypes.entries()]
-	.sort(([a], [b]) => a.localeCompare(b))
-	.map(([, decl]) => decl)
+const exportedTypeDecls = resolver.getSortedDeclarations()
+const elementTypeImports = resolvedElements
+	.map((el) => `import type { ${el.elementInterface} } from './elements/${el.tagName}.js';`)
+	.join('\n')
+const elementTypeReExports = resolvedElements
+	.map((el) => `export type { ${el.elementInterface} } from './elements/${el.tagName}.js';`)
 	.join('\n')
 
-const header = `// Generated by scripts/build-jsx-types.mjs from custom-elements.json. Do not edit.
+// ---------------------------------------------------------------------------
+// 1. dist/react.d.ts — React wrappers + React JSX IntrinsicElements
+// ---------------------------------------------------------------------------
+
+const renderReactWrapperDecls = (el) => {
+	const propLines = el.resolvedAttrs.map(
+		(attr) => `${formatJsDoc(attr.description, '\t')}\t${attr.fieldName}?: ${attr.typeText};`
+	)
+	const eventLines = el.resolvedEvents.map(
+		(evt) =>
+			`${formatJsDoc(evt.description, '\t')}\t${evt.reactProp}?: (event: CustomEvent<${evt.detailType}>) => void;`
+	)
+	const ownLines = [...propLines, ...eventLines]
+	const ownType = ownLines.length ? `{\n${ownLines.join('\n')}\n}` : '{}'
+	const doc = formatJsDoc(el.description, '')
+
+	return [
+		`export type ${el.propsInterface} = ZestReactProps<${el.elementInterface}, ${ownType}>;`,
+		`${doc}export declare const ${el.name}: React.ForwardRefExoticComponent<${el.propsInterface}>;`
+	].join('\n')
+}
+
+const renderReactIntrinsicElement = (el) => {
+	const propLines = el.resolvedAttrs.map((attr) => `\t\t\t\t\t${attr.fieldName}?: ${attr.typeText};`)
+	const eventLines = el.resolvedEvents.map(
+		(evt) => `\t\t\t\t\ton${evt.name}?: (event: CustomEvent<${evt.detailType}>) => void;`
+	)
+	const lines = [...propLines, ...eventLines]
+	const body = lines.length ? `{\n${lines.join('\n')}\n\t\t\t\t}` : '{}'
+	return `\t\t\t\t'${el.tagName}': ZestIntrinsicProps<${el.elementInterface}, ${body}>;`
+}
+
+const reactDts = `// Generated by scripts/build-jsx-types.mjs from custom-elements.json. Do not edit.
 //
-// JSX typings for the zest elements in React. Add this once:
+// Typed React 18 & 19 component wrappers and JSX intrinsic element typings.
+//
+// Use wrappers directly (SSR- & hydration-safe, works in React 18 & 19):
+//
+//   import { ZButton, ZSelect, ZTable } from '@tasteee/zest/react'
+//
+// Or enable raw custom element JSX (<z-button>, <z-select>) via a single reference:
 //
 //   /// <reference types="@tasteee/zest/react" />
-//
-// Props are the element's camelCase properties (\`isOpen\`, not \`is-open\`).
-// Events are lowercase handlers named after the event: \`onchange\`, \`onselect\`.
+
+${elementTypeImports}
+${elementTypeReExports}
 
 ${exportedTypeDecls}
 
-type ZestBaseProps = React.ClassAttributes<HTMLElement> & React.HTMLAttributes<HTMLElement> & { class?: string }
-type ZestProps<Own> = ZestBaseProps & Own
+type ZestIntrinsicProps<El extends HTMLElement, Own> = Omit<React.HTMLAttributes<El>, keyof Own> &
+	React.ClassAttributes<El> & { class?: string; part?: string } & Own;
+
+type ZestReactProps<El extends HTMLElement, Own> = Omit<React.HTMLAttributes<El>, keyof Own> &
+	React.RefAttributes<El> & { class?: string; part?: string } & Own;
+
+${resolvedElements.map(renderReactWrapperDecls).join('\n\n')}
 
 declare global {
 	interface Element {}
 	interface HTMLElement {}
 	namespace React {
+		interface RefAttributes<T> {}
 		interface ClassAttributes<T> {}
 		interface HTMLAttributes<T> {}
+		interface ForwardRefExoticComponent<P> {}
 		namespace JSX {
 			interface IntrinsicElements {
-`
-
-const footer = `\t\t\t}
+${resolvedElements.map(renderReactIntrinsicElement).join('\n')}
+			}
 		}
 	}
 }
 
-export {}
+export {};
 `
 
-writeFileSync(join(root, 'dist', 'react.d.ts'), header + body + '\n' + footer)
-console.log(`react.d.ts: ${elements.length} elements, ${usedTypes.size} exported types, 0 unknown fallbacks`)
+writeFileSync(join(projectRoot, 'dist', 'react.d.ts'), reactDts)
+
+// ---------------------------------------------------------------------------
+// 2. dist/vue.d.ts — Vue 3 / Volar GlobalComponents + IntrinsicElementAttributes
+// ---------------------------------------------------------------------------
+
+const renderVueElementProps = (el) => {
+	const lines = []
+	for (const attr of el.resolvedAttrs) {
+		const doc = formatJsDoc(attr.description, '\t')
+		const vueAttrType = attr.isBoolean ? 'boolean | ""' : attr.typeText
+		lines.push(`${doc}\t${attr.fieldName}?: ${vueAttrType};`)
+		if (attr.isAttr && attr.name !== attr.fieldName) {
+			lines.push(`\t'${attr.name}'?: ${vueAttrType};`)
+		}
+	}
+	for (const evt of el.resolvedEvents) {
+		const doc = formatJsDoc(evt.description, '\t')
+		lines.push(`${doc}\t${evt.vueProp}?: (event: CustomEvent<${evt.detailType}>) => void;`)
+	}
+	const body = lines.length ? `{\n${lines.join('\n')}\n}` : '{}'
+	return `export type ${el.name}VueProps = ZestVueProps<${el.elementInterface}, ${body}>;`
+}
+
+const renderVueGlobalComponent = (el) => `\t\t'${el.tagName}': ZestVueComponent<${el.elementInterface}, ${el.name}VueProps>;`
+const renderVueIntrinsic = (el) => `\t\t'${el.tagName}': ${el.name}VueProps;`
+
+const vueDts = `// Generated by scripts/build-jsx-types.mjs from custom-elements.json. Do not edit.
+//
+// Vue 3 & Volar template typings for every public Zest custom element.
+// Reference once in a .d.ts file included by your tsconfig (e.g. src/env.d.ts):
+//
+//   /// <reference types="@tasteee/zest/vue" />
+
+${elementTypeImports}
+${elementTypeReExports}
+
+${exportedTypeDecls}
+
+type ZestVueEventHandler<E = Event> = (event: E) => unknown;
+
+type ZestVueClassValue = string | Record<string, boolean> | Array<string | Record<string, boolean> | null | undefined> | null | undefined;
+type ZestVueStyleValue = string | Record<string, string | number> | Array<string | Record<string, string | number> | null | undefined> | null | undefined;
+type ZestVueRefValue<El extends HTMLElement = HTMLElement> = string | ((el: El | null) => void) | { value: El | null };
+
+type ZestVueBaseProps<El extends HTMLElement = HTMLElement> = {
+	key?: string | number | symbol;
+	ref?: ZestVueRefValue<El>;
+	class?: ZestVueClassValue;
+	style?: ZestVueStyleValue;
+	id?: string;
+	slot?: string;
+	part?: string;
+	role?: string;
+	title?: string;
+	hidden?: boolean | '' | 'hidden' | 'until-found';
+	tabindex?: string | number;
+	tabIndex?: string | number;
+	dir?: string;
+	lang?: string;
+	draggable?: boolean | 'true' | 'false';
+	inert?: boolean | '';
+	onClick?: ZestVueEventHandler<MouseEvent>;
+	onDblclick?: ZestVueEventHandler<MouseEvent>;
+	onMousedown?: ZestVueEventHandler<MouseEvent>;
+	onMouseup?: ZestVueEventHandler<MouseEvent>;
+	onMouseenter?: ZestVueEventHandler<MouseEvent>;
+	onMouseleave?: ZestVueEventHandler<MouseEvent>;
+	onMousemove?: ZestVueEventHandler<MouseEvent>;
+	onPointerdown?: ZestVueEventHandler<PointerEvent>;
+	onPointerup?: ZestVueEventHandler<PointerEvent>;
+	onPointermove?: ZestVueEventHandler<PointerEvent>;
+	onPointerenter?: ZestVueEventHandler<PointerEvent>;
+	onPointerleave?: ZestVueEventHandler<PointerEvent>;
+	onKeydown?: ZestVueEventHandler<KeyboardEvent>;
+	onKeyup?: ZestVueEventHandler<KeyboardEvent>;
+	onFocus?: ZestVueEventHandler<FocusEvent>;
+	onBlur?: ZestVueEventHandler<FocusEvent>;
+	onFocusin?: ZestVueEventHandler<FocusEvent>;
+	onFocusout?: ZestVueEventHandler<FocusEvent>;
+	onContextmenu?: ZestVueEventHandler<MouseEvent>;
+	onScroll?: ZestVueEventHandler<Event>;
+	onWheel?: ZestVueEventHandler<WheelEvent>;
+	[key: \`aria-\${string}\`]: string | number | boolean | undefined;
+	[key: \`data-\${string}\`]: string | number | boolean | undefined;
+};
+
+type ZestVueProps<El extends HTMLElement, Own> = Omit<ZestVueBaseProps<El>, keyof Own> & Own;
+
+type ZestVueComponent<El extends HTMLElement, Props> = {
+	new (): {
+		$el: El;
+		$props: Props;
+	};
+};
+
+${resolvedElements.map(renderVueElementProps).join('\n\n')}
+
+declare module 'vue' {
+	export interface GlobalComponents {
+${resolvedElements.map(renderVueGlobalComponent).join('\n')}
+	}
+	export interface IntrinsicElementAttributes {
+${resolvedElements.map(renderVueIntrinsic).join('\n')}
+	}
+}
+
+export {};
+`
+
+writeFileSync(join(projectRoot, 'dist', 'vue.d.ts'), vueDts)
+
+// ---------------------------------------------------------------------------
+// 3. dist/svelte.d.ts — Svelte 5 SvelteHTMLElements template typings
+// ---------------------------------------------------------------------------
+
+const renderSvelteElementProps = (el) => {
+	const lines = []
+	for (const attr of el.resolvedAttrs) {
+		const doc = formatJsDoc(attr.description, '\t')
+		const svelteAttrType = attr.isBoolean ? 'boolean | ""' : attr.typeText
+		lines.push(`${doc}\t${attr.fieldName}?: ${svelteAttrType};`)
+		if (attr.isAttr && attr.name !== attr.fieldName) {
+			lines.push(`\t'${attr.name}'?: ${svelteAttrType};`)
+		}
+	}
+	for (const evt of el.resolvedEvents) {
+		const doc = formatJsDoc(evt.description, '\t')
+		const handlerType = `(event: CustomEvent<${evt.detailType}> & { currentTarget: EventTarget & ${el.elementInterface} }) => unknown`
+		lines.push(`${doc}\ton${evt.name}?: ${handlerType};`)
+		lines.push(`\t'on:${evt.name}'?: ${handlerType};`)
+	}
+	const body = lines.length ? `{\n${lines.join('\n')}\n}` : '{}'
+	return `export type ${el.name}SvelteProps = ZestSvelteProps<${el.elementInterface}, ${body}>;`
+}
+
+const renderSvelteElementEntry = (el) => `\t\t'${el.tagName}': ${el.name}SvelteProps;`
+
+const svelteDts = `// Generated by scripts/build-jsx-types.mjs from custom-elements.json. Do not edit.
+//
+// Svelte 5 (and Svelte 4) template typings for every public Zest custom element.
+// Reference once in a .d.ts file included by your tsconfig (e.g. src/app.d.ts):
+//
+//   /// <reference types="@tasteee/zest/svelte" />
+
+${elementTypeImports}
+${elementTypeReExports}
+
+${exportedTypeDecls}
+
+type ZestSvelteEvent<El extends HTMLElement, E extends Event = Event> = E & {
+	currentTarget: EventTarget & El;
+};
+
+type ZestSvelteHandler<El extends HTMLElement, E extends Event = Event> = (
+	event: ZestSvelteEvent<El, E>
+) => unknown;
+
+type ZestSvelteBaseProps<El extends HTMLElement> = {
+	class?: string | null;
+	style?: string | null;
+	id?: string | null;
+	slot?: string | null;
+	part?: string | null;
+	role?: string | null;
+	title?: string | null;
+	hidden?: boolean | '' | 'hidden' | 'until-found' | null;
+	tabindex?: string | number | null;
+	dir?: 'ltr' | 'rtl' | 'auto' | null;
+	lang?: string | null;
+	draggable?: boolean | 'true' | 'false' | null;
+	inert?: boolean | null;
+	onclick?: ZestSvelteHandler<El, MouseEvent> | null;
+	ondblclick?: ZestSvelteHandler<El, MouseEvent> | null;
+	onmousedown?: ZestSvelteHandler<El, MouseEvent> | null;
+	onmouseup?: ZestSvelteHandler<El, MouseEvent> | null;
+	onmouseenter?: ZestSvelteHandler<El, MouseEvent> | null;
+	onmouseleave?: ZestSvelteHandler<El, MouseEvent> | null;
+	onmousemove?: ZestSvelteHandler<El, MouseEvent> | null;
+	onpointerdown?: ZestSvelteHandler<El, PointerEvent> | null;
+	onpointerup?: ZestSvelteHandler<El, PointerEvent> | null;
+	onpointermove?: ZestSvelteHandler<El, PointerEvent> | null;
+	onpointerenter?: ZestSvelteHandler<El, PointerEvent> | null;
+	onpointerleave?: ZestSvelteHandler<El, PointerEvent> | null;
+	onkeydown?: ZestSvelteHandler<El, KeyboardEvent> | null;
+	onkeyup?: ZestSvelteHandler<El, KeyboardEvent> | null;
+	onfocus?: ZestSvelteHandler<El, FocusEvent> | null;
+	onblur?: ZestSvelteHandler<El, FocusEvent> | null;
+	onfocusin?: ZestSvelteHandler<El, FocusEvent> | null;
+	onfocusout?: ZestSvelteHandler<El, FocusEvent> | null;
+	oncontextmenu?: ZestSvelteHandler<El, MouseEvent> | null;
+	onscroll?: ZestSvelteHandler<El, Event> | null;
+	onwheel?: ZestSvelteHandler<El, WheelEvent> | null;
+	[key: \`aria-\${string}\`]: string | number | boolean | null | undefined;
+	[key: \`data-\${string}\`]: unknown;
+};
+
+type ZestSvelteProps<El extends HTMLElement, Own> = Omit<ZestSvelteBaseProps<El>, keyof Own> & Own;
+
+${resolvedElements.map(renderSvelteElementProps).join('\n\n')}
+
+declare module 'svelte/elements' {
+	export interface SvelteHTMLElements {
+${resolvedElements.map(renderSvelteElementEntry).join('\n')}
+	}
+}
+
+export {};
+`
+
+writeFileSync(join(projectRoot, 'dist', 'svelte.d.ts'), svelteDts)
+
+console.log(
+	`framework typings: ${resolvedElements.length} elements, ${resolver.usedTypes.size} exported types, 0 unknown fallbacks (react.d.ts, vue.d.ts, svelte.d.ts)`
+)

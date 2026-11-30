@@ -5,41 +5,55 @@ export const TypeScriptSetup = () => (
 	<Article
 		eyebrow="Configuration"
 		title="TypeScript"
-		lede="Zest works without any TypeScript setup. The one line below is optional: it makes React type-check the z elements."
+		lede="Zest ships self-contained, zero-dependency TypeScript declarations plus generated template typings for React, Vue (Volar), and Svelte."
 	>
 		<h2>Do I need this?</h2>
 		<RefTable
 			head={['Your setup', 'Required?', 'What it adds']}
 			rows={[
-				['Plain HTML or JavaScript', 'No', 'Nothing. There is no JSX to type.'],
-				['Vue or Svelte', 'No', 'Nothing. Both treat z elements as ordinary DOM.'],
-				['React + TypeScript', 'No, but recommended', 'Autocomplete, and wrong values become compile errors.'],
-				['React without it', 'Compile error', 'TypeScript rejects every unknown z-* tag in JSX.'],
-				['Solid + TypeScript', 'Same as React', 'Declare the elements yourself (see below).']
+				['Plain HTML or JavaScript', 'No', 'Nothing. There is no template or JSX to type.'],
+				['React + TypeScript (wrappers)', 'Automatic', 'Import ZButton, ZSelect, ZTable from @tasteee/zest/react with full prop, event, and ref types.'],
+				['React + TypeScript (raw z-* tags)', 'Recommended', '/// <reference types="@tasteee/zest/react" /> adds JSX autocomplete and strict checking.'],
+				['Vue 3 + Volar / vue-tsc', 'Recommended', '/// <reference types="@tasteee/zest/vue" /> adds template autocomplete, prop checks, and typed @events.'],
+				['Svelte 5 + svelte-check', 'Recommended', '/// <reference types="@tasteee/zest/svelte" /> adds template autocomplete, prop checks, and typed events.'],
+				['Solid + TypeScript', 'Optional', 'Declare the elements yourself (see below).']
 			]}
 		/>
 		<p>
-			Nothing here affects runtime. Skipping it never breaks the elements. It only decides whether TypeScript knows they
-			exist.
+			Public declaration files are completely self-contained with zero runtime dependencies (Atomico is stripped from every
+			shipped <code>.d.ts</code>).
 		</p>
 
 		<h2>React</h2>
 		<p>
-			TypeScript does not know about custom tags, so a bare <code>&lt;z-button&gt;</code> in a <code>.tsx</code> file fails
-			to compile. Reference the typings once, in any <code>.d.ts</code> file your project includes. Every <code>z-*</code>{' '}
-			element then type-checks with its real props.
+			Import the generated React 18 &amp; 19 wrappers directly from <code>@tasteee/zest/react</code> for idiomatic camelCase
+			event handlers (<code>onChange</code>, <code>onSelect</code>, <code>onRowClick</code>), typed <code>ref</code>s, and
+			SSR/hydration safety with zero extra configuration:
+		</p>
+		<Code
+			language="tsx"
+			filename="App.tsx"
+			code={`import '@tasteee/zest/ink.css'
+import { ZButton, ZSwitch } from '@tasteee/zest/react'
+
+export const App = () => (
+  <>
+    <ZButton kind="solid" tone="secondary">Save</ZButton>
+    <ZSwitch label="Dark mode" onChange={(event) => console.log(event.detail.checked)} />
+  </>
+)`}
+		/>
+		<p>
+			If you prefer raw <code>&lt;z-*&gt;</code> tags in React 19 JSX, reference the typings once in any <code>.d.ts</code>{' '}
+			file included by your <code>tsconfig.json</code>. Avoid setting <code>compilerOptions.types</code> unless you already
+			manage that list yourself: specifying <code>"types"</code> disables TypeScript's automatic loading of other{' '}
+			<code>@types/*</code> packages such as <code>@types/node</code>.
 		</p>
 		<Code
 			language="ts"
 			filename="src/zest.d.ts"
 			code={`/// <reference types="@tasteee/zest/react" />`}
 		/>
-		<p>
-			Make sure your <code>tsconfig.json</code> includes that declaration file (or import{' '}
-			<code>@tasteee/zest/react</code> once in your entry file). Avoid setting <code>compilerOptions.types</code> unless you
-			already manage that list yourself: specifying <code>"types"</code> disables TypeScript's automatic loading of other{' '}
-			<code>@types/*</code> packages such as <code>@types/node</code>.
-		</p>
 		<Code
 			language="json"
 			filename="tsconfig.json"
@@ -49,7 +63,7 @@ export const TypeScriptSetup = () => (
 		/>
 		<Code
 			language="tsx"
-			filename="App.tsx"
+			filename="RawJsx.tsx"
 			code={`import '@tasteee/zest'
 import '@tasteee/zest/ink.css'
 
@@ -62,17 +76,36 @@ export const App = () => (
 )`}
 		/>
 		<p>
-			Props are the element’s attributes in camelCase (<code>isOpen</code>, not <code>is-open</code>). Events are lowercase
-			handlers named after the event: <code>onchange</code>, <code>onselect</code>, and the event's{' '}
-			<code>detail</code> is typed. The typings are generated from the package's own manifest, so they never name a prop the
-			element does not have.
+			On raw custom elements, props are camelCase (<code>isOpen</code>) and events are lowercase (<code>onchange</code>,{' '}
+			<code>onselect</code>) with typed <code>detail</code>. On the <code>@tasteee/zest/react</code> wrappers, events use
+			idiomatic React camelCase (<code>onChange</code>, <code>onSelect</code>, <code>onRowClick</code>).
 		</p>
 
-		<h2>Vue and Svelte</h2>
+		<h2>Vue (Volar / vue-tsc)</h2>
 		<p>
-			No typings needed. Vue does need <code>isCustomElement</code> to stop it resolving <code>z-</code> tags as components;
-			that is a compiler setting, not a type. See <Link href="/guide/vue">Vue</Link> and <Link href="/guide/svelte">Svelte</Link>.
+			Add one reference line in your project's <code>env.d.ts</code> to register every Zest element in Vue's{' '}
+			<code>GlobalComponents</code> and <code>IntrinsicElementAttributes</code>. You get full Volar autocomplete, strict
+			prop validation (catching typos like <code>kind="huge"</code>), and typed <code>@change</code> / <code>@select</code>{' '}
+			handlers. Keep <code>isCustomElement</code> in your Vite config (see <Link href="/guide/vue">Vue</Link>).
 		</p>
+		<Code
+			language="ts"
+			filename="src/env.d.ts"
+			code={`/// <reference types="@tasteee/zest/vue" />`}
+		/>
+
+		<h2>Svelte (svelte-check)</h2>
+		<p>
+			Add one reference line in your project's <code>src/app.d.ts</code> to augment <code>SvelteHTMLElements</code> for
+			every Zest element. Both camelCase properties (<code>options</code>, <code>isDisabled</code>), kebab-case attributes
+			(<code>is-loading</code>), and Svelte 5 event handlers (<code>onchange</code>, <code>onselect</code>) are strictly
+			typed (see <Link href="/guide/svelte">Svelte</Link>).
+		</p>
+		<Code
+			language="ts"
+			filename="src/app.d.ts"
+			code={`/// <reference types="@tasteee/zest/svelte" />`}
+		/>
 
 		<h2>Solid</h2>
 		<p>
