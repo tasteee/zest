@@ -38,8 +38,8 @@ const styles = css`
 		--tone: var(--accent-secondary);
 	}
 
-	:host([tone='info']) {
-		--tone: var(--status-info);
+	:host([tone='tertiary']) {
+		--tone: var(--accent-tertiary);
 	}
 
 	:host([tone='success']) {
@@ -66,7 +66,7 @@ const styles = css`
 		border-block-end: var(--control-border-width) solid var(--z-banner-border-color, color-mix(in oklch, var(--tone) 28%, transparent));
 		color: var(--z-banner-color, var(--text-primary));
 		font-size: var(--font-size-sm);
-		line-height: 1.45;
+		line-height: var(--line-height-normal);
 	}
 
 	:host([position='bottom']) .banner {
@@ -181,7 +181,7 @@ export const ZBanner = c(
 		const role =
 			props.tone === 'warning' || props.tone === 'danger'
 				? 'alert'
-				: props.tone === 'info' || props.tone === 'success'
+				: props.tone === 'success'
 					? 'status'
 					: 'region'
 
@@ -232,7 +232,7 @@ export const ZBanner = c(
 	},
 	{
 		props: {
-			tone: { type: oneOf('neutral', 'primary', 'secondary', 'info', 'success', 'warning', 'danger'), reflect: true },
+			tone: { type: oneOf('neutral', 'primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			position: { type: oneOf('static', 'top', 'bottom'), reflect: true },
 			isDismissable: { type: Boolean, reflect: true },
 			isDismissed: { type: Boolean, reflect: true },

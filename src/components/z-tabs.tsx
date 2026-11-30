@@ -154,7 +154,7 @@ const styles = css`
 	:host([kind='pill']) .tab.is-active {
 		background: var(--surface-default);
 		color: var(--text-primary);
-		box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
+		box-shadow: var(--shadow-card);
 	}
 
 	:host([kind='enclosed']) .tab {

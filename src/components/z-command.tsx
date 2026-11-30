@@ -205,7 +205,7 @@ const styles = css`
 	mark {
 		background: color-mix(in oklch, var(--accent-primary) 22%, transparent);
 		color: inherit;
-		border-radius: 2px;
+		border-radius: var(--radius-sm);
 		padding: 0 1px;
 	}
 `

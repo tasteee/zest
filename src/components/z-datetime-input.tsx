@@ -132,6 +132,8 @@ const styles = css`
 	.slot-opt.is-selected { background: color-mix(in oklch, var(--tone) 16%, transparent); color: var(--tone); font-weight: var(--font-weight-semibold); }
 `
 
+const DATE_PLACEHOLDER = 'YYYY-MM-DD'
+
 const resolveSizeClass = (size: ControlSizeT): string =>
 	size === 'xs' ? 'is-xs' : size === 'sm' ? 'is-sm' : size === 'lg' ? 'is-lg' : 'is-md'
 
@@ -242,7 +244,7 @@ export const ZDatetimeInput = c(
 						class="date-part"
 						type="text"
 						value={dateDraft}
-						placeholder="YYYY-MM-DD"
+						placeholder={DATE_PLACEHOLDER}
 						disabled={isDisabled}
 						readonly={props.isReadOnly}
 						aria-label={accessibleName}

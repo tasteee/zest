@@ -265,7 +265,7 @@ const styles = css`
 		color: var(--tone);
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-medium);
-		line-height: 1.5;
+		line-height: var(--line-height-normal);
 	}
 
 	.chip-remove {
@@ -275,7 +275,7 @@ const styles = css`
 		color: inherit;
 		cursor: pointer;
 		font-size: 0.875em;
-		line-height: 1;
+		line-height: var(--line-height-none);
 	}
 
 	.clear-btn {

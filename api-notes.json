@@ -10655,14 +10655,13 @@
 			"tone": {
 				"description": "Optional semantic color tone; defaults to inheriting currentColor.",
 				"values": [
+					"neutral",
 					"primary",
 					"secondary",
 					"tertiary",
 					"success",
 					"warning",
-					"danger",
-					"info",
-					"muted"
+					"danger"
 				]
 			},
 			"is-hidden": {
@@ -10779,7 +10778,7 @@
 					"neutral",
 					"primary",
 					"secondary",
-					"info",
+					"tertiary",
 					"success",
 					"warning",
 					"danger"

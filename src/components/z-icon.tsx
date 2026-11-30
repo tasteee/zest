@@ -19,7 +19,7 @@ const styles = css`
 		width: var(--z-icon-size, 1rem);
 		height: var(--z-icon-size, 1rem);
 		color: var(--z-icon-color, currentColor);
-		line-height: 1;
+		line-height: var(--line-height-none);
 		vertical-align: middle;
 	}
 
@@ -71,11 +71,7 @@ const styles = css`
 		color: var(--z-icon-color, var(--status-danger));
 	}
 
-	:host([tone='info']) {
-		color: var(--z-icon-color, var(--status-info));
-	}
-
-	:host([tone='muted']) {
+	:host([tone='neutral']) {
 		color: var(--z-icon-color, var(--text-secondary));
 	}
 
@@ -166,7 +162,7 @@ export const ZIcon = c(
 			library: { type: String, reflect: true },
 			src: { type: String, reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg', 'xl'), reflect: true },
-			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'info', 'muted'), reflect: true },
+			tone: { type: oneOf('neutral', 'primary', 'secondary', 'tertiary', 'success', 'warning', 'danger'), reflect: true },
 			isHidden: { type: Boolean, reflect: true }
 		},
 		styles

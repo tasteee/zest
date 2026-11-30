@@ -1029,7 +1029,7 @@
               "kind": "field",
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
               "description": "Visual tone and live-region semantics."
             },
@@ -1071,7 +1071,7 @@
               "name": "tone",
               "fieldName": "tone",
               "type": {
-                "text": "'neutral' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
               "description": "Visual tone and live-region semantics."
             },
@@ -11297,7 +11297,7 @@
               "kind": "field",
               "name": "tone",
               "type": {
-                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger' | 'info' | 'muted'"
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
               "description": "Optional semantic color tone; defaults to inheriting currentColor."
             },
@@ -11347,7 +11347,7 @@
               "name": "tone",
               "fieldName": "tone",
               "type": {
-                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger' | 'info' | 'muted'"
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
               },
               "description": "Optional semantic color tone; defaults to inheriting currentColor."
             },
