@@ -1,4 +1,6 @@
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
+import { useLocale } from '../shared/locale'
 import { c, css, event } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
@@ -103,6 +105,8 @@ const Separator = () => (
 
 export const ZBreadcrumbs = c(
 	(props) => {
+		const t = useLocale()
+		const accessibleName = useAccessibleName()
 		const all: CrumbT[] = Array.isArray(props.items) ? (props.items as CrumbT[]) : []
 		const max = typeof props.max === 'number' && props.max > 0 ? props.max : 0
 
@@ -136,14 +140,16 @@ export const ZBreadcrumbs = c(
 
 		return (
 			<host shadowDom>
-				<ol>
-					{visible.map((crumb, i) => (
-						<li key={crumb ? crumb.label + i : 'ellipsis'}>
-							{crumb ? renderCrumb(crumb) : <span class="ellipsis">…</span>}
-							{i < visible.length - 1 && <Separator />}
-						</li>
-					))}
-				</ol>
+				<nav aria-label={accessibleName || t('breadcrumbs')}>
+					<ol>
+						{visible.map((crumb, i) => (
+							<li key={crumb ? crumb.label + i : 'ellipsis'}>
+								{crumb ? renderCrumb(crumb) : <span class="ellipsis">…</span>}
+								{i < visible.length - 1 && <Separator />}
+							</li>
+						))}
+					</ol>
+				</nav>
 			</host>
 		)
 	},

@@ -16,6 +16,7 @@
  */
 
 import { runExit, cancelExit } from './presence'
+import { getDeepActiveElement, getTabbables } from './focus'
 
 /** Show the dialog modally and transition it in. Returns true when it actually opened. */
 export const openModal = (dialog: HTMLDialogElement): boolean => {
@@ -43,10 +44,29 @@ export const closeModal = (dialog: HTMLDialogElement, onClosed?: () => void): vo
 }
 
 /**
+ * Keep Tab cycling inside a modal dialog (platform showModal() makes the page
+ * inert behind it, but does not wrap Tab at the dialog edges).
+ */
+export const trapModalTab = (e: KeyboardEvent, container: HTMLElement | null | undefined): void => {
+	if (e.key !== 'Tab' || !container) return
+	const tabbables = getTabbables(container)
+	if (tabbables.length === 0) return
+	const index = tabbables.indexOf(getDeepActiveElement() as HTMLElement)
+	if (e.shiftKey && index <= 0) {
+		e.preventDefault()
+		tabbables[tabbables.length - 1].focus()
+	} else if (!e.shiftKey && (index < 0 || index === tabbables.length - 1)) {
+		e.preventDefault()
+		tabbables[0].focus()
+	}
+}
+
+/**
  * Route Esc through the animated close: the native `cancel` event would
  * otherwise close the dialog immediately. Attach as the dialog's oncancel.
+ * When `isStatic` is true, Esc is suppressed so the modal stays open.
  */
-export const interceptCancel = (e: Event, requestClose: () => void): void => {
+export const interceptCancel = (e: Event, requestClose: () => void, isStatic?: boolean): void => {
 	e.preventDefault()
-	requestClose()
+	if (!isStatic) requestClose()
 }

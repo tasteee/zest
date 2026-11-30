@@ -174,6 +174,58 @@ for (const name of readdirSync(componentDir).filter((entry) => entry.endsWith('.
 	if (isExported && registers && !inventoriedFiles.has(path)) failures.push(`${name} registers an element the inventory does not see (scripts/public-element-entries.mjs)`)
 }
 
+// Subpath self-containment: any public element that renders another <z-*>
+// tag in its shadow DOM must import and register that sibling element in its
+// own subpath graph, so tree-shaken `@tasteee/zest/z-*` imports never leave
+// un-upgraded custom elements inside shadow roots.
+const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+const resolveLocalImport = (fromFile, specifier) => {
+	if (!specifier.startsWith('.')) return null
+	const base = join(dirname(fromFile), specifier)
+	for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx')]) {
+		if (existsSync(candidate) && !candidate.endsWith('.css')) return candidate
+	}
+	return null
+}
+const collectRegisteredTags = (startFile) => {
+	const registered = new Set()
+	const visited = new Set()
+	const queue = [startFile]
+	while (queue.length) {
+		const file = queue.shift()
+		if (!file || visited.has(file)) continue
+		visited.add(file)
+		const code = stripComments(readFileSync(file, 'utf8'))
+		for (const match of code.matchAll(/define\w*Element\(\s*['"](z-[a-z0-9-]+)['"]/g)) {
+			registered.add(match[1])
+		}
+		for (const match of code.matchAll(/import\s+(?:[^'"]+\s+from\s+)?['"]([^'"]+)['"]/g)) {
+			const target = resolveLocalImport(file, match[1])
+			if (target && !visited.has(target)) queue.push(target)
+		}
+		for (const match of code.matchAll(/export\s+[^'"]*\s+from\s+['"]([^'"]+)['"]/g)) {
+			const target = resolveLocalImport(file, match[1])
+			if (target && !visited.has(target)) queue.push(target)
+		}
+	}
+	return registered
+}
+for (const entry of elementEntries) {
+	const code = stripComments(readFileSync(entry.sourceFile, 'utf8'))
+	const renderedTags = new Set([...code.matchAll(/<(z-[a-z0-9-]+)(?=[\s>/])/g)].map((m) => m[1]))
+	renderedTags.delete(entry.tag)
+	if (!renderedTags.size) continue
+	const entryFile = existsSync(join(root, 'src', 'elements', `${entry.tag}.ts`))
+		? join(root, 'src', 'elements', `${entry.tag}.ts`)
+		: entry.sourceFile
+	const registered = collectRegisteredTags(entryFile)
+	for (const dep of renderedTags) {
+		if (!registered.has(dep)) {
+			failures.push(`${entry.tag} renders <${dep}> in its shadow DOM without importing/registering it in its subpath entry`)
+		}
+	}
+}
+
 const declarationDir = join(root, 'dist', 'components')
 if (existsSync(declarationDir)) {
 	const declarationNames = new Set(readdirSync(declarationDir).filter((name) => name.endsWith('.d.ts')).map((name) => name.slice(0, -5)))

@@ -1,5 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css, event, useHost } from 'atomico'
+import './z-dropzone'
 
 /*
  * z-attachment-tray, the strip of staged z-attachment-chip children above the

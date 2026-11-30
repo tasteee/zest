@@ -2,6 +2,7 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
 import { syncPopupTrigger } from '../shared/popup-trigger'
+import { getTabbables } from '../shared/focus'
 import { c, css, event, useRef, useProp, useEffect, useHost } from 'atomico'
 import { floatingSurfaceStyles } from '../shared/overlay-styles'
 import {
@@ -47,18 +48,15 @@ export const ZPopover = c(
 		const host = useHost()
 		const floatRef = useRef<HTMLDivElement>()
 		const triggerSlotRef = useRef<HTMLSlotElement>()
-		const contentSlotRef = useRef<HTMLSlotElement>()
 		const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
 		const lastAnnouncedOpen = useRef<boolean | undefined>(undefined)
 
-		const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), z-button, z-input, z-select, z-checkbox, z-switch, z-textarea, z-combobox, z-number-input, z-color-panel'
 		const focusInside = () => {
-			const slotted = contentSlotRef.current?.assignedElements({ flatten: true }) ?? []
-			for (const element of slotted) {
-				const target = element.matches(FOCUSABLE) ? element : element.querySelector<HTMLElement>(FOCUSABLE)
-				if (target) { (target as HTMLElement).focus(); return }
-			}
-			floatRef.current?.focus()
+			const floating = floatRef.current
+			if (!floating) return
+			const [first] = getTabbables(floating)
+			if (first) first.focus()
+			else floating.focus()
 		}
 		const triggerElement = () => triggerSlotRef.current?.assignedElements({ flatten: true })[0] as HTMLElement | undefined
 		const focusTrigger = () => triggerElement()?.focus()
@@ -134,7 +132,7 @@ export const ZPopover = c(
 					<slot ref={triggerSlotRef} name="trigger" onslotchange={syncTriggerAria} />
 				</div>
 				<div ref={floatRef} class="surface" popover="manual" role="dialog" tabindex="-1" aria-label={accessibleName}>
-					<slot ref={contentSlotRef} />
+					<slot />
 				</div>
 			</host>
 		)

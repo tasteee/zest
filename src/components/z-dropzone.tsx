@@ -1,5 +1,9 @@
-import { defineElement } from '../shared/define-element'
-import { c, css, event, useHost, useRef, useState } from 'atomico'
+import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
+import type { FormValueT } from '../shared/form-control'
+import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
+import { enableFieldLink, useFieldLink } from '../shared/field-link'
+import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
+import { c, css, event, useHost, useProp, useRef, useState } from 'atomico'
 import { useLocale } from '../shared/locale'
 
 /*
@@ -45,11 +49,13 @@ const styles = css`
 		background: color-mix(in oklch, var(--tone) 10%, transparent);
 		color: var(--text-primary);
 	}
-	:host([data-state='reject']) .zone {
+	:host([data-state='reject']) .zone,
+	:host(:state(user-invalid)) .zone {
 		border-color: var(--status-danger);
 		background: color-mix(in oklch, var(--status-danger) 10%, transparent);
 	}
-	:host([is-disabled]) .zone {
+	:host([is-disabled]) .zone,
+	.zone.is-disabled {
 		opacity: 0.5;
 		pointer-events: none;
 	}
@@ -111,13 +117,44 @@ const matchesAccept = (file: File, accept: string): boolean => {
 	})
 }
 
+const buildFormValue = (name: string | undefined, files: File[]): FormValueT => {
+	if (!files.length) return null
+	if (files.length === 1 || !name) return files[0]
+	const data = new FormData()
+	for (const file of files) data.append(name, file)
+	return data
+}
+
 export const ZDropzone = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
 		const inputRef = useRef<HTMLInputElement>()
+		const zoneRef = useRef<HTMLDivElement>()
 		const [depth, setDepth] = useState(0)
-		const selectedFiles = (props.files as File[] | undefined) ?? []
+		const [filesProp, setFilesProp] = useProp<File[]>('files')
+		const selectedFiles = Array.isArray(filesProp) ? filesProp : []
+		const inherited = useGroupContext()
+
+		const ownDisabled = resolveControlDisabled(props.isDisabled, inherited)
+		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage, markInteracted } = useFormControl({
+			value: buildFormValue(props.name, selectedFiles),
+			isDisabled: ownDisabled,
+			control: zoneRef,
+			validity: props.isRequired && selectedFiles.length === 0
+				? { flags: { valueMissing: true }, message: t('fileRequired') }
+				: undefined,
+			onReset: () => setFilesProp([])
+		})
+		const isDisabled = resolveControlDisabled(props.isDisabled, inherited, isFormDisabled)
+		const { accessibleName, descriptionText, errorText } = useFieldLink({
+			isRequired: props.isRequired,
+			isDisabled,
+			isInvalid,
+			isUserInvalid,
+			validationMessage
+		})
+		const describedById = describedBy(descriptionText, errorText)
 
 		const setState = (v: string | null) => {
 			const el = host.current as HTMLElement
@@ -130,27 +167,32 @@ export const ZDropzone = c(
 			const accept = (props.accept as string) || ''
 			if (accept) {
 				const bad = files.find((f) => !matchesAccept(f, accept))
-				if (bad) return { files: [], reason: `“${bad.name}” is not an accepted type` }
+				if (bad) return { files: [], reason: t('fileTypeNotAccepted', { name: bad.name }) }
 			}
 			if (props.maxSize) {
 				const big = files.find((f) => f.size > (props.maxSize as number))
-				if (big) return { files: [], reason: `“${big.name}” exceeds the size limit` }
+				if (big) return { files: [], reason: t('fileTooLarge', { name: big.name }) }
 			}
 			if (!props.isMultiple) files = files.slice(0, 1)
 			if (props.maxFiles && files.length > (props.maxFiles as number))
-				return { files: [], reason: `Too many files (max ${props.maxFiles})` }
+				return { files: [], reason: t('tooManyFiles', { max: props.maxFiles as number }) }
 			return { files }
 		}
 
 		const commit = (fileList: FileList | File[]) => {
 			const { files, reason } = validate(fileList)
-			if (reason) props.reject({ files: [...fileList], reason })
-			else props.drop({ files })
+			markInteracted()
+			if (reason) {
+				props.reject({ files: [...fileList], reason })
+			} else {
+				setFilesProp(files)
+				props.drop({ files })
+			}
 		}
 
 		const onDragEnter = (e: DragEvent) => {
 			e.preventDefault()
-			if (props.isDisabled) return
+			if (isDisabled) return
 			setDepth((d) => d + 1)
 			// dataTransfer.items types aren't file contents yet, so optimistically show "over"
 			setState('over')
@@ -170,12 +212,12 @@ export const ZDropzone = c(
 			e.preventDefault()
 			setDepth(0)
 			setState(null)
-			if (props.isDisabled) return
+			if (isDisabled) return
 			if (e.dataTransfer?.files?.length) commit(e.dataTransfer.files)
 		}
 
 		const openPicker = () => {
-			if (props.isDisabled) return
+			if (isDisabled) return
 			inputRef.current?.click()
 		}
 		// The drop area is a button to the keyboard: Enter or Space opens the picker.
@@ -192,28 +234,40 @@ export const ZDropzone = c(
 		}
 		const clear = (e: MouseEvent) => {
 			e.stopPropagation()
-			if (props.isDisabled) return
+			if (isDisabled) return
+			markInteracted()
+			setFilesProp([])
 			props.clear()
 		}
 
 		return (
-			<host shadowDom ondragenter={onDragEnter} ondragover={onDragOver} ondragleave={onDragLeave} ondrop={onDrop}>
+			<host
+				shadowDom={{ delegatesFocus: true }}
+				ondragenter={onDragEnter}
+				ondragover={onDragOver}
+				ondragleave={onDragLeave}
+				ondrop={onDrop}
+			>
 				{selectedFiles.length ? (
 					<div class="selected" part="selected">
 						<span class="selected-name" title={selectedFiles.map((file) => file.name).join(', ')}>
 							{selectedFiles.length === 1 ? selectedFiles[0].name : t('filesSelected', { count: selectedFiles.length })}
 						</span>
-						<button class="clear" type="button" aria-label={t('removeSelectedFiles')} onclick={clear}>
+						<button class="clear" type="button" disabled={isDisabled} aria-label={t('removeSelectedFiles')} onclick={clear}>
 							×
 						</button>
 					</div>
 				) : (
 					<div
-						class="zone"
+						ref={zoneRef}
+						class={isDisabled ? 'zone is-disabled' : 'zone'}
 						part="zone"
 						role="button"
-						tabindex={props.isDisabled ? -1 : 0}
-						aria-disabled={props.isDisabled ? 'true' : undefined}
+						tabindex={isDisabled ? -1 : 0}
+						aria-disabled={isDisabled ? 'true' : undefined}
+						aria-label={accessibleName || undefined}
+						aria-describedby={describedById}
+						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onclick={openPicker}
 						onkeydown={onZoneKeyDown}
 					>
@@ -226,27 +280,34 @@ export const ZDropzone = c(
 				<input
 					ref={inputRef}
 					type="file"
+					disabled={isDisabled}
 					accept={(props.accept as string) || undefined}
 					multiple={Boolean(props.isMultiple)}
 					onchange={onPick}
 				/>
+				{renderDescriptions(descriptionText, errorText)}
 			</host>
 		)
 	},
 	{
+		form: true,
 		props: {
+			name: { type: String, reflect: true },
 			accept: { type: String, reflect: true },
 			isMultiple: { type: Boolean, reflect: true },
 			maxSize: { type: Number, reflect: true },
 			maxFiles: { type: Number, reflect: true },
+			isRequired: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
+			...customValidityProp,
 			files: { type: Array },
 			drop: event<{ files: File[] }>({ bubbles: true, composed: true }),
 			clear: event<void>({ bubbles: true, composed: true }),
 			reject: event<{ files: File[]; reason: string }>({ bubbles: true, composed: true })
 		},
-		styles
+		styles: [styles, srOnlyStyles]
 	}
 )
 
-defineElement('z-dropzone', ZDropzone)
+enableFieldLink(ZDropzone)
+defineFormElement('z-dropzone', ZDropzone)

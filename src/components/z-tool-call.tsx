@@ -1,5 +1,7 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
+import './z-collapsible'
+import './z-code-block'
 
 /*
  * z-tool-call, an expandable card for an agent tool invocation: the tool name,

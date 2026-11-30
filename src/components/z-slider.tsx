@@ -91,6 +91,15 @@ const styles = css`
 			var(--border-default) 100%
 		);
 	}
+	input:dir(rtl)::-webkit-slider-runnable-track {
+		background: linear-gradient(
+			to left,
+			var(--tone) 0%,
+			var(--tone) var(--fill, 0%),
+			var(--border-default) var(--fill, 0%),
+			var(--border-default) 100%
+		);
+	}
 
 	/* Firefox track + progress */
 	input::-moz-range-track {

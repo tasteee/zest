@@ -7,10 +7,11 @@ const outputDir = join(distDir, 'elements')
 const sharedOutputDir = join(outputDir, 'shared')
 mkdirSync(sharedOutputDir, { recursive: true })
 
-// A side-effect import (`import './z-slider'`) registers an element the
-// component renders. It carries no types, and JSR's check cannot resolve
-// an extensionless path, so every one is dropped from the declarations.
-const SIDE_EFFECT_IMPORT = /^import\s+['"]\.\/z-[\w-]+(?:\.d\.ts|\.js)?['"];?\r?\n/gm
+// A side-effect import (`import './z-slider'` or `import '../elements/z-text'`)
+// registers an element the component renders. It carries no types, and JSR's
+// check cannot resolve an extensionless path, so every one is dropped from the
+// declarations.
+const SIDE_EFFECT_IMPORT = /^import\s+['"](?:\.\/|\.\.\/elements\/)z-[\w-]+(?:\.d\.ts|\.js)?['"];?\r?\n/gm
 
 // dist/shared is not published to JSR. A type imported from it is
 // shipped next to the element declarations instead, with an explicit

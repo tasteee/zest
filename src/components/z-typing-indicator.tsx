@@ -1,5 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
+import './z-avatar'
 
 /*
  * z-typing-indicator, the animated "…" bubble shown while someone is typing.

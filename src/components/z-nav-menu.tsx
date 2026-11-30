@@ -1,5 +1,8 @@
 import { defineElement } from '../shared/define-element'
-import { c, css, event, useState, useHost, useEffect } from 'atomico'
+import { useAccessibleName } from '../shared/accessible'
+import { floatingSurfaceStyles } from '../shared/overlay-styles'
+import { computePosition, autoUpdate, applyPosition, showFloating, hideFloating } from '../shared/overlay'
+import { c, css, event, useState, useHost, useEffect, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -8,10 +11,11 @@ import { oneOf } from '../shared/prop-types'
  *     { value, label, href? },
  *     { value, label, children: [{ value, label, href?, description? }] }
  *   ]
- * Top-level items with `children` open a bordered dropdown panel on click; plain
- * items are links. The active top item (matched against the `value` property) is
- * accent-colored. Esc / outside-click closes any open panel. Fires `select` with
- * { value } whenever an item without an href is chosen.
+ * Top-level items with `children` open a top-layer Popover panel anchored to
+ * the trigger (escaping overflow/stacking contexts). Keyboard: ArrowLeft /
+ * ArrowRight / Home / End move across the top bar (RTL-aware); ArrowDown /
+ * ArrowUp open a submenu and navigate items; Escape closes and restores focus
+ * to the trigger. Fires `select` with { value } when a non-link item is chosen.
  */
 const styles = css`
 	:host {
@@ -96,16 +100,12 @@ const styles = css`
 	}
 
 	.panel {
-		position: absolute;
-		top: calc(100% + 6px);
-		left: 0;
-		z-index: var(--z-menu);
 		min-width: 16rem;
-		background: var(--surface-overlay);
-		border: 1px solid var(--border-default);
-		border-radius: var(--radius-md);
-		box-shadow: var(--shadow-overlay);
 		padding: var(--space-1-5);
+		pointer-events: auto;
+	}
+
+	.panel:popover-open {
 		display: flex;
 		flex-direction: column;
 		gap: 1px;
@@ -126,8 +126,15 @@ const styles = css`
 		cursor: pointer;
 	}
 
-	.child:hover {
+	.child:hover,
+	.child:focus-visible {
 		background: color-mix(in oklch, var(--tone) 12%, transparent);
+		outline: none;
+	}
+
+	.child:focus-visible {
+		outline: 2px solid var(--border-focus);
+		outline-offset: -2px;
 	}
 
 	.child .child-label {
@@ -171,7 +178,11 @@ const getDeclarativeItems = (host: HTMLElement): NavItemT[] => {
 export const ZNavMenu = c(
 	(props) => {
 		const host = useHost()
+		const navRef = useRef<HTMLElement>()
+		const floatRef = useRef<HTMLDivElement>()
+		const pendingMenuFocus = useRef<'first' | 'last' | null>(null)
 		const [openValue, setOpenValue] = useState<string | null>(null)
+		const accessibleName = useAccessibleName()
 
 		const [declarativeItems, setDeclarativeItems] = useState<NavItemT[]>([])
 		const items: NavItemT[] = Array.isArray(props.items) ? (props.items as NavItemT[]) : declarativeItems
@@ -189,30 +200,146 @@ export const ZNavMenu = c(
 			}
 		}, [])
 
+		const getTopTriggers = (): HTMLElement[] =>
+			Array.from(navRef.current?.querySelectorAll<HTMLElement>('.trigger') ?? [])
+
+		const getMenuItems = (): HTMLElement[] =>
+			Array.from(floatRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
+
+		const findTriggerByKey = (key: string): HTMLElement | undefined =>
+			getTopTriggers().find((el) => el.dataset.navKey === key)
+
+		const openItem = items.find((item, index) => {
+			const key = item.value || item.label || String(index)
+			return key === openValue && item.children && item.children.length > 0
+		})
+
 		useEffect(() => {
-			if (openValue == null) return
+			const floating = floatRef.current
+			if (!floating || !openValue || !openItem) {
+				if (floating) hideFloating(floating)
+				return
+			}
+			const anchor = findTriggerByKey(openValue)
+			if (!anchor) {
+				hideFloating(floating)
+				return
+			}
+			showFloating(floating)
+			const update = () =>
+				applyPosition(
+					floating,
+					computePosition(anchor, floating, {
+						placement: 'bottom-start',
+						offset: 6
+					})
+				)
+			const cleanup = autoUpdate(anchor, floating, update)
+
+			if (pendingMenuFocus.current) {
+				const target = pendingMenuFocus.current
+				pendingMenuFocus.current = null
+				requestAnimationFrame(() => {
+					const menuItems = getMenuItems()
+					if (menuItems.length === 0) return
+					;(target === 'last' ? menuItems[menuItems.length - 1] : menuItems[0]).focus()
+				})
+			}
+
 			const onDocumentPointerDown = (e: Event) => {
 				if (!e.composedPath().includes(host.current as EventTarget)) setOpenValue(null)
 			}
 			const onKey = (e: KeyboardEvent) => {
-				if (e.key === 'Escape') setOpenValue(null)
+				if (e.key !== 'Escape') return
+				e.preventDefault()
+				const keyToFocus = openValue
+				setOpenValue(null)
+				findTriggerByKey(keyToFocus)?.focus()
 			}
 			document.addEventListener('pointerdown', onDocumentPointerDown)
 			document.addEventListener('keydown', onKey)
 			return () => {
+				cleanup()
 				document.removeEventListener('pointerdown', onDocumentPointerDown)
 				document.removeEventListener('keydown', onKey)
+				hideFloating(floating)
 			}
-		}, [openValue])
+		}, [openValue, items.length])
 
 		const pick = (value: string) => {
 			setOpenValue(null)
 			props.select({ value })
 		}
 
+		const moveTopFocus = (fromIndex: number, delta: number) => {
+			const triggers = getTopTriggers()
+			if (triggers.length === 0) return
+			const next = (fromIndex + delta + triggers.length) % triggers.length
+			setOpenValue(null)
+			triggers[next]?.focus()
+		}
+
+		const onTopKeyDown = (e: KeyboardEvent, index: number, key: string, hasChildren: boolean) => {
+			const isRtl = getComputedStyle(host.current as HTMLElement).direction === 'rtl'
+			const forward = isRtl ? 'ArrowLeft' : 'ArrowRight'
+			const backward = isRtl ? 'ArrowRight' : 'ArrowLeft'
+
+			if (e.key === forward) {
+				e.preventDefault()
+				moveTopFocus(index, 1)
+			} else if (e.key === backward) {
+				e.preventDefault()
+				moveTopFocus(index, -1)
+			} else if (e.key === 'Home') {
+				e.preventDefault()
+				setOpenValue(null)
+				getTopTriggers()[0]?.focus()
+			} else if (e.key === 'End') {
+				e.preventDefault()
+				const triggers = getTopTriggers()
+				setOpenValue(null)
+				triggers[triggers.length - 1]?.focus()
+			} else if (hasChildren && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+				e.preventDefault()
+				pendingMenuFocus.current = e.key === 'ArrowUp' ? 'last' : 'first'
+				setOpenValue(key)
+			}
+		}
+
+		const onPanelKeyDown = (e: KeyboardEvent) => {
+			const menuItems = getMenuItems()
+			if (menuItems.length === 0) return
+			const active = (host.current.shadowRoot?.activeElement as HTMLElement | null) ?? null
+			const currentIndex = active ? menuItems.indexOf(active) : -1
+			const isRtl = getComputedStyle(host.current as HTMLElement).direction === 'rtl'
+			const forward = isRtl ? 'ArrowLeft' : 'ArrowRight'
+			const backward = isRtl ? 'ArrowRight' : 'ArrowLeft'
+
+			if (e.key === 'ArrowDown') {
+				e.preventDefault()
+				const next = currentIndex < 0 ? 0 : (currentIndex + 1) % menuItems.length
+				menuItems[next]?.focus()
+			} else if (e.key === 'ArrowUp') {
+				e.preventDefault()
+				const prev = currentIndex <= 0 ? menuItems.length - 1 : currentIndex - 1
+				menuItems[prev]?.focus()
+			} else if (e.key === 'Home') {
+				e.preventDefault()
+				menuItems[0]?.focus()
+			} else if (e.key === 'End') {
+				e.preventDefault()
+				menuItems[menuItems.length - 1]?.focus()
+			} else if (e.key === forward || e.key === backward) {
+				e.preventDefault()
+				const triggers = getTopTriggers()
+				const topIndex = openValue ? triggers.findIndex((el) => el.dataset.navKey === openValue) : -1
+				if (topIndex >= 0) moveTopFocus(topIndex, e.key === forward ? 1 : -1)
+			}
+		}
+
 		return (
 			<host shadowDom>
-				<nav>
+				<nav ref={navRef} aria-label={accessibleName || undefined}>
 					{items.map((item, index) => {
 						const key = item.value || item.label || String(index)
 						const isActive = props.value != null && item.value === props.value
@@ -227,59 +354,73 @@ export const ZNavMenu = c(
 									<button
 										type="button"
 										class={triggerClass}
+										data-nav-key={key}
 										aria-haspopup="menu"
 										aria-expanded={isOpen ? 'true' : 'false'}
 										onclick={() => setOpenValue(isOpen ? null : key)}
+										onkeydown={(e: KeyboardEvent) => onTopKeyDown(e, index, key, true)}
 									>
 										{item.label}
-										<svg class="caret" viewBox="0 0 24 24">
+										<svg class="caret" viewBox="0 0 24 24" aria-hidden="true">
 											<polyline points="6 9 12 15 18 9" />
 										</svg>
 									</button>
-									{isOpen && (
-										<div class="panel" role="menu">
-											{item.children.map((child, ci) => {
-												const ckey = child.value || child.label || String(ci)
-												const content = (
-													<>
-														<span class="child-label">{child.label}</span>
-														{child.description && <span class="child-desc">{child.description}</span>}
-													</>
-												)
-												return child.href ? (
-													<a key={ckey} class="child" href={child.href} role="menuitem">
-														{content}
-													</a>
-												) : (
-													<button
-														key={ckey}
-														type="button"
-														class="child"
-														role="menuitem"
-														onclick={() => pick(child.value || child.label)}
-													>
-														{content}
-													</button>
-												)
-											})}
-										</div>
-									)}
 								</div>
 							)
 						}
 
 						const triggerClass = isActive ? 'trigger is-active' : 'trigger'
 						return item.href ? (
-							<a key={key} class={triggerClass} href={item.href}>
+							<a
+								key={key}
+								class={triggerClass}
+								data-nav-key={key}
+								href={item.href}
+								onkeydown={(e: KeyboardEvent) => onTopKeyDown(e, index, key, false)}
+							>
 								{item.label}
 							</a>
 						) : (
-							<button key={key} type="button" class={triggerClass} onclick={() => pick(item.value || item.label)}>
+							<button
+								key={key}
+								type="button"
+								class={triggerClass}
+								data-nav-key={key}
+								onclick={() => pick(item.value || item.label)}
+								onkeydown={(e: KeyboardEvent) => onTopKeyDown(e, index, key, false)}
+							>
 								{item.label}
 							</button>
 						)
 					})}
 				</nav>
+
+				<div ref={floatRef} class="surface panel" popover="manual" role="menu" onkeydown={onPanelKeyDown}>
+					{openItem?.children?.map((child, ci) => {
+						const ckey = child.value || child.label || String(ci)
+						const content = (
+							<>
+								<span class="child-label">{child.label}</span>
+								{child.description && <span class="child-desc">{child.description}</span>}
+							</>
+						)
+						return child.href ? (
+							<a key={ckey} class="child" href={child.href} role="menuitem" onclick={() => setOpenValue(null)}>
+								{content}
+							</a>
+						) : (
+							<button
+								key={ckey}
+								type="button"
+								class="child"
+								role="menuitem"
+								onclick={() => pick(child.value || child.label)}
+							>
+								{content}
+							</button>
+						)
+					})}
+				</div>
 			</host>
 		)
 	},
@@ -291,7 +432,7 @@ export const ZNavMenu = c(
 			isHidden: { type: Boolean, reflect: true },
 			select: event<{ value: string }>({ bubbles: true, composed: true })
 		},
-		styles
+		styles: [floatingSurfaceStyles, styles]
 	}
 )
 

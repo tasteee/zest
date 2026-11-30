@@ -85,7 +85,7 @@ const styles = css`
 	}
 
 	.pill:hover {
-		border-color: color-mix(in srgb, var(--filter-accent) 45%, var(--border-default));
+		border-color: color-mix(in oklab, var(--filter-accent) 45%, var(--border-default));
 		color: var(--text-primary);
 	}
 
@@ -142,7 +142,7 @@ const styles = css`
 		height: 1.875rem;
 	}
 	.reset:hover {
-		border-color: color-mix(in srgb, var(--status-danger) 50%, var(--border-default));
+		border-color: color-mix(in oklab, var(--status-danger) 50%, var(--border-default));
 		color: var(--status-danger);
 	}
 	.reset svg {

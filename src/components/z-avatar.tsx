@@ -1,5 +1,5 @@
 import { defineElement } from '../shared/define-element'
-import { c, css, useState } from 'atomico'
+import { c, css, useEffect, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -63,9 +63,8 @@ const styles = css`
 		justify-content: center;
 		box-sizing: border-box;
 		border: 1px solid color-mix(in oklch, var(--text-primary) 14%, transparent);
-		/* srgb: mixing a chromatic tone with the hue-carrying --surface-default in oklch
-		   drifts the hue around the wheel. */
-		background: color-mix(in srgb, var(--tone) 22%, var(--surface-default));
+		/* oklab: mixing a chromatic tone with the hue-carrying --surface-default without hue drift (Rule 24). */
+		background: color-mix(in oklab, var(--tone) 22%, var(--surface-default));
 		/* Toward the theme's own text color, so the initials read in light and dark. */
 		color: color-mix(in oklab, var(--tone) 55%, var(--text-primary));
 		font-family: inherit;
@@ -88,7 +87,7 @@ const styles = css`
 
 	.status {
 		position: absolute;
-		right: 0;
+		inset-inline-end: 0;
 		bottom: 0;
 		width: calc(var(--size) * 0.28);
 		height: calc(var(--size) * 0.28);
@@ -121,6 +120,9 @@ const getInitials = (props: any): string => {
 export const ZAvatar = c(
 	(props) => {
 		const [failed, setFailed] = useState(false)
+		useEffect(() => {
+			setFailed(false)
+		}, [props.src])
 		const showImage = props.src && !failed
 
 		return (

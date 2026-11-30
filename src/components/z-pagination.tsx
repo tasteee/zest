@@ -40,8 +40,8 @@ const styles = css`
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 2.25rem;
-		height: 2.25rem;
+		min-width: var(--control-height-md);
+		height: var(--control-height-md);
 		padding: 0 var(--space-2);
 		border: 1px solid transparent;
 		border-radius: var(--radius-md);
@@ -94,8 +94,8 @@ const styles = css`
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 2.25rem;
-		height: 2.25rem;
+		min-width: var(--control-height-md);
+		height: var(--control-height-md);
 		color: var(--text-secondary);
 		user-select: none;
 	}
@@ -152,8 +152,14 @@ export const ZPagination = c(
 		return (
 			<host shadowDom>
 				<nav aria-label={accessibleName || t('pagination')}>
-					<button class="arrow" aria-label={t('previousPage')} disabled={current <= 1} onclick={() => go(current - 1)}>
-						<svg viewBox="0 0 24 24">
+					<button
+						type="button"
+						class="arrow"
+						aria-label={t('previousPage')}
+						disabled={current <= 1}
+						onclick={() => go(current - 1)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<polyline points="15 18 9 12 15 6" />
 						</svg>
 					</button>
@@ -165,6 +171,7 @@ export const ZPagination = c(
 							</span>
 						) : (
 							<button
+								type="button"
 								key={p}
 								class={p === current ? 'is-current' : ''}
 								aria-current={p === current ? 'page' : undefined}
@@ -175,8 +182,14 @@ export const ZPagination = c(
 						)
 					)}
 
-					<button class="arrow" aria-label={t('nextPage')} disabled={current >= total} onclick={() => go(current + 1)}>
-						<svg viewBox="0 0 24 24">
+					<button
+						type="button"
+						class="arrow"
+						aria-label={t('nextPage')}
+						disabled={current >= total}
+						onclick={() => go(current + 1)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<polyline points="9 18 15 12 9 6" />
 						</svg>
 					</button>

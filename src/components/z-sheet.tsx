@@ -2,7 +2,7 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { c, css, event, useRef, useProp, useState, useEffect } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal, interceptCancel } from '../shared/modal'
+import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 
@@ -128,7 +128,8 @@ export const ZSheet = c(
 					aria-labelledby={props.heading ? 'sheet-title' : undefined}
 					aria-describedby={props.description ? 'sheet-description' : undefined}
 					onclick={onDialogClick}
-					oncancel={(e: Event) => interceptCancel(e, close)}
+					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
+					oncancel={(e: Event) => interceptCancel(e, close, props.isStatic)}
 				>
 					<div class="body">
 						{(props.heading || !props.isCloseHidden) && (
