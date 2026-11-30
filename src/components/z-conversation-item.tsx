@@ -1,5 +1,7 @@
 import { defineElement } from '../shared/define-element'
 import { c, css, event } from 'atomico'
+import './z-avatar'
+import './z-relative-time'
 
 /*
  * z-conversation-item, one row in the inbox rail: avatar (with presence dot),

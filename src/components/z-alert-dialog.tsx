@@ -2,9 +2,10 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { c, css, event, useRef, useProp, useEffect } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal } from '../shared/modal'
+import { openModal, closeModal, trapModalTab } from '../shared/modal'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
+import './z-button'
 
 /*
  * z-alert-dialog, a confirmation modal for destructive or consequential
@@ -59,6 +60,7 @@ export const ZAlertDialog = c(
 					role="alertdialog"
 					aria-labelledby={props.heading ? 'alert-dialog-title' : undefined}
 					aria-describedby={props.description ? 'alert-dialog-description' : undefined}
+					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
 					oncancel={(e: Event) => {
 						e.preventDefault()
 						resolve(false)

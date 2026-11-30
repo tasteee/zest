@@ -27,25 +27,25 @@ import {
  * tooltips share an edge.
  */
 const ARROW_SIZE = 8
+const CLOSE_DELAY_MS = 100
 
 const styles = css`
 	.surface {
-		--tooltip-surface: var(--text-primary);
-		--tooltip-edge: color-mix(in srgb, var(--text-primary) 78%, var(--surface-page));
+		--tooltip-bg: var(--surface-inverse);
+		--tooltip-border: var(--surface-inverse);
 		padding: var(--space-2) var(--space-2-5);
 		max-width: 16rem;
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-snug);
-		pointer-events: none;
+		pointer-events: auto;
 		width: max-content;
 		user-select: none;
 		-webkit-user-select: none;
-		font-weight: var(--font-weight-medium);
 		/* inverse surface: reads at a glance as "not part of the page" */
-		background: var(--surface-inverse);
+		background: var(--tooltip-bg);
 		color: var(--text-inverse);
-		border: 1px solid var(--surface-inverse);
+		border: 1px solid var(--tooltip-border);
 		box-shadow: var(--shadow-overlay);
 	}
 
@@ -57,7 +57,7 @@ const styles = css`
 		position: absolute;
 		width: 8px;
 		height: 8px;
-		background: var(--surface-inverse);
+		background: var(--tooltip-bg);
 		rotate: 45deg;
 	}
 
@@ -66,43 +66,43 @@ const styles = css`
 		bottom: -4px;
 		left: var(--arrow-x, 50%); /* physical */
 		margin-inline-start: -4px;
-		border-inline-end: 1px solid var(--surface-inverse);
-		border-bottom: 1px solid var(--surface-inverse);
+		border-inline-end: 1px solid var(--tooltip-border);
+		border-bottom: 1px solid var(--tooltip-border);
 	}
 
 	.surface[data-side='bottom'] .arrow {
 		top: -4px;
 		left: var(--arrow-x, 50%); /* physical */
 		margin-inline-start: -4px;
-		border-inline-start: 1px solid var(--surface-inverse);
-		border-top: 1px solid var(--surface-inverse);
+		border-inline-start: 1px solid var(--tooltip-border);
+		border-top: 1px solid var(--tooltip-border);
 	}
 
 	.surface[data-side='left'] .arrow {
 		right: -4px; /* physical */
 		top: var(--arrow-y, 50%);
 		margin-top: -4px;
-		border-top: 1px solid var(--surface-inverse);
-		border-inline-end: 1px solid var(--surface-inverse);
+		border-top: 1px solid var(--tooltip-border);
+		border-inline-end: 1px solid var(--tooltip-border);
 	}
 
 	.surface[data-side='right'] .arrow {
 		left: -4px; /* physical */
 		top: var(--arrow-y, 50%);
 		margin-top: -4px;
-		border-bottom: 1px solid var(--surface-inverse);
-		border-inline-start: 1px solid var(--surface-inverse);
+		border-bottom: 1px solid var(--tooltip-border);
+		border-inline-start: 1px solid var(--tooltip-border);
 	}
 
-	/* a tone tints the inverse surface rather than replacing it */
+	/* a tone tints the inverse surface and arrow together via --tooltip-bg */
 	:host([tone='secondary']) .surface {
-		background: color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-secondary));
-		border-color: transparent;
+		--tooltip-bg: color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-secondary));
+		--tooltip-border: transparent;
 	}
 
 	:host([tone='tertiary']) .surface {
-		background: color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-tertiary));
-		border-color: transparent;
+		--tooltip-bg: color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-tertiary));
+		--tooltip-border: transparent;
 	}
 `
 
@@ -160,7 +160,14 @@ export const ZTooltip = c(
 			clearTimeout(timer.current)
 			timer.current = setTimeout(() => setIsOpen(true), props.openDelay ?? 150)
 		}
-		const close = () => {
+		const cancelClose = () => {
+			clearTimeout(timer.current)
+		}
+		const scheduleClose = () => {
+			clearTimeout(timer.current)
+			timer.current = setTimeout(() => setIsOpen(false), CLOSE_DELAY_MS)
+		}
+		const closeNow = () => {
 			clearTimeout(timer.current)
 			setIsOpen(false)
 		}
@@ -169,13 +176,20 @@ export const ZTooltip = c(
 			<host
 				shadowDom
 				onpointerenter={open}
-				onpointerleave={close}
+				onpointerleave={scheduleClose}
 				onfocusin={open}
-				onfocusout={close}
-				onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && close()}
+				onfocusout={closeNow}
+				onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && closeNow()}
 			>
 				<slot ref={slotRef} onslotchange={syncDescription} />
-				<div ref={floatRef} class="surface" popover="manual" role="tooltip">
+				<div
+					ref={floatRef}
+					class="surface"
+					popover="manual"
+					role="tooltip"
+					onpointerenter={cancelClose}
+					onpointerleave={scheduleClose}
+				>
 					{props.content}
 					{!props.doesHideArrow && <span class="arrow" aria-hidden="true" />}
 				</div>

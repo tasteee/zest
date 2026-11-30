@@ -1,7 +1,7 @@
 import { c, css, event, useRef, useProp, useState, useEffect } from 'atomico'
 import { useChildItems, hasFlag } from '../shared/child-items'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
-import { openModal, closeModal, interceptCancel } from '../shared/modal'
+import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
 import { useLocale } from '../shared/locale'
 
 /*
@@ -277,6 +277,7 @@ export const ZCommand = c(
 		}
 
 		const onKeyDown = (e: KeyboardEvent) => {
+			if (filtered.length === 0) return
 			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 				e.preventDefault()
 				const dir = e.key === 'ArrowDown' ? 1 : -1
@@ -286,11 +287,24 @@ export const ZCommand = c(
 					if (selectable(next)) break
 				}
 				setActiveIndex(next)
+			} else if (e.key === 'Home' || e.key === 'End') {
+				e.preventDefault()
+				const start = e.key === 'Home' ? 0 : filtered.length - 1
+				const step = e.key === 'Home' ? 1 : -1
+				for (let i = start; i >= 0 && i < filtered.length; i += step) {
+					if (selectable(i)) {
+						setActiveIndex(i)
+						break
+					}
+				}
 			} else if (e.key === 'Enter') {
 				e.preventDefault()
 				if (filtered[activeIndex]) commit(filtered[activeIndex])
 			}
 		}
+
+		const activeOptionId =
+			isOpen && filtered[activeIndex] && !filtered[activeIndex].isDisabled ? `command-opt-${activeIndex}` : undefined
 
 		return (
 			<host shadowDom>
@@ -304,6 +318,7 @@ export const ZCommand = c(
 					onclick={(e: MouseEvent) => {
 						if (e.target === dialogRef.current) setIsOpen(false)
 					}}
+					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
 					oncancel={(e: Event) => interceptCancel(e, () => setIsOpen(false))}
 				>
 					<div class="search">
@@ -314,6 +329,11 @@ export const ZCommand = c(
 						<input
 							ref={inputRef}
 							type="text"
+							role="combobox"
+							aria-autocomplete="list"
+							aria-controls="command-list"
+							aria-expanded={isOpen ? 'true' : 'false'}
+							aria-activedescendant={activeOptionId}
 							placeholder={props.placeholder || t('commandPlaceholder')}
 							value={query}
 							oninput={onInput}
@@ -321,7 +341,7 @@ export const ZCommand = c(
 							aria-label={t('commandSearch')}
 						/>
 					</div>
-					<div class="list" ref={listRef} role="listbox" aria-label={t('commandResults')}>
+					<div id="command-list" class="list" ref={listRef} role="listbox" aria-label={t('commandResults')}>
 						{filtered.length === 0 && (
 							<div class="empty">
 								<slot name="empty">{props.emptyText || t('commandEmpty')}</slot>
@@ -339,7 +359,9 @@ export const ZCommand = c(
 									return (
 										<button
 											key={item.slot || item.value || item.label}
+											id={`command-opt-${index}`}
 											type="button"
+											tabindex="-1"
 											class={cls}
 											role="option"
 											aria-selected={index === activeIndex ? 'true' : 'false'}

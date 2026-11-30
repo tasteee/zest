@@ -1,5 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
+import './z-avatar'
 
 /*
  * z-read-receipt, a row of small overlapping avatars showing who has seen a

@@ -1,5 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
+import './z-avatar'
 
 /*
  * z-chat-header, the thread's top bar: avatar, name, a presence/subtitle line,

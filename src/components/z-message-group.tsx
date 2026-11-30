@@ -1,5 +1,7 @@
 import { defineElement } from '../shared/define-element'
 import { c, css, useHost, useEffect } from 'atomico'
+import './z-avatar'
+import './z-relative-time'
 
 /*
  * z-message-group, a run of consecutive messages from one sender, sharing a

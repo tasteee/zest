@@ -1,5 +1,7 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
+import './z-collapsible'
+import './z-markdown'
 
 /*
  * z-thinking, a collapsible reasoning / chain-of-thought block. While

@@ -1,6 +1,8 @@
 import { defineElement } from '../shared/define-element'
 import { c, css } from 'atomico'
 import { oneOf } from '../shared/prop-types'
+import '../elements/z-heading'
+import '../elements/z-text'
 
 /*
  * z-stat, a stacked statistic: a prominent value over a small muted label.

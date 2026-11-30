@@ -79,8 +79,8 @@ const styles = css`
 
 	.cell.is-filled {
 		color: var(--tone);
-		/* srgb: oklch drifts the hue when mixing --tone against the hue-carrying --border-default. */
-		border-color: color-mix(in srgb, var(--tone) 45%, var(--border-default));
+		/* oklab: mix --tone against the hue-carrying --border-default without hue drift (Rule 24). */
+		border-color: color-mix(in oklab, var(--tone) 45%, var(--border-default));
 	}
 
 	.cell:focus {

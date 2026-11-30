@@ -65,14 +65,19 @@ const styles = css`
 	a.is-underline-always::after {
 		content: '';
 		position: absolute;
-		left: 0;
+		inset-inline-start: 0;
 		bottom: -1px;
 		height: 1px;
 		width: 100%;
 		background: currentColor;
 		transform: scaleX(0);
 		transform-origin: left center;
-		/*transition: transform var(--motion-base) var(--ease-enter);*/
+		transition: transform var(--motion-base) var(--ease-enter);
+	}
+
+	:host(:dir(rtl)) a.is-underline-hover::after,
+	:host(:dir(rtl)) a.is-underline-always::after {
+		transform-origin: right center;
 	}
 
 	a.is-underline-always::after {

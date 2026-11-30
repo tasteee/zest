@@ -6676,8 +6676,16 @@
           "customElement": true,
           "tagName": "z-dropzone",
           "name": "ZDropzone",
-          "description": "A file drop area with click to browse and validation.",
+          "description": "A form-associated file drop area with click-to-browse, validation, and localized error reasons.",
           "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting selected files through FormData."
+            },
             {
               "kind": "field",
               "name": "accept",
@@ -6712,11 +6720,27 @@
             },
             {
               "kind": "field",
+              "name": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the dropzone required for form submission."
+            },
+            {
+              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
               },
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
+            },
+            {
+              "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message; non-empty values immediately mark the control invalid."
             },
             {
               "kind": "field",
@@ -6728,6 +6752,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting selected files through FormData."
+            },
             {
               "name": "accept",
               "fieldName": "accept",
@@ -6761,12 +6793,28 @@
               "description": "Largest number of files accepted at once. Extra files are sent to `reject`."
             },
             {
+              "name": "is-required",
+              "fieldName": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the dropzone required for form submission."
+            },
+            {
               "name": "is-disabled",
               "fieldName": "isDisabled",
               "type": {
                 "text": "boolean"
               },
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
+            },
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message; non-empty values immediately mark the control invalid."
             },
             {
               "name": "files",

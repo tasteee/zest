@@ -34,14 +34,17 @@ export const TypeScriptSetup = () => (
 			filename="src/zest.d.ts"
 			code={`/// <reference types="@tasteee/zest/react" />`}
 		/>
-		<p>Or list it in <code>tsconfig.json</code> instead:</p>
+		<p>
+			Make sure your <code>tsconfig.json</code> includes that declaration file (or import{' '}
+			<code>@tasteee/zest/react</code> once in your entry file). Avoid setting <code>compilerOptions.types</code> unless you
+			already manage that list yourself: specifying <code>"types"</code> disables TypeScript's automatic loading of other{' '}
+			<code>@types/*</code> packages such as <code>@types/node</code>.
+		</p>
 		<Code
 			language="json"
 			filename="tsconfig.json"
 			code={`{
-  "compilerOptions": {
-    "types": ["@tasteee/zest/react"]
-  }
+  "include": ["src"]
 }`}
 		/>
 		<Code

@@ -2,7 +2,7 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { c, css, event, useRef, useProp, useState, useEffect } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal, interceptCancel } from '../shared/modal'
+import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
 
 /*
  * z-drawer, a bottom drawer (vaul-style) on the native <dialog> foundation:
@@ -142,7 +142,7 @@ export const ZDrawer = c(
 			// releasing the inline offset hands translate back to the stylesheet, so
 			// it transitions from the dragged position, down and out, or back home.
 			dialog.style.translate = ''
-			if ((dragDelta.current ?? 0) > threshold) close()
+			if (!props.isStatic && (dragDelta.current ?? 0) > threshold) close()
 		}
 
 		return (
@@ -157,7 +157,8 @@ export const ZDrawer = c(
 					aria-labelledby={props.heading ? 'drawer-title' : undefined}
 					aria-describedby={props.description ? 'drawer-description' : undefined}
 					onclick={onDialogClick}
-					oncancel={(e: Event) => interceptCancel(e, close)}
+					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
+					oncancel={(e: Event) => interceptCancel(e, close, props.isStatic)}
 				>
 					<div
 						class="handle-area"

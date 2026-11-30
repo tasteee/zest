@@ -3,8 +3,7 @@ import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useRef, useProp, useState, useEffect } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal, interceptCancel } from '../shared/modal'
-import { getDeepActiveElement, getTabbables } from '../shared/focus'
+import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
 import { useLocale } from '../shared/locale'
 
 /*
@@ -52,18 +51,6 @@ export const ZDialog = c(
 
 		const close = () => setIsOpen(false)
 
-		// The platform makes the page inert behind a modal dialog but does not
-		// wrap Tab at the dialog's edges — it walks off into the browser chrome.
-		// Wrapping here keeps a keyboard user inside, footer to close button.
-		const trapTab = (e: KeyboardEvent) => {
-			if (e.key !== 'Tab' || !dialogRef.current) return
-			const tabbables = getTabbables(dialogRef.current)
-			if (tabbables.length === 0) return
-			const index = tabbables.indexOf(getDeepActiveElement() as HTMLElement)
-			if (e.shiftKey && index <= 0) { e.preventDefault(); tabbables[tabbables.length - 1].focus() }
-			else if (!e.shiftKey && index === tabbables.length - 1) { e.preventDefault(); tabbables[0].focus() }
-		}
-
 		const accessibleName = useAccessibleName()
 		const onDialogClick = (e: MouseEvent) => {
 			if (props.isStatic) return
@@ -80,8 +67,8 @@ export const ZDialog = c(
 					class="dialog"
 					ref={dialogRef}
 					onclick={onDialogClick}
-					onkeydown={trapTab}
-					oncancel={(cancelEvent: Event) => interceptCancel(cancelEvent, close)}
+					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
+					oncancel={(cancelEvent: Event) => interceptCancel(cancelEvent, close, props.isStatic)}
 					aria-labelledby={props.heading ? 'dialog-title' : undefined}
 					aria-label={props.heading ? undefined : accessibleName}
 					aria-describedby={props.description ? 'dialog-description' : undefined}

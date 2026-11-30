@@ -1,5 +1,6 @@
 import { defineElement } from '../shared/define-element'
 import { c, css, useState, useEffect, useRef } from 'atomico'
+import './z-markdown'
 
 /*
  * z-streaming-text, reveals assistant text with a trailing cursor. Two modes:

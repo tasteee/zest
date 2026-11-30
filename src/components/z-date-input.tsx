@@ -497,7 +497,6 @@ export const ZDateInput = c(
 						<button
 							class={buttonClass}
 							type="button"
-							tabindex="-1"
 							disabled={isInert}
 							aria-label={t('openCalendar')}
 							aria-haspopup="dialog"

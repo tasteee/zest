@@ -1,4 +1,6 @@
 import { defineElement } from '../shared/define-element'
+import { useAccessibleName } from '../shared/accessible'
+import { useLocale } from '../shared/locale'
 import { c, css, event, useHost, useRef, useState, useEffect } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 
@@ -56,6 +58,7 @@ const styles = css`
 		display: none;
 	}
 	.row {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: var(--space-1-5);
@@ -66,6 +69,13 @@ const styles = css`
 		user-select: none;
 		white-space: nowrap;
 		outline: none;
+	}
+	.guide {
+		position: absolute;
+		inset-block: 0;
+		width: 1px;
+		background: var(--border-subtle, var(--border-default));
+		pointer-events: none;
 	}
 	.row:hover {
 		background: color-mix(in oklch, var(--text-secondary) 8%, transparent);
@@ -114,6 +124,8 @@ const styles = css`
 export const ZTree = c(
 	(props) => {
 		const host = useHost()
+		const t = useLocale()
+		const accessibleName = useAccessibleName()
 		const [expanded, setExpanded] = useState<string[]>([])
 		const [selected, setSelected] = useState<string[]>([])
 		const [focusId, setFocusId] = useState<string | null>(null)
@@ -252,13 +264,23 @@ export const ZTree = c(
 			el.getSelection = () => [...(selectedRef.current || [])]
 		}, [])
 
+		const hostHasLabelledBy = (host.current as HTMLElement).hasAttribute('aria-labelledby')
+		const treeAriaLabel = hostHasLabelledBy ? undefined : (accessibleName || t('tree'))
+
 		return (
-			<host shadowDom role="tree" onkeydown={onKeyDown}>
+			<host
+				shadowDom
+				role="tree"
+				aria-label={treeAriaLabel}
+				aria-multiselectable={mode === 'multiple' ? 'true' : undefined}
+				onkeydown={onKeyDown}
+			>
 				{flat.map((r) => {
 					const isFocused = r.node.id === focusId || (focusId === null && r === flat[0])
 					const cls = ['row']
 					if (selSet.has(r.node.id)) cls.push('is-selected')
 					if (r.node.isDisabled) cls.push('is-disabled')
+					const guides = props.doesShowGuides && r.level > 0 ? Array.from({ length: r.level }, (_, depth) => depth) : []
 					return (
 						<div
 							key={r.node.id}
@@ -269,13 +291,21 @@ export const ZTree = c(
 							aria-selected={selSet.has(r.node.id) ? 'true' : 'false'}
 							aria-expanded={r.hasChildren ? (r.isOpen ? 'true' : 'false') : undefined}
 							tabindex={isFocused ? '0' : '-1'}
-							style={{ paddingLeft: `${0.5 + r.level * 1.1}rem` }}
-							onclick={() => {
+							style={{ paddingInlineStart: `calc(var(--space-2) + ${r.level} * var(--indent))` }}
+							onclick={(e: MouseEvent) => {
 								setFocusId(r.node.id)
-								doSelect(r.node, false)
+								doSelect(r.node, e.metaKey || e.ctrlKey)
 							}}
 							ondblclick={() => props.activate({ id: r.node.id, node: r.node })}
 						>
+							{guides.map((depth) => (
+								<span
+									key={depth}
+									class="guide"
+									aria-hidden="true"
+									style={{ insetInlineStart: `calc(var(--space-2) + ${depth} * var(--indent) + 0.55rem)` }}
+								/>
+							))}
 							<button
 								type="button"
 								class={`twisty${r.isOpen ? ' is-open' : ''}${r.hasChildren ? '' : ' is-leaf'}`}
