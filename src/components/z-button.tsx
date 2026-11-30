@@ -25,6 +25,7 @@ const styles = css`
 	}
 
 	button {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -309,6 +310,15 @@ const styles = css`
 	@supports (text-box: trim-both cap alphabetic) {
 		.label.is-text {
 			text-box: trim-both cap alphabetic;
+		}
+	}
+
+	@media (pointer: coarse) {
+		button.is-xs::after,
+		button.is-sm::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
 		}
 	}
 

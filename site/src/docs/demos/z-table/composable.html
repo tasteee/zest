@@ -1,0 +1,46 @@
+<z-table caption="Team members" selection-mode="multiple" is-expandable is-sticky-header>
+  <z-table-head>
+    <z-table-row>
+      <z-table-cell is-header column="member" is-sortable>Member</z-table-cell>
+      <z-table-cell is-header column="role" is-sortable>Role</z-table-cell>
+      <z-table-cell is-header column="status">Status</z-table-cell>
+      <z-table-cell is-header column="commits" align="end" is-sortable sort-type="number">Commits</z-table-cell>
+    </z-table-row>
+  </z-table-head>
+  <z-table-row row-id="maya">
+    <z-table-cell column="member">
+      <z-row gap="2" aligns-y="center">
+        <z-avatar name="Maya Lin" size="sm"></z-avatar>
+        <span>Maya Lin</span>
+      </z-row>
+    </z-table-cell>
+    <z-table-cell column="role">Design Systems</z-table-cell>
+    <z-table-cell column="status"><z-badge tone="success">Active</z-badge></z-table-cell>
+    <z-table-cell column="commits" align="end" is-mono sort-value="142">142</z-table-cell>
+    <div slot="detail">Maintains tokens, accessibility contracts, and layout primitives.</div>
+  </z-table-row>
+  <z-table-row row-id="devon">
+    <z-table-cell column="member">
+      <z-row gap="2" aligns-y="center">
+        <z-avatar name="Devon Brooks" size="sm"></z-avatar>
+        <span>Devon Brooks</span>
+      </z-row>
+    </z-table-cell>
+    <z-table-cell column="role">Core Runtime</z-table-cell>
+    <z-table-cell column="status"><z-badge tone="warning">Review</z-badge></z-table-cell>
+    <z-table-cell column="commits" align="end" is-mono sort-value="98">98</z-table-cell>
+    <div slot="detail">Owns form participation, SSR hydration, and browser test suites.</div>
+  </z-table-row>
+  <z-table-row row-id="sana">
+    <z-table-cell column="member">
+      <z-row gap="2" aligns-y="center">
+        <z-avatar name="Sana Patel" size="sm"></z-avatar>
+        <span>Sana Patel</span>
+      </z-row>
+    </z-table-cell>
+    <z-table-cell column="role">Developer Experience</z-table-cell>
+    <z-table-cell column="status"><z-badge tone="success">Active</z-badge></z-table-cell>
+    <z-table-cell column="commits" align="end" is-mono sort-value="215">215</z-table-cell>
+    <div slot="detail">Maintains React/Vue/Svelte typings, CEM output, and documentation blocks.</div>
+  </z-table-row>
+</z-table>

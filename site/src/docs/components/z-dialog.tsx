@@ -17,5 +17,10 @@ export const ZDialogDoc = () => (
 			title="Control state from the application"
 			description="is-open is reflected. Open and close events let the host coordinate routing, unsaved-change state, or returning focus."
 		/>
+		<DocExample
+			demo="z-dialog/adapt-into-a-mobile-drawer"
+			title="Adapt into a mobile drawer"
+			description="Set drawer-below to automatically transform the modal into a drag-to-dismiss bottom drawer on narrow viewports."
+		/>
 	</ComponentDoc>
 )

@@ -1,0 +1,12 @@
+<z-dialog heading="Export report" description="Choose a format for your download." drawer-below="medium">
+  <z-button slot="trigger" kind="outline">Open responsive dialog</z-button>
+  <z-column gap="3">
+    <z-field label="Filename">
+      <z-input value="q4-metrics.csv"></z-input>
+    </z-field>
+    <z-checkbox is-checked label="Include column headers"></z-checkbox>
+  </z-column>
+  <div slot="footer">
+    <z-button kind="solid" tone="primary">Download</z-button>
+  </div>
+</z-dialog>

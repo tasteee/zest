@@ -147,7 +147,15 @@ export const englishStrings = {
 	cropPosition: 'Crop {x}% across, {y}% down, {zoom}× zoom',
 	navigation: 'Navigation',
 	openNavigation: 'Open navigation',
-	closeNavigation: 'Close navigation'
+	closeNavigation: 'Close navigation',
+	moreActions: 'More actions',
+	table: 'Data table',
+	selectRow: 'Select row',
+	expandRow: 'Expand row',
+	collapseRow: 'Collapse row',
+	sortedBy: 'Sorted by {column}, {direction}',
+	ascending: 'ascending',
+	descending: 'descending'
 } as const
 
 export type LocaleStringsT = { [Key in keyof typeof englishStrings]: string }

@@ -75,4 +75,18 @@ export const interactionStyles = css`
 			border-color: CanvasText;
 		}
 	}
+
+	/* WCAG 2.2 touch targets: expand compact close buttons invisibly on coarse
+	   pointers without enlarging dense desktop layouts. */
+	@media (pointer: coarse) {
+		[part~='close'] {
+			position: relative;
+		}
+
+		[part~='close']::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
+	}
 `

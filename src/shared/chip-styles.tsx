@@ -212,6 +212,14 @@ export const chipStyles = css`
 		stroke-width: var(--icon-stroke-width);
 		stroke-linecap: round;
 	}
+
+	@media (pointer: coarse) {
+		.chip.is-sm .main::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
+	}
 `
 
 export const resolveChipSizeClass = (size?: string): string => {

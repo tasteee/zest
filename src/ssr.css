@@ -11,7 +11,8 @@
  */
 
 /* Elements explicitly hidden stay hidden before upgrade. */
-:is([is-hidden]):not(:defined) {
+:is([is-hidden]):not(:defined),
+z-table-row:not(:defined) > [slot='detail'] {
 	display: none;
 }
 
@@ -105,6 +106,9 @@
 	z-subheading,
 	z-surface,
 	z-table,
+	z-table-head,
+	z-table-row,
+	z-table-cell,
 	z-tabs,
 	z-tag-input,
 	z-terminal,

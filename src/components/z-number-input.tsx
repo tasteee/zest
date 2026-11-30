@@ -66,12 +66,18 @@ const styles = css`
 	.field.has-end:not(.has-start) input { text-align: end; }
 	.field.has-start:not(.has-end) input { text-align: start; }
 	::slotted(svg) { width: 1.125em; height: 1.125em; }
-	.stepper { display: grid; place-items: center; flex: 0 0 auto; width: 2rem; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 1.125em; line-height: var(--line-height-none); cursor: pointer; user-select: none; -webkit-user-select: none; transition: color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.stepper { position: relative; display: grid; place-items: center; flex: 0 0 auto; width: 2rem; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 1.125em; line-height: var(--line-height-none); cursor: pointer; user-select: none; -webkit-user-select: none; transition: color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter); }
+	.stepper:first-child { border-start-start-radius: inherit; border-end-start-radius: inherit; }
+	.stepper:last-child { border-start-end-radius: inherit; border-end-end-radius: inherit; }
 	.field.is-xs .stepper { width: var(--control-height-xs); padding: 0; }
 	.stepper:hover:not(:disabled) { color: var(--text-primary); background: color-mix(in oklch, var(--text-primary) 6%, transparent); }
 	.stepper:active:not(:disabled) { background: color-mix(in oklch, var(--tone) 12%, transparent); color: var(--tone); }
 	.stepper:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--border-focus); outline-offset: -2px; }
 	.stepper:disabled { cursor: not-allowed; opacity: 0.35; }
+	@media (pointer: coarse) {
+		.field { overflow: visible; }
+		.stepper::after { content: ''; position: absolute; inset: -6px; }
+	}
 `
 
 const resolveSizeClass = (size: ControlSizeT) => {

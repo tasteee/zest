@@ -23,6 +23,7 @@ const styles = css`
 	}
 
 	label {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2-5);
@@ -92,6 +93,14 @@ const styles = css`
 	input:focus-visible + .ring {
 		outline: 2px solid var(--border-focus);
 		outline-offset: var(--focus-ring-offset);
+	}
+
+	@media (pointer: coarse) {
+		label::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
 	}
 `
 

@@ -28,6 +28,7 @@ const styles = css`
 	}
 
 	label {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2-5);
@@ -132,6 +133,14 @@ const styles = css`
 	.box.is-checked .check {
 		opacity: 1;
 		transform: scale(1);
+	}
+
+	@media (pointer: coarse) {
+		label::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
 	}
 `
 
