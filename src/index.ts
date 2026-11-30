@@ -70,6 +70,10 @@ export * from './shared/clipboard'
 // Add a syntax-highlighting grammar to z-code-block (see also @tasteee/zest/languages).
 export { registerLanguage } from './shared/highlight'
 
+// Zero-bundle icon library registry for z-icon (plug in Lucide, Phosphor, Tabler, Heroicons, or custom SVGs).
+export { registerIconLibrary, unregisterIconLibrary, getIconLibrary } from './shared/icon-registry'
+export type { IconLibraryT, IconResolverT, IconMutatorT } from './shared/icon-registry'
+
 // The strings zest says on its own, replaceable once per app: setLocale({ close: 'Fermer' }).
 export { setLocale, getLocale, englishStrings } from './shared/locale'
 export type { LocaleStringsT, LocaleKeyT } from './shared/locale'
@@ -109,6 +113,7 @@ export * from './components/z-tag-input'
 export * from './components/z-badge'
 export * from './components/z-avatar'
 export * from './components/z-avatar-stack'
+export * from './components/z-icon'
 export * from './components/z-image'
 export * from './components/z-progress'
 export * from './components/z-meter'

@@ -10462,5 +10462,72 @@
 			"label": "Node label or link wrapper.",
 			"body": "Indented container for nested children."
 		}
+	},
+	"z-icon": {
+		"summary": "A zero-bundle SVG icon element backed by registerIconLibrary() for plugging in Lucide, Phosphor, Tabler, Heroicons, or custom SVGs.",
+		"props": {
+			"name": {
+				"description": "Icon identifier resolved through the selected registered icon library. Reflected."
+			},
+			"library": {
+				"description": "Registered library name to query (defaults to \"default\"). Reflected.",
+				"default": "default"
+			},
+			"src": {
+				"description": "Direct SVG URL, data URI, or inline SVG string used when not resolving from a library. Reflected."
+			},
+			"size": {
+				"description": "Icon bounding box size.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg",
+					"xl"
+				],
+				"default": "md"
+			},
+			"tone": {
+				"description": "Optional semantic color tone; defaults to inheriting currentColor.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary",
+					"success",
+					"warning",
+					"danger",
+					"info",
+					"muted"
+				]
+			},
+			"is-hidden": {
+				"description": "Hides the icon with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Optional custom inline <svg> rendered directly with Zest icon sizing and stroke tokens."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Decorative by default (aria-hidden=\"true\"). When given aria-label or aria-labelledby on the host, exposes role=\"img\" so assistive technology announces it.",
+		"cssParts": {
+			"base": "Outer icon wrapper.",
+			"icon": "Icon container (alias of base)."
+		},
+		"cssProperties": {
+			"--z-icon-size": {
+				"description": "Explicit width and height of the icon.",
+				"default": "1rem"
+			},
+			"--z-icon-color": {
+				"description": "Foreground color of the icon.",
+				"default": "currentColor"
+			},
+			"--z-icon-stroke-width": {
+				"description": "Stroke width applied to SVG paths.",
+				"default": "var(--icon-stroke-width, 2)"
+			}
+		}
 	}
 }

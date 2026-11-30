@@ -6,6 +6,8 @@ import { useCompactBreakpoint } from '../shared/responsive'
 import { useLocale } from '../shared/locale'
 import { trapModalTab } from '../shared/modal'
 import { SidebarContext } from '../shared/nav-context'
+import { isIconSource } from '../shared/icon-registry'
+import './z-icon'
 
 /*
  * z-sidebar, a vertical navigation rail driven by an `items` array property.
@@ -511,7 +513,9 @@ export const ZSidebar = c(
 			const inner = (
 				<>
 					{link.icon ? (
-						<span class="icon" part="icon" innerHTML={link.icon} />
+						<span class="icon" part="icon">
+							{isIconSource(link.icon) ? <z-icon src={link.icon} /> : <z-icon name={link.icon} />}
+						</span>
 					) : (
 						<span class="initial" aria-hidden="true">
 							{(link.label || '').charAt(0)}

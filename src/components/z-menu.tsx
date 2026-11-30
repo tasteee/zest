@@ -8,6 +8,8 @@ import { flashThen } from '../shared/menu-nav'
 import { useVisibilityPhase } from '../shared/transition'
 import { computePosition, autoUpdate, applyPosition } from '../shared/overlay'
 import { syncPopupTrigger } from '../shared/popup-trigger'
+import { isIconSource } from '../shared/icon-registry'
+import './z-icon'
 
 /*
  * z-menu, a dropdown menu. The trigger is whatever you slot into
@@ -374,7 +376,11 @@ export const ZMenu = c(
 					onclick={() => commit(item, index)}
 				>
 					{renderCheck(item, shouldReserveCheck)}
-					{item.icon && <span class="icon" part="icon" innerHTML={item.icon} />}
+					{item.icon && (
+						<span class="icon" part="icon">
+							{isIconSource(item.icon) ? <z-icon src={item.icon} /> : <z-icon name={item.icon} />}
+						</span>
+					)}
 					{renderRowText(item, index)}
 					{item.shortcut && <span class="shortcut">{item.shortcut}</span>}
 				</button>

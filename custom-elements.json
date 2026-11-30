@@ -10398,6 +10398,147 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-icon",
+          "name": "ZIcon",
+          "description": "A zero-bundle SVG icon element backed by registerIconLibrary() for plugging in Lucide, Phosphor, Tabler, Heroicons, or custom SVGs.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon identifier resolved through the selected registered icon library. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "library",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered library name to query (defaults to \"default\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Direct SVG URL, data URI, or inline SVG string used when not resolving from a library. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Icon bounding box size."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger' | 'info' | 'muted'"
+              },
+              "description": "Optional semantic color tone; defaults to inheriting currentColor."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the icon with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon identifier resolved through the selected registered icon library. Reflected."
+            },
+            {
+              "name": "library",
+              "fieldName": "library",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered library name to query (defaults to \"default\"). Reflected."
+            },
+            {
+              "name": "src",
+              "fieldName": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Direct SVG URL, data URI, or inline SVG string used when not resolving from a library. Reflected."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Icon bounding box size."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger' | 'info' | 'muted'"
+              },
+              "description": "Optional semantic color tone; defaults to inheriting currentColor."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the icon with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Optional custom inline <svg> rendered directly with Zest icon sizing and stroke tokens."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-icon-size",
+              "description": "Explicit width and height of the icon.",
+              "default": "1rem"
+            },
+            {
+              "name": "--z-icon-color",
+              "description": "Foreground color of the icon.",
+              "default": "currentColor"
+            },
+            {
+              "name": "--z-icon-stroke-width",
+              "description": "Stroke width applied to SVG paths.",
+              "default": "var(--icon-stroke-width, 2)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer icon wrapper."
+            },
+            {
+              "name": "icon",
+              "description": "Icon container (alias of base)."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-image",
           "name": "ZImage",
           "description": "An image that reserves its box, shimmers while it loads, fades in, and falls back cleanly when the file fails.",
@@ -24478,6 +24619,14 @@
           "name": "z-hover-card",
           "declaration": {
             "name": "ZHoverCard",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-icon",
+          "declaration": {
+            "name": "ZIcon",
             "module": "dist/zest.js"
           }
         },

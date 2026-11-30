@@ -61,6 +61,7 @@
 		"./z-grid": "./dist/elements/z-grid.js",
 		"./z-heading": "./dist/elements/z-heading.js",
 		"./z-hover-card": "./dist/elements/z-hover-card.js",
+		"./z-icon": "./dist/elements/z-icon.js",
 		"./z-image": "./dist/elements/z-image.js",
 		"./z-image-cropper": "./dist/elements/z-image-cropper.js",
 		"./z-inline": "./dist/elements/z-inline.js",

@@ -98,7 +98,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **Declarative items & SPA router `<Link>` composition:** Add declarative child items / link-slot support to `z-sidebar`, `z-breadcrumbs`, `z-nav-menu` (replacing `[data-nav-item]`), and `z-tree`, so plain HTML, SSR, and SPA routers (`react-router`, `next/link`, `vue-router`, `wouter`) work seamlessly without full page reloads.
 
 ### B. New Core Elements
-- [ ] **`z-icon` + `registerIconLibrary()` registry:** Zero bundled icons by default; plug in Lucide, Phosphor, Tabler, Heroicons, or custom 16px SVGs with unified size & `--icon-stroke-width` tokens; eliminate every raw `innerHTML` icon string across `z-sidebar`, `z-menu`, etc.
+- [x] **`z-icon` + `registerIconLibrary()` registry:** Zero bundled icons by default; plug in Lucide, Phosphor, Tabler, Heroicons, or custom 16px SVGs with unified size & `--icon-stroke-width` tokens; eliminate every raw `innerHTML` icon string across `z-sidebar`, `z-menu`, etc.
 - [ ] **`z-time-input` & `z-datetime-input`:** Form-associated time & date-time pickers (12h/24h, step/min/max, timezone-ready) matching `z-date-input`.
 - [ ] **`z-menubar`:** Desktop/app-grade horizontal menu bar (`File / Edit / View`) with roving focus and nested menus.
 - [ ] **`z-aspect-ratio`:** Clean aspect-ratio media frame primitive.
