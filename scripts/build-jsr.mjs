@@ -48,7 +48,7 @@ const jsrConfig = {
 	version: packageJson.version,
 	license: packageJson.license,
 	imports: {
-		react: 'npm:react@^18.0.0 || ^19.0.0'
+		react: 'npm:react@^19.0.0'
 	},
 	exports: exportsMap,
 	publish: {

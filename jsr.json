@@ -3,7 +3,7 @@
 	"version": "1.2.0",
 	"license": "MIT",
 	"imports": {
-		"react": "npm:react@^18.0.0 || ^19.0.0"
+		"react": "npm:react@^19.0.0"
 	},
 	"exports": {
 		".": "./dist/zest.js",
