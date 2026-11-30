@@ -20,7 +20,7 @@ export const ZNumberInputDoc = () => (
 		<DocExample
 			demo="z-number-input/show-a-unit-beside-the-value"
 			title="Show a unit beside the value"
-			description="The prefix and suffix slots hold an adornment that stays visible while editing and is styled apart from the number, such as a tempo field with no box. They are never part of the value or the accessible name, so name the field with its unit, for example aria-label set to “Tempo in BPM”."
+			description="The start and end slots hold an adornment that stays visible while editing and is styled apart from the number, such as a tempo field with no box. They are never part of the value or the accessible name, so name the field with its unit, for example aria-label set to “Tempo in BPM”."
 		/>
 		<DocExample
 			demo="z-number-input/read-live-validity-commit-corrected"

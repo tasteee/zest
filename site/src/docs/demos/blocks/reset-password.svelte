@@ -23,22 +23,23 @@
   </z-column>
   <form onsubmit={preventSubmit}>
     <z-column gap="4">
-      <z-input
-        label="New password"
-        type="password"
-        name="password"
-        autocomplete="new-password"
-        oninput={handlePasswordInput}
-      ></z-input>
-      <z-input
-        label="Confirm password"
-        type="password"
-        name="confirm"
-        autocomplete="new-password"
-        isInvalid={isMismatched}
-        error={isMismatched ? MISMATCH_MESSAGE : ''}
-        onchange={handleConfirmChange}
-      ></z-input>
+      <z-field label="New password">
+        <z-input
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          oninput={handlePasswordInput}
+        ></z-input>
+      </z-field>
+      <z-field label="Confirm password">
+        <z-input
+          type="password"
+          name="confirm"
+          autocomplete="new-password"
+          custom-validity={isMismatched ? MISMATCH_MESSAGE : ''}
+          onchange={handleConfirmChange}
+        ></z-input>
+      </z-field>
       <z-button type="submit" tone="secondary" is-full-width>Update password</z-button>
     </z-column>
   </form>

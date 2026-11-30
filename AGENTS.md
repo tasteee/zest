@@ -35,8 +35,10 @@ copy.
   visible text. Name-only values use `aria-label`. Never reuse `name`: on a
   control it is the form-submission key.
 - One validity model (Rule 18): constraints plus one `custom-validity`
-  slot. No `is-invalid` flag. The field shows the control's
-  `validationMessage` and holds no error text.
+  slot. No `is-invalid` flag. Non-empty `custom-validity` enters
+  `:state(user-invalid)` immediately; native constraints wait for interaction
+  or submit. `z-field` shows the control's `validationMessage` (with an
+  optional validity-gated `error-action` slot) and holds no error text.
 - A control owns its own presentation facts, like `size` (Rule 19). The
   field reads them.
 - Inherited state flows through a channel (Rule 20): disabled combines,
@@ -55,6 +57,12 @@ copy.
   or focused editing states keep the border transparent.
 - Tints never rotate hue (Rule 24): mix against `transparent` in oklch, or
   against an opaque neutral in oklab.
+- One slot vocabulary (Rule 26): row-edge and field-region slots use only
+  `start`, `end`, `center`, `below`, and `value` (never `prefix`/`suffix`/
+  `leading`/`trailing`). Structural slots stay separate.
+- Slot hard rules (Rule 27): logical direction only, empty slots collapse,
+  interior slots are `inert` when their control is disabled (never `z-field`
+  slots), and clicking slotted content does not focus the control.
 
 ## Checklist for every change
 

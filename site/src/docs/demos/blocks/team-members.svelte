@@ -28,7 +28,7 @@
           <z-text weight="600">{teammate.name}</z-text>
           <z-text size="sm" color="muted" style="display: block">{teammate.email}</z-text>
         </div>
-        <z-select label="Role for {teammate.name}" size="sm" value={teammate.role} options={ROLES} style="width: 8rem"></z-select>
+        <z-select aria-label="Role for {teammate.name}" size="sm" value={teammate.role} options={ROLES} style="width: 8rem"></z-select>
       </z-list-row>
     {/each}
   </z-list>

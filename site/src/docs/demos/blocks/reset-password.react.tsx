@@ -27,22 +27,23 @@ export const Example = () => {
       </z-column>
       <form onSubmit={preventSubmit}>
         <z-column gap="4">
-          <z-input
-            label="New password"
-            type="password"
-            name="password"
-            autocomplete="new-password"
-            oninput={handlePasswordInput}
-          />
-          <z-input
-            label="Confirm password"
-            type="password"
-            name="confirm"
-            autocomplete="new-password"
-            isInvalid={isMismatched}
-            error={confirmError}
-            onchange={handleConfirmChange}
-          />
+          <z-field label="New password">
+            <z-input
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              oninput={handlePasswordInput}
+            />
+          </z-field>
+          <z-field label="Confirm password">
+            <z-input
+              type="password"
+              name="confirm"
+              autocomplete="new-password"
+              custom-validity={confirmError || undefined}
+              onchange={handleConfirmChange}
+            />
+          </z-field>
           <z-button type="submit" tone="secondary" isFullWidth>Update password</z-button>
         </z-column>
       </form>

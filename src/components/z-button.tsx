@@ -3,10 +3,9 @@ import { defineFormElement, useFormControl } from '../shared/form-control'
 import { resolveAccessibleName, useAccessibleName } from '../shared/accessible'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { reportMisuse } from '../shared/misuse'
+import { enablePopupTrigger, usePopupTrigger } from '../shared/popup-trigger'
 import { c, css, useEffect, useHost, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
-
-const POPUP_ATTRIBUTES = ['aria-haspopup', 'aria-expanded']
 
 const styles = css`
 	:host {
@@ -402,22 +401,7 @@ export const ZButton = c(
 
 		const host = useHost()
 		const buttonRef = useRef<HTMLButtonElement>()
-		useEffect(() => {
-			const element = host.current as HTMLElement
-			const syncPopupAttributes = () => {
-				const button = buttonRef.current
-				if (!button) return
-				for (const attribute of POPUP_ATTRIBUTES) {
-					const value = element.getAttribute(attribute)
-					if (value === null) button.removeAttribute(attribute)
-					else button.setAttribute(attribute, value)
-				}
-			}
-			const observer = new MutationObserver(syncPopupAttributes)
-			observer.observe(element, { attributes: true, attributeFilter: POPUP_ATTRIBUTES })
-			syncPopupAttributes()
-			return () => observer.disconnect()
-		}, [])
+		const { ariaHasPopup, ariaExpanded } = usePopupTrigger()
 		useEffect(() => {
 			if (!props.isIcon) return
 			const element = host.current as HTMLElement
@@ -444,7 +428,7 @@ export const ZButton = c(
 
 		return (
 			<host shadowDom={{ delegatesFocus: true }}>
-				<button ref={buttonRef} class={buttonClass} type={buttonType} disabled={isButtonDisabled} aria-busy={props.isLoading ? 'true' : undefined} aria-label={accessibleName} onclick={relayToForm}>
+				<button ref={buttonRef} class={buttonClass} type={buttonType} disabled={isButtonDisabled} aria-busy={props.isLoading ? 'true' : undefined} aria-label={accessibleName} aria-haspopup={ariaHasPopup as any} aria-expanded={ariaExpanded} onclick={relayToForm}>
 					{props.isLoading && <span class='spinner' aria-hidden='true'></span>}
 					{showsChipAffordances && <slot class='chip-icon' name='leading-icon' aria-hidden='true' />}
 					<span class={labelClass}>{props.label ? props.label : <slot />}</span>
@@ -477,4 +461,5 @@ export const ZButton = c(
 	}
 )
 
+enablePopupTrigger(ZButton)
 defineFormElement('z-button', ZButton)

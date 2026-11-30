@@ -361,7 +361,7 @@ undo a control the consumer disabled.
    field link and D3; drop `label` per D1; move the slider/range header.
 3. [x] **Groups and triggers.** Fieldset, radio/chip/toggle groups, stepper,
    accordion, menu/popover triggers.
-4. [ ] **Docs and notes.** Update demos and `api-notes.json`. `check:docs`
+4. [x] **Docs and notes.** Update demos and `api-notes.json`. `check:docs`
    catches any misuse left in a demo.
 5. [ ] **Release 2.0.0** with a short "what changed" list (§6).
 
@@ -369,12 +369,10 @@ undo a control the consumer disabled.
 
 ## 8. Still open
 
-- **Slot proposal.** Now at [`proposals/slots.md`](./proposals/slots.md),
-  reviewed in [`proposals/slots-review.md`](./proposals/slots-review.md).
-  It fits the architecture but needs 10 changes (3 real conflicts: errors in
-  `below`, `below` vs the `description` slot, and the shipped `z-slider`
-  header slots). Waiting on approval; once approved, its rules go into
-  `architecture.md` as Rules 22–23.
+- **Slot proposal.** Accepted and recorded in [`architecture.md`](./architecture.md)
+  as Rules 26–27 (with amendments C1–C10 from [`proposals/slots-review.md`](./proposals/slots-review.md)).
+  Implemented across `z-field`, `z-fieldset`, `z-input`, `z-tag-input`,
+  `z-number-input`, `z-badge`, `z-chip`, and `z-slider`.
 - **Browser floor.** `:state()` custom-state selectors need Chromium 125.
   `SUPPORT.md` says 117 and the README says 119. Raise the floor to 125 and
   make both say the same.

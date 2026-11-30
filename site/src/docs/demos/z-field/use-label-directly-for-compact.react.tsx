@@ -6,4 +6,4 @@ const FRAMEWORKS = [
   { value: 'svelte', label: 'Svelte' }
 ]
 
-export const Example = () => <z-combobox label="Filter framework" placeholder="Filter" options={FRAMEWORKS} />
+export const Example = () => <z-combobox aria-label="Filter framework" placeholder="Filter" options={FRAMEWORKS} />

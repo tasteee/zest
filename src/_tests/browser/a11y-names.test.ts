@@ -80,24 +80,18 @@ describe.each(controls)('<$tag> accessible description and D3 validity', ({ tag,
 		await expectNoA11yViolations(wrapper)
 	})
 
-	it('shows the control validationMessage in z-field once user-invalid, flags aria-invalid, and clears both when valid', async () => {
+	it('shows the control validationMessage in z-field immediately on custom-validity, flags aria-invalid, and clears both when valid', async () => {
 		const wrapper = await mount(`<z-field label="Name" description="Help"><${tag}></${tag}></z-field>`)
 		const field = wrapper.querySelector<HTMLElement>('z-field')!
 		const host = wrapper.querySelector<HTMLElement & FormControlHostT>(tag)!
 
+		// Non-empty custom-validity immediately enters user-invalid (SPA/AJAX error UX, Rule 18).
 		host.setCustomValidity('Name is required')
 		await settle(wrapper)
-		// Invalid, but not user-invalid yet.
 		expect(host.validity.customError).toBe(true)
-		expect(host.isUserInvalid).toBe(false)
-		expect(innerOf(host, inner).getAttribute('aria-invalid')).toBeNull()
-		expect(field.shadowRoot!.querySelector<HTMLElement>('.error')?.hidden).toBe(true)
-
-		// Reporting validity marks it user-invalid: z-field displays the control's validationMessage.
-		expect(host.reportValidity()).toBe(false)
-		await settle(wrapper)
 		expect(host.isUserInvalid).toBe(true)
-		expect(field.shadowRoot!.querySelector<HTMLElement>('.error')?.textContent).toBe('Name is required')
+		expect(field.shadowRoot!.querySelector<HTMLElement>('.error')?.hidden).toBe(false)
+		expect(field.shadowRoot!.querySelector<HTMLElement>('.error-message')?.textContent).toBe('Name is required')
 		expect(describedText(host, inner)).toContain('Name is required')
 		expect(innerOf(host, inner).getAttribute('aria-invalid')).toBe('true')
 		await expectNoA11yViolations(wrapper)

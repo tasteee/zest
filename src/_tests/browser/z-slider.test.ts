@@ -38,9 +38,9 @@ describe('<z-slider can-reset>', () => {
 		expect(changes).toEqual([30])
 	})
 
-	it('exposes a public reset() method a z-field header button can invoke', async () => {
+	it('exposes a public reset() method a z-field end-slot button can invoke', async () => {
 		const wrapper = await mount(
-			'<z-field label="Volume"><button slot="header" id="reset-btn" type="button">Reset</button><z-slider min="0" max="100" value="30"></z-slider></z-field>'
+			'<z-field label="Volume"><button slot="end" id="reset-btn" type="button">Reset</button><z-slider min="0" max="100" value="30"></z-slider></z-field>'
 		)
 		const host = wrapper.querySelector<HostT>('z-slider')!
 		const button = wrapper.querySelector<HTMLButtonElement>('#reset-btn')!
@@ -77,10 +77,10 @@ describe('<z-slider can-reset>', () => {
 	})
 })
 
-describe('<z-slider> presentation and z-field header composition', () => {
-	it('renders the formatted value pill when does-show-value is set and exposes aria-valuetext', async () => {
+describe('<z-slider> presentation and z-field label-row composition', () => {
+	it('renders the formatted value pill at the inline end of the track row and exposes aria-valuetext', async () => {
 		const wrapper = await mount(
-			'<z-field label="Brightness"><span slot="header" id="mid">auto</span><z-slider does-show-value value-suffix="%" value="64"></z-slider></z-field>'
+			'<z-field label="Brightness"><span slot="center" id="mid">auto</span><z-slider does-show-value value-suffix="%" value="64"></z-slider></z-field>'
 		)
 		const field = wrapper.querySelector<HostT>('z-field')!
 		const host = wrapper.querySelector<HostT>('z-slider')!
@@ -89,9 +89,23 @@ describe('<z-slider> presentation and z-field header composition', () => {
 		expect(innerOf(host, '.value').textContent).toContain('64%')
 		expect(innerOf(host, 'input').getAttribute('aria-valuetext')).toBe('64%')
 		expect(innerOf(host, 'input').getAttribute('aria-label')).toBe('Brightness')
+		const trackBox = innerOf(host, 'input').getBoundingClientRect()
+		const valueBox = innerOf(host, '.value').getBoundingClientRect()
+		expect(trackBox.right).toBeLessThanOrEqual(valueBox.left + 1)
 		const label = innerOf(field, '.label').getBoundingClientRect()
-		const headerExtra = field.querySelector('#mid')!.getBoundingClientRect()
-		expect(label.right).toBeLessThanOrEqual(headerExtra.left + 1)
-		expect(headerExtra.height).toBeGreaterThan(0)
+		const centerExtra = field.querySelector('#mid')!.getBoundingClientRect()
+		expect(label.right).toBeLessThanOrEqual(centerExtra.left + 1)
+		expect(centerExtra.height).toBeGreaterThan(0)
+	})
+
+	it('renders a custom value slot in place of the default value pill', async () => {
+		const wrapper = await mount(
+			'<z-slider aria-label="Gain" min="-12" max="12" value="3"><span slot="value" id="custom-val">+3 dB</span></z-slider>'
+		)
+		const host = wrapper.querySelector<HostT>('z-slider')!
+		await settle(wrapper)
+
+		expect(innerOf<HTMLElement>(host, '.value').hidden).toBe(false)
+		expect(host.querySelector('#custom-val')!.getBoundingClientRect().width).toBeGreaterThan(0)
 	})
 })

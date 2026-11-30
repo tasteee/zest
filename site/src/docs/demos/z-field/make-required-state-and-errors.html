@@ -1,3 +1,11 @@
-<z-field label="Project name" is-required error="Use at least 3 characters.">
-  <z-input value="Hi" is-invalid></z-input>
-</z-field>
+<z-column gap="4" style="width: min(24rem, 100%)">
+  <z-field label="Project name">
+    <span slot="center"><z-badge size="sm">Required</z-badge></span>
+    <z-input value="Hi" is-required custom-validity="Use at least 3 characters."></z-input>
+    <span slot="below">Lowercase letters, numbers, and hyphens.</span>
+  </z-field>
+  <z-field label="Email">
+    <z-input type="email" value="ada@example.com" custom-validity="That email is already registered."></z-input>
+    <z-link slot="error-action" href="#sign-in">Sign in</z-link>
+  </z-field>
+</z-column>

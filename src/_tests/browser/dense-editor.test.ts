@@ -52,7 +52,7 @@ describe('extra-small controls', () => {
 				<z-input size="xs" aria-label="Name"></z-input>
 				<z-select size="xs" aria-label="Output"></z-select>
 				<z-combobox size="xs" aria-label="Preset"></z-combobox>
-				<z-number-input size="xs" is-borderless value="120" aria-label="Tempo"><span slot="suffix">BPM</span></z-number-input>
+				<z-number-input size="xs" is-borderless value="120" aria-label="Tempo"><span slot="end">BPM</span></z-number-input>
 				<z-number-range-input size="xs" aria-label="Range"></z-number-range-input>
 				<z-date-input size="xs" aria-label="Date"></z-date-input>
 				<z-tag-input size="xs" value='["Draft"]' aria-label="Tags"></z-tag-input>
@@ -86,7 +86,7 @@ describe('input and select treatments', () => {
 	it('keeps the extra-small height and fills a ghost input when focused', async () => {
 		const wrapper = await mount('<z-input kind="ghost" size="xs" aria-label="Name"></z-input>')
 		const host = wrapper.querySelector('z-input')!
-		const field = host.shadowRoot!.querySelector('label')!
+		const field = host.shadowRoot!.querySelector('.field')!
 		expect(getComputedStyle(field).borderTopColor).toBe('rgba(0, 0, 0, 0)')
 		expect(field.getBoundingClientRect().height).toBe(28)
 
@@ -519,17 +519,17 @@ describe('<z-select> headed groups', () => {
 })
 
 describe('<z-number-input> affix slots', () => {
-	const tempoMarkup = '<z-number-input is-borderless is-inline min="20" max="300" value="120" aria-label="Tempo in BPM"><span slot="suffix">BPM</span></z-number-input>'
+	const tempoMarkup = '<z-number-input is-borderless is-inline min="20" max="300" value="120" aria-label="Tempo in BPM"><span slot="end">BPM</span></z-number-input>'
 
-	it('keeps the suffix visible while focused and out of the value', async () => {
+	it('keeps the end slot visible while focused and out of the value', async () => {
 		const wrapper = await mount(`<form>${tempoMarkup.replace('<z-number-input ', '<z-number-input name="tempo" ')}</form>`)
 		const host = wrapper.querySelector<HTMLElement & { value?: number }>('z-number-input')!
 		const input = host.shadowRoot!.querySelector('input')!
-		const suffix = host.shadowRoot!.querySelector<HTMLElement>('.adornment.is-suffix')!
-		expect(suffix.getBoundingClientRect().width).toBeGreaterThan(0)
+		const end = host.shadowRoot!.querySelector<HTMLElement>('.adornment.is-end')!
+		expect(end.getBoundingClientRect().width).toBeGreaterThan(0)
 		input.focus()
 		await settle(wrapper)
-		expect(suffix.getBoundingClientRect().width).toBeGreaterThan(0)
+		expect(end.getBoundingClientRect().width).toBeGreaterThan(0)
 		expect(input.value).toBe('120')
 		expect(host.value).toBe(120)
 		expect(new FormData(wrapper.querySelector('form')!).get('tempo')).toBe('120')
@@ -545,15 +545,15 @@ describe('<z-number-input> affix slots', () => {
 
 	it('hides an empty adornment box', async () => {
 		const wrapper = await mount('<z-number-input value="4" aria-label="Count"></z-number-input>')
-		const prefix = wrapper.querySelector('z-number-input')!.shadowRoot!.querySelector<HTMLElement>('.adornment.is-prefix')!
-		expect(prefix.getBoundingClientRect().width).toBe(0)
+		const start = wrapper.querySelector('z-number-input')!.shadowRoot!.querySelector<HTMLElement>('.adornment.is-start')!
+		expect(start.getBoundingClientRect().width).toBe(0)
 	})
 
-	it('warns when value-suffix and a suffix slot are both set', async () => {
+	it('warns when value-suffix and an end slot are both set', async () => {
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-		await mount('<z-number-input value="4" value-suffix=" BPM" aria-label="Tempo"><span slot="suffix">BPM</span></z-number-input>')
+		await mount('<z-number-input value="4" value-suffix=" BPM" aria-label="Tempo"><span slot="end">BPM</span></z-number-input>')
 		await settle()
-		const doubleWarnings = warn.mock.calls.filter((call) => String(call[0]).includes('value-suffix and a suffix slot'))
+		const doubleWarnings = warn.mock.calls.filter((call) => String(call[0]).includes('value-suffix and an end slot'))
 		expect(doubleWarnings).toHaveLength(1)
 		warn.mockRestore()
 	})

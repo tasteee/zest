@@ -8,7 +8,7 @@ export const Example = () => {
 
   return (
     <z-column gap="3">
-      <z-radio-group label="Plan" prop:value={plan()} onChange={handleChange}>
+      <z-radio-group aria-label="Plan" prop:value={plan()} onChange={handleChange}>
         <z-radio value="free">Free</z-radio>
         <z-radio value="pro">Pro</z-radio>
         <z-radio value="team">Team</z-radio>

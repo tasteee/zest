@@ -18,7 +18,7 @@ export const Example = () => {
         <z-text size="sm" color="muted">We sent a 6-digit code to ada@example.com.</z-text>
       </z-column>
       <z-row alignsX="center">
-        <z-input-otp length={CODE_LENGTH} isNumeric label="Verification code" onchange={handleChange} />
+        <z-input-otp length={CODE_LENGTH} isNumeric aria-label="Verification code" onchange={handleChange} />
       </z-row>
       <z-button tone="secondary" isFullWidth isDisabled={isCodeIncomplete}>Verify</z-button>
       <z-text size="sm" color="muted">

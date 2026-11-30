@@ -49,14 +49,14 @@ export const Example = () => {
           style="flex: 1; min-width: 10rem"
           onInput={handleSearch}
         />
-        <z-select label="Status" size="sm" placeholder="Status" prop:options={STATUS_OPTIONS} onChange={handleStatus} />
+        <z-select aria-label="Status" size="sm" placeholder="Status" prop:options={STATUS_OPTIONS} onChange={handleStatus} />
       </z-row>
       <z-table prop:columns={COLUMNS} prop:rows={visibleRows()} />
       <z-row aligns-x="between" aligns-y="center">
         <z-text size="sm" color="muted">
           {visibleRows().length} of {ROWS.length} projects
         </z-text>
-        <z-pagination label="Projects" page="1" total="3" />
+        <z-pagination aria-label="Projects" page="1" total="3" />
       </z-row>
     </z-card>
   )

@@ -29,7 +29,7 @@ const TEAMMATES: TeammateT[] = [
           <z-text size="sm" color="muted" style="display: block">{{ teammate.email }}</z-text>
         </div>
         <z-select
-          :label="`Role for ${teammate.name}`"
+          :aria-label="`Role for ${teammate.name}`"
           size="sm"
           :value="teammate.role"
           :options="ROLES"

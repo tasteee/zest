@@ -7,7 +7,7 @@
 </script>
 
 <z-column gap="3" aligns-x="center">
-  <z-swap label="Theme" effect="rotate" onchange={handleChange}>
+  <z-swap aria-label="Theme" effect="rotate" onchange={handleChange}>
     <span slot="off">Light</span>
     <span slot="on">Dark</span>
   </z-swap>

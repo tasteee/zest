@@ -3,7 +3,8 @@ import { defineElement } from '../shared/define-element'
 import { resolveControlDisabled, resolveInheritedValue, useGroupContext } from '../shared/group-context'
 import { ChipGroupContext, hasGroupValue } from '../shared/group-channels'
 import { reportMisuse } from '../shared/misuse'
-import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
+import { c, css, event, useEffect, useHost, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import { CheckIcon, RemoveIcon, chipStyles, resolveChipKindClass, resolveChipSizeClass, resolveChipToneClass } from '../shared/chip-styles'
@@ -31,15 +32,34 @@ const styles = css`
 		display: none;
 	}
 
+	.adornment {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		flex-shrink: 0;
+		max-height: 100%;
+	}
+	.adornment[hidden] {
+		display: none;
+	}
+
 	::slotted(svg) {
 		width: 1em;
 		height: 1em;
 	}
 
-	::slotted(img) {
+	.adornment.is-start ::slotted(img) {
 		width: 1.25em;
 		height: 1.25em;
 		margin-inline-start: calc(var(--space-1-5) * -1);
+		border-radius: var(--radius-full);
+		object-fit: cover;
+	}
+
+	.adornment.is-end ::slotted(img) {
+		width: 1.25em;
+		height: 1.25em;
+		margin-inline-end: calc(var(--space-1-5) * -1);
 		border-radius: var(--radius-full);
 		object-fit: cover;
 	}
@@ -55,9 +75,21 @@ export const ZChip = c(
 		const t = useLocale()
 		const host = useHost()
 		const mainRef = useRef<HTMLButtonElement>()
+		const startSlotRef = useRef<HTMLSlotElement>()
+		const endSlotRef = useRef<HTMLSlotElement>()
+		const [hasStart, setHasStart] = useState(false)
+		const [hasEnd, setHasEnd] = useState(false)
 		const [ownSelected, setOwnSelected] = useProp<boolean>('isSelected')
 		const inherited = useGroupContext()
 		const chipGroup = ChipGroupContext.useConsumer()
+
+		const syncSlots = () => {
+			const nextStart = hasSlottedContent(startSlotRef.current)
+			const nextEnd = hasSlottedContent(endSlotRef.current)
+			setHasStart((prev) => (prev === nextStart ? prev : nextStart))
+			setHasEnd((prev) => (prev === nextEnd ? prev : nextEnd))
+		}
+		useEffect(syncSlots, [])
 
 		const isDisabled = resolveControlDisabled(props.isDisabled, inherited)
 		const chipValue = props.value ?? host.current.getAttribute('value') ?? host.current.textContent?.trim() ?? ''
@@ -130,9 +162,14 @@ export const ZChip = c(
 					></button>
 					<span class="content">
 						<CheckIcon />
-						<slot name="prefix" />
+						<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}>
+							<slot ref={startSlotRef} name="start" onslotchange={syncSlots} />
+						</span>
 						<span class="label" id="label">
 							<slot>{props.label}</slot>
+						</span>
+						<span class="adornment is-end" hidden={!hasEnd} inert={isDisabled || undefined}>
+							<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
 						</span>
 					</span>
 					{props.isRemovable && (

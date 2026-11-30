@@ -23,7 +23,7 @@ const TeammateRow = (props: { teammate: TeammateT }) => {
         <z-text weight={600}>{props.teammate.name}</z-text>
         <z-text size="sm" color="muted" style={{ display: 'block' }}>{props.teammate.email}</z-text>
       </div>
-      <z-select label={roleLabel} size="sm" value={props.teammate.role} options={ROLES} style={{ width: '8rem' }} />
+      <z-select aria-label={roleLabel} size="sm" value={props.teammate.role} options={ROLES} style={{ width: '8rem' }} />
     </z-list-row>
   )
 }

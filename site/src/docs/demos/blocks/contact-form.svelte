@@ -28,10 +28,10 @@
   </z-column>
   <form onsubmit={handleSubmit}>
     <z-column gap="4">
-      <z-input label="Name" name="name" autocomplete="name"></z-input>
-      <z-input label="Email" type="email" name="email" autocomplete="email"></z-input>
-      <z-select label="Topic" placeholder="Choose a topic" options={TOPICS}></z-select>
-      <z-textarea label="Message" name="message" rows="4"></z-textarea>
+      <z-input aria-label="Name" name="name" autocomplete="name"></z-input>
+      <z-input aria-label="Email" type="email" name="email" autocomplete="email"></z-input>
+      <z-select aria-label="Topic" placeholder="Choose a topic" options={TOPICS}></z-select>
+      <z-textarea aria-label="Message" name="message" rows="4"></z-textarea>
       <z-button type="submit" tone="secondary" is-full-width isLoading={isSending}>Send message</z-button>
     </z-column>
   </form>

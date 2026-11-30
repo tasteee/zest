@@ -14,4 +14,4 @@
   ]
 </script>
 
-<z-filter is-drilldown label="Area" tone="secondary" options={AREAS}></z-filter>
+<z-filter is-drilldown aria-label="Area" tone="secondary" options={AREAS}></z-filter>

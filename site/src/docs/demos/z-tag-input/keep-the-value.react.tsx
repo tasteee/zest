@@ -9,7 +9,7 @@ export const Example = () => {
 
   return (
     <z-column gap="3" style={{ maxWidth: '28rem' }}>
-      <z-tag-input label="Recipients" placeholder="name@example.com" max={5} tone="secondary" value={recipients} onchange={handleChange} />
+      <z-tag-input aria-label="Recipients" placeholder="name@example.com" max={5} tone="secondary" value={recipients} onchange={handleChange} />
       <z-text size="xs" color="muted" style={{ fontFamily: 'var(--font-mono)' }}>{logText}</z-text>
     </z-column>
   )

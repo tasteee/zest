@@ -50,12 +50,12 @@ export const Example = () => {
           style={{ flex: '1', minWidth: '10rem' }}
           oninput={handleSearch}
         />
-        <z-select label="Status" size="sm" placeholder="Status" options={STATUS_OPTIONS} onchange={handleStatus} />
+        <z-select aria-label="Status" size="sm" placeholder="Status" options={STATUS_OPTIONS} onchange={handleStatus} />
       </z-row>
       <z-table columns={COLUMNS} rows={visibleRows} />
       <z-row alignsX="between" alignsY="center">
         <z-text size="sm" color="muted">{countText}</z-text>
-        <z-pagination label="Projects" page={1} total={3} />
+        <z-pagination aria-label="Projects" page={1} total={3} />
       </z-row>
     </z-card>
   )

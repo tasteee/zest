@@ -1,8 +1,6 @@
-> **Status: Proposed. Not a rule yet.**
-> This proposal must conform to [`../architecture.md`](../architecture.md).
-> The conformance review and the changes it needs are in
-> [`slots-review.md`](./slots-review.md). Nothing here is built until it is
-> approved and its rules are recorded in `architecture.md`.
+> **Status: Accepted (with review amendments C1–C10).**
+> Recorded in [`../architecture.md`](../architecture.md) as Rules 26–27.
+> See [`slots-review.md`](./slots-review.md) for the conformance amendments.
 
 # Slot Design Proposal
 

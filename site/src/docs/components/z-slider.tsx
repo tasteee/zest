@@ -20,7 +20,7 @@ export const ZSliderDoc = () => (
 		<DocExample
 			demo="z-slider/reset-to-the-starting-value"
 			title="Reset to the starting value"
-			description="can-reset lets a double click on the thumb or the label restore the original value. The start, center and value slots take custom content around the label and in place of the value pill."
+			description="can-reset lets a double click on the thumb restore the original value, and reset() exposes the same action for a header button. Wrap in z-field for label-row start, center, and end slots; use the slider’s value slot for custom readout markup."
 		/>
 	</ComponentDoc>
 )

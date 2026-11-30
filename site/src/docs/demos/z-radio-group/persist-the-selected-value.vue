@@ -9,7 +9,7 @@ const handleChange = (event: CustomEvent<{ value?: string }>) => (plan.value = e
 
 <template>
   <z-column gap="3">
-    <z-radio-group label="Plan" :value="plan" @change="handleChange">
+    <z-radio-group aria-label="Plan" :value="plan" @change="handleChange">
       <z-radio value="free">Free</z-radio>
       <z-radio value="pro">Pro</z-radio>
       <z-radio value="team">Team</z-radio>

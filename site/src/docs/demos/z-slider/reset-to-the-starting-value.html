@@ -1,6 +1,9 @@
-<z-column gap="5" style="width: 200px">
-  <z-slider can-reset does-show-value value-suffix="%" label="Brightness" min="0" max="100" value="64"></z-slider>
-  <z-slider can-reset does-show-value label="Exposure" min="-5" max="5" step="0.5" value="0" tone="secondary">
+<z-column gap="5" style="width: 240px">
+  <z-field label="Brightness">
+    <z-slider can-reset does-show-value value-suffix="%" min="0" max="100" value="64"></z-slider>
+  </z-field>
+  <z-field label="Exposure">
     <z-badge slot="center" size="sm">auto</z-badge>
-  </z-slider>
+    <z-slider can-reset does-show-value min="-5" max="5" step="0.5" value="0" tone="secondary"></z-slider>
+  </z-field>
 </z-column>

@@ -23,7 +23,7 @@ export const Example = () => {
       </z-column>
       <form onSubmit={handleSubmit}>
         <z-column gap="4">
-          <z-input label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email" />
           <z-button type="submit" tone="secondary" isFullWidth isLoading={isSending}>Send reset link</z-button>
         </z-column>
       </form>

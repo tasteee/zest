@@ -1,6 +1,3 @@
-<z-field
-  label="Description"
-  error="Describe the issue in at least 20 characters."
->
-  <z-textarea is-invalid value="Too short"></z-textarea>
+<z-field label="Description">
+  <z-textarea value="Too short" custom-validity="Describe the issue in at least 20 characters."></z-textarea>
 </z-field>

@@ -196,12 +196,14 @@ export const useFormControl = (config: FormControlConfigT): FormControlT => {
 
 		let isInvalid = false
 		let validationMessage = ''
+		let hasCustomValidity = false
 
 		if (inert) {
 			internals?.setValidity({})
 		} else {
 			const native = readNativeValidity(currentConfig.control?.current)
 			const custom = readCustomValidity(element)
+			hasCustomValidity = Boolean(custom)
 			const flags: ValidityFlagsT = { ...native.flags, ...currentConfig.validity?.flags }
 			if (custom) flags.customError = true
 			isInvalid = hasFailure(flags)
@@ -215,7 +217,10 @@ export const useFormControl = (config: FormControlConfigT): FormControlT => {
 			}
 		}
 
-		const isUserInvalid = isInvalid && Boolean(element[INTERACTED])
+		// Native constraints stay quiet until the user interacts or submits, while
+		// a non-empty `custom-validity` is an explicit application/server error
+		// and activates `:state(user-invalid)` immediately (Rule 18).
+		const isUserInvalid = isInvalid && (Boolean(element[INTERACTED]) || hasCustomValidity)
 		element[IS_USER_INVALID] = isUserInvalid
 		syncCustomState(internals, 'invalid', isInvalid)
 		syncCustomState(internals, 'user-invalid', isUserInvalid)

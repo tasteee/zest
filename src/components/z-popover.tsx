@@ -1,6 +1,7 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
+import { syncPopupTrigger } from '../shared/popup-trigger'
 import { c, css, event, useRef, useProp, useEffect, useHost } from 'atomico'
 import { floatingSurfaceStyles } from '../shared/overlay-styles'
 import {
@@ -61,12 +62,11 @@ export const ZPopover = c(
 		}
 		const triggerElement = () => triggerSlotRef.current?.assignedElements({ flatten: true })[0] as HTMLElement | undefined
 		const focusTrigger = () => triggerElement()?.focus()
-		// The popup ARIA belongs on the slotted trigger, not on a role-less div.
+		// Popup ARIA travels through the public popup-trigger contract for Zest
+		// buttons (avoiding illegal ARIA on role-less custom hosts) or standard
+		// attributes for native triggers.
 		const syncTriggerAria = () => {
-			const trigger = triggerElement()
-			if (!trigger) return
-			trigger.setAttribute('aria-haspopup', 'dialog')
-			trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+			syncPopupTrigger(triggerElement(), 'dialog', Boolean(isOpen))
 		}
 		useEffect(syncTriggerAria, [isOpen])
 

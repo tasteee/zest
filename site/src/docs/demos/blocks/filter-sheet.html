@@ -1,12 +1,16 @@
 <z-sheet side="right" heading="Filters" description="Narrow the results.">
   <z-button slot="trigger" kind="outline">Filters</z-button>
   <z-column gap="5">
-    <z-radio-group label="Status" value="any">
-      <z-radio value="any">Any</z-radio>
-      <z-radio value="active">Active</z-radio>
-      <z-radio value="archived">Archived</z-radio>
-    </z-radio-group>
-    <z-slider label="Max price" min="0" max="500" value="250" does-show-value value-prefix="$"></z-slider>
+    <z-field label="Status">
+      <z-radio-group value="any">
+        <z-radio value="any">Any</z-radio>
+        <z-radio value="active">Active</z-radio>
+        <z-radio value="archived">Archived</z-radio>
+      </z-radio-group>
+    </z-field>
+    <z-field label="Max price">
+      <z-slider min="0" max="500" value="250" does-show-value value-prefix="$"></z-slider>
+    </z-field>
     <z-switch>Only show favorites</z-switch>
   </z-column>
   <z-row slot="footer" gap="2" aligns-x="end">

@@ -327,8 +327,9 @@
       }
     },
     "slots": {
-      "prefix": "Content before the text, such as an icon or a dot.",
-      "default": "The badge text."
+      "start": "Content before the text, such as an icon or avatar.",
+      "default": "The badge text.",
+      "end": "Content after the text, such as a trailing icon or count."
     },
     "keyboard": [
       {
@@ -1052,7 +1053,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -1286,7 +1287,7 @@
         "description": "Form field name, used when the control is submitted with a form."
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -1445,7 +1446,7 @@
         "description": "Gap from the trigger."
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -1668,7 +1669,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -2395,8 +2396,11 @@
     },
     "slots": {
       "default": "The single form control being labelled.",
-      "header": "Optional content placed beside the label in the field header (for example a live value readout or help action).",
-      "description": "Guidance text, in place of the description prop."
+      "start": "Content before the label in the field label row (for example an icon or badge). Does not join the control accessible name or click target.",
+      "center": "Flexible middle region of the field label row (for example a status badge or hint). Does not join the control accessible name or click target.",
+      "end": "Content at the inline end of the field label row (for example a live value readout or help action). Does not join the control accessible name or click target.",
+      "below": "Guidance text under the control, overriding the description prop. Linked to the control via aria-describedby. Never holds errors.",
+      "error-action": "Optional interactive follow-up (such as a sign-in or retry link) rendered inline beside the control validationMessage only while the control is user-invalid."
     },
     "keyboard": [
       {
@@ -2404,7 +2408,7 @@
         "action": "Reaches the slotted control. The field itself is skipped, and clicking its label focuses the control."
       }
     ],
-    "accessibility": "Links its visible label and description to the single slotted control through the public field-link contract (rendered into shadow-root nodes for aria-describedby), reflects the control required state and size, and presents the control validationMessage while it is user-invalid. Clicking the label activates or focuses the control through its public interface.",
+    "accessibility": "Links its visible label and below guidance to the single slotted control through the public field-link contract (rendered into shadow-root nodes for aria-describedby), reflects the control required state and size, and presents the control validationMessage (plus any optional error-action slot) while the control is user-invalid. Clicking the label activates or focuses the control through its public interface; label-row slots stay outside the click target and accessible name.",
     "guidance": [
       {
         "title": "Accessibility rule",
@@ -2456,7 +2460,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -2821,7 +2825,7 @@
         ]
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -2835,8 +2839,8 @@
       }
     },
     "slots": {
-      "prefix": "Content before the text, such as an icon.",
-      "suffix": "Content after the text, such as a unit or button."
+      "start": "Content before the text inside the input border, such as an icon. Marked inert when disabled; clicking it does not focus the input.",
+      "end": "Content after the text inside the input border, such as a unit or action button. Marked inert when disabled; clicking it does not focus the input."
     },
     "keyboard": [
       {
@@ -2895,7 +2899,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -3401,10 +3405,10 @@
         "default": "false"
       },
       "value-prefix": {
-        "description": "Text shown before each value while the field is not focused, such as `$`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the prefix slot instead. Setting both reports a console warning."
+        "description": "Text shown before each value while the field is not focused, such as `$`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the start slot instead. Setting both reports a console warning."
       },
       "value-suffix": {
-        "description": "Text shown after each value while the field is not focused, such as `bpm`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the suffix slot instead. Setting both reports a console warning."
+        "description": "Text shown after each value while the field is not focused, such as `bpm`. Joined into the value text when not focused. For an adornment that stays visible and is styled apart from the number, use the end slot instead. Setting both reports a console warning."
       },
       "has-stepper-buttons": {
         "description": "Shows ghost decrement/increment buttons inside the field."
@@ -3441,7 +3445,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -3474,8 +3478,8 @@
       }
     ],
     "slots": {
-      "prefix": "A visual adornment before the value, inside the field box: a currency sign, an icon. It stays visible while editing and is never part of the value or the accessible name.",
-      "suffix": "A visual adornment after the value, such as a unit (BPM, px). It stays visible while editing and is never part of the value or the accessible name. Put a unit that matters in aria-label, e.g. \"Tempo in BPM\"."
+      "start": "A visual adornment before the value, inside the field box: a currency sign, an icon. It stays visible while editing, is marked inert when disabled, and is never part of the value or the accessible name.",
+      "end": "A visual adornment after the value, such as a unit (BPM, px). It stays visible while editing, is marked inert when disabled, and is never part of the value or the accessible name. Put a unit that matters in aria-label, e.g. \"Tempo in BPM\"."
     }
   },
   "z-number-range-input": {
@@ -3552,7 +3556,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -3760,7 +3764,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -4116,7 +4120,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -4193,7 +4197,7 @@
         "description": "Form field name, used when the control is submitted with a form."
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -4486,7 +4490,7 @@
         ]
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -4768,7 +4772,7 @@
         "description": "Form field name, used when the control is submitted with a form."
       },
       "does-show-value": {
-        "description": "Shows the live value as an accent-tinted pill above the track. For custom placement beside a label, use z-field header slot."
+        "description": "Shows the live value as an accent-tinted pill at the inline end of the track row. Use the value slot for custom readout markup, or z-field end slot to place it in the label row."
       },
       "can-reset": {
         "description": "Double clicking the thumb restores the value the slider started with and fires input and change. Calling reset() does the same.",
@@ -4798,7 +4802,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -4827,7 +4831,10 @@
         "title": "Use for range",
         "text": "Use z-range when people need two or more values on one track."
       }
-    ]
+    ],
+    "slots": {
+      "value": "Custom value presentation rendered at the inline end of the slider track row in place of the default value pill."
+    }
   },
   "z-sortable": {
     "summary": "Drag to reorder its direct children.",
@@ -5224,7 +5231,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -5494,7 +5501,7 @@
         "default": "md"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -5752,7 +5759,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       },
       "value": {
         "description": "Selected item values as a string[]. Single mode keeps at most one; `is-multiple` allows several."
@@ -6314,16 +6321,13 @@
     ]
   },
   "z-fieldset": {
-    "summary": "A titled group of related form controls, with a group description and error, that can disable everything inside at once.",
+    "summary": "A titled group of related form controls, with a group description, that can disable everything inside at once.",
     "props": {
       "legend": {
         "description": "The group's title. Also its accessible name. Use the `legend` slot for rich content."
       },
       "description": {
         "description": "Guidance under the legend, for the group as a whole."
-      },
-      "error": {
-        "description": "A group-level error shown under the controls, such as \"Pick at least one plan\". Announced as an alert."
       },
       "kind": {
         "values": [
@@ -6363,7 +6367,6 @@
       "default": "The controls: z-field, z-checkbox-group, z-radio-group, inputs, rows of them.",
       "legend": "Rich legend content. Its text becomes the group's name.",
       "description": "Rich description content.",
-      "error": "Rich error content.",
       "actions": "Content at the end of the legend row, such as a reset link."
     },
     "cssProperties": {
@@ -6373,12 +6376,12 @@
       }
     },
     "cssParts": {
-      "fieldset": "The frame around legend, content and error.",
+      "fieldset": "The frame around legend and content.",
       "legend": "The legend text.",
       "content": "The box that holds the controls."
     },
     "keyboard": [],
-    "accessibility": "role=\"group\", named by the legend and described by the description and error. Disabling it disables each control inside, so they leave the tab order and say they are disabled. The error is a live alert.",
+    "accessibility": "role=\"group\", named by the legend and described by the description. Disabling it disables each control inside through the inherited group channel, so they leave the tab order and say they are disabled. Individual controls own their own validity.",
     "guidance": [
       {
         "title": "When to use it",
@@ -6452,7 +6455,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -6553,7 +6556,8 @@
     },
     "slots": {
       "default": "The chip text.",
-      "prefix": "A leading icon or tiny avatar."
+      "start": "A leading icon or tiny avatar inside the chip. Marked inert when disabled.",
+      "end": "A trailing icon or indicator inside the chip. Marked inert when disabled."
     },
     "cssParts": {
       "chip": "The pill."
@@ -6632,7 +6636,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -6732,7 +6736,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {
@@ -6754,8 +6758,8 @@
       }
     },
     "slots": {
-      "prefix": "A leading icon.",
-      "suffix": "A trailing icon or action."
+      "start": "A leading icon or adornment inside the input border. Marked inert when disabled.",
+      "end": "A trailing icon or action inside the input border. Marked inert when disabled."
     },
     "cssParts": {
       "field": "The bordered field holding the tags and the text."
@@ -6863,7 +6867,7 @@
         "default": "false"
       },
       "custom-validity": {
-        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); empty or absent clears the custom error."
+        "description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
       }
     },
     "events": {

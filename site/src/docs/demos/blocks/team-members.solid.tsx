@@ -27,7 +27,7 @@ const TeammateRow = (props: { teammate: TeammateT }) => (
       <z-text size="sm" color="muted" style="display: block">{props.teammate.email}</z-text>
     </div>
     <z-select
-      prop:label={`Role for ${props.teammate.name}`}
+      aria-label={`Role for ${props.teammate.name}`}
       size="sm"
       prop:value={props.teammate.role}
       prop:options={ROLES}

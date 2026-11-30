@@ -245,18 +245,18 @@ describe('text change events',()=>{
  })
 })
 
-describe('field guidance and header slots',()=>{
- it('renders rich description and header slots without reaching into control internals',async()=>{
+describe('field guidance and label-row slots',()=>{
+ it('renders below and label-row slots without reaching into control internals',async()=>{
   const field=document.createElement('z-field') as HTMLElement & { label?: string }
   field.label='Plan'
   const input=document.createElement('z-input')
-  const guidance=document.createElement('span'); guidance.slot='description'; guidance.textContent='Helpful guidance'
-  const headerExtra=document.createElement('span'); headerExtra.slot='header'; headerExtra.textContent='Optional'
+  const guidance=document.createElement('span'); guidance.slot='below'; guidance.textContent='Helpful guidance'
+  const headerExtra=document.createElement('span'); headerExtra.slot='end'; headerExtra.textContent='Optional'
   field.append(headerExtra, input, guidance); document.body.append(field)
   await waitForRender(); await waitForRender()
   const root=getShadowRoot(field)
   expect(root.querySelector<HTMLElement>('.description')?.hidden).toBe(false)
-  expect(root.querySelector<HTMLElement>('.header-extra')?.hidden).toBe(false)
+  expect(root.querySelector<HTMLElement>('.slot-end')?.hidden).toBe(false)
   expect(getShadowRoot(input).querySelector('#z-description')?.textContent).toBe('Helpful guidance')
  })
 })

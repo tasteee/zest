@@ -10,5 +10,5 @@ const TOPICS = [
 </script>
 
 <template>
-  <z-filter label="Topic" :options="TOPICS"></z-filter>
+  <z-filter aria-label="Topic" :options="TOPICS"></z-filter>
 </template>

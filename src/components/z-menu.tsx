@@ -6,6 +6,7 @@ import { MENU_ROW_ATTRIBUTES, MENU_ROW_TAGS, descriptionId, groupMenuRows, hasCh
 import { flashThen } from '../shared/menu-nav'
 import { useVisibilityPhase } from '../shared/transition'
 import { computePosition, autoUpdate, applyPosition } from '../shared/overlay'
+import { syncPopupTrigger } from '../shared/popup-trigger'
 
 /*
  * z-menu, a dropdown menu. The trigger is whatever you slot into
@@ -213,13 +214,11 @@ export const ZMenu = c(
 
 		const triggerElement = () => triggerSlotRef.current?.assignedElements({ flatten: true })[0] as HTMLElement | undefined
 		const focusTrigger = () => triggerElement()?.focus()
-		// aria-haspopup / aria-expanded describe the trigger, which is slotted
-		// light DOM; a wrapper div without a role may not carry them.
+		// aria-haspopup / aria-expanded travel through the public popup-trigger
+		// contract for Zest buttons (never polluting a role-less host) or standard
+		// attributes for native triggers.
 		const syncTriggerAria = () => {
-			const trigger = triggerElement()
-			if (!trigger) return
-			trigger.setAttribute('aria-haspopup', 'menu')
-			trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+			syncPopupTrigger(triggerElement(), 'menu', Boolean(isOpen))
 		}
 		useEffect(syncTriggerAria, [isOpen])
 		const openAt = (index: number) => {
