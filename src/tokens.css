@@ -306,6 +306,7 @@
 :root,
 [data-theme],
 [data-zest-scope],
+[data-zest-preset],
 :where([data-density="compact"]) {
 	/* Type scale: one named scale, 2xs to 7xl. Every step follows
      --base-font-size, so one dial rescales all text. rem keeps the user's
@@ -490,6 +491,7 @@
 	:root,
 	[data-theme],
 	[data-zest-scope],
+	[data-zest-preset],
 	:where([data-density="compact"]) {
 		--border-default: var(--color-neutral-5);
 		--border-strong: var(--color-neutral-6);

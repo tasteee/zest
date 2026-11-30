@@ -281,6 +281,16 @@ for (const name of ['tokens.css', 'document.css']) {
 	if (packageJson.exports?.[`./${name}`] !== `./dist/${name}`) failures.push(`package ${name} subpath is missing`)
 	if (!existsSync(join(root, 'dist', name))) failures.push(`dist/${name} is missing`)
 }
+if (packageJson.exports?.['./themes/*.css'] !== './dist/themes/*.css') failures.push('package themes/*.css subpath is missing')
+const srcThemesDir = join(root, 'src', 'themes')
+if (existsSync(srcThemesDir)) {
+	for (const file of readdirSync(srcThemesDir).filter((name) => name.endsWith('.css'))) {
+		if (!existsSync(join(root, 'dist', 'themes', file))) failures.push(`dist/themes/${file} is missing`)
+		const presetRules = readFileSync(join(srcThemesDir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+		if (/(^|\})\s*(html|body|button|input|label|::)/m.test(presetRules)) failures.push(`src/themes/${file} must not contain element selectors; custom properties only`)
+	}
+	if (!existsSync(join(root, 'dist', 'themes', 'presets.css'))) failures.push('dist/themes/presets.css is missing')
+}
 // tokens.css must stay inert: any rule with an element selector belongs in document.css.
 const tokenRules = readFileSync(join(root, 'src', 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 if (/(^|\})\s*(html|body|button|input|label|::)/m.test(tokenRules)) failures.push('tokens.css must not contain element selectors; move them to document.css')

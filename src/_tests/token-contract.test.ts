@@ -25,9 +25,11 @@ const collect = (directory: string, found: string[] = []): string[] => {
 	return found
 }
 
-const libraryFiles = collect(srcRoot).filter((file) => !file.endsWith('tokens.css'))
+const isThemePresetFile = (file: string) => file.includes(`${join('src', 'themes')}`)
+const themePresetFiles = collect(srcRoot).filter(isThemePresetFile)
+const libraryFiles = collect(srcRoot).filter((file) => !file.endsWith('tokens.css') && !isThemePresetFile(file))
 const siteFiles = collect(siteRoot)
-const allFiles = [...libraryFiles, ...siteFiles]
+const allFiles = [...libraryFiles, ...themePresetFiles, ...siteFiles]
 const text = new Map(allFiles.map((file) => [file, readFileSync(file, 'utf8')]))
 const tokensCss = readFileSync(join(srcRoot, 'tokens.css'), 'utf8')
 
@@ -259,5 +261,15 @@ describe('token contract', () => {
 		]
 		const missing = roles.filter((role) => !new RegExp(`--${role}\\s*:`).test(tokensCss))
 		expect(missing).toEqual([])
+	})
+
+	it('theme presets stay inert (custom properties only) and declare both dark and light palettes', () => {
+		expect(themePresetFiles.length).toBeGreaterThanOrEqual(6)
+		for (const file of themePresetFiles) {
+			const stripped = (text.get(file) ?? '').replace(/\/\*[\s\S]*?\*\//g, '')
+			expect(stripped, `${file} must not contain element selectors`).not.toMatch(/(^|\})\s*(html|body|button|input|label|::)/m)
+			expect(stripped, `${file} must define dark palette`).toContain('[data-theme="dark"]')
+			expect(stripped, `${file} must define light palette`).toContain('[data-theme="light"]')
+		}
 	})
 })

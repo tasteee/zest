@@ -2,6 +2,7 @@ import { Link } from 'wouter'
 import { Article, Code } from '@app/docs/Prose'
 import { DocExample } from '@app/docs/DocExample'
 import { MarkupCode } from '@app/docs/frameworks/MarkupCode'
+import { ThemePresetsGallery } from '@app/docs/setup/ThemePresetsGallery'
 
 export const Theming = () => (
 	<Article
@@ -27,6 +28,23 @@ export const Theming = () => (
 		<h2>Accent colors</h2>
 		<p>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color. Check contrast in both themes.</p>
 		<Code language="css" code={`:root { --accent-primary: #2563eb; }`} />
+
+		<h2>Theme presets</h2>
+		<p>
+			Zest ships six standalone, zero-JS CSS theme presets alongside the default <strong>Ink</strong> look — proving how
+			far the same components stretch across completely different brand identities without touching markup. Import a
+			single preset sheet after <code>ink.css</code>, or import <code>presets.css</code> and set{' '}
+			<code>data-zest-preset</code> on <code>&lt;html&gt;</code> or any scoped container. Every preset includes tuned
+			dark and light palettes.
+		</p>
+		<Code
+			language="css"
+			code={`
+@import "@tasteee/zest/ink.css";
+@import "@tasteee/zest/themes/haze.css"; /* or editorial, soft-elevated, studio, brutalist, high-contrast */
+`}
+		/>
+		<ThemePresetsGallery />
 
 		<h2>Structural visual-identity dials</h2>
 		<p>

@@ -6,4 +6,5 @@ import '@tasteee/zest'
 // Opt-in code-block grammars; the languages demo shows the import a reader writes.
 import '@tasteee/zest/languages'
 import '@tasteee/zest/ink.css'
+import '@tasteee/zest/themes/presets.css'
 import '@tasteee/zest/fonts.css'

@@ -13,6 +13,13 @@ import {
 	type ColorRoleT,
 	type CustomColorsT
 } from '@app/docs/palette-storage'
+import {
+	applyPreset,
+	PRESET_CHANGE_EVENT,
+	readStoredPreset,
+	THEME_PRESETS,
+	type PresetIdT
+} from '@app/docs/preset-storage'
 import './ColorPalette.css'
 
 const SHADE_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -34,7 +41,14 @@ const SettingsIcon = () => (
 
 export const ColorPalette = () => {
 	const [customColors, setCustomColors] = useState<CustomColorsT>(readStoredPalette)
+	const [preset, setPreset] = useState<PresetIdT>(readStoredPreset)
 	const detailsRef = useRef<HTMLDetailsElement>(null)
+
+	useEffect(() => {
+		const onPresetChange = () => setPreset(readStoredPreset())
+		window.addEventListener(PRESET_CHANGE_EVENT, onPresetChange)
+		return () => window.removeEventListener(PRESET_CHANGE_EVENT, onPresetChange)
+	}, [])
 
 	const saveCustomColors = (nextColors: CustomColorsT) => {
 		setCustomColors(nextColors)
@@ -113,6 +127,21 @@ export const ColorPalette = () => {
 			<div className="colorPalettePanel">
 				<strong className="colorPaletteSectionTitle">Theme</strong>
 				<z-theme-switcher size="sm" />
+				<label className="colorPalettePresetLabel">
+					<span className="colorPaletteSectionTitle">Preset</span>
+					<select
+						className="colorPalettePresetSelect"
+						aria-label="Theme preset"
+						value={preset}
+						onChange={(event) => applyPreset(event.currentTarget.value as PresetIdT)}
+					>
+						{THEME_PRESETS.map((item) => (
+							<option key={item.id} value={item.id}>
+								{item.name}
+							</option>
+						))}
+					</select>
+				</label>
 				<hr className="colorPaletteDivider" />
 				<strong className="colorPaletteSectionTitle">Code examples</strong>
 				<FrameworkSelect />
