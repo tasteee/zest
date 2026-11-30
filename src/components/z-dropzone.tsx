@@ -5,6 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { c, css, event, useHost, useProp, useRef, useState } from 'atomico'
 import { useLocale } from '../shared/locale'
+import { listOf } from '../shared/prop-types'
 
 /*
  * z-dropzone, a file drop area with click-to-browse and validation. Unlike the
@@ -300,7 +301,7 @@ export const ZDropzone = c(
 			isRequired: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			...customValidityProp,
-			files: { type: Array },
+			files: { type: listOf<File>() },
 			drop: event<{ files: File[] }>({ bubbles: true, composed: true }),
 			clear: event<void>({ bubbles: true, composed: true }),
 			reject: event<{ files: File[]; reason: string }>({ bubbles: true, composed: true })

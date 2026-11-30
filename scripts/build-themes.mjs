@@ -1,21 +1,15 @@
-// Copies standalone theme presets from src/themes/*.css to dist/themes/*.css
-// and generates dist/themes/presets.css — a single scoped stylesheet exposing
+// Emits the standalone theme presets and generates themes/presets.css,
+// a single scoped stylesheet exposing
 // every preset via [data-zest-preset="<name>"] so applications and docs can
 // switch presets at runtime or render multiple presets side-by-side without
 // duplicating token definitions (Rule 1: one source of truth).
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const srcThemesDir = join(root, 'src', 'themes')
-const distThemesDir = join(root, 'dist', 'themes')
-
-mkdirSync(distThemesDir, { recursive: true })
-
-const presetFiles = readdirSync(srcThemesDir)
-	.filter((name) => name.endsWith('.css'))
-	.sort()
+const tokensPath = join(root, 'src', 'tokens.css')
 
 /**
  * Rewrites a standalone preset sheet's top-level selector blocks so each block
@@ -62,7 +56,7 @@ const scopePresetCss = (name, cssSource) => {
 }
 
 const buildInkResetFromTokens = () => {
-	const tokensCss = readFileSync(join(root, 'src', 'tokens.css'), 'utf8')
+	const tokensCss = readFileSync(tokensPath, 'utf8')
 	const stripped = tokensCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media\s*\([^)]*\)\s*\{[\s\S]*?\}\s*\}/g, '')
 	const blocks = [...stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
 	const parts = []
@@ -87,18 +81,30 @@ const buildInkResetFromTokens = () => {
 	return `/* Preset: ink (derived from src/tokens.css) */\n${parts.join('\n\n')}`
 }
 
-const combinedSections = [
-	`/*\n * Zest Theme Presets (scoped bundle — generated from src/tokens.css + src/themes/*.css).\n *\n * Import after @tasteee/zest/ink.css (or tokens.css) and set\n * data-zest-preset="ink | ${presetFiles.map((f) => f.slice(0, -4)).join(' | ')}"\n * on <html> or any container element.\n */`,
-	buildInkResetFromTokens()
-]
+export const buildThemes = () => ({
+	name: 'build-themes',
+	buildStart() {
+		this.addWatchFile(srcThemesDir)
+		this.addWatchFile(tokensPath)
 
-for (const file of presetFiles) {
-	const name = file.slice(0, -4)
-	const srcPath = join(srcThemesDir, file)
-	const distPath = join(distThemesDir, file)
-	copyFileSync(srcPath, distPath)
-	combinedSections.push(scopePresetCss(name, readFileSync(srcPath, 'utf8')))
-}
+		const presetFiles = readdirSync(srcThemesDir)
+			.filter((name) => name.endsWith('.css'))
+			.sort()
+		const combinedSections = [
+			`/*\n * Zest Theme Presets (scoped bundle — generated from src/tokens.css + src/themes/*.css).\n *\n * Import after @tasteee/zest/ink.css (or tokens.css) and set\n * data-zest-preset="ink | ${presetFiles.map((f) => f.slice(0, -4)).join(' | ')}"\n * on <html> or any container element.\n */`,
+			buildInkResetFromTokens()
+		]
 
-writeFileSync(join(distThemesDir, 'presets.css'), combinedSections.join('\n\n') + '\n', 'utf8')
-console.log(`dist/themes: ${presetFiles.length} presets + presets.css`)
+		for (const file of presetFiles) {
+			const source = readFileSync(join(srcThemesDir, file), 'utf8')
+			this.emitFile({ type: 'asset', fileName: `themes/${file}`, source })
+			combinedSections.push(scopePresetCss(file.slice(0, -4), source))
+		}
+
+		this.emitFile({
+			type: 'asset',
+			fileName: 'themes/presets.css',
+			source: combinedSections.join('\n\n') + '\n'
+		})
+	}
+})

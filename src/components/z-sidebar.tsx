@@ -1,7 +1,7 @@
 import { defineElement } from '../shared/define-element'
 import { c, css, event, useState, useEffect, useHost } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-sidebar, a vertical navigation rail driven by an `items` array property.
@@ -333,9 +333,12 @@ const styles = css`
 	}
 `
 
-type LinkT = { value?: string; label: string; href?: string; icon?: string; badge?: string }
-type GroupT = { label?: string; items: EntryT[] }
-type EntryT = LinkT | GroupT
+export type SidebarLinkT = { value?: string; label: string; href?: string; icon?: string; badge?: string }
+export type SidebarGroupT = { label?: string; items: SidebarEntryT[] }
+export type SidebarEntryT = SidebarLinkT | SidebarGroupT
+type LinkT = SidebarLinkT
+type GroupT = SidebarGroupT
+type EntryT = SidebarEntryT
 
 const isGroup = (entry: EntryT): entry is GroupT => Array.isArray((entry as GroupT).items)
 
@@ -452,7 +455,7 @@ export const ZSidebar = c(
 	},
 	{
 		props: {
-			items: { type: Array },
+			items: { type: listOf<SidebarEntryT>() },
 			value: { type: String, reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isCollapsed: { type: Boolean, reflect: true },

@@ -1,7 +1,7 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { useAccessibleName } from '../shared/accessible'
 import { c, css, event, useProp, useState, useHost, useRef, useEffect } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { useChildItems, hasFlag } from '../shared/child-items'
 
 /*
@@ -105,7 +105,8 @@ const styles = css`
 	}
 `
 
-type TabT = { value: string; label: string; isDisabled?: boolean; slot?: string }
+export type TabItemT = { value: string; label: string; isDisabled?: boolean; slot?: string }
+type TabT = TabItemT
 
 export const ZTabs = c(
 	(props) => {
@@ -236,7 +237,7 @@ export const ZTabs = c(
 	{
 		props: {
 			value: { type: String, reflect: true },
-			tabs: { type: Array },
+			tabs: { type: listOf<TabItemT>() },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isFitted: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },

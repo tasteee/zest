@@ -3,7 +3,7 @@ import { c, css, event, useState, useMemo, useEffect, useRef, useHost } from 'at
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { copyText as copyToClipboard } from '../shared/clipboard'
 import { useLocale } from '../shared/locale'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-terminal, a clean, chrome-styled terminal surface for command walkthroughs
@@ -424,7 +424,7 @@ type Line = {
 
 // One entry of the Tier 2 `lines` property: a bare string (parsed like a `code`
 // row) or an object with explicit type + timing.
-type LineSpec =
+export type TerminalLineT =
 	| string
 	| {
 			text?: string
@@ -433,6 +433,7 @@ type LineSpec =
 			typeSpeed?: number
 			fade?: number
 	  }
+type LineSpec = TerminalLineT
 
 // Split the raw source into terminal lines, tagging command lines (those that
 // open with the prompt marker, e.g. `$ npm install`) and stashing the command
@@ -845,7 +846,7 @@ export const ZTerminal = c(
 			// Animation
 			doesAnimate: { type: Boolean, reflect: true },
 			doesStartOnView: { type: Boolean },
-			lines: { type: Array },
+			lines: { type: listOf<TerminalLineT>() },
 			typeSpeed: { type: Number },
 			lineDelay: { type: Number },
 			fadeDuration: { type: Number },

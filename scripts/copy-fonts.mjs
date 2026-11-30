@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-for (const name of ['fonts.css', 'tokens.css', 'document.css']) {
+for (const name of ['fonts.css', 'tokens.css', 'document.css', 'tailwind.css']) {
 	copyFileSync(join(root, 'src', name), join(root, 'dist', name))
 	console.log(`dist/${name}: copied`)
 }

@@ -5,7 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { interactionStyles } from '../shared/interaction-styles'
 import { useLocale } from '../shared/locale'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { overlayPositionProps } from '../shared/overlay'
 import { warnDeprecated } from '../shared/deprecate'
 import { resolveAllowedFormats, resolveColor, type ColorDetailT, type ColorFormatT } from '../shared/color'
@@ -250,9 +250,9 @@ export const ZColorPicker = c(
 			...customValidityProp,
 			value: { type: String, reflect: true },
 			format: { type: oneOf('hex', 'rgb', 'hsl', 'hsb', 'hwb', 'oklch', 'oklab', 'lch', 'lab', 'p3'), reflect: true },
-			formats: { type: Array },
-			swatches: { type: Array },
-			presets: { type: Array },
+			formats: { type: listOf<ColorFormatT>() },
+			swatches: { type: listOf<string>() },
+			presets: { type: listOf<string>() },
 			name: { type: String, reflect: true },
 			hasAlpha: { type: Boolean, reflect: true },
 			hasEyedropper: { type: Boolean, reflect: true },

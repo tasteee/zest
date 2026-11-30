@@ -2,7 +2,7 @@ import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
 import { useLocale } from '../shared/locale'
 import { c, css, event } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-breadcrumbs, a trail driven by an `items` array property:
@@ -95,7 +95,8 @@ const styles = css`
 	}
 `
 
-type CrumbT = { label: string; href?: string; isCurrent?: boolean }
+export type BreadcrumbItemT = { label: string; href?: string; isCurrent?: boolean }
+type CrumbT = BreadcrumbItemT
 
 const Separator = () => (
 	<svg class="sep" part="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -156,7 +157,7 @@ export const ZBreadcrumbs = c(
 	},
 	{
 		props: {
-			items: { type: Array },
+			items: { type: listOf<BreadcrumbItemT>() },
 			max: { type: Number },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isHidden: { type: Boolean, reflect: true },

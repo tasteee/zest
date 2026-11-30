@@ -1,8 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { c, css, event, useState, useHost, useEffect, useRef } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 import { useChildItems } from '../shared/child-items'
 import { MENU_ROW_ATTRIBUTES, MENU_ROW_TAGS, descriptionId, groupMenuRows, hasCheckableRows, headingId, isSelectableRow, menuItemChecked, menuItemRole, menuRowStyles, readMenuRow, renderCheck, renderRowText, reportMenuRowMisuse, type MenuEntryT, type MenuRowT } from '../shared/menu-rows'
+export type { MenuItemTypeT, MenuRowT } from '../shared/menu-rows'
 import { flashThen } from '../shared/menu-nav'
 import { useVisibilityPhase } from '../shared/transition'
 import { computePosition, autoUpdate, applyPosition } from '../shared/overlay'
@@ -416,7 +417,7 @@ export const ZMenu = c(
 	},
 	{
 		props: {
-			items: { type: Array },
+			items: { type: listOf<MenuRowT>() },
 			align: { type: oneOf('start', 'end'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isHidden: { type: Boolean, reflect: true },

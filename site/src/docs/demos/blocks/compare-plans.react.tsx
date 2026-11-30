@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { TableColumnT } from '@tasteee/zest'
 
-const PLAN_COLUMNS = [
+const PLAN_COLUMNS: TableColumnT[] = [
   { key: 'feature', label: 'Feature' },
   { key: 'hobby', label: 'Hobby', align: 'center' },
   { key: 'pro', label: 'Pro', align: 'center' },

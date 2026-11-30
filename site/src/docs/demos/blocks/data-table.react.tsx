@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import '@tasteee/zest'
+import type { TableColumnT } from '@tasteee/zest'
 
 type ProjectRowT = { id: number; project: string; owner: string; status: string; updated: string }
 
@@ -10,7 +11,7 @@ const ROWS: ProjectRowT[] = [
   { id: 4, project: 'Atlas', owner: '@creator', status: 'Active', updated: '3 wk' }
 ]
 
-const COLUMNS = [
+const COLUMNS: TableColumnT[] = [
   { key: 'project', label: 'Project' },
   { key: 'owner', label: 'Owner' },
   { key: 'status', label: 'Status' },

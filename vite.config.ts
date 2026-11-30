@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
 import { copyFileSync } from 'node:fs'
+import { buildThemes } from './scripts/build-themes.mjs'
 import { getPublicElementEntries } from './scripts/public-element-entries.mjs'
 
 const elementEntries = Object.fromEntries(
@@ -18,7 +19,7 @@ const elementEntries = Object.fromEntries(
 //                    fonts) extracted from src/ink.css. Consumers import this
 //                    separately: `import '@tasteee/zest/ink.css'`.
 const copyStylesheets = () => {
-	const stylesheetNames = ['fonts.css', 'tokens.css', 'document.css']
+	const stylesheetNames = ['fonts.css', 'tokens.css', 'document.css', 'tailwind.css']
 
 	return {
 		name: 'copy-stylesheets',
@@ -35,7 +36,7 @@ const copyStylesheets = () => {
 const isWatchBuild = process.argv.includes('--watch')
 
 export default defineConfig({
-	plugins: [copyStylesheets()],
+	plugins: [copyStylesheets(), buildThemes()],
 	// Set explicitly so the build never depends on finding tsconfig.json. Installed from git, pnpm
 	// can build without it, and esbuild then falls back to React.createElement, which crashes.
 	esbuild: { jsx: 'automatic', jsxImportSource: 'atomico' },

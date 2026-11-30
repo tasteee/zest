@@ -19,18 +19,19 @@ const SIDE_EFFECT_IMPORT = /^import\s+['"](?:\.\/|\.\.\/elements\/)z-[\w-]+(?:\.
 // `import type` (TypeScript rejects `import { type A }` from one), so the
 // whole statement is rewritten, not only its path.
 const SHARED_TYPE_IMPORT = /^import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"]\.\.\/shared\/([\w-]+)(?:\.d\.ts|\.js)?['"];?/gm
+const SHARED_TYPE_EXPORT = /^export\s+type\s+\{([^}]*)\}\s+from\s+['"]\.\.\/shared\/([\w-]+)(?:\.d\.ts|\.js)?['"];?/gm
 
 const readImportedNames = (namesText) => {
 	const names = namesText.split(',').map((name) => name.replace(/^\s*type\s+/, '').trim())
 	return names.filter(Boolean).join(', ')
 }
 
-const copySharedDeclaration = (namesText, sharedName) => {
+const copySharedDeclaration = (namesText, sharedName, keyword = 'import') => {
 	const source = join(distDir, 'shared', `${sharedName}.d.ts`)
 	const target = join(sharedOutputDir, `${sharedName}.d.ts`)
 	copyFileSync(source, target)
 	const importedNames = readImportedNames(namesText)
-	return `import type { ${importedNames} } from './shared/${sharedName}.d.ts';`
+	return `${keyword} type { ${importedNames} } from './shared/${sharedName}.d.ts';`
 }
 
 const inlineComponentDts = (componentModule, targetClassName) => {
@@ -41,7 +42,8 @@ const inlineComponentDts = (componentModule, targetClassName) => {
 			/^import\s+type\s+\{\s*ThemePreferenceT\s*,\s*ThemeT\s*\}\s+from\s+['"]\.\.\/shared\/theme(?:\.d\.ts|\.js)?['"];?\r?\n/gm,
 			'type ThemeT = "dark" | "light";\ntype ThemePreferenceT = "system" | "dark" | "light";\n'
 		)
-		.replace(SHARED_TYPE_IMPORT, (_match, namesText, sharedName) => copySharedDeclaration(namesText, sharedName))
+		.replace(SHARED_TYPE_IMPORT, (_match, namesText, sharedName) => copySharedDeclaration(namesText, sharedName, 'import'))
+		.replace(SHARED_TYPE_EXPORT, (_match, namesText, sharedName) => copySharedDeclaration(namesText, sharedName, 'export'))
 		.replace(
 			/^export declare const (Z\w+): import\("atomico\/types\/dom"\)\.Atomico<\{[\s\S]*?^\}>;\r?\n?/gm,
 			(match, name) => (name === targetClassName ? match : '')

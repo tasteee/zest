@@ -277,7 +277,7 @@ if (!packageJson.dependencies?.atomico) failures.push('atomico must be a depende
 if (packageJson.dependencies?.['@tasteee/wired']) failures.push('@tasteee/wired is internalized; it must not be a dependency')
 if (packageJson.exports?.['./fonts.css'] !== './dist/fonts.css') failures.push('package fonts.css subpath is missing')
 if (!existsSync(join(root, 'dist', 'fonts.css'))) failures.push('dist/fonts.css is missing')
-for (const name of ['tokens.css', 'document.css']) {
+for (const name of ['tokens.css', 'document.css', 'tailwind.css']) {
 	if (packageJson.exports?.[`./${name}`] !== `./dist/${name}`) failures.push(`package ${name} subpath is missing`)
 	if (!existsSync(join(root, 'dist', name))) failures.push(`dist/${name} is missing`)
 }
@@ -302,6 +302,9 @@ if (!existsSync(join(root, 'dist', 'react.d.ts'))) {
 	const reactTypes = readFileSync(join(root, 'dist', 'react.d.ts'), 'utf8')
 	for (const tag of entryTags) {
 		if (!reactTypes.includes(`'${tag}':`)) failures.push(`dist/react.d.ts has no typing for ${tag}`)
+	}
+	if (/\?:\s*unknown\b/.test(reactTypes) || /CustomEvent<unknown>/.test(reactTypes)) {
+		failures.push('dist/react.d.ts contains fallback unknown prop or event types')
 	}
 }
 if (packageJson.exports?.['./*']?.import !== './dist/elements/*.js') failures.push('package element import wildcard is missing')

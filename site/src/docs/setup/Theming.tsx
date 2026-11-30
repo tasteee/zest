@@ -29,6 +29,14 @@ export const Theming = () => (
 		<p>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color. Check contrast in both themes.</p>
 		<Code language="css" code={`:root { --accent-primary: #2563eb; }`} />
 
+		<h2>Interactive Theme Studio</h2>
+		<p>
+			Want to dial in neutral hue, chroma, brand accents, surface material, corner radius, font stack, and compact density
+			against live mini-apps? Open the <Link href="/guide/theme-studio">Theme Studio</Link> (or click the gear icon in the
+			top bar on any page) and export your finished <code>theme.css</code> or Tailwind CSS v4 <code>@theme</code> snippet
+			in one click.
+		</p>
+
 		<h2>Theme presets</h2>
 		<p>
 			Zest ships six standalone, zero-JS CSS theme presets alongside the default <strong>Ink</strong> look — proving how
@@ -151,6 +159,23 @@ background: color-mix(in oklab, var(--accent-secondary) 12%, var(--surface-defau
 
 /* hue drifts toward the neutral */
 background: color-mix(in oklch, var(--accent-secondary) 12%, var(--surface-default));
+`}
+		/>
+
+		<h2>Tailwind CSS v4</h2>
+		<p>
+			Using Tailwind CSS v4? Import <code>@tasteee/zest/tailwind.css</code> right after <code>ink.css</code> to bind
+			Zest’s semantic surface, text, border, accent, status, radius, spacing, typography, and shadow tokens via{' '}
+			<code>@theme inline</code>. Utilities like <code>bg-surface-default</code>, <code>text-text-primary</code>,{' '}
+			<code>border-border-default</code>, <code>bg-accent-secondary</code>, and <code>rounded-md</code> automatically
+			follow light/dark mode, presets, and scoped themes at runtime.
+		</p>
+		<Code
+			language="css"
+			code={`
+@import "tailwindcss";
+@import "@tasteee/zest/ink.css";
+@import "@tasteee/zest/tailwind.css";
 `}
 		/>
 

@@ -3,6 +3,7 @@ import { interactionStyles } from '../shared/interaction-styles'
 import { c, css, event } from 'atomico'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { useLocale } from '../shared/locale'
+import { listOf } from '../shared/prop-types'
 
 /*
  * z-table, a data table driven by `columns` and `rows` properties:
@@ -103,8 +104,10 @@ const styles = css`
 	}
 `
 
-type ColumnT = { key: string; label: string; align?: 'start' | 'center' | 'end'; isMono?: boolean }
-type RowT = Record<string, unknown> & { id?: string | number }
+export type TableColumnT = { key: string; label: string; align?: 'start' | 'center' | 'end'; isMono?: boolean }
+export type TableRowT = Record<string, unknown> & { id?: string | number }
+type ColumnT = TableColumnT
+type RowT = TableRowT
 
 export const ZTable = c(
 	(props) => {
@@ -164,13 +167,13 @@ export const ZTable = c(
 	},
 	{
 		props: {
-			columns: { type: Array },
-			rows: { type: Array },
+			columns: { type: listOf<TableColumnT>() },
+			rows: { type: listOf<TableRowT>() },
 			emptyLabel: String,
 			isStriped: { type: Boolean, reflect: true },
 			isClickable: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			rowclick: event<{ row: RowT; index: number }>({ bubbles: true, composed: true })
+			rowclick: event<{ row: TableRowT; index: number }>({ bubbles: true, composed: true })
 		},
 		styles: [themedScrollbarStyles, styles, interactionStyles]
 	}

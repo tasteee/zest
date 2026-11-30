@@ -23,3 +23,19 @@ export const oneOf = <const Values extends readonly [string, ...string[]]>(...va
  * argument, so the manifest and the React typings say string[] too.
  */
 export const listOf = <Item>() => atomicoType<Item[]>(Array)
+
+/*
+ * Typed tuple props (fixed-length arrays such as [number, number]).
+ *
+ * Runtime stays plain Array; TypeScript declarations, custom-elements.json,
+ * and dist/react.d.ts carry the exact tuple type.
+ */
+export const tupleOf = <Tuple extends readonly unknown[]>() => atomicoType<Tuple>(Array)
+
+/*
+ * Typed object props.
+ *
+ * Runtime stays plain Object; TypeScript declarations, custom-elements.json,
+ * and dist/react.d.ts carry the exact object shape.
+ */
+export const objectOf = <Shape extends object>() => atomicoType<Shape>(Object)

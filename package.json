@@ -32,6 +32,7 @@
     "./dist/fonts.css",
     "./dist/tokens.css",
     "./dist/document.css",
+    "./dist/tailwind.css",
     "./dist/themes/*.css",
     "./src/**"
   ],
@@ -57,6 +58,7 @@
     "./fonts.css": "./dist/fonts.css",
     "./tokens.css": "./dist/tokens.css",
     "./document.css": "./dist/document.css",
+    "./tailwind.css": "./dist/tailwind.css",
     "./themes/*.css": "./dist/themes/*.css",
     "./react": {
       "types": "./dist/react.d.ts"
@@ -73,7 +75,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/check-css-templates.mjs && vite build && node scripts/copy-fonts.mjs && node scripts/build-themes.mjs && tsc -p tsconfig.build.json && node scripts/build-element-types.mjs && node scripts/build-cem.mjs && node scripts/build-jsx-types.mjs && node scripts/build-jsr.mjs && node scripts/check-release-surface.mjs",
+    "build": "node scripts/check-css-templates.mjs && vite build && node scripts/copy-fonts.mjs && tsc -p tsconfig.build.json && node scripts/build-element-types.mjs && node scripts/build-cem.mjs && node scripts/build-jsx-types.mjs && node scripts/build-jsr.mjs && node scripts/check-release-surface.mjs",
     "dev": "vite build && concurrently -k -n lib,site -c blue,green \"vite build --watch\" \"pnpm --filter @tasteee/zest-site dev\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",

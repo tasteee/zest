@@ -1,0 +1,77 @@
+.StudioCopyWrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.StudioCopyBtn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-1-5);
+	min-inline-size: 1.5rem;
+	min-block-size: 1.75rem;
+	padding: var(--space-1) var(--space-2-5);
+	border: var(--control-border-width) solid var(--border-default);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	color: var(--text-primary);
+	font: inherit;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-medium);
+	cursor: pointer;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.StudioCopyBtn svg {
+	width: 0.875rem;
+	height: 0.875rem;
+	flex-shrink: 0;
+}
+
+.StudioCopyBtn:hover {
+	border-color: var(--border-strong);
+	background: var(--surface-subtle);
+}
+
+.StudioCopyBtn[data-copied] {
+	border-color: var(--status-success);
+	color: var(--status-success);
+}
+
+.StudioCopyBtn[data-failed] {
+	border-color: var(--status-danger);
+	color: var(--status-danger);
+}
+
+.StudioCopyStatus {
+	position: absolute;
+	inset-inline-start: 50%;
+	inset-block-end: calc(100% + 0.35rem);
+	transform: translateX(-50%);
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--radius-sm);
+	background: var(--surface-inverse);
+	color: var(--text-inverse);
+	font-size: var(--font-size-2xs);
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--motion-fast) var(--ease-enter);
+}
+
+.StudioCopyBtn[data-copied] + .StudioCopyStatus,
+.StudioCopyBtn[data-failed] + .StudioCopyStatus {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.StudioCopyBtn,
+	.StudioCopyStatus {
+		transition: opacity 0.01ms;
+	}
+}

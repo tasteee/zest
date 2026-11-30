@@ -4,7 +4,7 @@ import { useChildItems } from '../shared/child-items'
 import { MENU_ROW_ATTRIBUTES, MENU_ROW_TAGS, descriptionId, groupMenuRows, hasCheckableRows, headingId, isSelectableRow, menuItemChecked, menuItemRole, menuRowStyles, readMenuRow, renderCheck, renderRowText, reportMenuRowMisuse, type MenuEntryT, type MenuRowT } from '../shared/menu-rows'
 import { flashThen } from '../shared/menu-nav'
 import { showFloating, hideFloating } from '../shared/overlay'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-context-menu, a right-click menu. Wrap the target in the default slot; a
@@ -343,7 +343,7 @@ export const ZContextMenu = c(
 	},
 	{
 		props: {
-			items: { type: Array },
+			items: { type: listOf<MenuRowT>() },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			select: event<{ value: string }>({ bubbles: true, composed: true })

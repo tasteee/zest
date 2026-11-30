@@ -272,4 +272,30 @@ describe('token contract', () => {
 			expect(stripped, `${file} must define light palette`).toContain('[data-theme="light"]')
 		}
 	})
+
+	it('tailwind.css bridges Zest tokens via @theme inline without element selectors', () => {
+		const tailwindCss = readFileSync(join(srcRoot, 'tailwind.css'), 'utf8')
+		const stripped = tailwindCss.replace(/\/\*[\s\S]*?\*\//g, '')
+		expect(stripped).toContain('@theme inline')
+		expect(stripped).not.toMatch(/(^|\})\s*(html|body|button|input|label|::)/m)
+		const requiredBridges = [
+			'--color-surface-page: var(--surface-page)',
+			'--color-surface-default: var(--surface-default)',
+			'--color-text-primary: var(--text-primary)',
+			'--color-border-default: var(--border-default)',
+			'--color-accent-primary: var(--accent-primary)',
+			'--color-accent-secondary: var(--accent-secondary)',
+			'--color-status-success: var(--status-success)',
+			'--color-status-warning: var(--status-warning)',
+			'--color-status-danger: var(--status-danger)',
+			'--spacing: var(--base-spacing)',
+			'--radius-md: var(--radius-md)',
+			'--font-sans: var(--font-sans)',
+			'--text-md: var(--font-size-md)',
+			'--shadow-card: var(--shadow-card)'
+		]
+		for (const bridge of requiredBridges) {
+			expect(stripped, `tailwind.css missing "${bridge}"`).toContain(bridge)
+		}
+	})
 })

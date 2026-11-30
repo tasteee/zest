@@ -5,6 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { useLocale } from '../shared/locale'
 import { c, css, event, useHost, useProp, useEffect, useRef } from 'atomico'
+import { listOf, tupleOf } from '../shared/prop-types'
 
 /*
  * z-range, one slider bar with two handles. It follows the array-property
@@ -208,7 +209,7 @@ export type RangeHandleT = {
 
 export type RangeValueT = [number, number]
 
-type RangeDetailT = { value: RangeValueT }
+export type RangeDetailT = { value: RangeValueT }
 
 type HandleConfigT = {
 	min: number
@@ -455,8 +456,8 @@ export const ZRange = c(
 			min: { type: Number, reflect: true },
 			max: { type: Number, reflect: true },
 			step: { type: Number, reflect: true },
-			value: { type: Array },
-			handles: { type: Array },
+			value: { type: tupleOf<RangeValueT>() },
+			handles: { type: listOf<RangeHandleT>() },
 			name: { type: String, reflect: true },
 			doesShowValue: { type: Boolean, reflect: true },
 			valuePrefix: String,

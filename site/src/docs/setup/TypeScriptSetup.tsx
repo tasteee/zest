@@ -98,8 +98,10 @@ declare module 'solid-js' {
 
 		<h2>The rest of the API</h2>
 		<p>
-			The <code>toaster</code> API and option types (<code>ToastOptionsT</code>, <code>HideToastT</code>) are exported from
-			the package root.
+			The <code>toaster</code> API, option types (<code>ToastOptionsT</code>, <code>HideToastT</code>), and every array,
+			tuple, object, and event payload type (<code>TableColumnT</code>, <code>TableRowT</code>, <code>SidebarEntryT</code>,{' '}
+			<code>TreeNodeT</code>, <code>ColorDetailT</code>, <code>RangeValueT</code>, <code>MenuRowT</code>, and more) are
+			exported from both <code>@tasteee/zest</code> and <code>@tasteee/zest/react</code>.
 		</p>
 	</Article>
 )

@@ -1,6 +1,7 @@
 import '@tasteee/zest'
+import type { TableColumnT } from '@tasteee/zest'
 
-const MEMBER_COLUMNS = [
+const MEMBER_COLUMNS: TableColumnT[] = [
   { key: 'name', label: 'Name' },
   { key: 'email', label: 'Email' },
   { key: 'role', label: 'Role', align: 'end' }

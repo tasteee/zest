@@ -3,7 +3,7 @@ import { useAccessibleName } from '../shared/accessible'
 import { floatingSurfaceStyles } from '../shared/overlay-styles'
 import { computePosition, autoUpdate, applyPosition, showFloating, hideFloating } from '../shared/overlay'
 import { c, css, event, useState, useHost, useEffect, useRef } from 'atomico'
-import { oneOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-nav-menu, a horizontal navigation bar driven by an `items` array property:
@@ -151,8 +151,10 @@ const styles = css`
 	}
 `
 
-type ChildT = { value?: string; label: string; href?: string; description?: string }
-type NavItemT = { value?: string; label: string; href?: string; children?: ChildT[] }
+export type NavMenuChildT = { value?: string; label: string; href?: string; description?: string }
+export type NavMenuItemT = { value?: string; label: string; href?: string; children?: NavMenuChildT[] }
+type ChildT = NavMenuChildT
+type NavItemT = NavMenuItemT
 
 const getDeclarativeItems = (host: HTMLElement): NavItemT[] => {
 	const elements = Array.from(host.children)
@@ -433,7 +435,7 @@ export const ZNavMenu = c(
 	},
 	{
 		props: {
-			items: { type: Array },
+			items: { type: listOf<NavMenuItemT>() },
 			value: { type: String, reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isHidden: { type: Boolean, reflect: true },
