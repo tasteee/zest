@@ -437,6 +437,106 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-aspect-ratio",
+          "name": "ZAspectRatio",
+          "description": "A media frame primitive that constrains its child to a fixed aspect ratio with configurable object-fit and radius.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "ratio",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS aspect-ratio expression such as \"16/9\", \"4/3\", or \"1\". Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "fit",
+              "type": {
+                "text": "'cover' | 'contain' | 'fill' | 'none'"
+              },
+              "description": "object-fit mode applied to slotted media."
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "type": {
+                "text": "'none' | 'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Corner radius preset for the media frame."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "ratio",
+              "fieldName": "ratio",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS aspect-ratio expression such as \"16/9\", \"4/3\", or \"1\". Reflected."
+            },
+            {
+              "name": "fit",
+              "fieldName": "fit",
+              "type": {
+                "text": "'cover' | 'contain' | 'fill' | 'none'"
+              },
+              "description": "object-fit mode applied to slotted media."
+            },
+            {
+              "name": "radius",
+              "fieldName": "radius",
+              "type": {
+                "text": "'none' | 'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Corner radius preset for the media frame."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Media element (img, video, iframe, or canvas) constrained to the frame."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-aspect-ratio-bg",
+              "description": "Background color shown behind transparent or letterboxed media.",
+              "default": "transparent"
+            },
+            {
+              "name": "--z-aspect-ratio-radius",
+              "description": "Custom corner radius override.",
+              "default": "0"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer aspect-ratio frame container."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-avatar",
           "name": "ZAvatar",
           "description": "A circular identity mark. Shows an image and falls back to initials.",
@@ -883,6 +983,157 @@
             {
               "name": "label",
               "description": "Badge text label."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-banner",
+          "name": "ZBanner",
+          "description": "A full-width page-level announcement, status, or cookie bar (Rule 29 feedback taxonomy).",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Visual tone and live-region semantics."
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "'static' | 'top' | 'bottom'"
+              },
+              "description": "Flow or sticky viewport edge placement."
+            },
+            {
+              "kind": "field",
+              "name": "isDismissable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a trailing dismiss button."
+            },
+            {
+              "kind": "field",
+              "name": "isDismissed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the banner has been dismissed. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the banner with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Visual tone and live-region semantics."
+            },
+            {
+              "name": "position",
+              "fieldName": "position",
+              "type": {
+                "text": "'static' | 'top' | 'bottom'"
+              },
+              "description": "Flow or sticky viewport edge placement."
+            },
+            {
+              "name": "is-dismissable",
+              "fieldName": "isDismissable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a trailing dismiss button."
+            },
+            {
+              "name": "is-dismissed",
+              "fieldName": "isDismissed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the banner has been dismissed. Reflected."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the banner with display: none."
+            }
+          ],
+          "events": [
+            {
+              "name": "dismiss",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": "void",
+              "description": "Fired when the user dismisses the banner."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Banner message copy."
+            },
+            {
+              "name": "icon",
+              "description": "Optional leading icon."
+            },
+            {
+              "name": "actions",
+              "description": "Optional trailing action links or buttons."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-banner-bg",
+              "description": "Background fill of the banner.",
+              "default": "color-mix(in oklch, var(--tone) 12%, transparent)"
+            },
+            {
+              "name": "--z-banner-color",
+              "description": "Foreground text color of the banner.",
+              "default": "var(--text-primary)"
+            },
+            {
+              "name": "--z-banner-border-color",
+              "description": "Edge border color of the banner.",
+              "default": "color-mix(in oklch, var(--tone) 28%, transparent)"
+            },
+            {
+              "name": "--z-banner-padding",
+              "description": "Inner padding of the banner.",
+              "default": "var(--space-2-5) var(--space-4)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Full-width banner container."
+            },
+            {
+              "name": "body",
+              "description": "Primary message wrapper."
+            },
+            {
+              "name": "close",
+              "description": "Dismiss button shown when is-dismissable is set."
             }
           ]
         },
@@ -13024,6 +13275,84 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-menubar",
+          "name": "ZMenubar",
+          "description": "A desktop-grade horizontal menu bar coordinating z-menu children with roving focus (Rule 23).",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent tone inherited by the bar."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the menubar with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent tone inherited by the bar."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the menubar with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Child <z-menu> elements representing top-level menus (File, Edit, View, etc.)."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-menubar-bg",
+              "description": "Background fill of the menubar.",
+              "default": "var(--control-surface)"
+            },
+            {
+              "name": "--z-menubar-border-color",
+              "description": "Border color of the menubar.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-menubar-radius",
+              "description": "Corner radius of the menubar.",
+              "default": "var(--radius-md)"
+            },
+            {
+              "name": "--z-menubar-gap",
+              "description": "Gap between top-level menu triggers.",
+              "default": "var(--space-0-5)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Horizontal menubar container."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-meter",
           "name": "ZMeter",
           "description": "A level inside a known range, coloured by how good it is: native meter semantics with low, high and optimum.",
@@ -24203,6 +24532,62 @@
               "description": "Indented container for nested children."
             }
           ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-visually-hidden",
+          "name": "ZVisuallyHidden",
+          "description": "An accessible screen-reader-only utility element that visually conceals content while keeping it in the accessibility tree.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "isFocusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reveals the element visually when it or a descendant receives keyboard focus (useful for skip links)."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element completely with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "is-focusable",
+              "fieldName": "isFocusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reveals the element visually when it or a descendant receives keyboard focus (useful for skip links)."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element completely with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Screen-reader-only text or focusable skip link."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Inner contents wrapper."
+            }
+          ]
         }
       ],
       "exports": [
@@ -24232,6 +24617,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-aspect-ratio",
+          "declaration": {
+            "name": "ZAspectRatio",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-avatar",
           "declaration": {
             "name": "ZAvatar",
@@ -24251,6 +24644,14 @@
           "name": "z-badge",
           "declaration": {
             "name": "ZBadge",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-banner",
+          "declaration": {
+            "name": "ZBanner",
             "module": "dist/zest.js"
           }
         },
@@ -24768,6 +25169,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-menubar",
+          "declaration": {
+            "name": "ZMenubar",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-meter",
           "declaration": {
             "name": "ZMeter",
@@ -25243,6 +25652,14 @@
           "name": "z-tree-item",
           "declaration": {
             "name": "ZTreeItem",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-visually-hidden",
+          "declaration": {
+            "name": "ZVisuallyHidden",
             "module": "dist/zest.js"
           }
         }

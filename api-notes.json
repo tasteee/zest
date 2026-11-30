@@ -10529,5 +10529,209 @@
 				"default": "var(--icon-stroke-width, 2)"
 			}
 		}
+	},
+	"z-visually-hidden": {
+		"summary": "An accessible screen-reader-only utility element that visually conceals content while keeping it in the accessibility tree.",
+		"props": {
+			"is-focusable": {
+				"description": "Reveals the element visually when it or a descendant receives keyboard focus (useful for skip links).",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the element completely with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Screen-reader-only text or focusable skip link."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Uses clip-path inset(50%) and 1px bounds so screen readers announce content normally without affecting visual layout.",
+		"cssParts": {
+			"base": "Inner contents wrapper."
+		}
+	},
+	"z-aspect-ratio": {
+		"summary": "A media frame primitive that constrains its child to a fixed aspect ratio with configurable object-fit and radius.",
+		"props": {
+			"ratio": {
+				"description": "CSS aspect-ratio expression such as \"16/9\", \"4/3\", or \"1\". Reflected.",
+				"default": "16 / 9"
+			},
+			"fit": {
+				"description": "object-fit mode applied to slotted media.",
+				"values": [
+					"cover",
+					"contain",
+					"fill",
+					"none"
+				],
+				"default": "cover"
+			},
+			"radius": {
+				"description": "Corner radius preset for the media frame.",
+				"values": [
+					"none",
+					"sm",
+					"md",
+					"lg",
+					"full"
+				],
+				"default": "none"
+			},
+			"is-hidden": {
+				"description": "Hides the element with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Media element (img, video, iframe, or canvas) constrained to the frame."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Pure layout wrapper; provide alt text or labels directly on the slotted media.",
+		"cssParts": {
+			"base": "Outer aspect-ratio frame container."
+		},
+		"cssProperties": {
+			"--z-aspect-ratio-bg": {
+				"description": "Background color shown behind transparent or letterboxed media.",
+				"default": "transparent"
+			},
+			"--z-aspect-ratio-radius": {
+				"description": "Custom corner radius override.",
+				"default": "0"
+			}
+		}
+	},
+	"z-banner": {
+		"summary": "A full-width page-level announcement, status, or cookie bar (Rule 29 feedback taxonomy).",
+		"props": {
+			"tone": {
+				"description": "Visual tone and live-region semantics.",
+				"values": [
+					"neutral",
+					"primary",
+					"secondary",
+					"info",
+					"success",
+					"warning",
+					"danger"
+				],
+				"default": "primary"
+			},
+			"position": {
+				"description": "Flow or sticky viewport edge placement.",
+				"values": [
+					"static",
+					"top",
+					"bottom"
+				],
+				"default": "static"
+			},
+			"is-dismissable": {
+				"description": "Shows a trailing dismiss button.",
+				"default": "false"
+			},
+			"is-dismissed": {
+				"description": "Whether the banner has been dismissed. Reflected.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the banner with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Banner message copy.",
+			"icon": "Optional leading icon.",
+			"actions": "Optional trailing action links or buttons."
+		},
+		"events": {
+			"dismiss": {
+				"description": "Fired when the user dismisses the banner.",
+				"detail": "void"
+			}
+		},
+		"keyboard": [],
+		"accessibility": "Uses role=\"alert\" for warning/danger, role=\"status\" for info/success, and role=\"region\" otherwise. Provide aria-label for landmark regions.",
+		"cssParts": {
+			"base": "Full-width banner container.",
+			"body": "Primary message wrapper.",
+			"close": "Dismiss button shown when is-dismissable is set."
+		},
+		"cssProperties": {
+			"--z-banner-bg": {
+				"description": "Background fill of the banner.",
+				"default": "color-mix(in oklch, var(--tone) 12%, transparent)"
+			},
+			"--z-banner-color": {
+				"description": "Foreground text color of the banner.",
+				"default": "var(--text-primary)"
+			},
+			"--z-banner-border-color": {
+				"description": "Edge border color of the banner.",
+				"default": "color-mix(in oklch, var(--tone) 28%, transparent)"
+			},
+			"--z-banner-padding": {
+				"description": "Inner padding of the banner.",
+				"default": "var(--space-2-5) var(--space-4)"
+			}
+		}
+	},
+	"z-menubar": {
+		"summary": "A desktop-grade horizontal menu bar coordinating z-menu children with roving focus (Rule 23).",
+		"props": {
+			"tone": {
+				"description": "Accent tone inherited by the bar.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary"
+				],
+				"default": "primary"
+			},
+			"is-hidden": {
+				"description": "Hides the menubar with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Child <z-menu> elements representing top-level menus (File, Edit, View, etc.)."
+		},
+		"events": {},
+		"keyboard": [
+			{
+				"keys": "← / →",
+				"action": "Move focus across top-level menu triggers (RTL-aware), switching open menus seamlessly."
+			},
+			{
+				"keys": "Home / End",
+				"action": "Jump to the first or last menu trigger."
+			}
+		],
+		"accessibility": "Exposes role=\"menubar\" with a single roving tab stop across child z-menu triggers (Rule 23).",
+		"cssParts": {
+			"base": "Horizontal menubar container."
+		},
+		"cssProperties": {
+			"--z-menubar-bg": {
+				"description": "Background fill of the menubar.",
+				"default": "var(--control-surface)"
+			},
+			"--z-menubar-border-color": {
+				"description": "Border color of the menubar.",
+				"default": "var(--border-default)"
+			},
+			"--z-menubar-radius": {
+				"description": "Corner radius of the menubar.",
+				"default": "var(--radius-md)"
+			},
+			"--z-menubar-gap": {
+				"description": "Gap between top-level menu triggers.",
+				"default": "var(--space-0-5)"
+			}
+		}
 	}
 }
