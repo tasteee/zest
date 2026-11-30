@@ -1,0 +1,90 @@
+/*
+ * Zest Theme Preset: Studio Pro
+ *
+ * Dense creative workstation and hardware console aesthetic (DAWs, synths,
+ * CAD, and pro developer tools). Tight technical 4px geometry, compact
+ * control heights, machined gunmetal neutrals, crisp 1.5px borders, recessed
+ * filled controls, and amber-orange hardware LED accents.
+ *
+ * Usage:
+ *   @import "@tasteee/zest/ink.css";
+ *   @import "@tasteee/zest/themes/studio.css";
+ */
+
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Outfit";
+	--base-mono-font-family: "IBM Plex Mono";
+	--font-heading: var(--font-sans);
+	--font-heading-weight: 600;
+	--font-heading-tracking-scale: 0.75;
+
+	--base-font-size: 14px;
+	--base-radius: 0.25rem;
+	--base-neutral-hue: 230;
+	--base-neutral-chroma: 0.01;
+
+	--control-height-xs: 1.5rem;
+	--control-height-sm: 1.75rem;
+	--control-height-md: 2rem;
+	--control-height-lg: 2.5rem;
+
+	--control-surface: var(--surface-subtle);
+	--control-border-width: 1px;
+	--card-surface: var(--surface-default);
+	--card-shadow: none;
+	--focus-ring-offset: 0px;
+	--icon-stroke-width: 1.75;
+}
+
+/* Dark machined gunmetal & amber LED palette */
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: oklch(0.14 0.008 235);
+	--color-neutral-1: oklch(0.185 0.009 235);
+	--color-neutral-2: oklch(0.225 0.01 235);
+	--color-neutral-3: oklch(0.295 0.011 235);
+	--color-neutral-4: oklch(0.39 0.012 235);
+	--color-neutral-5: oklch(0.55 0.012 235);
+	--color-neutral-6: oklch(0.69 0.01 235);
+	--color-neutral-7: oklch(0.81 0.008 235);
+	--color-neutral-8: oklch(0.91 0.006 235);
+	--color-neutral-9: #fff;
+
+	--accent-primary: oklch(0.75 0.18 52);
+	--accent-secondary: oklch(0.76 0.13 205);
+	--accent-tertiary: oklch(0.74 0.16 142);
+	--status-success: oklch(0.74 0.16 145);
+	--status-warning: oklch(0.8 0.16 80);
+	--status-danger: oklch(0.66 0.2 26);
+
+	--on-accent: oklch(0.14 0.015 45);
+	--surface-selection: oklch(0.4 0.11 52);
+	--text-selection: #fff;
+}
+
+/* Light anodized aluminum & Braun-inspired orange palette */
+[data-theme="light"] {
+	--color-neutral-0: oklch(0.925 0.006 235);
+	--color-neutral-1: oklch(0.96 0.005 235);
+	--color-neutral-2: oklch(0.89 0.008 235);
+	--color-neutral-3: oklch(0.79 0.01 235);
+	--color-neutral-4: oklch(0.69 0.012 235);
+	--color-neutral-5: oklch(0.54 0.012 235);
+	--color-neutral-6: oklch(0.44 0.012 235);
+	--color-neutral-7: oklch(0.33 0.012 235);
+	--color-neutral-8: oklch(0.22 0.011 235);
+	--color-neutral-9: oklch(0.12 0.01 235);
+
+	--accent-primary: oklch(0.57 0.19 42);
+	--accent-secondary: oklch(0.48 0.12 212);
+	--accent-tertiary: oklch(0.48 0.14 148);
+	--status-success: oklch(0.48 0.14 148);
+	--status-warning: oklch(0.55 0.14 72);
+	--status-danger: oklch(0.52 0.2 26);
+
+	--on-accent: #fff;
+	--surface-selection: oklch(0.84 0.09 50);
+	--text-selection: oklch(0.18 0.02 45);
+}
