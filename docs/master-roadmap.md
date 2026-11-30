@@ -99,7 +99,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 
 ### B. New Core Elements
 - [x] **`z-icon` + `registerIconLibrary()` registry:** Zero bundled icons by default; plug in Lucide, Phosphor, Tabler, Heroicons, or custom 16px SVGs with unified size & `--icon-stroke-width` tokens; eliminate every raw `innerHTML` icon string across `z-sidebar`, `z-menu`, etc.
-- [ ] **`z-time-input` & `z-datetime-input`:** Form-associated time & date-time pickers (12h/24h, step/min/max, timezone-ready) matching `z-date-input`.
+- [x] **`z-time-input` & `z-datetime-input`:** Form-associated time & date-time pickers (12h/24h, step/min/max, timezone-ready) matching `z-date-input`.
 - [x] **`z-menubar`:** Desktop/app-grade horizontal menu bar (`File / Edit / View`) with roving focus and nested menus.
 - [x] **`z-aspect-ratio`:** Clean aspect-ratio media frame primitive.
 - [x] **`z-banner`:** Full-width sticky announcement / status / cookie bar.

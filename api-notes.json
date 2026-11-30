@@ -10733,5 +10733,254 @@
 				"default": "var(--space-0-5)"
 			}
 		}
+	},
+	"z-time-input": {
+		"summary": "A form-associated time picker supporting 12h/24h formats, min/max bounds, step increments, and a popover time list.",
+		"props": {
+			"value": {
+				"description": "Canonical 24-hour ISO time string (\"HH:MM\"). Reflected."
+			},
+			"name": {
+				"description": "Form field name used when submitted with a form."
+			},
+			"min": {
+				"description": "Earliest allowed ISO time (\"HH:MM\"). Reflected."
+			},
+			"max": {
+				"description": "Latest allowed ISO time (\"HH:MM\"). Reflected."
+			},
+			"step": {
+				"description": "Step increment in minutes for keyboard stepping and popover options.",
+				"default": "15"
+			},
+			"hour-format": {
+				"description": "Display clock format (\"12\" or \"24\"). Stored value remains 24-hour ISO.",
+				"values": [
+					"12",
+					"24"
+				],
+				"default": "24"
+			},
+			"placeholder": {
+				"description": "Hint text shown when empty."
+			},
+			"size": {
+				"description": "Control height and typography scale.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg"
+				],
+				"default": "md"
+			},
+			"kind": {
+				"description": "Surface treatment of the input frame.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
+			},
+			"tone": {
+				"description": "Accent color for focus and active selection.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary"
+				],
+				"default": "primary"
+			},
+			"is-required": {
+				"description": "Marks the control as required for form validation.",
+				"default": "false"
+			},
+			"is-disabled": {
+				"description": "Blocks interaction and dims the control.",
+				"default": "false"
+			},
+			"is-read-only": {
+				"description": "Prevents editing while keeping the value readable and focusable.",
+				"default": "false"
+			},
+			"is-full-width": {
+				"description": "Expands the control to fill its container width.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the control with display: none.",
+				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message synced with setCustomValidity()."
+			}
+		},
+		"events": {
+			"input": {
+				"description": "Fired as a valid time is typed or picked.",
+				"detail": "{ value: string }"
+			},
+			"change": {
+				"description": "Fired when the time is committed on blur, Enter, step, or popover pick.",
+				"detail": "{ value: string }"
+			}
+		},
+		"keyboard": [
+			{
+				"keys": "↑ / ↓",
+				"action": "Step time forward or backward by step minutes."
+			},
+			{
+				"keys": "Enter",
+				"action": "Commit the typed time."
+			},
+			{
+				"keys": "Esc",
+				"action": "Close the time popover."
+			}
+		],
+		"accessibility": "Form-associated via ElementInternals and linked to z-field via field-link. Uses native text input with aria-required, aria-invalid, and a listbox popover.",
+		"cssParts": {
+			"base": "Outer bordered time input frame.",
+			"control": "Native text input element.",
+			"trigger": "Clock popover toggle button.",
+			"icon": "Clock SVG icon.",
+			"panel": "Top-layer time list popover.",
+			"option": "Selectable time option row."
+		},
+		"cssProperties": {
+			"--z-time-input-bg": {
+				"description": "Background fill of the time input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-time-input-border-color": {
+				"description": "Border color of the time input.",
+				"default": "var(--border-default)"
+			},
+			"--z-time-input-radius": {
+				"description": "Corner radius of the time input.",
+				"default": "var(--radius-md)"
+			}
+		}
+	},
+	"z-datetime-input": {
+		"summary": "A form-associated date and time picker combining ISO date, 12h/24h time, optional timezone badge, and a calendar + time popover.",
+		"props": {
+			"value": {
+				"description": "Canonical ISO local date-time string (\"YYYY-MM-DDTHH:MM\"). Reflected."
+			},
+			"name": {
+				"description": "Form field name used when submitted with a form."
+			},
+			"min": {
+				"description": "Earliest allowed ISO date-time. Reflected."
+			},
+			"max": {
+				"description": "Latest allowed ISO date-time. Reflected."
+			},
+			"step": {
+				"description": "Time step increment in minutes for popover options.",
+				"default": "30"
+			},
+			"hour-format": {
+				"description": "Display clock format (\"12\" or \"24\"). Stored value remains ISO 24-hour.",
+				"values": [
+					"12",
+					"24"
+				],
+				"default": "24"
+			},
+			"timezone": {
+				"description": "Optional timezone label (e.g. \"UTC\", \"America/Chicago\") displayed inline and emitted in events."
+			},
+			"size": {
+				"description": "Control height and typography scale.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg"
+				],
+				"default": "md"
+			},
+			"kind": {
+				"description": "Surface treatment of the input frame.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
+			},
+			"tone": {
+				"description": "Accent color for focus and active selection.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary"
+				],
+				"default": "primary"
+			},
+			"is-required": {
+				"description": "Marks the control as required for form validation.",
+				"default": "false"
+			},
+			"is-disabled": {
+				"description": "Blocks interaction and dims the control.",
+				"default": "false"
+			},
+			"is-read-only": {
+				"description": "Prevents editing while keeping the value readable and focusable.",
+				"default": "false"
+			},
+			"is-full-width": {
+				"description": "Expands the control to fill its container width.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the control with display: none.",
+				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message synced with setCustomValidity()."
+			}
+		},
+		"events": {
+			"input": {
+				"description": "Fired as a valid date-time is typed or picked.",
+				"detail": "{ value: string; date: string; time: string; timezone?: string }"
+			},
+			"change": {
+				"description": "Fired when the date-time is committed.",
+				"detail": "{ value: string; date: string; time: string; timezone?: string }"
+			}
+		},
+		"keyboard": [],
+		"accessibility": "Form-associated via ElementInternals and linked to z-field via field-link. Combines date and time inputs with a calendar and time listbox popover.",
+		"cssParts": {
+			"base": "Outer bordered date-time input frame.",
+			"control": "Date text input element.",
+			"trigger": "Calendar and time popover toggle button.",
+			"icon": "Calendar SVG icon.",
+			"panel": "Top-layer calendar and time picker popover.",
+			"option": "Selectable time option row."
+		},
+		"cssProperties": {
+			"--z-datetime-input-bg": {
+				"description": "Background fill of the datetime input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-datetime-input-border-color": {
+				"description": "Border color of the datetime input.",
+				"default": "var(--border-default)"
+			},
+			"--z-datetime-input-radius": {
+				"description": "Corner radius of the datetime input.",
+				"default": "var(--radius-md)"
+			}
+		}
 	}
 }

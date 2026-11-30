@@ -113,6 +113,8 @@ const restingFixtures: Record<string, string> = {
 	'z-collapsible': '<z-collapsible label="Section">Content</z-collapsible>',
 	'z-field': '<z-field label="Email"><z-input></z-input></z-field>',
 	'z-input': '<z-input aria-label="Email"></z-input>',
+	'z-time-input': '<z-time-input aria-label="Start time" value="09:00"></z-time-input>',
+	'z-datetime-input': '<z-datetime-input aria-label="Appointment" value="2026-11-30T09:00"></z-datetime-input>',
 	'z-number-input': '<z-number-input aria-label="Quantity" value="1"></z-number-input>',
 	'z-progress': '<z-progress aria-label="Upload" value="40"></z-progress>',
 	'z-select': '<z-select aria-label="Fruit"></z-select>',

@@ -7538,6 +7538,334 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-datetime-input",
+          "name": "ZDatetimeInput",
+          "description": "A form-associated date and time picker combining ISO date, 12h/24h time, optional timezone badge, and a calendar + time popover.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical ISO local date-time string (\"YYYY-MM-DDTHH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO date-time. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO date-time. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Time step increment in minutes for popover options."
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains ISO 24-hour."
+            },
+            {
+              "kind": "field",
+              "name": "timezone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional timezone label (e.g. \"UTC\", \"America/Chicago\") displayed inline and emitted in events."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "kind": "field",
+              "name": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "kind": "field",
+              "name": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical ISO local date-time string (\"YYYY-MM-DDTHH:MM\"). Reflected."
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "name": "min",
+              "fieldName": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO date-time. Reflected."
+            },
+            {
+              "name": "max",
+              "fieldName": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO date-time. Reflected."
+            },
+            {
+              "name": "step",
+              "fieldName": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Time step increment in minutes for popover options."
+            },
+            {
+              "name": "hour-format",
+              "fieldName": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains ISO 24-hour."
+            },
+            {
+              "name": "timezone",
+              "fieldName": "timezone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional timezone label (e.g. \"UTC\", \"America/Chicago\") displayed inline and emitted in events."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "name": "is-required",
+              "fieldName": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "name": "is-read-only",
+              "fieldName": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "name": "is-full-width",
+              "fieldName": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string; date: string; time: string; timezone?: string }>"
+              },
+              "detail": "{ value: string; date: string; time: string; timezone?: string }",
+              "description": "Fired as a valid date-time is typed or picked."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string; date: string; time: string; timezone?: string }>"
+              },
+              "detail": "{ value: string; date: string; time: string; timezone?: string }",
+              "description": "Fired when the date-time is committed."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-datetime-input-bg",
+              "description": "Background fill of the datetime input.",
+              "default": "var(--control-surface)"
+            },
+            {
+              "name": "--z-datetime-input-border-color",
+              "description": "Border color of the datetime input.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-datetime-input-radius",
+              "description": "Corner radius of the datetime input.",
+              "default": "var(--radius-md)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer bordered date-time input frame."
+            },
+            {
+              "name": "control",
+              "description": "Date text input element."
+            },
+            {
+              "name": "trigger",
+              "description": "Calendar and time popover toggle button."
+            },
+            {
+              "name": "icon",
+              "description": "Calendar SVG icon."
+            },
+            {
+              "name": "panel",
+              "description": "Top-layer calendar and time picker popover."
+            },
+            {
+              "name": "option",
+              "description": "Selectable time option row."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-dialog",
           "name": "ZDialog",
           "description": "A modal built on the native dialog element.",
@@ -22788,6 +23116,334 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-time-input",
+          "name": "ZTimeInput",
+          "description": "A form-associated time picker supporting 12h/24h formats, min/max bounds, step increments, and a popover time list.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical 24-hour ISO time string (\"HH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Step increment in minutes for keyboard stepping and popover options."
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains 24-hour ISO."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint text shown when empty."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "kind": "field",
+              "name": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "kind": "field",
+              "name": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical 24-hour ISO time string (\"HH:MM\"). Reflected."
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "name": "min",
+              "fieldName": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "name": "max",
+              "fieldName": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "name": "step",
+              "fieldName": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Step increment in minutes for keyboard stepping and popover options."
+            },
+            {
+              "name": "hour-format",
+              "fieldName": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains 24-hour ISO."
+            },
+            {
+              "name": "placeholder",
+              "fieldName": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint text shown when empty."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "name": "is-required",
+              "fieldName": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "name": "is-read-only",
+              "fieldName": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "name": "is-full-width",
+              "fieldName": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "detail": "{ value: string }",
+              "description": "Fired as a valid time is typed or picked."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "detail": "{ value: string }",
+              "description": "Fired when the time is committed on blur, Enter, step, or popover pick."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-time-input-bg",
+              "description": "Background fill of the time input.",
+              "default": "var(--control-surface)"
+            },
+            {
+              "name": "--z-time-input-border-color",
+              "description": "Border color of the time input.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-time-input-radius",
+              "description": "Corner radius of the time input.",
+              "default": "var(--radius-md)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer bordered time input frame."
+            },
+            {
+              "name": "control",
+              "description": "Native text input element."
+            },
+            {
+              "name": "trigger",
+              "description": "Clock popover toggle button."
+            },
+            {
+              "name": "icon",
+              "description": "Clock SVG icon."
+            },
+            {
+              "name": "panel",
+              "description": "Top-layer time list popover."
+            },
+            {
+              "name": "option",
+              "description": "Selectable time option row."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-timeline",
           "name": "ZTimeline",
           "description": "Events in order down a rail, from z-timeline-item children: an activity feed, a release history, a delivery.",
@@ -24897,6 +25553,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-datetime-input",
+          "declaration": {
+            "name": "ZDatetimeInput",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-dialog",
           "declaration": {
             "name": "ZDialog",
@@ -25564,6 +26228,14 @@
           "name": "z-theme-switcher",
           "declaration": {
             "name": "ZThemeSwitcher",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-time-input",
+          "declaration": {
+            "name": "ZTimeInput",
             "module": "dist/zest.js"
           }
         },
