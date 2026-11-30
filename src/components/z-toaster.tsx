@@ -32,6 +32,11 @@ import { oneOf } from '../shared/prop-types'
 
 export type ToastToneT = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
+export type ToastActionT = {
+	label: string
+	onClick: () => void
+}
+
 export type ToastOptionsT = {
 	id?: string
 	title?: string
@@ -39,6 +44,7 @@ export type ToastOptionsT = {
 	tone?: ToastToneT
 	/** ms until it hides itself; Infinity or 0 keeps it up until hidden */
 	duration?: number
+	action?: ToastActionT
 }
 
 export type ToastT = {
@@ -47,6 +53,7 @@ export type ToastT = {
 	description?: string
 	tone: ToastToneT
 	duration: number
+	action?: ToastActionT
 	/** bumped on every show() of this id, restarts the countdown ring */
 	version: number
 	state: 'open' | 'closing'
@@ -107,6 +114,7 @@ const show = (input: string | ToastOptionsT): HideToastT => {
 		description: options.description,
 		tone: options.tone ?? 'neutral',
 		duration,
+		action: options.action,
 		version: (existing?.version ?? 0) + 1,
 		state: 'open'
 	}
@@ -160,10 +168,41 @@ if (typeof document !== 'undefined') {
 	document.addEventListener('visibilitychange', () => setPaused(document.visibilityState === 'hidden'))
 }
 
+export type ToastPromiseMessagesT = {
+	loading: string | ToastOptionsT
+	success: string | ToastOptionsT | ((value: unknown) => string | ToastOptionsT)
+	error: string | ToastOptionsT | ((reason: unknown) => string | ToastOptionsT)
+}
+
+const normalizeToastOpts = (input: string | ToastOptionsT): ToastOptionsT =>
+	typeof input === 'string' ? { title: input } : input
+
+const promise = <T,>(target: Promise<T>, messages: {
+	loading: string | ToastOptionsT
+	success: string | ToastOptionsT | ((value: T) => string | ToastOptionsT)
+	error: string | ToastOptionsT | ((reason: unknown) => string | ToastOptionsT)
+}): Promise<T> => {
+	const loadingOpts = normalizeToastOpts(messages.loading)
+	const handle = show({ ...loadingOpts, duration: Infinity })
+	return target.then(
+		(value) => {
+			const raw = typeof messages.success === 'function' ? messages.success(value) : messages.success
+			show({ tone: 'success', ...normalizeToastOpts(raw), id: handle.id })
+			return value
+		},
+		(reason) => {
+			const raw = typeof messages.error === 'function' ? messages.error(reason) : messages.error
+			show({ tone: 'danger', ...normalizeToastOpts(raw), id: handle.id })
+			throw reason
+		}
+	)
+}
+
 export const toaster = {
 	show,
 	hide,
 	clear,
+	promise,
 	/** current toasts, oldest first (read-only snapshot) */
 	get toasts(): readonly ToastT[] {
 		return toasts
@@ -327,6 +366,29 @@ const styles = css`
 		line-height: var(--line-height-normal);
 	}
 
+	.action-btn {
+		align-self: flex-start;
+		margin-top: var(--space-1-5);
+		padding: var(--space-1) var(--space-2);
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-primary);
+		font: inherit;
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-medium);
+		cursor: pointer;
+	}
+
+	.action-btn:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+	}
+
+	.action-btn:focus-visible {
+		outline: 2px solid var(--border-focus);
+		outline-offset: var(--focus-ring-offset);
+	}
+
 	/* close button, ringed by the remaining-time indicator on timed toasts */
 	.close {
 		position: relative;
@@ -413,7 +475,7 @@ const styles = css`
 `
 
 export const ZToaster = c(
-	() => {
+	(props) => {
 		const t = useLocale()
 		const host = useHost()
 		const [snapshot, setSnapshot] = useState<{ toasts: ToastT[]; isPaused: boolean }>({ toasts: [], isPaused })
@@ -439,6 +501,36 @@ export const ZToaster = c(
 			setPaused(document.visibilityState === 'hidden')
 		}
 
+		const maxVisible = typeof props.maxVisible === 'number' && props.maxVisible > 0 ? props.maxVisible : 0
+		const visibleToasts = maxVisible > 0 ? snapshot.toasts.slice(-maxVisible) : snapshot.toasts
+
+		const onToastPointerDown = (e: PointerEvent, id: string) => {
+			if (e.pointerType !== 'touch' && e.button !== 0) return
+			const target = e.currentTarget as HTMLElement
+			if ((e.target as HTMLElement)?.closest('button')) return
+			const startX = e.clientX
+			let dx = 0
+			const onMove = (me: PointerEvent) => {
+				dx = me.clientX - startX
+				if (Math.abs(dx) > 6) {
+					target.style.translate = `${dx}px 0`
+					target.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 180))
+				}
+			}
+			const onUp = () => {
+				window.removeEventListener('pointermove', onMove)
+				window.removeEventListener('pointerup', onUp)
+				if (Math.abs(dx) >= 60) {
+					hide(id)
+				} else {
+					target.style.translate = ''
+					target.style.opacity = ''
+				}
+			}
+			window.addEventListener('pointermove', onMove)
+			window.addEventListener('pointerup', onUp)
+		}
+
 		return (
 			<host
 				shadowDom
@@ -451,17 +543,30 @@ export const ZToaster = c(
 				onfocusout={resume}
 			>
 				<div class="base" part="base">
-					{snapshot.toasts.map((toast) => (
+					{visibleToasts.map((toast) => (
 						<div key={toast.id} class={toast.state === 'closing' ? 'item is-closing' : 'item'}>
 							<div
 								part="panel"
 								class={`toast is-${toast.tone}`}
 								role={toast.tone === 'danger' ? 'alert' : 'status'}
 								aria-live={toast.tone === 'danger' ? 'assertive' : 'polite'}
+								onpointerdown={(e: PointerEvent) => onToastPointerDown(e, toast.id)}
 							>
 								<div class="content" part="body">
 									{toast.title && <span class="title" part="title">{toast.title}</span>}
 									{toast.description && <span class="description" part="description">{toast.description}</span>}
+									{toast.action && (
+										<button
+											type="button"
+											class="action-btn"
+											onclick={() => {
+												toast.action?.onClick()
+												hide(toast.id)
+											}}
+										>
+											{toast.action.label}
+										</button>
+									)}
 								</div>
 								<button type="button" class="close" part="close" aria-label={t('dismissNotification')} onclick={() => hide(toast.id)}>
 									{isTimed(toast.duration) && [
@@ -492,7 +597,8 @@ export const ZToaster = c(
 	},
 	{
 		props: {
-			position: { type: oneOf('top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end'), reflect: true }
+			position: { type: oneOf('top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end'), reflect: true },
+			maxVisible: { type: Number, reflect: true }
 		},
 		styles: [styles, interactionStyles]
 	}

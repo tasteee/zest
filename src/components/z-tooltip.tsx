@@ -107,13 +107,26 @@ const styles = css`
 	}
 `
 
+import { hasSlottedContent } from '../shared/slot'
+
+// Shared warm-up / skip-delay timestamp across all <z-tooltip> instances.
+// When a user moves from one tooltip trigger to an adjacent one within
+// SKIP_DELAY_MS, the next tooltip opens immediately without waiting for openDelay.
+const SKIP_DELAY_MS = 400
+let lastTooltipClosedAt = 0
+
 export const ZTooltip = c(
 	(props) => {
 		const host = useHost()
 		const floatRef = useRef<HTMLDivElement>()
 		const slotRef = useRef<HTMLSlotElement>()
+		const contentSlotRef = useRef<HTMLSlotElement>()
 		const timer = useRef<ReturnType<typeof setTimeout>>()
 		const [isOpen, setIsOpen] = useState(false)
+		const [hasRichContent, setHasRichContent] = useState(false)
+
+		const syncRichContent = () => setHasRichContent(hasSlottedContent(contentSlotRef.current))
+		useEffect(syncRichContent, [])
 
 		// aria-describedby cannot point from the slotted trigger (light DOM) into
 		// this shadow root, so the tooltip text is forwarded as aria-description
@@ -157,20 +170,27 @@ export const ZTooltip = c(
 		}, [isOpen, props.placement, props.offset])
 
 		const open = () => {
-			if (props.isDisabled || !props.content) return
+			if (props.isDisabled || (!props.content && !hasRichContent)) return
 			clearTimeout(timer.current)
-			timer.current = setTimeout(() => setIsOpen(true), props.openDelay ?? 150)
+			const isWarm = Date.now() - lastTooltipClosedAt <= SKIP_DELAY_MS
+			const delay = isWarm ? 0 : (props.openDelay ?? 150)
+			if (delay === 0) setIsOpen(true)
+			else timer.current = setTimeout(() => setIsOpen(true), delay)
 		}
 		const cancelClose = () => {
 			clearTimeout(timer.current)
 		}
 		const scheduleClose = () => {
 			clearTimeout(timer.current)
-			timer.current = setTimeout(() => setIsOpen(false), CLOSE_DELAY_MS)
+			timer.current = setTimeout(() => {
+				setIsOpen(false)
+				lastTooltipClosedAt = Date.now()
+			}, CLOSE_DELAY_MS)
 		}
 		const closeNow = () => {
 			clearTimeout(timer.current)
 			setIsOpen(false)
+			lastTooltipClosedAt = Date.now()
 		}
 
 		return (
@@ -192,7 +212,8 @@ export const ZTooltip = c(
 					onpointerenter={cancelClose}
 					onpointerleave={scheduleClose}
 				>
-					{props.content}
+					<slot ref={contentSlotRef} name="content" onslotchange={syncRichContent} />
+					{!hasRichContent && props.content}
 					{!props.doesHideArrow && <span class="arrow" part="arrow" aria-hidden="true" />}
 				</div>
 			</host>

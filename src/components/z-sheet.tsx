@@ -80,6 +80,27 @@ const styles = css`
 	.body {
 		flex: 1;
 	}
+
+	.header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 1;
+		background: var(--z-sheet-bg, var(--z-dialog-bg, var(--surface-overlay)));
+	}
+
+	.footer {
+		position: sticky;
+		inset-block-end: 0;
+		z-index: 1;
+		background: var(--z-sheet-bg, var(--z-dialog-bg, var(--surface-overlay)));
+		border-top: var(--control-border-width) solid var(--border-default);
+	}
+
+	:host([size='sm']) { --z-sheet-size: 20rem; }
+	:host([size='md']) { --z-sheet-size: 26rem; }
+	:host([size='lg']) { --z-sheet-size: 36rem; }
+	:host([size='xl']) { --z-sheet-size: 48rem; }
+	:host([size='full']) { --z-sheet-size: 100vw; }
 `
 
 export const ZSheet = c(
@@ -164,6 +185,7 @@ export const ZSheet = c(
 		props: {
 			isOpen: { type: Boolean, reflect: true },
 			side: { type: oneOf('right', 'left', 'top', 'bottom'), reflect: true },
+			size: { type: oneOf('sm', 'md', 'lg', 'xl', 'full'), reflect: true },
 			heading: String,
 			description: String,
 			isCloseHidden: { type: Boolean, reflect: true },

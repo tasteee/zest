@@ -268,6 +268,22 @@
             },
             {
               "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
+            },
+            {
+              "kind": "field",
               "name": "heading",
               "type": {
                 "text": "string"
@@ -315,6 +331,22 @@
                 "text": "boolean"
               },
               "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
+            },
+            {
+              "name": "is-loading",
+              "fieldName": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "name": "heading",
@@ -8028,6 +8060,14 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
+            },
+            {
+              "kind": "field",
               "name": "drawerBelow",
               "type": {
                 "text": "'small' | 'medium' | 'large' | 'extra-large'"
@@ -8083,6 +8123,14 @@
                 "text": "string"
               },
               "description": "Sub-text below the title."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "name": "drawer-below",
@@ -18446,6 +18494,14 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
+            },
+            {
+              "kind": "field",
               "name": "heading",
               "type": {
                 "text": "string"
@@ -18501,6 +18557,14 @@
                 "text": "'right' | 'left' | 'top' | 'bottom'"
               },
               "description": "Edge it slides from."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "name": "heading",
@@ -24043,6 +24107,14 @@
                 "text": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"
               },
               "description": "Where the stack of toasts sits on screen."
+            },
+            {
+              "kind": "field",
+              "name": "maxVisible",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of simultaneous toasts rendered in the stack (0 or omitted means unlimited). Reflected."
             }
           ],
           "attributes": [
@@ -24053,6 +24125,14 @@
                 "text": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"
               },
               "description": "Where the stack of toasts sits on screen."
+            },
+            {
+              "name": "max-visible",
+              "fieldName": "maxVisible",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of simultaneous toasts rendered in the stack (0 or omitted means unlimited). Reflected."
             }
           ],
           "events": [],
@@ -25101,6 +25181,10 @@
             {
               "name": "",
               "description": "The element the tooltip describes."
+            },
+            {
+              "name": "content",
+              "description": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop."
             }
           ],
           "cssProperties": [

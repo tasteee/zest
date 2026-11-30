@@ -108,9 +108,9 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 ### C. "Last 10%" Production Upgrades to Existing Elements
 - [x] **`z-input`:** Password visibility toggle (`can-reveal` on `type="password"`), clear button (`can-clear`), and optional `maxlength` character counter.
 - [x] **`z-select` & `z-combobox`:** Multi-select (`is-multiple`) with removable chips, `can-clear`, async/remote search (`search` event, `is-loading`, `filter="none"`), and creatable options.
-- [ ] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
-- [ ] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
-- [ ] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
+- [x] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
+- [x] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
+- [x] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
 - [ ] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
 - [ ] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
 - [ ] **`z-command`:** Fuzzy scoring + match highlighting, nested sub-pages (drill-down), async search (`is-loading` + `search`), and opt-in `⌘K`/`Ctrl+K` shortcut helper.

@@ -180,6 +180,21 @@
 				],
 				"default": "primary",
 				"description": "Color of the confirm button. Use `danger` for destructive actions."
+			},
+			"size": {
+				"description": "Dialog/sheet width preset.",
+				"values": [
+					"sm",
+					"md",
+					"lg",
+					"xl",
+					"full"
+				],
+				"default": "md"
+			},
+			"is-loading": {
+				"description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -2552,6 +2567,17 @@
 					"large",
 					"extra-large"
 				]
+			},
+			"size": {
+				"description": "Dialog/sheet width preset.",
+				"values": [
+					"sm",
+					"md",
+					"lg",
+					"xl",
+					"full"
+				],
+				"default": "md"
 			}
 		},
 		"events": {
@@ -6414,6 +6440,17 @@
 			"is-disabled": {
 				"description": "Prevent the trigger from opening.",
 				"default": "false"
+			},
+			"size": {
+				"description": "Dialog/sheet width preset.",
+				"values": [
+					"sm",
+					"md",
+					"lg",
+					"xl",
+					"full"
+				],
+				"default": "md"
 			}
 		},
 		"events": {
@@ -7880,6 +7917,9 @@
 					"bottom-end"
 				],
 				"default": "bottom-end"
+			},
+			"max-visible": {
+				"description": "Maximum number of simultaneous toasts rendered in the stack (0 or omitted means unlimited). Reflected."
 			}
 		},
 		"keyboard": [
@@ -8457,7 +8497,8 @@
 			}
 		},
 		"slots": {
-			"default": "The element the tooltip describes."
+			"default": "The element the tooltip describes.",
+			"content": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop."
 		},
 		"keyboard": [
 			{
