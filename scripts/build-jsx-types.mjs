@@ -242,6 +242,16 @@ type ZestVueComponent<El extends HTMLElement, Props> = {
 
 ${resolvedElements.map(renderVueElementProps).join('\n\n')}
 
+declare global {
+	interface Element {}
+	interface HTMLElement {}
+	interface MouseEvent {}
+	interface PointerEvent {}
+	interface KeyboardEvent {}
+	interface FocusEvent {}
+	interface WheelEvent {}
+}
+
 declare module 'vue' {
 	export interface GlobalComponents {
 ${resolvedElements.map(renderVueGlobalComponent).join('\n')}
@@ -294,11 +304,11 @@ ${elementTypeReExports}
 
 ${exportedTypeDecls}
 
-type ZestSvelteEvent<El extends HTMLElement, E extends Event = Event> = E & {
+type ZestSvelteEvent<El extends HTMLElement, E = Event> = E & {
 	currentTarget: EventTarget & El;
 };
 
-type ZestSvelteHandler<El extends HTMLElement, E extends Event = Event> = (
+type ZestSvelteHandler<El extends HTMLElement, E = Event> = (
 	event: ZestSvelteEvent<El, E>
 ) => unknown;
 
@@ -344,6 +354,16 @@ type ZestSvelteBaseProps<El extends HTMLElement> = {
 type ZestSvelteProps<El extends HTMLElement, Own> = Omit<ZestSvelteBaseProps<El>, keyof Own> & Own;
 
 ${resolvedElements.map(renderSvelteElementProps).join('\n\n')}
+
+declare global {
+	interface Element {}
+	interface HTMLElement {}
+	interface MouseEvent {}
+	interface PointerEvent {}
+	interface KeyboardEvent {}
+	interface FocusEvent {}
+	interface WheelEvent {}
+}
 
 declare module 'svelte/elements' {
 	export interface SvelteHTMLElements {
