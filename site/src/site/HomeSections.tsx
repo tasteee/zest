@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'wouter'
-import { ArrowRight, Check, Pause, Play } from '@phosphor-icons/react'
+import { ArrowRight, FastForward } from '@phosphor-icons/react'
 import { toaster, type NestedOptionT, type RangeValueT } from '@tasteee/zest'
-import { isGroup, sectionById, type DocGroupT, type DocPageT } from '@app/docs/nav'
+import { BLOCKS } from '@app/docs/blocks/blocks'
+import { ELEMENT_PART_PARENTS, isGroup, sectionById, type DocGroupT, type DocPageT } from '@app/docs/nav'
 import { elementCategorySlug } from '@app/docs/ElementsIndex'
 import {
 	FRAMEWORK_LABELS,
@@ -11,16 +12,19 @@ import {
 	writeStoredFramework,
 	type FrameworkT
 } from '@app/docs/frameworks/framework-storage'
+import { CategoryIllustration } from '@app/site/CategoryIllustrations'
 
 /* ════════════════════════════════════════════════════════════
-   Section 2 — Signature Live Component Showcase
-   (Structural reference: Tink "Design systems" split layout)
-   Stationary introduction on the left, bounded vertically
-   drifting column of real full-size Zest examples on the right.
-   Pauses on hover, focus-within, pointer interaction, or via
-   the explicit Pause/Resume control. Stationary on narrow
-   screens and when reduced motion is enabled.
+   Section 2 — Live Component Dreamscape
+   Centered header + 1x / 2x / 5x scroll-speed control, above
+   a two-row horizontal dreamscape of real, full-scale Zest
+   components. Hovering or focusing freezes the scroll so
+   visitors can interact directly with every visible element.
+   Zero navigation links or navigating buttons inside.
    ════════════════════════════════════════════════════════════ */
+
+const SPEED_STEPS = [1, 2, 5] as const
+type SpeedStepT = (typeof SPEED_STEPS)[number]
 
 const DEMO_COLOR_OPTIONS: NestedOptionT[] = [
 	{ value: 'oklch', label: 'OKLCH perceptual' },
@@ -30,43 +34,41 @@ const DEMO_COLOR_OPTIONS: NestedOptionT[] = [
 
 const DEMO_RANGE: RangeValueT = [120, 4800]
 const DEMO_RANGE_HANDLES = [{ label: 'Low cut' }, { label: 'High cut', tone: 'tertiary' }]
+const SPARK_DATA = [22, 28, 25, 36, 44, 41, 56, 62, 74]
 
-type ShowcaseTileT = {
+type DreamTileT = {
 	id: string
 	title: string
-	isPrimaryOnMobile?: boolean
 	render: () => React.ReactNode
 }
 
-const SHOWCASE_TILES: readonly ShowcaseTileT[] = [
+const DREAM_ROW_A: readonly DreamTileT[] = [
 	{
 		id: 'controls',
 		title: 'Selection controls',
-		isPrimaryOnMobile: true,
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-row alignsX="between" alignsY="center" doesWrap gap="4" isFullWidth>
-					<z-switch isChecked label="Auto-save workspace" />
-					<z-checkbox isChecked label="Require passkeys" />
+				<z-row alignsX="between" alignsY="center" doesWrap gap="3" isFullWidth>
+					<z-switch isChecked label="Auto-save" />
+					<z-checkbox isChecked label="Passkeys" />
 				</z-row>
 				<z-radio-group value="dark" isHorizontal>
 					<z-radio value="light" label="Light" />
 					<z-radio value="dark" label="Dark" />
-					<z-radio value="system" label="System" />
+					<z-radio value="auto" label="Auto" />
 				</z-radio-group>
 			</z-column>
 		)
 	},
 	{
-		id: 'range',
-		title: 'Sliders & multi-handle ranges',
-		isPrimaryOnMobile: true,
+		id: 'slider',
+		title: 'Sliders & ranges',
 		render: () => (
 			<z-column gap="4" isFullWidth>
 				<z-field label="Exposure">
 					<z-slider value={68} min={0} max={100} valueSuffix="%" tone="secondary" doesShowValue />
 				</z-field>
-				<z-field label="Frequency window">
+				<z-field label="Bandpass">
 					<z-range
 						value={DEMO_RANGE}
 						handles={DEMO_RANGE_HANDLES}
@@ -81,17 +83,74 @@ const SHOWCASE_TILES: readonly ShowcaseTileT[] = [
 		)
 	},
 	{
-		id: 'progress',
-		title: 'Progress & segmented meters',
-		isPrimaryOnMobile: true,
+		id: 'actions',
+		title: 'Buttons & chips',
+		render: () => (
+			<z-column gap="4" isFullWidth>
+				<z-row gap="2" doesWrap isFullWidth>
+					<z-button
+						kind="solid"
+						tone="primary"
+						onClick={() => toaster.show({ tone: 'success', title: 'Action triggered', description: 'Live button inside the dreamscape.' })}
+					>
+						Publish
+					</z-button>
+					<z-button kind="outline" tone="secondary">Preview</z-button>
+					<z-button kind="soft" tone="tertiary">Draft</z-button>
+				</z-row>
+				<z-row gap="2" doesWrap isFullWidth>
+					<z-chip isSelected>Accessible</z-chip>
+					<z-chip>Tree-shaken</z-chip>
+					<z-chip>Zero deps</z-chip>
+				</z-row>
+			</z-column>
+		)
+	},
+	{
+		id: 'avatars',
+		title: 'Presence & identity',
+		render: () => (
+			<z-column gap="4" isFullWidth>
+				<z-row alignsX="between" alignsY="center" doesWrap gap="3" isFullWidth>
+					<z-avatar-stack max={4}>
+						<z-avatar initials="EV" name="Elena Vance" status="online" />
+						<z-avatar initials="MC" name="Marcus Chen" status="online" />
+						<z-avatar initials="ST" name="Sora Takahashi" status="busy" />
+						<z-avatar initials="NO" name="Nadia Okafor" />
+						<z-avatar initials="AK" name="Aria Kim" />
+					</z-avatar-stack>
+					<z-badge tone="secondary">Core Team</z-badge>
+				</z-row>
+				<z-status-dot status="online" doesPulse label="4 teammates active right now" />
+			</z-column>
+		)
+	},
+	{
+		id: 'fields',
+		title: 'Fields & selects',
+		render: () => (
+			<z-column gap="3" isFullWidth>
+				<z-field label="Workspace name">
+					<z-input value="Zest Studio" canClear />
+				</z-field>
+				<z-select value="oklch" options={DEMO_COLOR_OPTIONS} aria-label="Color space" />
+			</z-column>
+		)
+	}
+]
+
+const DREAM_ROW_B: readonly DreamTileT[] = [
+	{
+		id: 'meters',
+		title: 'Progress & meters',
 		render: () => (
 			<z-column gap="4" isFullWidth>
 				<z-column gap="2" isFullWidth>
 					<z-row alignsX="between" alignsY="center" isFullWidth>
-						<z-text size="sm">Bundle verification</z-text>
+						<z-text size="sm">Bundle check</z-text>
 						<z-text size="sm" color="muted">74%</z-text>
 					</z-row>
-					<z-progress value={74} aria-label="Bundle verification progress" />
+					<z-progress value={74} aria-label="Bundle check progress" />
 				</z-column>
 				<z-meter
 					label="Headroom"
@@ -109,156 +168,160 @@ const SHOWCASE_TILES: readonly ShowcaseTileT[] = [
 		)
 	},
 	{
-		id: 'avatars',
-		title: 'People, presence & status',
-		isPrimaryOnMobile: true,
+		id: 'sparkline',
+		title: 'Charts & metrics',
 		render: () => (
-			<z-row alignsX="between" alignsY="center" doesWrap gap="4" isFullWidth>
-				<z-avatar-stack max={4}>
-					<z-avatar initials="EV" name="Elena Vance" status="online" />
-					<z-avatar initials="MC" name="Marcus Chen" status="online" />
-					<z-avatar initials="ST" name="Sora Takahashi" status="busy" />
-					<z-avatar initials="NO" name="Nadia Okafor" />
-					<z-avatar initials="AK" name="Aria Kim" />
-				</z-avatar-stack>
-				<z-row alignsY="center" gap="3" doesWrap>
-					<z-status-dot status="online" doesPulse label="4 active" />
-					<z-badge tone="secondary">Design Systems</z-badge>
+			<z-column gap="3" isFullWidth>
+				<z-row alignsX="between" alignsY="center" isFullWidth>
+					<z-stat value="1.42M" label="Requests / min" size="md" color="secondary" />
+					<z-badge tone="success">+14.2%</z-badge>
 				</z-row>
-			</z-row>
+				<z-chart type="sparkline" curve="smooth" height="58px" data={SPARK_DATA} tone="secondary" />
+			</z-column>
 		)
 	},
 	{
-		id: 'actions',
-		title: 'Buttons, tones & interactive chips',
+		id: 'toggle-group',
+		title: 'Segmented toggles & scrubbers',
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-row gap="2" doesWrap isFullWidth>
-					<z-button
-						kind="solid"
-						tone="primary"
-						onClick={() => toaster.show({ tone: 'success', title: 'Published changes' })}
-					>
-						Publish
-					</z-button>
-					<z-button kind="outline" tone="secondary">Preview</z-button>
-					<z-button kind="soft" tone="tertiary">Schedule</z-button>
-					<z-button kind="ghost">Cancel</z-button>
-				</z-row>
-				<z-row gap="2" doesWrap isFullWidth>
-					<z-chip isSelected>Accessible</z-chip>
-					<z-chip>Tree-shaken</z-chip>
-					<z-chip>Zero deps</z-chip>
+				<z-toggle-button-group value={['grid']} aria-label="Canvas view mode">
+					<z-toggle-button-group-item value="list">List</z-toggle-button-group-item>
+					<z-toggle-button-group-item value="grid">Grid</z-toggle-button-group-item>
+					<z-toggle-button-group-item value="board">Board</z-toggle-button-group-item>
+				</z-toggle-button-group>
+				<z-number-input
+					value={124}
+					min={40}
+					max={240}
+					valueSuffix=" BPM"
+					canScrub
+					hasStepperButtons
+					aria-label="Scrubbable tempo BPM"
+				/>
+			</z-column>
+		)
+	},
+	{
+		id: 'tabs-rating',
+		title: 'Tabs & feedback',
+		render: () => (
+			<z-column gap="4" isFullWidth>
+				<z-tabs value="tokens" kind="pill">
+					<z-tab value="tokens">Tokens</z-tab>
+					<z-tab value="parts">Parts</z-tab>
+					<z-tab value="a11y">A11y</z-tab>
+				</z-tabs>
+				<z-row alignsX="between" alignsY="center" isFullWidth>
+					<z-rating value={4} aria-label="Component rating" />
+					<z-badge tone="tertiary">Interactive</z-badge>
 				</z-row>
 			</z-column>
 		)
 	},
 	{
-		id: 'fields',
-		title: 'Fields, inputs & selects',
+		id: 'otp-alert',
+		title: 'Passcode & alerts',
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-field label="Workspace name" description="Shared across URLs and CLI output.">
-					<z-input value="Zest Studio" canClear />
-				</z-field>
-				<z-field label="Color space">
-					<z-select value="oklch" options={DEMO_COLOR_OPTIONS} />
-				</z-field>
+				<z-input-otp length={4} value="48" aria-label="Four-digit demo code" />
+				<z-alert tone="secondary">
+					Hover pauses the stream so every control responds live.
+				</z-alert>
 			</z-column>
 		)
 	}
 ]
 
-const SHOWCASE_POINTS = [
-	'Keyboard navigation, focus management, and ARIA built into every control',
-	'Native FormData participation and single-source-of-truth validation',
-	'Tokenized CSS custom properties—apply any brand or visual identity cleanly',
-	'Standard custom elements with zero runtime dependencies'
-] as const
+const DreamscapeRow = ({
+	tiles,
+	speed,
+	isReversed
+}: {
+	tiles: readonly DreamTileT[]
+	speed: SpeedStepT
+	isReversed?: boolean
+}) => {
+	const streamRef = useRef<HTMLDivElement>(null)
 
-export const LiveComponentShowcase = () => {
-	const [, navigate] = useLocation()
-	const [isPaused, setIsPaused] = useState(false)
+	useEffect(() => {
+		const el = streamRef.current
+		if (!el || typeof el.getAnimations !== 'function') return
+		for (const anim of el.getAnimations()) {
+			anim.updatePlaybackRate(speed)
+		}
+	}, [speed])
 
 	return (
-		<section aria-labelledby="showcase-heading">
+		<div className="DreamRowViewport">
+			<div ref={streamRef} className={isReversed ? 'DreamStream is-reversed' : 'DreamStream'}>
+				<div className="DreamTrack">
+					{tiles.map((tile) => (
+						<z-card key={tile.id} gap="4" className="DreamTile">
+							<z-text size="sm" color="muted" weight={500}>{tile.title}</z-text>
+							{tile.render()}
+						</z-card>
+					))}
+				</div>
+				<div className="DreamTrack DreamTrackClone" aria-hidden="true" inert>
+					{tiles.map((tile) => (
+						<z-card key={`clone-${tile.id}`} gap="4" className="DreamTile">
+							<z-text size="sm" color="muted" weight={500}>{tile.title}</z-text>
+							{tile.render()}
+						</z-card>
+					))}
+				</div>
+			</div>
+		</div>
+	)
+}
+
+export const LiveComponentShowcase = () => {
+	const [speedIndex, setSpeedIndex] = useState(0)
+	const speed = SPEED_STEPS[speedIndex]
+
+	const cycleSpeed = () => {
+		setSpeedIndex((prev) => (prev + 1) % SPEED_STEPS.length)
+	}
+
+	return (
+		<section className="DreamscapeSection" aria-labelledby="showcase-heading">
 			<z-section space="20">
-				<div className="ShowcaseSplit">
-					{/* Left: stationary introduction */}
-					<z-column gap="5" className="ShowcaseIntro">
-						<z-eyebrow hasRule tone="secondary">Design system</z-eyebrow>
+				<z-column gap="8" isFullWidth>
+					{/* Centered vertical header + speed swap control */}
+					<z-column alignsX="center" gap="4" isFullWidth doesWrapText className="DreamscapeHeader">
+						<z-eyebrow hasRule tone="secondary">Live components</z-eyebrow>
 						<z-heading id="showcase-heading" tag="h2" size="lg">
 							One language across every primitive.
 						</z-heading>
-						<z-text color="muted">
-							Each element ships with restrained defaults, cohesive sizing, and predictable interaction
-							contracts. Reach for one control or compose an entire workspace—and override the token
-							layer whenever you want to apply your own brand identity.
+						<z-text color="muted" className="DreamscapeLede">
+							Every tile below is a real, working Zest element. Hover or focus the stream to pause and
+							interact directly—or cycle the drift speed.
 						</z-text>
 
-						<ul className="ShowcaseChecklist">
-							{SHOWCASE_POINTS.map((point) => (
-								<li key={point}>
-									<span className="ShowcaseCheckIcon" aria-hidden="true">
-										<Check size={14} weight="bold" />
-									</span>
-									<z-text tag="span" size="sm">{point}</z-text>
-								</li>
-							))}
-						</ul>
-
-						<z-row gap="3" alignsY="center" doesWrap paddingTop="2">
-							<z-button kind="outline" onClick={() => navigate('/docs/elements')}>
-								Explore all elements
-								<ArrowRight slot="end" size={16} aria-hidden="true" />
-							</z-button>
+						<z-row alignsX="center" alignsY="center" gap="3" paddingTop="2">
 							<z-button
-								kind="ghost"
-								className="ShowcasePauseBtn"
-								onClick={() => setIsPaused((prev) => !prev)}
+								kind="outline"
+								size="sm"
+								className="DreamSpeedBtn"
+								title="Click to cycle scroll speed between 1x, 2x, and 5x"
+								onClick={cycleSpeed}
 							>
-								{isPaused ? (
-									<Play slot="start" size={15} weight="fill" aria-hidden="true" />
-								) : (
-									<Pause slot="start" size={15} weight="fill" aria-hidden="true" />
-								)}
-								{isPaused ? 'Resume motion' : 'Pause motion'}
+								<FastForward slot="start" size={15} weight="bold" aria-hidden="true" />
+								<span>Scroll speed</span>
+								<z-badge slot="end" kind="soft" tone="secondary" size="sm">
+									{speed}×
+								</z-badge>
 							</z-button>
 						</z-row>
 					</z-column>
 
-					{/* Right: bounded vertically drifting live column on desktop; stationary on narrow/reduced-motion */}
-					<div
-						className={isPaused ? 'ShowcaseStage is-paused' : 'ShowcaseStage'}
-						aria-label="Live interactive component showcase"
-					>
-						<div className="ShowcaseStream">
-							{/* Live interactive set */}
-							<div className="ShowcaseTrack">
-								{SHOWCASE_TILES.map((tile) => (
-									<z-card
-										key={tile.id}
-										gap="4"
-										className={tile.isPrimaryOnMobile ? 'ShowcaseTile' : 'ShowcaseTile is-desktop-only'}
-									>
-										<z-text size="sm" color="muted" weight={500}>{tile.title}</z-text>
-										{tile.render()}
-									</z-card>
-								))}
-							</div>
-
-							{/* Seamless loop duplicate — desktop animated only, inert & hidden from AT */}
-							<div className="ShowcaseTrack ShowcaseTrackClone" aria-hidden="true" inert>
-								{SHOWCASE_TILES.map((tile) => (
-									<z-card key={`clone-${tile.id}`} gap="4" className="ShowcaseTile">
-										<z-text size="sm" color="muted" weight={500}>{tile.title}</z-text>
-										{tile.render()}
-									</z-card>
-								))}
-							</div>
-						</div>
+					{/* Horizontal dreamscape stage */}
+					<div className="DreamscapeStage" aria-label="Horizontally scrolling live component dreamscape">
+						<DreamscapeRow tiles={DREAM_ROW_A} speed={speed} />
+						<DreamscapeRow tiles={DREAM_ROW_B} speed={speed} isReversed />
 					</div>
-				</div>
+				</z-column>
 			</z-section>
 		</section>
 	)
@@ -266,111 +329,83 @@ export const LiveComponentShowcase = () => {
 
 /* ════════════════════════════════════════════════════════════
    Section 3 — Browse Components by Category
-   Stationary, easy-to-scan index mirroring the real docs
-   navigation in site/src/docs/nav.ts. Every category links
-   directly to /docs/elements#<category-slug>.
+   Clean, uniform 4-column Untitled-UI-inspired visual grid.
+   Each card pairs a uniform 16:10 token-driven illustration
+   with a crisp category title and element count, linking
+   directly to its corresponding docs section.
    ════════════════════════════════════════════════════════════ */
 
 const flattenPages = (entries: Array<DocPageT | DocGroupT>): DocPageT[] =>
 	entries.flatMap((entry) => (isGroup(entry) ? flattenPages(entry.items) : [entry]))
 
-const CATEGORY_DESCRIPTIONS: Record<string, string> = {
-	Typography: 'Display titles, headings, prose, labels, eyebrows, and keyboard keycaps.',
-	Layout: 'Box-model primitives, rows, columns, grids, surfaces, cards, and resizable split panes.',
-	Actions: 'Buttons, toggle groups, links, toolbars, and theme switchers.',
-	Forms: 'Fields, inputs, selects, comboboxes, sliders, date/time pickers, OTP, and file uploads.',
-	Feedback: 'Live alerts, static callouts, banners, toasters, progress bars, meters, and skeletons.',
-	Overlays: 'Top-layer dialogs, sheets, drawers, popovers, hover cards, tooltips, menus, and ⌘K command.',
-	Navigation: 'Tabs, sidebars, breadcrumbs, steppers, pagination, nav menus, docks, and accordions.',
-	'Data display': 'Tables, virtualized lists, interactive SVG charts, trees, timelines, avatars, and code blocks.',
-	'Drag & drop': 'Composable draggable sources, drop targets, and keyboard-accessible sortable lists.',
-	Effects: 'Marquee motion and subtle pointer-reactive surfaces.'
-}
-
-const FEATURED_SLUGS_BY_CATEGORY: Record<string, string[]> = {
-	Forms: ['z-field', 'z-input', 'z-select', 'z-slider', 'z-date-input'],
-	Overlays: ['z-dialog', 'z-sheet', 'z-popover', 'z-menu', 'z-command'],
-	'Data display': ['z-table', 'z-chart', 'z-virtual-list', 'z-tree', 'z-code-block'],
-	Navigation: ['z-tabs', 'z-sidebar', 'z-breadcrumbs', 'z-accordion', 'z-stepper'],
-	Layout: ['z-row', 'z-grid', 'z-card', 'z-surface', 'z-resizable-panels'],
-	Feedback: ['z-alert', 'z-callout', 'z-toaster', 'z-progress', 'z-meter'],
-	Actions: ['z-button', 'z-toggle-button-group', 'z-toolbar', 'z-theme-switcher'],
-	Typography: ['z-display', 'z-heading', 'z-text', 'z-eyebrow', 'z-kbd'],
-	'Drag & drop': ['z-sortable', 'z-draggable', 'z-drop-target'],
-	Effects: ['z-marquee', 'z-pointer-follow']
+type CategoryCardItemT = {
+	key: string
+	title: string
+	subtitle: string
+	href: string
 }
 
 export const CategoryDirectory = () => {
-	const [, navigate] = useLocation()
 	const elementsSection = sectionById('elements')!
 	const groups = elementsSection.nav.filter(isGroup)
+	const pageCount = flattenPages(elementsSection.nav).length
+	const totalElements = pageCount + Object.keys(ELEMENT_PART_PARENTS).length
+	const totalBlocks = BLOCKS.reduce((sum, group) => sum + group.items.length, 0)
+
+	const categoryCards: CategoryCardItemT[] = [
+		...groups.map((group) => {
+			const count = flattenPages(group.items).length
+			const slug = elementCategorySlug(group.label)
+			return {
+				key: group.label,
+				title: group.label,
+				subtitle: `${count} ${count === 1 ? 'component' : 'components'}`,
+				href: `/docs/elements#${slug}`
+			}
+		}),
+		{
+			key: 'Blocks',
+			title: 'Blocks',
+			subtitle: `${totalBlocks} composed recipes`,
+			href: '/docs/blocks'
+		},
+		{
+			key: 'All elements',
+			title: 'All components',
+			subtitle: `${totalElements} total elements`,
+			href: '/docs/elements'
+		}
+	]
 
 	return (
 		<section aria-labelledby="categories-heading">
 			<z-section space="20">
-				<z-column gap="8" isFullWidth>
-					<z-row alignsX="between" alignsY="end" doesWrap gap="4" isFullWidth>
-						<z-column gap="3" maxWidth="42rem">
-							<z-eyebrow hasRule tone="tertiary">Reference</z-eyebrow>
-							<z-heading id="categories-heading" tag="h2" size="lg">
-								Browse components by category
-							</z-heading>
-							<z-text color="muted">
-								Every category maps directly to the documentation. Jump to a group or open the full
-								index to inspect attributes, slots, and live demos.
-							</z-text>
-						</z-column>
+				<z-column gap="10" isFullWidth>
+					<z-column alignsX="center" gap="4" isFullWidth doesWrapText className="CategoryHeader">
+						<z-eyebrow hasRule tone="secondary">Components</z-eyebrow>
+						<z-heading id="categories-heading" tag="h2" size="lg">
+							Browse components by category
+						</z-heading>
+						<z-text color="muted" className="CategoryHeaderLede">
+							{totalElements} accessible web components and {totalBlocks} ready-to-copy blocks,
+							organized the same way as the documentation.
+						</z-text>
+					</z-column>
 
-						<z-button kind="outline" onClick={() => navigate('/docs/elements')}>
-							All 143 elements
-							<ArrowRight slot="end" size={16} aria-hidden="true" />
-						</z-button>
-					</z-row>
-
-					<z-grid columns="1" mediumColumns="2" gap="5" isFullWidth>
-						{groups.map((group) => {
-							const pages = flattenPages(group.items)
-							const slug = elementCategorySlug(group.label)
-							const featuredSlugs = FEATURED_SLUGS_BY_CATEGORY[group.label]
-							const featured = featuredSlugs
-								? featuredSlugs
-										.map((s) => pages.find((p) => p.slug === s))
-										.filter((p): p is DocPageT => Boolean(p))
-								: pages.slice(0, 4)
-
-							return (
-								<z-card key={group.label} gap="4" isReactive className="CategoryCard">
-									<z-row alignsX="between" alignsY="center" gap="3" isFullWidth>
-										<Link href={`/docs/elements#${slug}`} className="CategoryTitleLink">
-											<span>{group.label}</span>
-											<ArrowRight size={16} aria-hidden="true" />
-										</Link>
-										<z-badge kind="soft" size="sm">{pages.length}</z-badge>
-									</z-row>
-
-									<z-text size="sm" color="muted">
-										{CATEGORY_DESCRIPTIONS[group.label] ?? `Explore ${pages.length} ${group.label.toLowerCase()} elements.`}
-									</z-text>
-
-									<z-row gap="2" doesWrap isFullWidth className="CategoryLinksRow">
-										{featured.map((page) => (
-											<Link
-												key={page.slug}
-												href={`/docs/elements/${page.slug}`}
-												className="CategoryElementLink"
-											>
-												<code>{page.slug}</code>
-											</Link>
-										))}
-										{pages.length > featured.length && (
-											<Link href={`/docs/elements#${slug}`} className="CategoryMoreLink">
-												+{pages.length - featured.length} more
-											</Link>
-										)}
-									</z-row>
+					<z-grid columns="1" smallColumns="2" largeColumns="4" gap="5" isFullWidth>
+						{categoryCards.map((item) => (
+							<Link key={item.key} href={item.href} className="CatCardLink">
+								<z-card gap="0" isReactive className="CatVisualCard">
+									<div className="CatVisualStage">
+										<CategoryIllustration category={item.key} />
+									</div>
+									<z-column gap="1" padding="4" className="CatVisualMeta">
+										<span className="CatVisualTitle">{item.title}</span>
+										<span className="CatVisualSubtitle">{item.subtitle}</span>
+									</z-column>
 								</z-card>
-							)
-						})}
+							</Link>
+						))}
 					</z-grid>
 				</z-column>
 			</z-section>
@@ -380,8 +415,6 @@ export const CategoryDirectory = () => {
 
 /* ════════════════════════════════════════════════════════════
    Section 4 — Supporting Capability: Any Framework, Your Brand
-   Calm split section showing framework interoperability and
-   token-driven brand customization without competing motion.
    ════════════════════════════════════════════════════════════ */
 
 const STACK_SNIPPETS: Record<FrameworkT, { filename: string; lang: string; code: string }> = {
