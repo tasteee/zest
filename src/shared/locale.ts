@@ -155,7 +155,19 @@ export const englishStrings = {
 	collapseRow: 'Collapse row',
 	sortedBy: 'Sorted by {column}, {direction}',
 	ascending: 'ascending',
-	descending: 'descending'
+	descending: 'descending',
+	menubar: 'Menu bar',
+	showPassword: 'Show password',
+	hidePassword: 'Hide password',
+	clearInput: 'Clear value',
+	enterATime: 'Please enter a valid time.',
+	timeOnOrAfter: 'Time must be on or after {min}.',
+	timeOnOrBefore: 'Time must be on or before {max}.',
+	today: 'Today',
+	last7Days: 'Last 7 days',
+	last30Days: 'Last 30 days',
+	thisMonth: 'This month',
+	createOption: 'Create "{value}"'
 } as const
 
 export type LocaleStringsT = { [Key in keyof typeof englishStrings]: string }

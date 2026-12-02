@@ -94,29 +94,29 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 
 ### A. Fixing the JS-Only Data Trap & SPA Routing Blind Spot
 - [x] **Composable `z-table` v2 / `z-data-grid`:** Support declarative `<z-table-head>`, `<z-table-row>`, `<z-table-cell>` and custom slotted/rendered cells (badges, avatars, action menus, links), plus column sorting (`aria-sort`), row selection, sticky headers, loading skeleton rows, expandable rows, and column visibility.
-- [ ] **Declarative `<z-option>` & `<z-option-group>`:** Add declarative child elements + custom option rendering (icons, avatars, descriptions, shortcuts) to `z-select` and `z-combobox` while keeping `.options` array support.
-- [ ] **Declarative items & SPA router `<Link>` composition:** Add declarative child items / link-slot support to `z-sidebar`, `z-breadcrumbs`, `z-nav-menu` (replacing `[data-nav-item]`), and `z-tree`, so plain HTML, SSR, and SPA routers (`react-router`, `next/link`, `vue-router`, `wouter`) work seamlessly without full page reloads.
+- [x] **Declarative `<z-option>` & `<z-option-group>`:** Add declarative child elements + custom option rendering (icons, avatars, descriptions, shortcuts) to `z-select` and `z-combobox` while keeping `.options` array support.
+- [x] **Declarative items & SPA router `<Link>` composition:** Add declarative child items / link-slot support to `z-sidebar`, `z-breadcrumbs`, `z-nav-menu` (replacing `[data-nav-item]`), and `z-tree`, so plain HTML, SSR, and SPA routers (`react-router`, `next/link`, `vue-router`, `wouter`) work seamlessly without full page reloads.
 
 ### B. New Core Elements
-- [ ] **`z-icon` + `registerIconLibrary()` registry:** Zero bundled icons by default; plug in Lucide, Phosphor, Tabler, Heroicons, or custom 16px SVGs with unified size & `--icon-stroke-width` tokens; eliminate every raw `innerHTML` icon string across `z-sidebar`, `z-menu`, etc.
-- [ ] **`z-time-input` & `z-datetime-input`:** Form-associated time & date-time pickers (12h/24h, step/min/max, timezone-ready) matching `z-date-input`.
-- [ ] **`z-menubar`:** Desktop/app-grade horizontal menu bar (`File / Edit / View`) with roving focus and nested menus.
-- [ ] **`z-aspect-ratio`:** Clean aspect-ratio media frame primitive.
-- [ ] **`z-banner`:** Full-width sticky announcement / status / cookie bar.
-- [ ] **`z-visually-hidden`:** Standard accessible screen-reader-only utility element.
+- [x] **`z-icon` + `registerIconLibrary()` registry:** Zero bundled icons by default; plug in Lucide, Phosphor, Tabler, Heroicons, or custom 16px SVGs with unified size & `--icon-stroke-width` tokens; eliminate every raw `innerHTML` icon string across `z-sidebar`, `z-menu`, etc.
+- [x] **`z-time-input` & `z-datetime-input`:** Form-associated time & date-time pickers (12h/24h, step/min/max, timezone-ready) matching `z-date-input`.
+- [x] **`z-menubar`:** Desktop/app-grade horizontal menu bar (`File / Edit / View`) with roving focus and nested menus.
+- [x] **`z-aspect-ratio`:** Clean aspect-ratio media frame primitive.
+- [x] **`z-banner`:** Full-width sticky announcement / status / cookie bar.
+- [x] **`z-visually-hidden`:** Standard accessible screen-reader-only utility element.
 
 ### C. "Last 10%" Production Upgrades to Existing Elements
-- [ ] **`z-input`:** Password visibility toggle (`can-reveal` on `type="password"`), clear button (`can-clear`), and optional `maxlength` character counter.
-- [ ] **`z-select` & `z-combobox`:** Multi-select (`is-multiple`) with removable chips, `can-clear`, async/remote search (`search` event, `is-loading`, `filter="none"`), and creatable options.
-- [ ] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
-- [ ] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
-- [ ] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
-- [ ] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
-- [ ] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
-- [ ] **`z-command`:** Fuzzy scoring + match highlighting, nested sub-pages (drill-down), async search (`is-loading` + `search`), and opt-in `⌘K`/`Ctrl+K` shortcut helper.
-- [ ] **`z-date-input`:** Range presets ("Today", "Last 7 days", "Last 30 days", "This month") in calendar popover.
-- [ ] **`z-number-input`:** Optional drag-to-scrub interaction (with `Shift` fine precision) for studio/editor UIs.
-- [ ] **`z-dropzone`:** Multi-file item list with thumbnails, per-file remove, and upload progress (integrating `z-file-attachment` / `z-attachment-chip`).
+- [x] **`z-input`:** Password visibility toggle (`can-reveal` on `type="password"`), clear button (`can-clear`), and optional `maxlength` character counter.
+- [x] **`z-select` & `z-combobox`:** Multi-select (`is-multiple`) with removable chips, `can-clear`, async/remote search (`search` event, `is-loading`, `filter="none"`), and creatable options.
+- [x] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
+- [x] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
+- [x] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
+- [x] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
+- [x] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
+- [x] **`z-command`:** Fuzzy scoring + match highlighting, nested sub-pages (drill-down), async search (`is-loading` + `search`), and opt-in `⌘K`/`Ctrl+K` shortcut helper.
+- [x] **`z-date-input`:** Range presets ("Today", "Last 7 days", "Last 30 days", "This month") in calendar popover.
+- [x] **`z-number-input`:** Optional drag-to-scrub interaction (with `Shift` fine precision) for studio/editor UIs.
+- [x] **`z-dropzone`:** Multi-file item list with thumbnails, per-file remove, and upload progress (integrating `z-file-attachment` / `z-attachment-chip`).
 
 ---
 

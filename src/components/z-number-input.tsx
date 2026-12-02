@@ -168,6 +168,41 @@ export const ZNumberInput = c(
 			setRawValue(String(normalized))
 			props.change({ value: normalized })
 		}
+
+		// Optional studio/editor horizontal drag-to-scrub (Shift = 0.1x fine precision)
+		const onScrubPointerDown = (e: PointerEvent) => {
+			if (!props.canScrub || isDisabled || props.isReadOnly || e.button !== 0) return
+			const startX = e.clientX
+			const startVal = parsed ?? value ?? min ?? 0
+			let dragged = false
+			let lastVal = startVal
+			const onMove = (me: PointerEvent) => {
+				const dx = me.clientX - startX
+				if (!dragged && Math.abs(dx) < 4) return
+				dragged = true
+				const deltaSteps = Math.trunc(dx / 4)
+				const multiplier = me.shiftKey ? 0.1 : 1
+				const rawNext = startVal + deltaSteps * step * multiplier
+				const precision = Math.max(decimalPlaces(step) + (me.shiftKey ? 1 : 0), decimalPlaces(rawNext))
+				const next = clamp(Number(rawNext.toFixed(Math.min(12, precision))))
+				if (next !== lastVal) {
+					lastVal = next
+					setValue(next)
+					setRawValue(String(next))
+					props.input({ value: next, rawValue: String(next), isValid: true })
+				}
+			}
+			const onUp = () => {
+				window.removeEventListener('pointermove', onMove)
+				window.removeEventListener('pointerup', onUp)
+				if (dragged) {
+					commit(lastVal)
+					inputRef.current?.blur()
+				}
+			}
+			window.addEventListener('pointermove', onMove)
+			window.addEventListener('pointerup', onUp)
+		}
 		const stepValue = (direction: 1 | -1) => {
 			if (isDisabled || props.isReadOnly) return
 			const base = parsed ?? value ?? min ?? 0
@@ -222,7 +257,7 @@ export const ZNumberInput = c(
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
-		return <host shadowDom={{ delegatesFocus: true }}><div part="base" class={fieldClass}>
+		return <host shadowDom={{ delegatesFocus: true }}><div part="base" class={fieldClass} style={props.canScrub && !isDisabled && !props.isReadOnly ? 'cursor: ew-resize' : undefined} onpointerdown={onScrubPointerDown}>
 			{props.hasStepperButtons && <button part="decrement" class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (min != null && (parsed ?? value ?? min) <= min)} aria-label={t('decreaseValue')} onclick={() => stepValue(-1)}>−</button>}
 			<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}><slot ref={startSlotRef} name="start" onslotchange={syncSlots} /></span>
 			<input
@@ -271,6 +306,7 @@ export const ZNumberInput = c(
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			hasStepperButtons: { type: Boolean, reflect: true },
+			canScrub: { type: Boolean, reflect: true },
 			isFullWidth: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isBorderless: { type: Boolean, reflect: true },

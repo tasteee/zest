@@ -3,7 +3,7 @@ import { useChildItems, hasFlag } from '../shared/child-items'
 import { themedScrollbarStyles } from '../shared/scrollbar-styles'
 import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
 import { useLocale } from '../shared/locale'
-import { listOf } from '../shared/prop-types'
+import { listOf, oneOf } from '../shared/prop-types'
 
 /*
  * z-command, a command palette (cmdk-style) on the native <dialog> foundation,
@@ -186,6 +186,28 @@ const styles = css`
 		color: var(--text-secondary);
 		font-size: var(--font-size-sm);
 	}
+
+	.page-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		padding: 2px var(--space-2);
+		border-radius: var(--radius-sm);
+		background: color-mix(in oklch, var(--accent-primary) 12%, transparent);
+		color: var(--accent-primary);
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-medium);
+		border: 0;
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+
+	mark {
+		background: color-mix(in oklch, var(--accent-primary) 22%, transparent);
+		color: inherit;
+		border-radius: var(--radius-sm);
+		padding: 0 1px;
+	}
 `
 
 export type CommandItemT = {
@@ -195,10 +217,48 @@ export type CommandItemT = {
 	shortcut?: string
 	keywords?: string
 	isDisabled?: boolean
+	/** nested sub-page commands shown on drill-down */
+	children?: CommandItemT[]
 	/** slot name carrying a z-command-item's own content */
 	slot?: string
 }
 type CommandT = CommandItemT
+
+const fuzzyScore = (text: string, query: string): { score: number; indices: number[] } | null => {
+	const t = text.toLowerCase()
+	const q = query.toLowerCase()
+	if (!q) return { score: 0, indices: [] }
+	const direct = t.indexOf(q)
+	if (direct >= 0) {
+		const indices = Array.from({ length: q.length }, (_, i) => direct + i)
+		return { score: (direct === 0 ? 200 : 120) - direct, indices }
+	}
+	const indices: number[] = []
+	let ti = 0
+	let score = 0
+	for (let qi = 0; qi < q.length; qi++) {
+		const found = t.indexOf(q[qi], ti)
+		if (found < 0) return null
+		score += found === ti ? 15 : 5
+		if (found === 0 || t[found - 1] === ' ') score += 10
+		indices.push(found)
+		ti = found + 1
+	}
+	return { score, indices }
+}
+
+const highlightLabel = (label: string, indices: number[]) => {
+	if (!indices.length) return label
+	const set = new Set(indices)
+	const parts: Array<{ text: string; hit: boolean }> = []
+	for (let i = 0; i < label.length; i++) {
+		const hit = set.has(i)
+		const last = parts[parts.length - 1]
+		if (last && last.hit === hit) last.text += label[i]
+		else parts.push({ text: label[i], hit })
+	}
+	return parts.map((p, idx) => (p.hit ? <mark key={idx}>{p.text}</mark> : p.text))
+}
 
 export const ZCommand = c(
 	(props) => {
@@ -209,6 +269,19 @@ export const ZCommand = c(
 		const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
 		const [query, setQuery] = useState('')
 		const [activeIndex, setActiveIndex] = useState(0)
+		const [pageStack, setPageStack] = useState<CommandT[]>([])
+
+		useEffect(() => {
+			if (!props.hasHotkey) return
+			const onGlobalKeyDown = (e: KeyboardEvent) => {
+				if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+					e.preventDefault()
+					setIsOpen(!isOpen)
+				}
+			}
+			window.addEventListener('keydown', onGlobalKeyDown)
+			return () => window.removeEventListener('keydown', onGlobalKeyDown)
+		}, [props.hasHotkey, isOpen])
 
 		const [hasFooter, setHasFooter] = useState(false)
 		const childItems: CommandT[] = useChildItems('z-command-item', ['group', 'shortcut', 'keywords', 'is-disabled']).map(
@@ -223,9 +296,28 @@ export const ZCommand = c(
 			})
 		)
 
-		const items: CommandT[] = [...childItems, ...(Array.isArray(props.items) ? (props.items as CommandT[]) : [])]
-		const q = query.trim().toLowerCase()
-		const filtered = items.filter((it) => !q || `${it.label} ${it.keywords || ''}`.toLowerCase().includes(q))
+		const rootItems: CommandT[] = [...childItems, ...(Array.isArray(props.items) ? (props.items as CommandT[]) : [])]
+		const activePage = pageStack[pageStack.length - 1]
+		const items: CommandT[] = activePage?.children?.length ? activePage.children : rootItems
+		const q = query.trim()
+		const disableFilter = props.filter === 'none'
+		const scored = q && !disableFilter
+			? items
+				.map((it) => {
+					const labelMatch = fuzzyScore(it.label, q)
+					const kwMatch = it.keywords ? fuzzyScore(it.keywords, q) : null
+					if (!labelMatch && !kwMatch) return null
+					return {
+						item: it,
+						score: Math.max(labelMatch?.score ?? 0, (kwMatch?.score ?? 0) * 0.8),
+						indices: labelMatch?.indices ?? []
+					}
+				})
+				.filter((x): x is { item: CommandT; score: number; indices: number[] } => Boolean(x))
+				.sort((a, b) => b.score - a.score)
+			: items.map((item) => ({ item, score: 0, indices: [] as number[] }))
+		const filtered = scored.map((s) => s.item)
+		const matchMap = new Map(scored.map((s) => [s.item, s.indices]))
 
 		// ordered unique groups for rendering
 		const groups: string[] = []
@@ -241,6 +333,7 @@ export const ZCommand = c(
 				if (!openModal(dialog)) return
 				setQuery('')
 				setActiveIndex(0)
+				setPageStack([])
 				inputRef.current?.focus()
 				props.open()
 			} else {
@@ -269,16 +362,31 @@ export const ZCommand = c(
 
 		const commit = (item: CommandT) => {
 			if (item.isDisabled) return
+			if (item.children?.length) {
+				setPageStack((prev) => [...prev, item])
+				setQuery('')
+				setActiveIndex(0)
+				inputRef.current?.focus()
+				return
+			}
 			setIsOpen(false)
 			props.select({ value: item.value || item.label })
 		}
 
 		const onInput = (e: Event) => {
-			setQuery((e.target as HTMLInputElement).value)
+			const nextQuery = (e.target as HTMLInputElement).value
+			setQuery(nextQuery)
 			setActiveIndex(0)
+			props.search({ query: nextQuery })
 		}
 
 		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'Backspace' && !query && pageStack.length > 0) {
+				e.preventDefault()
+				setPageStack((prev) => prev.slice(0, -1))
+				setActiveIndex(0)
+				return
+			}
 			if (filtered.length === 0) return
 			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 				e.preventDefault()
@@ -329,6 +437,20 @@ export const ZCommand = c(
 							<circle cx="11" cy="11" r="7" />
 							<line x1="21" y1="21" x2="16.5" y2="16.5" />
 						</svg>
+						{pageStack.map((page, pi) => (
+							<button
+								key={`${page.label}-${pi}`}
+								type="button"
+								class="page-pill"
+								onclick={() => {
+									setPageStack((prev) => prev.slice(0, pi))
+									setActiveIndex(0)
+									inputRef.current?.focus()
+								}}
+							>
+								‹ {page.label}
+							</button>
+						))}
 						<input
 							ref={inputRef}
 							part="control"
@@ -346,12 +468,13 @@ export const ZCommand = c(
 						/>
 					</div>
 					<div id="command-list" class="list" part="body" ref={listRef} role="listbox" aria-label={t('commandResults')}>
-						{filtered.length === 0 && (
+						{props.isLoading && <div class="empty" role="status">{t('loading')}…</div>}
+						{!props.isLoading && filtered.length === 0 && (
 							<div class="empty">
 								<slot name="empty">{props.emptyText || t('commandEmpty')}</slot>
 							</div>
 						)}
-						{groups.map((group) => (
+						{!props.isLoading && groups.map((group) => (
 							<div key={group || '_'} role="group">
 								{group && <div class="group-label">{group}</div>}
 								{filtered.map((item, index) => {
@@ -380,9 +503,10 @@ export const ZCommand = c(
 													<slot name={item.slot} />
 												</span>
 											) : (
-												<span class="label" part="label">{item.label}</span>
+												<span class="label" part="label">{highlightLabel(item.label, matchMap.get(item) ?? [])}</span>
 											)}
 											{item.shortcut && <span class="shortcut">{item.shortcut}</span>}
+											{item.children?.length ? <span class="shortcut" aria-hidden="true">›</span> : null}
 										</button>
 									)
 								})}
@@ -402,10 +526,14 @@ export const ZCommand = c(
 	{
 		props: {
 			isOpen: { type: Boolean, reflect: true },
+			isLoading: { type: Boolean, reflect: true },
+			hasHotkey: { type: Boolean, reflect: true },
+			filter: { type: oneOf('fuzzy', 'none'), reflect: true },
 			items: { type: listOf<CommandItemT>() },
 			placeholder: String,
 			emptyText: String,
 			select: event<{ value: string }>({ bubbles: true, composed: true }),
+			search: event<{ query: string }>({ bubbles: true, composed: true }),
 			open: event<void>({ bubbles: true, composed: true }),
 			close: event<void>({ bubbles: true, composed: true })
 		},

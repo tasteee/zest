@@ -41,10 +41,8 @@ describe('declared prop types are the documented unions', () => {
 		expectTypeOf<PropsOf<typeof ZSelect>['size']>().toEqualTypeOf<'xs' | 'sm' | 'md' | 'lg' | undefined>()
 	})
 
-	it('z-dialog has no size; width is set from outside', () => {
-		// @ts-expect-error — z-dialog takes its width from --z-dialog-width
-		const size: PropsOf<typeof ZDialog>['size'] = 'md'
-		expect(size).toBe('md')
+	it('z-dialog size presets', () => {
+		expectTypeOf<PropsOf<typeof ZDialog>['size']>().toEqualTypeOf<'sm' | 'md' | 'lg' | 'xl' | 'full' | undefined>()
 	})
 
 	it('z-tooltip', () => {

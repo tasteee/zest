@@ -13,8 +13,8 @@ import { describe, expect, it } from 'vitest'
  */
 
 const sharedTones = ['neutral', 'primary', 'secondary', 'tertiary', 'success', 'warning', 'danger']
-const sharedSizes = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl']
-const sharedVisualKinds = ['solid', 'soft', 'outline', 'ghost', 'plain', 'filled', 'subtle', 'elevated']
+const sharedSizes = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'full']
+const sharedVisualKinds = ['solid', 'soft', 'outline', 'ghost', 'plain', 'filled', 'subtle', 'elevated', 'underline', 'pill', 'enclosed']
 const openSizeTags = ['z-container', 'z-spacer']
 const sharedTextColors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'muted', 'strong']
 const layoutPropNames = ['direction', 'side', 'align', 'position']

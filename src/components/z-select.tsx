@@ -13,6 +13,7 @@ import { enabledIndicesOf, findPath, flattenOptionGroups, hasChildren, nodeAt, s
 import type { FlatOptionT, NestedOptionT } from '../shared/nested-options'
 export type { NestedOptionT } from '../shared/nested-options'
 import { reportMisuse } from '../shared/misuse'
+import { OptionListContext, collectDeclarativeOptions, serializeSelectedValues } from '../shared/option-context'
 
 /*
  * z-select, a custom dropdown. Trigger shows the selected label (or a
@@ -175,6 +176,59 @@ const styles = css`
 		color: var(--text-secondary);
 	}
 
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1);
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		padding: 0 var(--space-1-5);
+		border-radius: var(--radius-sm);
+		background: color-mix(in oklch, var(--tone) 12%, transparent);
+		color: var(--tone);
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--line-height-normal);
+	}
+
+	.chip-remove {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		padding: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font-size: 0.875em;
+		line-height: var(--line-height-none);
+	}
+
+	.clear-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25rem;
+		height: 1.25rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-secondary);
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+	.clear-btn:hover { color: var(--text-primary); background: color-mix(in oklch, var(--text-primary) 8%, transparent); }
+	.clear-btn svg { width: 0.875rem; height: 0.875rem; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; fill: none; }
+	.trail { display: inline-flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
+
 	.chevron {
 		width: 1rem;
 		height: 1rem;
@@ -323,6 +377,11 @@ export const ZSelect = c(
 		const panelRef = useRef<HTMLDivElement>()
 		const triggerRef = useRef<HTMLButtonElement>()
 		const [value, setValue] = useProp<string>('value')
+		const [valuesProp, setValuesProp] = useProp<string[]>('values')
+		const isMultiple = Boolean(props.isMultiple)
+		const selectedValues: string[] = isMultiple
+			? (Array.isArray(valuesProp) ? valuesProp : (value ? value.split(',').map((s) => s.trim()).filter(Boolean) : []))
+			: (value != null && value !== '' ? [value] : [])
 		const defaultValue = useRef(value)
 		const [isOpen, setIsOpen] = useState(false)
 		const inherited = useGroupContext()
@@ -332,11 +391,32 @@ export const ZSelect = c(
 		// `isSubOpen` says the branch itself was just opened (hover/click/→).
 		const [activePath, setActivePath] = useState<number[]>([])
 		const [isSubOpen, setIsSubOpen] = useState(false)
+		const [slotVersion, setSlotVersion] = useState(0)
+
+		useEffect(() => {
+			const el = host.current
+			const observer = new MutationObserver(() => setSlotVersion((v) => v + 1))
+			observer.observe(el, {
+				childList: true,
+				subtree: true,
+				characterData: true,
+				attributes: true,
+				attributeFilter: ['value', 'label', 'description', 'keywords', 'is-disabled', 'is-hidden']
+			})
+			return () => observer.disconnect()
+		}, [])
 
 		const rawOptions: NestedOptionT[] = Array.isArray(props.options) ? (props.options as NestedOptionT[]) : []
+		const declarativeOptions = collectDeclarativeOptions(host.current)
+		const isDeclarative = declarativeOptions.length > 0 && rawOptions.length === 0
 		// Headed groups are flattened into their level up front, so every path,
 		// key and typeahead below works on plain levels.
-		const flattened = flattenOptionGroups(rawOptions)
+		const flattened = isDeclarative
+			? {
+				options: declarativeOptions.map((o) => ({ value: o.value, label: o.label, isDisabled: o.isDisabled })),
+				hasEmptyGroup: false
+			}
+			: flattenOptionGroups(rawOptions)
 		const options: OptionT[] = flattened.options
 		useEffect(() => {
 			if (!flattened.hasEmptyGroup) return
@@ -344,7 +424,7 @@ export const ZSelect = c(
 		}, [flattened.hasEmptyGroup])
 		const selectedPath = findPath(options, value)
 		const selected = selectedPath ? nodeAt(options, selectedPath) : undefined
-		const hasValue = value != null && value !== ''
+		const hasValue = selectedValues.length > 0
 		// The trigger is a <button>, which has no validity of its own, so
 		// `required` is decided here and anchored to it for the browser's bubble.
 		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
@@ -424,12 +504,35 @@ export const ZSelect = c(
 		}
 		const commit = (opt: OptionT, path: number[]) => {
 			if (isDisabled || opt.isDisabled || hasChildren(opt)) return
+			if (isMultiple) {
+				const exists = selectedValues.includes(opt.value)
+				const next = exists ? selectedValues.filter((v) => v !== opt.value) : [...selectedValues, opt.value]
+				setValuesProp(next)
+				setValue(next.join(','))
+				props.change({ value: next.join(','), values: next, path: valuesAlong(options, path) })
+				return
+			}
 			setIsOpen(false)
 			if (opt.value !== value) {
 				setValue(opt.value)
 				props.change({ value: opt.value, path: valuesAlong(options, path) })
 			}
 			host.current.shadowRoot?.querySelector<HTMLButtonElement>('.trigger')?.focus()
+		}
+		const clearSelection = (e: MouseEvent) => {
+			e.stopPropagation()
+			if (isDisabled) return
+			setValue('')
+			if (isMultiple) setValuesProp([])
+			props.change({ value: '', values: [], path: [] })
+		}
+		const removeMultiValue = (val: string, e: MouseEvent) => {
+			e.stopPropagation()
+			if (isDisabled) return
+			const next = selectedValues.filter((v) => v !== val)
+			setValuesProp(next)
+			setValue(next.join(','))
+			props.change({ value: next.join(','), values: next, path: [] })
 		}
 		// Open the highlighted branch, landing on its first enabled child.
 		const enterBranch = (path: number[]) => {
@@ -445,6 +548,26 @@ export const ZSelect = c(
 		}
 		const activate = (opt: OptionT, path: number[]) => hasChildren(opt) ? enterBranch(path) : commit(opt, path)
 
+		OptionListContext.useProvider({
+			inList: isDeclarative,
+			selectedValuesKey: serializeSelectedValues(selectedValues),
+			activeValue: isOpen && activeNode ? activeNode.value : undefined,
+			query: '',
+			isFiltering: false,
+			isDisabled,
+			selectOption: (val: string) => {
+				const idx = options.findIndex((o) => o.value === val)
+				if (idx >= 0) commit(options[idx], [idx])
+			},
+			highlightOption: (val: string) => {
+				const idx = options.findIndex((o) => o.value === val)
+				if (idx >= 0) {
+					setActivePath([idx])
+					setIsSubOpen(false)
+				}
+			}
+		})
+
 		useEffect(() => {
 			if (isDisabled) setIsOpen(false)
 		}, [isDisabled])
@@ -455,8 +578,10 @@ export const ZSelect = c(
 				setActivePath([rootEnabled[0] ?? -1])
 				return
 			}
-			host.current.shadowRoot?.querySelector<HTMLElement>(`#option-${activePath.join('-')}`)?.scrollIntoView({ block: 'nearest' })
-		}, [isOpen, activePath.join('-'), props.options])
+			if (!isDeclarative) {
+				host.current.shadowRoot?.querySelector<HTMLElement>(`#option-${activePath.join('-')}`)?.scrollIntoView({ block: 'nearest' })
+			}
+		}, [isOpen, activePath.join('-'), props.options, slotVersion])
 
 		// Submenus are their own top-layer panels, each anchored to its parent row.
 		// They leave the top layer when they leave the DOM, so only the autoUpdate
@@ -605,7 +730,7 @@ export const ZSelect = c(
 					aria-required={props.isRequired ? 'true' : undefined}
 					aria-haspopup="listbox"
 					aria-controls="select-options"
-					aria-activedescendant={isOpen && activeNode ? activeId : undefined}
+					aria-activedescendant={isOpen && activeNode && !isDeclarative ? activeId : undefined}
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
 					aria-invalid={isUserInvalid ? 'true' : undefined}
@@ -613,12 +738,52 @@ export const ZSelect = c(
 					onclick={() => isOpen ? setIsOpen(false) : open()}
 					onkeydown={onKeyDown}
 				>
-					<span part="value" class={selected ? 'value' : 'value is-placeholder'}>
-						{selected ? `${props.valuePrefix ?? ''}${selected.label}` : props.placeholder || t('selectPlaceholder')}
+					{isMultiple && selectedValues.length > 0 ? (
+						<span part="value" class="chips">
+							{selectedValues.map((val) => {
+								const opt = options.find((o) => o.value === val)
+								const label = opt?.label ?? val
+								return (
+									<span key={val} class="chip">
+										<span>{label}</span>
+										<span
+											role="button"
+											tabindex={-1}
+											class="chip-remove"
+											aria-label={t('removeItem', { label })}
+											onclick={(e: MouseEvent) => removeMultiValue(val, e)}
+										>
+											×
+										</span>
+									</span>
+								)
+							})}
+						</span>
+					) : (
+						<span part="value" class={selected ? 'value' : 'value is-placeholder'}>
+							{selected ? `${props.valuePrefix ?? ''}${selected.label}` : props.placeholder || t('selectPlaceholder')}
+						</span>
+					)}
+					<span class="trail">
+						{props.canClear && hasValue && !isDisabled && (
+							<span
+								role="button"
+								tabindex={-1}
+								part="close"
+								class="clear-btn"
+								aria-label={t('clearInput')}
+								onclick={clearSelection}
+							>
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<line x1="18" y1="6" x2="6" y2="18" />
+									<line x1="6" y1="6" x2="18" y2="18" />
+								</svg>
+							</span>
+						)}
+						<svg part="icon" class="chevron" viewBox="0 0 24 24">
+							<polyline points="6 9 12 15 18 9" />
+						</svg>
 					</span>
-					<svg part="icon" class="chevron" viewBox="0 0 24 24">
-						<polyline points="6 9 12 15 18 9" />
-					</svg>
 				</button>
 
 				<div class="levels">
@@ -638,8 +803,9 @@ export const ZSelect = c(
 							data-parent={isRoot ? undefined : `option-${level.parentPath.join('-')}`}
 							popover="manual"
 						>
+							{isRoot && <slot onslotchange={() => setSlotVersion((v) => v + 1)} />}
 							{isRoot && options.length === 0 && <div class="empty">{t('noOptions')}</div>}
-							{segmentByGroup(level.nodes).map((segment) => {
+							{!isDeclarative && segmentByGroup(level.nodes).map((segment) => {
 								const renderedOptions = segment.entries.map((entry) => renderOption(entry.option, entry.index, level, depth, levelActive))
 								if (!segment.groupId) return renderedOptions
 								const headingId = `${segment.groupId}-heading`
@@ -662,6 +828,7 @@ export const ZSelect = c(
 		props: {
 			...customValidityProp,
 			value: { type: String, reflect: true },
+			values: { type: listOf<string>() },
 			name: { type: String, reflect: true },
 			placeholder: String,
 			// Text shown before the selected label in the trigger, e.g. "Weight: ".
@@ -671,11 +838,13 @@ export const ZSelect = c(
 			kind: { type: oneOf('outline', 'filled', 'subtle', 'soft', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
+			isMultiple: { type: Boolean, reflect: true },
+			canClear: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-			change: event<{ value: string; path: string[] }>({ bubbles: true, composed: true })
+			change: event<{ value: string; values?: string[]; path: string[] }>({ bubbles: true, composed: true })
 		},
 		styles: [themedScrollbarStyles, styles, interactionStyles, srOnlyStyles],
 		form: true

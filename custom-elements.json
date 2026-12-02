@@ -268,6 +268,22 @@
             },
             {
               "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
+            },
+            {
+              "kind": "field",
               "name": "heading",
               "type": {
                 "text": "string"
@@ -315,6 +331,22 @@
                 "text": "boolean"
               },
               "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
+            },
+            {
+              "name": "is-loading",
+              "fieldName": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "name": "heading",
@@ -431,6 +463,106 @@
             {
               "name": "footer",
               "description": "The footer action bar containing the cancel and confirm buttons."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-aspect-ratio",
+          "name": "ZAspectRatio",
+          "description": "A media frame primitive that constrains its child to a fixed aspect ratio with configurable object-fit and radius.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "ratio",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS aspect-ratio expression such as \"16/9\", \"4/3\", or \"1\". Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "fit",
+              "type": {
+                "text": "'cover' | 'contain' | 'fill' | 'none'"
+              },
+              "description": "object-fit mode applied to slotted media."
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "type": {
+                "text": "'none' | 'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Corner radius preset for the media frame."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "ratio",
+              "fieldName": "ratio",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS aspect-ratio expression such as \"16/9\", \"4/3\", or \"1\". Reflected."
+            },
+            {
+              "name": "fit",
+              "fieldName": "fit",
+              "type": {
+                "text": "'cover' | 'contain' | 'fill' | 'none'"
+              },
+              "description": "object-fit mode applied to slotted media."
+            },
+            {
+              "name": "radius",
+              "fieldName": "radius",
+              "type": {
+                "text": "'none' | 'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Corner radius preset for the media frame."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Media element (img, video, iframe, or canvas) constrained to the frame."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-aspect-ratio-bg",
+              "description": "Background color shown behind transparent or letterboxed media.",
+              "default": "transparent"
+            },
+            {
+              "name": "--z-aspect-ratio-radius",
+              "description": "Custom corner radius override.",
+              "default": "0"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer aspect-ratio frame container."
             }
           ]
         },
@@ -883,6 +1015,157 @@
             {
               "name": "label",
               "description": "Badge text label."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-banner",
+          "name": "ZBanner",
+          "description": "A full-width page-level announcement, status, or cookie bar (Rule 29 feedback taxonomy).",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Visual tone and live-region semantics."
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "'static' | 'top' | 'bottom'"
+              },
+              "description": "Flow or sticky viewport edge placement."
+            },
+            {
+              "kind": "field",
+              "name": "isDismissable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a trailing dismiss button."
+            },
+            {
+              "kind": "field",
+              "name": "isDismissed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the banner has been dismissed. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the banner with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Visual tone and live-region semantics."
+            },
+            {
+              "name": "position",
+              "fieldName": "position",
+              "type": {
+                "text": "'static' | 'top' | 'bottom'"
+              },
+              "description": "Flow or sticky viewport edge placement."
+            },
+            {
+              "name": "is-dismissable",
+              "fieldName": "isDismissable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a trailing dismiss button."
+            },
+            {
+              "name": "is-dismissed",
+              "fieldName": "isDismissed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the banner has been dismissed. Reflected."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the banner with display: none."
+            }
+          ],
+          "events": [
+            {
+              "name": "dismiss",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": "void",
+              "description": "Fired when the user dismisses the banner."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Banner message copy."
+            },
+            {
+              "name": "icon",
+              "description": "Optional leading icon."
+            },
+            {
+              "name": "actions",
+              "description": "Optional trailing action links or buttons."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-banner-bg",
+              "description": "Background fill of the banner.",
+              "default": "color-mix(in oklch, var(--tone) 12%, transparent)"
+            },
+            {
+              "name": "--z-banner-color",
+              "description": "Foreground text color of the banner.",
+              "default": "var(--text-primary)"
+            },
+            {
+              "name": "--z-banner-border-color",
+              "description": "Edge border color of the banner.",
+              "default": "color-mix(in oklch, var(--tone) 28%, transparent)"
+            },
+            {
+              "name": "--z-banner-padding",
+              "description": "Inner padding of the banner.",
+              "default": "var(--space-2-5) var(--space-4)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Full-width banner container."
+            },
+            {
+              "name": "body",
+              "description": "Primary message wrapper."
+            },
+            {
+              "name": "close",
+              "description": "Dismiss button shown when is-dismissable is set."
             }
           ]
         },
@@ -1545,6 +1828,102 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-breadcrumb-item",
+          "name": "ZBreadcrumbItem",
+          "description": "A declarative crumb inside z-breadcrumbs supporting href, slotted SPA router links, or navigate events.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting a router <Link> or using imperative navigate."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier emitted in z-breadcrumbs navigate when clicked without an href."
+            },
+            {
+              "kind": "field",
+              "name": "isCurrent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this crumb as the active page (aria-current=\"page\") and hides its trailing separator."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the breadcrumb item with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting a router <Link> or using imperative navigate."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier emitted in z-breadcrumbs navigate when clicked without an href."
+            },
+            {
+              "name": "is-current",
+              "fieldName": "isCurrent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this crumb as the active page (aria-current=\"page\") and hides its trailing separator."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the breadcrumb item with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Crumb label text or an SPA router <a> / <z-link> element."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Wrapper containing the crumb control and separator."
+            },
+            {
+              "name": "control",
+              "description": "Link, button, or current-page text element."
+            },
+            {
+              "name": "icon",
+              "description": "Trailing chevron separator icon."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-breadcrumbs",
           "name": "ZBreadcrumbs",
           "description": "A breadcrumb trail driven by an items array.",
@@ -1624,6 +2003,12 @@
               },
               "detail": "{ value: string; index: number }",
               "description": "When a crumb without an `href` is clicked."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-breadcrumb-item> children (supporting href or slotted SPA router links)."
             }
           ],
           "cssProperties": [
@@ -5907,6 +6292,14 @@
             },
             {
               "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string"
@@ -5931,6 +6324,14 @@
             },
             {
               "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "'contains' | 'none'"
+              },
+              "description": "Client-side filtering strategy: \"contains\" (default) or \"none\" for remote/async search."
+            },
+            {
+              "kind": "field",
               "name": "kind",
               "type": {
                 "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
@@ -5952,6 +6353,38 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focused field and active option."
+            },
+            {
+              "kind": "field",
+              "name": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips."
+            },
+            {
+              "kind": "field",
+              "name": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when a selection exists."
+            },
+            {
+              "kind": "field",
+              "name": "canCreate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Offers a \"Create …\" row when the typed query does not match an existing option."
+            },
+            {
+              "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Displays a loading state inside the panel during async/remote search."
             },
             {
               "kind": "field",
@@ -6004,6 +6437,14 @@
               "description": "Value of the selected option. Reflected."
             },
             {
+              "name": "values",
+              "fieldName": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
+            },
+            {
               "name": "name",
               "fieldName": "name",
               "type": {
@@ -6028,6 +6469,14 @@
               "description": "The list to filter and choose from. Set it from JavaScript."
             },
             {
+              "name": "filter",
+              "fieldName": "filter",
+              "type": {
+                "text": "'contains' | 'none'"
+              },
+              "description": "Client-side filtering strategy: \"contains\" (default) or \"none\" for remote/async search."
+            },
+            {
               "name": "kind",
               "fieldName": "kind",
               "type": {
@@ -6050,6 +6499,38 @@
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Accent color of the focused field and active option."
+            },
+            {
+              "name": "is-multiple",
+              "fieldName": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips."
+            },
+            {
+              "name": "can-clear",
+              "fieldName": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when a selection exists."
+            },
+            {
+              "name": "can-create",
+              "fieldName": "canCreate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Offers a \"Create …\" row when the typed query does not match an existing option."
+            },
+            {
+              "name": "is-loading",
+              "fieldName": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Displays a loading state inside the panel during async/remote search."
             },
             {
               "name": "is-required",
@@ -6088,10 +6569,32 @@
             {
               "name": "change",
               "type": {
+                "text": "CustomEvent<{ value: string; values?: string[] }>"
+              },
+              "detail": "{ value: string; values?: string[] }",
+              "description": "Fired when an option is chosen."
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "detail": "{ query: string }",
+              "description": "Fired whenever the user types a new search query (useful for async/remote search)."
+            },
+            {
+              "name": "create",
+              "type": {
                 "text": "CustomEvent<{ value: string }>"
               },
               "detail": "{ value: string }",
-              "description": "Fired when an option is chosen."
+              "description": "Fired when the user confirms creating a new option via can-create."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-option> and <z-option-group> children rendered and filtered inside the listbox panel."
             }
           ],
           "cssProperties": [
@@ -6136,6 +6639,10 @@
             {
               "name": "option",
               "description": "Selectable option row inside the panel."
+            },
+            {
+              "name": "close",
+              "description": "Inline clear button shown when can-clear is set and a selection exists."
             }
           ]
         },
@@ -6153,6 +6660,30 @@
                 "text": "boolean"
               },
               "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
+            },
+            {
+              "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading indicator inside the command list during async search."
+            },
+            {
+              "kind": "field",
+              "name": "hasHotkey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the global ⌘K / Ctrl+K shortcut to toggle the command palette."
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "'fuzzy' | 'none'"
+              },
+              "description": "Filtering mode: \"fuzzy\" (default, with score sorting and match highlighting) or \"none\" for remote/async search."
             },
             {
               "kind": "field",
@@ -6189,6 +6720,30 @@
               "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
             },
             {
+              "name": "is-loading",
+              "fieldName": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading indicator inside the command list during async search."
+            },
+            {
+              "name": "has-hotkey",
+              "fieldName": "hasHotkey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the global ⌘K / Ctrl+K shortcut to toggle the command palette."
+            },
+            {
+              "name": "filter",
+              "fieldName": "filter",
+              "type": {
+                "text": "'fuzzy' | 'none'"
+              },
+              "description": "Filtering mode: \"fuzzy\" (default, with score sorting and match highlighting) or \"none\" for remote/async search."
+            },
+            {
               "name": "items",
               "fieldName": "items",
               "type": {
@@ -6221,6 +6776,14 @@
               },
               "detail": "{ value: string }",
               "description": "Fired when a command is run."
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "detail": "{ query: string }",
+              "description": "Fired whenever the command search query changes."
             },
             {
               "name": "open",
@@ -6905,6 +7468,14 @@
             },
             {
               "kind": "field",
+              "name": "hasPresets",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows quick range presets (Today, Last 7 days, Last 30 days, This month) beside the calendar when is-range and has-calendar are set."
+            },
+            {
+              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -7074,6 +7645,14 @@
               "description": "Adds a calendar button that opens a calendar below the field."
             },
             {
+              "name": "has-presets",
+              "fieldName": "hasPresets",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows quick range presets (Today, Last 7 days, Last 30 days, This month) beside the calendar when is-range and has-calendar are set."
+            },
+            {
               "name": "is-disabled",
               "fieldName": "isDisabled",
               "type": {
@@ -7179,6 +7758,334 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-datetime-input",
+          "name": "ZDatetimeInput",
+          "description": "A form-associated date and time picker combining ISO date, 12h/24h time, optional timezone badge, and a calendar + time popover.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical ISO local date-time string (\"YYYY-MM-DDTHH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO date-time. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO date-time. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Time step increment in minutes for popover options."
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains ISO 24-hour."
+            },
+            {
+              "kind": "field",
+              "name": "timezone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional timezone label (e.g. \"UTC\", \"America/Chicago\") displayed inline and emitted in events."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "kind": "field",
+              "name": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "kind": "field",
+              "name": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical ISO local date-time string (\"YYYY-MM-DDTHH:MM\"). Reflected."
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "name": "min",
+              "fieldName": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO date-time. Reflected."
+            },
+            {
+              "name": "max",
+              "fieldName": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO date-time. Reflected."
+            },
+            {
+              "name": "step",
+              "fieldName": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Time step increment in minutes for popover options."
+            },
+            {
+              "name": "hour-format",
+              "fieldName": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains ISO 24-hour."
+            },
+            {
+              "name": "timezone",
+              "fieldName": "timezone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional timezone label (e.g. \"UTC\", \"America/Chicago\") displayed inline and emitted in events."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "name": "is-required",
+              "fieldName": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "name": "is-read-only",
+              "fieldName": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "name": "is-full-width",
+              "fieldName": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string; date: string; time: string; timezone?: string }>"
+              },
+              "detail": "{ value: string; date: string; time: string; timezone?: string }",
+              "description": "Fired as a valid date-time is typed or picked."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string; date: string; time: string; timezone?: string }>"
+              },
+              "detail": "{ value: string; date: string; time: string; timezone?: string }",
+              "description": "Fired when the date-time is committed."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-datetime-input-bg",
+              "description": "Background fill of the datetime input.",
+              "default": "var(--control-surface)"
+            },
+            {
+              "name": "--z-datetime-input-border-color",
+              "description": "Border color of the datetime input.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-datetime-input-radius",
+              "description": "Corner radius of the datetime input.",
+              "default": "var(--radius-md)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer bordered date-time input frame."
+            },
+            {
+              "name": "control",
+              "description": "Date text input element."
+            },
+            {
+              "name": "trigger",
+              "description": "Calendar and time popover toggle button."
+            },
+            {
+              "name": "icon",
+              "description": "Calendar SVG icon."
+            },
+            {
+              "name": "panel",
+              "description": "Top-layer calendar and time picker popover."
+            },
+            {
+              "name": "option",
+              "description": "Selectable time option row."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-dialog",
           "name": "ZDialog",
           "description": "A modal built on the native dialog element.",
@@ -7206,6 +8113,14 @@
                 "text": "string"
               },
               "description": "Sub-text below the title."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "kind": "field",
@@ -7264,6 +8179,14 @@
                 "text": "string"
               },
               "description": "Sub-text below the title."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "name": "drawer-below",
@@ -8311,6 +9234,14 @@
             },
             {
               "kind": "field",
+              "name": "doesShowList",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a per-file list with image thumbnails, file sizes, upload progress bars, and individual remove buttons."
+            },
+            {
+              "kind": "field",
               "name": "customValidity",
               "type": {
                 "text": "string"
@@ -8324,6 +9255,14 @@
                 "text": "File[]"
               },
               "description": "Files currently held by the zone. Set it from JavaScript."
+            },
+            {
+              "kind": "field",
+              "name": "progress",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "description": "Optional map of file name to upload percentage (0–100) rendered as a progress bar per row when does-show-list is set."
             }
           ],
           "attributes": [
@@ -8384,6 +9323,14 @@
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
             },
             {
+              "name": "does-show-list",
+              "fieldName": "doesShowList",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a per-file list with image thumbnails, file sizes, upload progress bars, and individual remove buttons."
+            },
+            {
               "name": "custom-validity",
               "fieldName": "customValidity",
               "type": {
@@ -8398,6 +9345,14 @@
                 "text": "File[]"
               },
               "description": "Files currently held by the zone. Set it from JavaScript."
+            },
+            {
+              "name": "progress",
+              "fieldName": "progress",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "description": "Optional map of file name to upload percentage (0–100) rendered as a progress bar per row when does-show-list is set."
             }
           ],
           "events": [
@@ -8408,6 +9363,14 @@
               },
               "detail": "{ files: File[] }",
               "description": "Fired with the files that passed validation."
+            },
+            {
+              "name": "remove",
+              "type": {
+                "text": "CustomEvent<{ file: File; files: File[] }>"
+              },
+              "detail": "{ file: File; files: File[] }",
+              "description": "Fired when an individual file is removed from the file list."
             },
             {
               "name": "clear",
@@ -8478,6 +9441,10 @@
             {
               "name": "description",
               "description": "Accepted file types hint text."
+            },
+            {
+              "name": "row",
+              "description": "Individual file row when does-show-list is enabled."
             }
           ]
         },
@@ -10290,6 +11257,147 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-icon",
+          "name": "ZIcon",
+          "description": "A zero-bundle SVG icon element backed by registerIconLibrary() for plugging in Lucide, Phosphor, Tabler, Heroicons, or custom SVGs.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon identifier resolved through the selected registered icon library. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "library",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered library name to query (defaults to \"default\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Direct SVG URL, data URI, or inline SVG string used when not resolving from a library. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Icon bounding box size."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Optional semantic color tone; defaults to inheriting currentColor."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the icon with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon identifier resolved through the selected registered icon library. Reflected."
+            },
+            {
+              "name": "library",
+              "fieldName": "library",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered library name to query (defaults to \"default\"). Reflected."
+            },
+            {
+              "name": "src",
+              "fieldName": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Direct SVG URL, data URI, or inline SVG string used when not resolving from a library. Reflected."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Icon bounding box size."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Optional semantic color tone; defaults to inheriting currentColor."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the icon with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Optional custom inline <svg> rendered directly with Zest icon sizing and stroke tokens."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-icon-size",
+              "description": "Explicit width and height of the icon.",
+              "default": "1rem"
+            },
+            {
+              "name": "--z-icon-color",
+              "description": "Foreground color of the icon.",
+              "default": "currentColor"
+            },
+            {
+              "name": "--z-icon-stroke-width",
+              "description": "Stroke width applied to SVG paths.",
+              "default": "var(--icon-stroke-width, 2)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer icon wrapper."
+            },
+            {
+              "name": "icon",
+              "description": "Icon container (alias of base)."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-image",
           "name": "ZImage",
           "description": "An image that reserves its box, shimmers while it loads, fades in, and falls back cleanly when the file fails.",
@@ -10978,6 +12086,38 @@
             },
             {
               "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum allowed character length forwarded to the native input."
+            },
+            {
+              "kind": "field",
+              "name": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when the input has a non-empty value."
+            },
+            {
+              "kind": "field",
+              "name": "canReveal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a password visibility toggle button when type=\"password\"."
+            },
+            {
+              "kind": "field",
+              "name": "doesShowCount",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a live character counter (or length/maxlength when maxlength is set)."
+            },
+            {
+              "kind": "field",
               "name": "kind",
               "type": {
                 "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
@@ -11097,6 +12237,38 @@
                 "text": "string"
               },
               "description": "Hint for the on-screen keyboard, such as `numeric` or `email`."
+            },
+            {
+              "name": "maxlength",
+              "fieldName": "maxlength",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum allowed character length forwarded to the native input."
+            },
+            {
+              "name": "can-clear",
+              "fieldName": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when the input has a non-empty value."
+            },
+            {
+              "name": "can-reveal",
+              "fieldName": "canReveal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a password visibility toggle button when type=\"password\"."
+            },
+            {
+              "name": "does-show-count",
+              "fieldName": "doesShowCount",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a live character counter (or length/maxlength when maxlength is set)."
             },
             {
               "name": "kind",
@@ -11221,6 +12393,10 @@
             {
               "name": "control",
               "description": "Native `<input>` element."
+            },
+            {
+              "name": "close",
+              "description": "Inline clear button shown when can-clear is set and the input has a value."
             }
           ]
         },
@@ -12442,6 +13618,14 @@
             },
             {
               "kind": "field",
+              "name": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Controls whether the menu panel is open. Reflected."
+            },
+            {
+              "kind": "field",
               "name": "align",
               "type": {
                 "text": "'start' | 'end'"
@@ -12473,6 +13657,14 @@
                 "text": "MenuRowT[]"
               },
               "description": "Rows of the menu. Set it from JavaScript."
+            },
+            {
+              "name": "is-open",
+              "fieldName": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Controls whether the menu panel is open. Reflected."
             },
             {
               "name": "align",
@@ -12775,6 +13967,84 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-menubar",
+          "name": "ZMenubar",
+          "description": "A desktop-grade horizontal menu bar coordinating z-menu children with roving focus (Rule 23).",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent tone inherited by the bar."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the menubar with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent tone inherited by the bar."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the menubar with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Child <z-menu> elements representing top-level menus (File, Edit, View, etc.)."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-menubar-bg",
+              "description": "Background fill of the menubar.",
+              "default": "var(--control-surface)"
+            },
+            {
+              "name": "--z-menubar-border-color",
+              "description": "Border color of the menubar.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-menubar-radius",
+              "description": "Corner radius of the menubar.",
+              "default": "var(--radius-md)"
+            },
+            {
+              "name": "--z-menubar-gap",
+              "description": "Gap between top-level menu triggers.",
+              "default": "var(--space-0-5)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Horizontal menubar container."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-meter",
           "name": "ZMeter",
           "description": "A level inside a known range, coloured by how good it is: native meter semantics with low, high and optimum.",
@@ -13064,6 +14334,126 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-nav-item",
+          "name": "ZNavItem",
+          "description": "A declarative top-level navigation item inside z-nav-menu supporting href, SPA router links, and popover dropdown panels.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-nav-menu value for active state and panel coordination. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link> or panel."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and dims the item."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-nav-menu value for active state and panel coordination. Reflected."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link> or panel."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and dims the item."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Visible label text or slotted SPA router <a> / <z-link>."
+            },
+            {
+              "name": "panel",
+              "description": "Optional dropdown menu content rendered in a top-layer popover."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Top-level nav item trigger."
+            },
+            {
+              "name": "trigger",
+              "description": "Interactive link or menu trigger button (alias of base)."
+            },
+            {
+              "name": "icon",
+              "description": "Dropdown caret icon shown when a panel is slotted."
+            },
+            {
+              "name": "panel",
+              "description": "Floating top-layer dropdown popover."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-nav-menu",
           "name": "ZNavMenu",
           "description": "A horizontal navigation bar driven by an items array.",
@@ -13183,6 +14573,12 @@
               },
               "detail": "{ isOpen: boolean }",
               "description": "Fired when the mobile navigation drawer opens or closes, with `{ isOpen }`."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-nav-item> children (supporting href, dropdown panels, or slotted SPA router links)."
             }
           ],
           "cssProperties": [
@@ -13389,6 +14785,14 @@
             },
             {
               "kind": "field",
+              "name": "canScrub",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision)."
+            },
+            {
+              "kind": "field",
               "name": "isFullWidth",
               "type": {
                 "text": "boolean"
@@ -13548,6 +14952,14 @@
                 "text": "boolean"
               },
               "description": "Shows ghost decrement/increment buttons inside the field."
+            },
+            {
+              "name": "can-scrub",
+              "fieldName": "canScrub",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision)."
             },
             {
               "name": "is-full-width",
@@ -14007,6 +15419,259 @@
             {
               "name": "separator",
               "description": "Range separator glyph between the two bounds."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-option",
+          "name": "ZOption",
+          "description": "A declarative option item for z-select and z-combobox with support for icons, avatars, descriptions, and shortcuts.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Option value submitted when selected. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional plain-text label fallback and trigger display text. Defaults to the default slot text."
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional secondary description rendered below the option label."
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional keyboard shortcut hint rendered at the inline end."
+            },
+            {
+              "kind": "field",
+              "name": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional space-separated search keywords matched by z-combobox filtering."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selecting this option and dims it."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Option value submitted when selected. Reflected."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional plain-text label fallback and trigger display text. Defaults to the default slot text."
+            },
+            {
+              "name": "description",
+              "fieldName": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional secondary description rendered below the option label."
+            },
+            {
+              "name": "shortcut",
+              "fieldName": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional keyboard shortcut hint rendered at the inline end."
+            },
+            {
+              "name": "keywords",
+              "fieldName": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional space-separated search keywords matched by z-combobox filtering."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selecting this option and dims it."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "start",
+              "description": "Leading decorative icon, avatar, or swatch before the label."
+            },
+            {
+              "name": "end",
+              "description": "Trailing badge, metadata, or secondary cue after the label."
+            },
+            {
+              "name": "",
+              "description": "Custom option label content. Falls back to the label or value attribute when empty."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-option-bg",
+              "description": "Resting background fill of the option row.",
+              "default": "transparent"
+            },
+            {
+              "name": "--z-option-color",
+              "description": "Resting text color of the option row.",
+              "default": "var(--text-primary)"
+            },
+            {
+              "name": "--z-option-radius",
+              "description": "Corner radius of the option row.",
+              "default": "var(--radius-sm)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Primary option row container."
+            },
+            {
+              "name": "option",
+              "description": "Interactive option row container (alias of base)."
+            },
+            {
+              "name": "label",
+              "description": "Primary option label text wrapper."
+            },
+            {
+              "name": "description",
+              "description": "Secondary description text below the label."
+            },
+            {
+              "name": "icon",
+              "description": "Trailing checkmark icon shown when the option is selected."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-option-group",
+          "name": "ZOptionGroup",
+          "description": "A declarative headed group for z-option elements inside z-select and z-combobox.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible heading rendered above the grouped options. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables all z-option children in this group via inherited context."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option group with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible heading rendered above the grouped options. Reflected."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables all z-option children in this group via inherited context."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the option group with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Grouped <z-option> children."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer group container."
+            },
+            {
+              "name": "label",
+              "description": "Visible group heading above the options."
             }
           ]
         },
@@ -16460,6 +18125,14 @@
             },
             {
               "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
+            },
+            {
+              "kind": "field",
               "name": "name",
               "type": {
                 "text": "string"
@@ -16516,6 +18189,22 @@
             },
             {
               "kind": "field",
+              "name": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips in the trigger."
+            },
+            {
+              "kind": "field",
+              "name": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when one or more options are selected."
+            },
+            {
+              "kind": "field",
               "name": "isRequired",
               "type": {
                 "text": "boolean"
@@ -16563,6 +18252,14 @@
                 "text": "string"
               },
               "description": "Value of the selected option. Reflected."
+            },
+            {
+              "name": "values",
+              "fieldName": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values array when is-multiple is enabled."
             },
             {
               "name": "name",
@@ -16621,6 +18318,22 @@
               "description": "Accent color of the focus ring and highlighted option."
             },
             {
+              "name": "is-multiple",
+              "fieldName": "isMultiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows selecting multiple options displayed as removable chips in the trigger."
+            },
+            {
+              "name": "can-clear",
+              "fieldName": "canClear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an inline clear button when one or more options are selected."
+            },
+            {
               "name": "is-required",
               "fieldName": "isRequired",
               "type": {
@@ -16657,10 +18370,16 @@
             {
               "name": "change",
               "type": {
-                "text": "CustomEvent<{ value: string; path: string[] }>"
+                "text": "CustomEvent<{ value: string; values?: string[]; path: string[] }>"
               },
-              "detail": "{ value: string; path: string[] }",
+              "detail": "{ value: string; values?: string[]; path: string[] }",
               "description": "Fired when an option is chosen. `path` lists the option values from the root down to the chosen leaf."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-option> and <z-option-group> children rendered inside the listbox panel."
             }
           ],
           "cssProperties": [
@@ -16713,6 +18432,10 @@
             {
               "name": "option",
               "description": "Selectable option row inside the panel."
+            },
+            {
+              "name": "close",
+              "description": "Inline clear button shown when can-clear is set and a selection exists."
             }
           ]
         },
@@ -16843,6 +18566,14 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
+            },
+            {
+              "kind": "field",
               "name": "heading",
               "type": {
                 "text": "string"
@@ -16898,6 +18629,14 @@
                 "text": "'right' | 'left' | 'top' | 'bottom'"
               },
               "description": "Edge it slides from."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+              },
+              "description": "Dialog/sheet width preset."
             },
             {
               "name": "heading",
@@ -17204,6 +18943,10 @@
             {
               "name": "footer",
               "description": "Content at the bottom of the rail."
+            },
+            {
+              "name": "",
+              "description": "Declarative <z-sidebar-item> and <z-sidebar-group> navigation children."
             }
           ],
           "cssProperties": [
@@ -17278,6 +19021,230 @@
             {
               "name": "close",
               "description": "The close button inside the mobile navigation drawer."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-sidebar-group",
+          "name": "ZSidebarGroup",
+          "description": "A collapsible declarative group of z-sidebar-item elements inside z-sidebar.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible uppercase group heading that toggles collapse. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isCollapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the group items are collapsed. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the group with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible uppercase group heading that toggles collapse. Reflected."
+            },
+            {
+              "name": "is-collapsed",
+              "fieldName": "isCollapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the group items are collapsed. Reflected."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the group with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Child <z-sidebar-item> or nested <z-sidebar-group> elements."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer group container."
+            },
+            {
+              "name": "trigger",
+              "description": "Disclosure heading button."
+            },
+            {
+              "name": "label",
+              "description": "Heading text span."
+            },
+            {
+              "name": "icon",
+              "description": "Chevron disclosure icon."
+            },
+            {
+              "name": "body",
+              "description": "Container for grouped items."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-sidebar-item",
+          "name": "ZSidebarItem",
+          "description": "A declarative navigation item inside z-sidebar or z-sidebar-group supporting href, SPA router links, icons, and badges.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-sidebar value for active highlighting. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting an SPA router <Link>."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "kind": "field",
+              "name": "badge",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional trailing pill text such as a counter or status."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation and dims the item."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Item identifier matched against z-sidebar value for active highlighting. Reflected."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL. Omitted when slotting an SPA router <Link>."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "name": "badge",
+              "fieldName": "badge",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional trailing pill text such as a counter or status."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation and dims the item."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the item with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Item label text or slotted SPA router <a> / <z-link>."
+            },
+            {
+              "name": "start",
+              "description": "Leading icon before the label."
+            },
+            {
+              "name": "end",
+              "description": "Trailing badge or indicator after the label."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Interactive sidebar item container."
+            },
+            {
+              "name": "control",
+              "description": "Link or button control (alias of base)."
+            },
+            {
+              "name": "label",
+              "description": "Item label wrapper."
             }
           ]
         },
@@ -20133,11 +22100,27 @@
             },
             {
               "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'underline' | 'pill' | 'enclosed'"
+              },
+              "description": "Visual tab treatment: underline (default), pill, or enclosed."
+            },
+            {
+              "kind": "field",
               "name": "tone",
               "type": {
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Color of the active underline."
+            },
+            {
+              "kind": "field",
+              "name": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows."
             },
             {
               "kind": "field",
@@ -20174,12 +22157,28 @@
               "description": "The tabs. Set it from JavaScript."
             },
             {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'underline' | 'pill' | 'enclosed'"
+              },
+              "description": "Visual tab treatment: underline (default), pill, or enclosed."
+            },
+            {
               "name": "tone",
               "fieldName": "tone",
               "type": {
                 "text": "'primary' | 'secondary' | 'tertiary'"
               },
               "description": "Color of the active underline."
+            },
+            {
+              "name": "is-vertical",
+              "fieldName": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows."
             },
             {
               "name": "is-fitted",
@@ -21597,6 +23596,334 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-time-input",
+          "name": "ZTimeInput",
+          "description": "A form-associated time picker supporting 12h/24h formats, min/max bounds, step increments, and a popover time list.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical 24-hour ISO time string (\"HH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Step increment in minutes for keyboard stepping and popover options."
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains 24-hour ISO."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint text shown when empty."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "kind": "field",
+              "name": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "kind": "field",
+              "name": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "custom-validity",
+              "fieldName": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "description": "Custom validation error message synced with setCustomValidity()."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical 24-hour ISO time string (\"HH:MM\"). Reflected."
+            },
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitted with a form."
+            },
+            {
+              "name": "min",
+              "fieldName": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "name": "max",
+              "fieldName": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest allowed ISO time (\"HH:MM\"). Reflected."
+            },
+            {
+              "name": "step",
+              "fieldName": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Step increment in minutes for keyboard stepping and popover options."
+            },
+            {
+              "name": "hour-format",
+              "fieldName": "hourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Display clock format (\"12\" or \"24\"). Stored value remains 24-hour ISO."
+            },
+            {
+              "name": "placeholder",
+              "fieldName": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint text shown when empty."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Control height and typography scale."
+            },
+            {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle' | 'ghost'"
+              },
+              "description": "Surface treatment of the input frame."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary'"
+              },
+              "description": "Accent color for focus and active selection."
+            },
+            {
+              "name": "is-required",
+              "fieldName": "isRequired",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required for form validation."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks interaction and dims the control."
+            },
+            {
+              "name": "is-read-only",
+              "fieldName": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value readable and focusable."
+            },
+            {
+              "name": "is-full-width",
+              "fieldName": "isFullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expands the control to fill its container width."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the control with display: none."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "detail": "{ value: string }",
+              "description": "Fired as a valid time is typed or picked."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "detail": "{ value: string }",
+              "description": "Fired when the time is committed on blur, Enter, step, or popover pick."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-time-input-bg",
+              "description": "Background fill of the time input.",
+              "default": "var(--control-surface)"
+            },
+            {
+              "name": "--z-time-input-border-color",
+              "description": "Border color of the time input.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-time-input-radius",
+              "description": "Corner radius of the time input.",
+              "default": "var(--radius-md)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer bordered time input frame."
+            },
+            {
+              "name": "control",
+              "description": "Native text input element."
+            },
+            {
+              "name": "trigger",
+              "description": "Clock popover toggle button."
+            },
+            {
+              "name": "icon",
+              "description": "Clock SVG icon."
+            },
+            {
+              "name": "panel",
+              "description": "Top-layer time list popover."
+            },
+            {
+              "name": "option",
+              "description": "Selectable time option row."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-timeline",
           "name": "ZTimeline",
           "description": "Events in order down a rail, from z-timeline-item children: an activity feed, a release history, a delivery.",
@@ -21884,6 +24211,14 @@
                 "text": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"
               },
               "description": "Where the stack of toasts sits on screen."
+            },
+            {
+              "kind": "field",
+              "name": "maxVisible",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of simultaneous toasts rendered in the stack (0 or omitted means unlimited). Reflected."
             }
           ],
           "attributes": [
@@ -21894,6 +24229,14 @@
                 "text": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"
               },
               "description": "Where the stack of toasts sits on screen."
+            },
+            {
+              "name": "max-visible",
+              "fieldName": "maxVisible",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of simultaneous toasts rendered in the stack (0 or omitted means unlimited). Reflected."
             }
           ],
           "events": [],
@@ -22942,6 +25285,10 @@
             {
               "name": "",
               "description": "The element the tooltip describes."
+            },
+            {
+              "name": "content",
+              "description": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop."
             }
           ],
           "cssProperties": [
@@ -23126,6 +25473,12 @@
               "description": "Fired when a node is activated with Enter or a double-click."
             }
           ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Declarative <z-tree-item> children for HTML/SSR and SPA router link trees."
+            }
+          ],
           "cssProperties": [
             {
               "name": "--z-tree-indent",
@@ -23175,6 +25528,222 @@
               "description": "Node label text."
             }
           ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-tree-item",
+          "name": "ZTreeItem",
+          "description": "A declarative hierarchical node inside z-tree supporting nested children, icons, href, and slotted SPA router links.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Unique node identifier emitted in z-tree select, expand, collapse, and activate events. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link>."
+            },
+            {
+              "kind": "field",
+              "name": "isExpanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether nested children are expanded. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isSelected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this node is selected. Reflected."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and dims the node."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the node with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Unique node identifier emitted in z-tree select, expand, collapse, and activate events. Reflected."
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible label fallback when default slot is empty."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional link URL when not slotting an SPA router <Link>."
+            },
+            {
+              "name": "is-expanded",
+              "fieldName": "isExpanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether nested children are expanded. Reflected."
+            },
+            {
+              "name": "is-selected",
+              "fieldName": "isSelected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this node is selected. Reflected."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and dims the node."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the node with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Node label text or slotted SPA router <a> / <z-link>."
+            },
+            {
+              "name": "start",
+              "description": "Leading node icon before the label."
+            },
+            {
+              "name": "children",
+              "description": "Nested <z-tree-item> children."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Interactive tree row container."
+            },
+            {
+              "name": "row",
+              "description": "Tree row container (alias of base)."
+            },
+            {
+              "name": "icon",
+              "description": "Expand/collapse chevron icon."
+            },
+            {
+              "name": "label",
+              "description": "Node label or link wrapper."
+            },
+            {
+              "name": "body",
+              "description": "Indented container for nested children."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-visually-hidden",
+          "name": "ZVisuallyHidden",
+          "description": "An accessible screen-reader-only utility element that visually conceals content while keeping it in the accessibility tree.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "isFocusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reveals the element visually when it or a descendant receives keyboard focus (useful for skip links)."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element completely with display: none."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "is-focusable",
+              "fieldName": "isFocusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reveals the element visually when it or a descendant receives keyboard focus (useful for skip links)."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element completely with display: none."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Screen-reader-only text or focusable skip link."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Inner contents wrapper."
+            }
+          ]
         }
       ],
       "exports": [
@@ -23204,6 +25773,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-aspect-ratio",
+          "declaration": {
+            "name": "ZAspectRatio",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-avatar",
           "declaration": {
             "name": "ZAvatar",
@@ -23228,6 +25805,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-banner",
+          "declaration": {
+            "name": "ZBanner",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-bento-grid",
           "declaration": {
             "name": "ZBentoGrid",
@@ -23247,6 +25832,14 @@
           "name": "z-box",
           "declaration": {
             "name": "ZBox",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-breadcrumb-item",
+          "declaration": {
+            "name": "ZBreadcrumbItem",
             "module": "dist/zest.js"
           }
         },
@@ -23460,6 +26053,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-datetime-input",
+          "declaration": {
+            "name": "ZDatetimeInput",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-dialog",
           "declaration": {
             "name": "ZDialog",
@@ -23583,6 +26184,14 @@
           "name": "z-hover-card",
           "declaration": {
             "name": "ZHoverCard",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-icon",
+          "declaration": {
+            "name": "ZIcon",
             "module": "dist/zest.js"
           }
         },
@@ -23724,9 +26333,25 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-menubar",
+          "declaration": {
+            "name": "ZMenubar",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-meter",
           "declaration": {
             "name": "ZMeter",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-nav-item",
+          "declaration": {
+            "name": "ZNavItem",
             "module": "dist/zest.js"
           }
         },
@@ -23751,6 +26376,22 @@
           "name": "z-number-range-input",
           "declaration": {
             "name": "ZNumberRangeInput",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-option",
+          "declaration": {
+            "name": "ZOption",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-option-group",
+          "declaration": {
+            "name": "ZOptionGroup",
             "module": "dist/zest.js"
           }
         },
@@ -23879,6 +26520,22 @@
           "name": "z-sidebar",
           "declaration": {
             "name": "ZSidebar",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-sidebar-group",
+          "declaration": {
+            "name": "ZSidebarGroup",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-sidebar-item",
+          "declaration": {
+            "name": "ZSidebarItem",
             "module": "dist/zest.js"
           }
         },
@@ -24076,6 +26733,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-time-input",
+          "declaration": {
+            "name": "ZTimeInput",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-timeline",
           "declaration": {
             "name": "ZTimeline",
@@ -24151,6 +26816,22 @@
           "name": "z-tree",
           "declaration": {
             "name": "ZTree",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-tree-item",
+          "declaration": {
+            "name": "ZTreeItem",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-visually-hidden",
+          "declaration": {
+            "name": "ZVisuallyHidden",
             "module": "dist/zest.js"
           }
         }

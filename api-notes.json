@@ -180,6 +180,21 @@
 				],
 				"default": "primary",
 				"description": "Color of the confirm button. Use `danger` for destructive actions."
+			},
+			"size": {
+				"description": "Dialog/sheet width preset.",
+				"values": [
+					"sm",
+					"md",
+					"lg",
+					"xl",
+					"full"
+				],
+				"default": "md"
+			},
+			"is-loading": {
+				"description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -710,6 +725,9 @@
 				"description": "Color of the chevron separator between items.",
 				"default": "var(--text-secondary)"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-breadcrumb-item> children (supporting href or slotted SPA router links)."
 		}
 	},
 	"z-button": {
@@ -2136,11 +2154,47 @@
 					"ghost"
 				],
 				"default": "outline"
+			},
+			"values": {
+				"description": "Selected values array when is-multiple is enabled.",
+				"type": "string[]"
+			},
+			"filter": {
+				"description": "Client-side filtering strategy: \"contains\" (default) or \"none\" for remote/async search.",
+				"values": [
+					"contains",
+					"none"
+				],
+				"default": "contains"
+			},
+			"is-multiple": {
+				"description": "Allows selecting multiple options displayed as removable chips.",
+				"default": "false"
+			},
+			"can-clear": {
+				"description": "Shows an inline clear button when a selection exists.",
+				"default": "false"
+			},
+			"can-create": {
+				"description": "Offers a \"Create …\" row when the typed query does not match an existing option.",
+				"default": "false"
+			},
+			"is-loading": {
+				"description": "Displays a loading state inside the panel during async/remote search.",
+				"default": "false"
 			}
 		},
 		"events": {
 			"change": {
 				"description": "Fired when an option is chosen.",
+				"detail": "{ value: string }"
+			},
+			"search": {
+				"description": "Fired whenever the user types a new search query (useful for async/remote search).",
+				"detail": "{ query: string }"
+			},
+			"create": {
+				"description": "Fired when the user confirms creating a new option via can-create.",
 				"detail": "{ value: string }"
 			}
 		},
@@ -2174,7 +2228,8 @@
 			"control": "Searchable combobox text `<input>`.",
 			"icon": "Dropdown chevron icon.",
 			"panel": "Floating top-layer options listbox popover.",
-			"option": "Selectable option row inside the panel."
+			"option": "Selectable option row inside the panel.",
+			"close": "Inline clear button shown when can-clear is set and a selection exists."
 		},
 		"cssProperties": {
 			"--z-combobox-bg": {
@@ -2193,6 +2248,9 @@
 				"description": "Maximum height of the floating options panel before scrolling.",
 				"default": "16rem"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-option> and <z-option-group> children rendered and filtered inside the listbox panel."
 		}
 	},
 	"z-command": {
@@ -2214,6 +2272,22 @@
 			"empty-text": {
 				"default": "No results found.",
 				"description": "Shown when nothing matches."
+			},
+			"is-loading": {
+				"description": "Shows a loading indicator inside the command list during async search.",
+				"default": "false"
+			},
+			"has-hotkey": {
+				"description": "Enables the global ⌘K / Ctrl+K shortcut to toggle the command palette.",
+				"default": "false"
+			},
+			"filter": {
+				"description": "Filtering mode: \"fuzzy\" (default, with score sorting and match highlighting) or \"none\" for remote/async search.",
+				"values": [
+					"fuzzy",
+					"none"
+				],
+				"default": "fuzzy"
 			}
 		},
 		"events": {
@@ -2225,6 +2299,10 @@
 			},
 			"close": {
 				"description": "Fired when the palette closes."
+			},
+			"search": {
+				"description": "Fired whenever the command search query changes.",
+				"detail": "{ query: string }"
 			}
 		},
 		"slots": {
@@ -2509,6 +2587,17 @@
 					"large",
 					"extra-large"
 				]
+			},
+			"size": {
+				"description": "Dialog/sheet width preset.",
+				"values": [
+					"sm",
+					"md",
+					"lg",
+					"xl",
+					"full"
+				],
+				"default": "md"
 			}
 		},
 		"events": {
@@ -3016,6 +3105,14 @@
 				"description": "Files currently held by the zone. Set it from JavaScript.",
 				"type": "File[]",
 				"default": "[]"
+			},
+			"does-show-list": {
+				"description": "Renders a per-file list with image thumbnails, file sizes, upload progress bars, and individual remove buttons.",
+				"default": "false"
+			},
+			"progress": {
+				"description": "Optional map of file name to upload percentage (0–100) rendered as a progress bar per row when does-show-list is set.",
+				"type": "Record<string, number>"
 			}
 		},
 		"events": {
@@ -3029,6 +3126,10 @@
 			"reject": {
 				"description": "Fired with files that failed validation. `reason` says which rule they broke.",
 				"detail": "{ files: File[]; reason: string }"
+			},
+			"remove": {
+				"description": "Fired when an individual file is removed from the file list.",
+				"detail": "{ file: File; files: File[] }"
 			}
 		},
 		"slots": {
@@ -3040,7 +3141,8 @@
 			"selected": "Summary bar shown when one or more files are selected.",
 			"label": "Selected file name or file count text.",
 			"close": "Button that clears the selected files.",
-			"description": "Accepted file types hint text."
+			"description": "Accepted file types hint text.",
+			"row": "Individual file row when does-show-list is enabled."
 		},
 		"keyboard": [
 			{
@@ -3831,6 +3933,21 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"maxlength": {
+				"description": "Maximum allowed character length forwarded to the native input."
+			},
+			"can-clear": {
+				"description": "Shows an inline clear button when the input has a non-empty value.",
+				"default": "false"
+			},
+			"can-reveal": {
+				"description": "Shows a password visibility toggle button when type=\"password\".",
+				"default": "false"
+			},
+			"does-show-count": {
+				"description": "Shows a live character counter (or length/maxlength when maxlength is set).",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -3856,7 +3973,8 @@
 		"accessibility": "A native input with a visible label. Description and error text are linked with aria-describedby, and an error marks the field invalid. Use label, or wrap it in z-field.",
 		"cssParts": {
 			"base": "Outer bordered input container.",
-			"control": "Native `<input>` element."
+			"control": "Native `<input>` element.",
+			"close": "Inline clear button shown when can-clear is set and the input has a value."
 		},
 		"cssProperties": {
 			"--z-input-bg": {
@@ -4371,6 +4489,10 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
+			},
+			"is-open": {
+				"description": "Controls whether the menu panel is open. Reflected.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -4642,6 +4764,9 @@
 				"description": "Border radius of the dropdown submenu panel.",
 				"default": "var(--radius-md)"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-nav-item> children (supporting href, dropdown panels, or slotted SPA router links)."
 		}
 	},
 	"z-number-input": {
@@ -4733,6 +4858,10 @@
 					"ghost"
 				],
 				"default": "outline"
+			},
+			"can-scrub": {
+				"description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision).",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -5138,6 +5267,10 @@
 					"ghost"
 				],
 				"default": "outline"
+			},
+			"has-presets": {
+				"description": "Shows quick range presets (Today, Last 7 days, Last 30 days, This month) beside the calendar when is-range and has-calendar are set.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -6163,6 +6296,18 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"values": {
+				"description": "Selected values array when is-multiple is enabled.",
+				"type": "string[]"
+			},
+			"is-multiple": {
+				"description": "Allows selecting multiple options displayed as removable chips in the trigger.",
+				"default": "false"
+			},
+			"can-clear": {
+				"description": "Shows an inline clear button when one or more options are selected.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -6219,7 +6364,8 @@
 			"value": "Selected option label or placeholder text.",
 			"icon": "Trailing dropdown chevron icon.",
 			"panel": "Floating top-layer options listbox popover.",
-			"option": "Selectable option row inside the panel."
+			"option": "Selectable option row inside the panel.",
+			"close": "Inline clear button shown when can-clear is set and a selection exists."
 		},
 		"cssProperties": {
 			"--z-select-bg": {
@@ -6238,6 +6384,9 @@
 				"description": "Maximum height of the floating options panel before scrolling.",
 				"default": "16rem"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-option> and <z-option-group> children rendered inside the listbox panel."
 		}
 	},
 	"z-separator": {
@@ -6315,6 +6464,17 @@
 			"is-disabled": {
 				"description": "Prevent the trigger from opening.",
 				"default": "false"
+			},
+			"size": {
+				"description": "Dialog/sheet width preset.",
+				"values": [
+					"sm",
+					"md",
+					"lg",
+					"xl",
+					"full"
+				],
+				"default": "md"
 			}
 		},
 		"events": {
@@ -6439,7 +6599,8 @@
 		},
 		"slots": {
 			"header": "Content at the top of the rail, such as a logo.",
-			"footer": "Content at the bottom of the rail."
+			"footer": "Content at the bottom of the rail.",
+			"default": "Declarative <z-sidebar-item> and <z-sidebar-group> navigation children."
 		},
 		"cssProperties": {
 			"--z-sidebar-width": {
@@ -7431,6 +7592,19 @@
 			"is-hidden": {
 				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
+			},
+			"kind": {
+				"description": "Visual tab treatment: underline (default), pill, or enclosed.",
+				"values": [
+					"underline",
+					"pill",
+					"enclosed"
+				],
+				"default": "underline"
+			},
+			"is-vertical": {
+				"description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -7780,6 +7954,9 @@
 					"bottom-end"
 				],
 				"default": "bottom-end"
+			},
+			"max-visible": {
+				"description": "Maximum number of simultaneous toasts rendered in the stack (0 or omitted means unlimited). Reflected."
 			}
 		},
 		"keyboard": [
@@ -8357,7 +8534,8 @@
 			}
 		},
 		"slots": {
-			"default": "The element the tooltip describes."
+			"default": "The element the tooltip describes.",
+			"content": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop."
 		},
 		"keyboard": [
 			{
@@ -8510,6 +8688,9 @@
 				"description": "Color of vertical hierarchy guide lines when `does-show-guides` is set.",
 				"default": "var(--border-default)"
 			}
+		},
+		"slots": {
+			"default": "Declarative <z-tree-item> children for HTML/SSR and SPA router link trees."
 		}
 	},
 	"z-spinner": {
@@ -10176,6 +10357,794 @@
 			"cell": "Cell content container.",
 			"trigger": "Native sort button inside sortable header cells.",
 			"icon": "Decorative sort direction indicator icon."
+		}
+	},
+	"z-option": {
+		"summary": "A declarative option item for z-select and z-combobox with support for icons, avatars, descriptions, and shortcuts.",
+		"props": {
+			"value": {
+				"description": "Option value submitted when selected. Reflected."
+			},
+			"label": {
+				"description": "Optional plain-text label fallback and trigger display text. Defaults to the default slot text."
+			},
+			"description": {
+				"description": "Optional secondary description rendered below the option label."
+			},
+			"shortcut": {
+				"description": "Optional keyboard shortcut hint rendered at the inline end."
+			},
+			"keywords": {
+				"description": "Optional space-separated search keywords matched by z-combobox filtering."
+			},
+			"is-disabled": {
+				"description": "Prevents selecting this option and dims it.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the option with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"start": "Leading decorative icon, avatar, or swatch before the label.",
+			"end": "Trailing badge, metadata, or secondary cue after the label.",
+			"default": "Custom option label content. Falls back to the label or value attribute when empty."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets role=\"option\", aria-selected, and aria-disabled on the host so it participates directly in the parent listbox. Keyboard navigation is owned by the enclosing z-select or z-combobox.",
+		"cssParts": {
+			"base": "Primary option row container.",
+			"option": "Interactive option row container (alias of base).",
+			"label": "Primary option label text wrapper.",
+			"description": "Secondary description text below the label.",
+			"icon": "Trailing checkmark icon shown when the option is selected."
+		},
+		"cssProperties": {
+			"--z-option-bg": {
+				"description": "Resting background fill of the option row.",
+				"default": "transparent"
+			},
+			"--z-option-color": {
+				"description": "Resting text color of the option row.",
+				"default": "var(--text-primary)"
+			},
+			"--z-option-radius": {
+				"description": "Corner radius of the option row.",
+				"default": "var(--radius-sm)"
+			}
+		}
+	},
+	"z-option-group": {
+		"summary": "A declarative headed group for z-option elements inside z-select and z-combobox.",
+		"props": {
+			"label": {
+				"description": "Visible heading rendered above the grouped options. Reflected."
+			},
+			"is-disabled": {
+				"description": "Disables all z-option children in this group via inherited context.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the option group with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Grouped <z-option> children."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets role=\"group\" and aria-label from the label prop so assistive technology announces the group around its options.",
+		"cssParts": {
+			"base": "Outer group container.",
+			"label": "Visible group heading above the options."
+		}
+	},
+	"z-breadcrumb-item": {
+		"summary": "A declarative crumb inside z-breadcrumbs supporting href, slotted SPA router links, or navigate events.",
+		"props": {
+			"href": {
+				"description": "Optional link URL. Omitted when slotting a router <Link> or using imperative navigate."
+			},
+			"value": {
+				"description": "Identifier emitted in z-breadcrumbs navigate when clicked without an href."
+			},
+			"is-current": {
+				"description": "Marks this crumb as the active page (aria-current=\"page\") and hides its trailing separator.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the breadcrumb item with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Crumb label text or an SPA router <a> / <z-link> element."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets role=\"listitem\" on the host and aria-current=\"page\" when is-current is set.",
+		"cssParts": {
+			"base": "Wrapper containing the crumb control and separator.",
+			"control": "Link, button, or current-page text element.",
+			"icon": "Trailing chevron separator icon."
+		}
+	},
+	"z-sidebar-item": {
+		"summary": "A declarative navigation item inside z-sidebar or z-sidebar-group supporting href, SPA router links, icons, and badges.",
+		"props": {
+			"value": {
+				"description": "Item identifier matched against z-sidebar value for active highlighting. Reflected."
+			},
+			"href": {
+				"description": "Optional link URL. Omitted when slotting an SPA router <Link>."
+			},
+			"label": {
+				"description": "Optional visible label fallback when default slot is empty."
+			},
+			"badge": {
+				"description": "Optional trailing pill text such as a counter or status."
+			},
+			"is-disabled": {
+				"description": "Prevents activation and dims the item.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the item with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Item label text or slotted SPA router <a> / <z-link>.",
+			"start": "Leading icon before the label.",
+			"end": "Trailing badge or indicator after the label."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Sets aria-current=\"page\" when active in its parent z-sidebar.",
+		"cssParts": {
+			"base": "Interactive sidebar item container.",
+			"control": "Link or button control (alias of base).",
+			"label": "Item label wrapper."
+		}
+	},
+	"z-sidebar-group": {
+		"summary": "A collapsible declarative group of z-sidebar-item elements inside z-sidebar.",
+		"props": {
+			"label": {
+				"description": "Visible uppercase group heading that toggles collapse. Reflected."
+			},
+			"is-collapsed": {
+				"description": "Whether the group items are collapsed. Reflected.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the group with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Child <z-sidebar-item> or nested <z-sidebar-group> elements."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Group heading is a native button with aria-expanded.",
+		"cssParts": {
+			"base": "Outer group container.",
+			"trigger": "Disclosure heading button.",
+			"label": "Heading text span.",
+			"icon": "Chevron disclosure icon.",
+			"body": "Container for grouped items."
+		}
+	},
+	"z-nav-item": {
+		"summary": "A declarative top-level navigation item inside z-nav-menu supporting href, SPA router links, and popover dropdown panels.",
+		"props": {
+			"value": {
+				"description": "Item identifier matched against z-nav-menu value for active state and panel coordination. Reflected."
+			},
+			"href": {
+				"description": "Optional link URL when not slotting an SPA router <Link> or panel."
+			},
+			"label": {
+				"description": "Optional visible label fallback when default slot is empty."
+			},
+			"is-disabled": {
+				"description": "Disables interaction and dims the item.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the item with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Visible label text or slotted SPA router <a> / <z-link>.",
+			"panel": "Optional dropdown menu content rendered in a top-layer popover."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Uses aria-current=\"page\" for active links and aria-haspopup=\"menu\" + aria-expanded when a panel slot is present.",
+		"cssParts": {
+			"base": "Top-level nav item trigger.",
+			"trigger": "Interactive link or menu trigger button (alias of base).",
+			"icon": "Dropdown caret icon shown when a panel is slotted.",
+			"panel": "Floating top-layer dropdown popover."
+		}
+	},
+	"z-tree-item": {
+		"summary": "A declarative hierarchical node inside z-tree supporting nested children, icons, href, and slotted SPA router links.",
+		"props": {
+			"value": {
+				"description": "Unique node identifier emitted in z-tree select, expand, collapse, and activate events. Reflected."
+			},
+			"label": {
+				"description": "Optional visible label fallback when default slot is empty."
+			},
+			"href": {
+				"description": "Optional link URL when not slotting an SPA router <Link>."
+			},
+			"is-expanded": {
+				"description": "Whether nested children are expanded. Reflected.",
+				"default": "false"
+			},
+			"is-selected": {
+				"description": "Whether this node is selected. Reflected.",
+				"default": "false"
+			},
+			"is-disabled": {
+				"description": "Prevents selection and dims the node.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the node with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Node label text or slotted SPA router <a> / <z-link>.",
+			"start": "Leading node icon before the label.",
+			"children": "Nested <z-tree-item> children."
+		},
+		"events": {},
+		"keyboard": [
+			{
+				"keys": "→ / ←",
+				"action": "Expand or collapse nested children."
+			},
+			{
+				"keys": "Enter / Space",
+				"action": "Select and activate the node."
+			}
+		],
+		"accessibility": "Sets role=\"treeitem\", aria-expanded (when children exist), aria-selected, and aria-disabled on the host.",
+		"cssParts": {
+			"base": "Interactive tree row container.",
+			"row": "Tree row container (alias of base).",
+			"icon": "Expand/collapse chevron icon.",
+			"label": "Node label or link wrapper.",
+			"body": "Indented container for nested children."
+		}
+	},
+	"z-icon": {
+		"summary": "A zero-bundle SVG icon element backed by registerIconLibrary() for plugging in Lucide, Phosphor, Tabler, Heroicons, or custom SVGs.",
+		"props": {
+			"name": {
+				"description": "Icon identifier resolved through the selected registered icon library. Reflected."
+			},
+			"library": {
+				"description": "Registered library name to query (defaults to \"default\"). Reflected.",
+				"default": "default"
+			},
+			"src": {
+				"description": "Direct SVG URL, data URI, or inline SVG string used when not resolving from a library. Reflected."
+			},
+			"size": {
+				"description": "Icon bounding box size.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg",
+					"xl"
+				],
+				"default": "md"
+			},
+			"tone": {
+				"description": "Optional semantic color tone; defaults to inheriting currentColor.",
+				"values": [
+					"neutral",
+					"primary",
+					"secondary",
+					"tertiary",
+					"success",
+					"warning",
+					"danger"
+				]
+			},
+			"is-hidden": {
+				"description": "Hides the icon with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Optional custom inline <svg> rendered directly with Zest icon sizing and stroke tokens."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Decorative by default (aria-hidden=\"true\"). When given aria-label or aria-labelledby on the host, exposes role=\"img\" so assistive technology announces it.",
+		"cssParts": {
+			"base": "Outer icon wrapper.",
+			"icon": "Icon container (alias of base)."
+		},
+		"cssProperties": {
+			"--z-icon-size": {
+				"description": "Explicit width and height of the icon.",
+				"default": "1rem"
+			},
+			"--z-icon-color": {
+				"description": "Foreground color of the icon.",
+				"default": "currentColor"
+			},
+			"--z-icon-stroke-width": {
+				"description": "Stroke width applied to SVG paths.",
+				"default": "var(--icon-stroke-width, 2)"
+			}
+		}
+	},
+	"z-visually-hidden": {
+		"summary": "An accessible screen-reader-only utility element that visually conceals content while keeping it in the accessibility tree.",
+		"props": {
+			"is-focusable": {
+				"description": "Reveals the element visually when it or a descendant receives keyboard focus (useful for skip links).",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the element completely with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Screen-reader-only text or focusable skip link."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Uses clip-path inset(50%) and 1px bounds so screen readers announce content normally without affecting visual layout.",
+		"cssParts": {
+			"base": "Inner contents wrapper."
+		}
+	},
+	"z-aspect-ratio": {
+		"summary": "A media frame primitive that constrains its child to a fixed aspect ratio with configurable object-fit and radius.",
+		"props": {
+			"ratio": {
+				"description": "CSS aspect-ratio expression such as \"16/9\", \"4/3\", or \"1\". Reflected.",
+				"default": "16 / 9"
+			},
+			"fit": {
+				"description": "object-fit mode applied to slotted media.",
+				"values": [
+					"cover",
+					"contain",
+					"fill",
+					"none"
+				],
+				"default": "cover"
+			},
+			"radius": {
+				"description": "Corner radius preset for the media frame.",
+				"values": [
+					"none",
+					"sm",
+					"md",
+					"lg",
+					"full"
+				],
+				"default": "none"
+			},
+			"is-hidden": {
+				"description": "Hides the element with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Media element (img, video, iframe, or canvas) constrained to the frame."
+		},
+		"events": {},
+		"keyboard": [],
+		"accessibility": "Pure layout wrapper; provide alt text or labels directly on the slotted media.",
+		"cssParts": {
+			"base": "Outer aspect-ratio frame container."
+		},
+		"cssProperties": {
+			"--z-aspect-ratio-bg": {
+				"description": "Background color shown behind transparent or letterboxed media.",
+				"default": "transparent"
+			},
+			"--z-aspect-ratio-radius": {
+				"description": "Custom corner radius override.",
+				"default": "0"
+			}
+		}
+	},
+	"z-banner": {
+		"summary": "A full-width page-level announcement, status, or cookie bar (Rule 29 feedback taxonomy).",
+		"props": {
+			"tone": {
+				"description": "Visual tone and live-region semantics.",
+				"values": [
+					"neutral",
+					"primary",
+					"secondary",
+					"tertiary",
+					"success",
+					"warning",
+					"danger"
+				],
+				"default": "primary"
+			},
+			"position": {
+				"description": "Flow or sticky viewport edge placement.",
+				"values": [
+					"static",
+					"top",
+					"bottom"
+				],
+				"default": "static"
+			},
+			"is-dismissable": {
+				"description": "Shows a trailing dismiss button.",
+				"default": "false"
+			},
+			"is-dismissed": {
+				"description": "Whether the banner has been dismissed. Reflected.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the banner with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Banner message copy.",
+			"icon": "Optional leading icon.",
+			"actions": "Optional trailing action links or buttons."
+		},
+		"events": {
+			"dismiss": {
+				"description": "Fired when the user dismisses the banner.",
+				"detail": "void"
+			}
+		},
+		"keyboard": [],
+		"accessibility": "Uses role=\"alert\" for warning/danger, role=\"status\" for info/success, and role=\"region\" otherwise. Provide aria-label for landmark regions.",
+		"cssParts": {
+			"base": "Full-width banner container.",
+			"body": "Primary message wrapper.",
+			"close": "Dismiss button shown when is-dismissable is set."
+		},
+		"cssProperties": {
+			"--z-banner-bg": {
+				"description": "Background fill of the banner.",
+				"default": "color-mix(in oklch, var(--tone) 12%, transparent)"
+			},
+			"--z-banner-color": {
+				"description": "Foreground text color of the banner.",
+				"default": "var(--text-primary)"
+			},
+			"--z-banner-border-color": {
+				"description": "Edge border color of the banner.",
+				"default": "color-mix(in oklch, var(--tone) 28%, transparent)"
+			},
+			"--z-banner-padding": {
+				"description": "Inner padding of the banner.",
+				"default": "var(--space-2-5) var(--space-4)"
+			}
+		}
+	},
+	"z-menubar": {
+		"summary": "A desktop-grade horizontal menu bar coordinating z-menu children with roving focus (Rule 23).",
+		"props": {
+			"tone": {
+				"description": "Accent tone inherited by the bar.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary"
+				],
+				"default": "primary"
+			},
+			"is-hidden": {
+				"description": "Hides the menubar with display: none.",
+				"default": "false"
+			}
+		},
+		"slots": {
+			"default": "Child <z-menu> elements representing top-level menus (File, Edit, View, etc.)."
+		},
+		"events": {},
+		"keyboard": [
+			{
+				"keys": "← / →",
+				"action": "Move focus across top-level menu triggers (RTL-aware), switching open menus seamlessly."
+			},
+			{
+				"keys": "Home / End",
+				"action": "Jump to the first or last menu trigger."
+			}
+		],
+		"accessibility": "Exposes role=\"menubar\" with a single roving tab stop across child z-menu triggers (Rule 23).",
+		"cssParts": {
+			"base": "Horizontal menubar container."
+		},
+		"cssProperties": {
+			"--z-menubar-bg": {
+				"description": "Background fill of the menubar.",
+				"default": "var(--control-surface)"
+			},
+			"--z-menubar-border-color": {
+				"description": "Border color of the menubar.",
+				"default": "var(--border-default)"
+			},
+			"--z-menubar-radius": {
+				"description": "Corner radius of the menubar.",
+				"default": "var(--radius-md)"
+			},
+			"--z-menubar-gap": {
+				"description": "Gap between top-level menu triggers.",
+				"default": "var(--space-0-5)"
+			}
+		}
+	},
+	"z-time-input": {
+		"summary": "A form-associated time picker supporting 12h/24h formats, min/max bounds, step increments, and a popover time list.",
+		"props": {
+			"value": {
+				"description": "Canonical 24-hour ISO time string (\"HH:MM\"). Reflected."
+			},
+			"name": {
+				"description": "Form field name used when submitted with a form."
+			},
+			"min": {
+				"description": "Earliest allowed ISO time (\"HH:MM\"). Reflected."
+			},
+			"max": {
+				"description": "Latest allowed ISO time (\"HH:MM\"). Reflected."
+			},
+			"step": {
+				"description": "Step increment in minutes for keyboard stepping and popover options.",
+				"default": "15"
+			},
+			"hour-format": {
+				"description": "Display clock format (\"12\" or \"24\"). Stored value remains 24-hour ISO.",
+				"values": [
+					"12",
+					"24"
+				],
+				"default": "24"
+			},
+			"placeholder": {
+				"description": "Hint text shown when empty."
+			},
+			"size": {
+				"description": "Control height and typography scale.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg"
+				],
+				"default": "md"
+			},
+			"kind": {
+				"description": "Surface treatment of the input frame.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
+			},
+			"tone": {
+				"description": "Accent color for focus and active selection.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary"
+				],
+				"default": "primary"
+			},
+			"is-required": {
+				"description": "Marks the control as required for form validation.",
+				"default": "false"
+			},
+			"is-disabled": {
+				"description": "Blocks interaction and dims the control.",
+				"default": "false"
+			},
+			"is-read-only": {
+				"description": "Prevents editing while keeping the value readable and focusable.",
+				"default": "false"
+			},
+			"is-full-width": {
+				"description": "Expands the control to fill its container width.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the control with display: none.",
+				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message synced with setCustomValidity()."
+			}
+		},
+		"events": {
+			"input": {
+				"description": "Fired as a valid time is typed or picked.",
+				"detail": "{ value: string }"
+			},
+			"change": {
+				"description": "Fired when the time is committed on blur, Enter, step, or popover pick.",
+				"detail": "{ value: string }"
+			}
+		},
+		"keyboard": [
+			{
+				"keys": "↑ / ↓",
+				"action": "Step time forward or backward by step minutes."
+			},
+			{
+				"keys": "Enter",
+				"action": "Commit the typed time."
+			},
+			{
+				"keys": "Esc",
+				"action": "Close the time popover."
+			}
+		],
+		"accessibility": "Form-associated via ElementInternals and linked to z-field via field-link. Uses native text input with aria-required, aria-invalid, and a listbox popover.",
+		"cssParts": {
+			"base": "Outer bordered time input frame.",
+			"control": "Native text input element.",
+			"trigger": "Clock popover toggle button.",
+			"icon": "Clock SVG icon.",
+			"panel": "Top-layer time list popover.",
+			"option": "Selectable time option row."
+		},
+		"cssProperties": {
+			"--z-time-input-bg": {
+				"description": "Background fill of the time input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-time-input-border-color": {
+				"description": "Border color of the time input.",
+				"default": "var(--border-default)"
+			},
+			"--z-time-input-radius": {
+				"description": "Corner radius of the time input.",
+				"default": "var(--radius-md)"
+			}
+		}
+	},
+	"z-datetime-input": {
+		"summary": "A form-associated date and time picker combining ISO date, 12h/24h time, optional timezone badge, and a calendar + time popover.",
+		"props": {
+			"value": {
+				"description": "Canonical ISO local date-time string (\"YYYY-MM-DDTHH:MM\"). Reflected."
+			},
+			"name": {
+				"description": "Form field name used when submitted with a form."
+			},
+			"min": {
+				"description": "Earliest allowed ISO date-time. Reflected."
+			},
+			"max": {
+				"description": "Latest allowed ISO date-time. Reflected."
+			},
+			"step": {
+				"description": "Time step increment in minutes for popover options.",
+				"default": "30"
+			},
+			"hour-format": {
+				"description": "Display clock format (\"12\" or \"24\"). Stored value remains ISO 24-hour.",
+				"values": [
+					"12",
+					"24"
+				],
+				"default": "24"
+			},
+			"timezone": {
+				"description": "Optional timezone label (e.g. \"UTC\", \"America/Chicago\") displayed inline and emitted in events."
+			},
+			"size": {
+				"description": "Control height and typography scale.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg"
+				],
+				"default": "md"
+			},
+			"kind": {
+				"description": "Surface treatment of the input frame.",
+				"values": [
+					"outline",
+					"filled",
+					"subtle",
+					"ghost"
+				],
+				"default": "outline"
+			},
+			"tone": {
+				"description": "Accent color for focus and active selection.",
+				"values": [
+					"primary",
+					"secondary",
+					"tertiary"
+				],
+				"default": "primary"
+			},
+			"is-required": {
+				"description": "Marks the control as required for form validation.",
+				"default": "false"
+			},
+			"is-disabled": {
+				"description": "Blocks interaction and dims the control.",
+				"default": "false"
+			},
+			"is-read-only": {
+				"description": "Prevents editing while keeping the value readable and focusable.",
+				"default": "false"
+			},
+			"is-full-width": {
+				"description": "Expands the control to fill its container width.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the control with display: none.",
+				"default": "false"
+			},
+			"custom-validity": {
+				"description": "Custom validation error message synced with setCustomValidity()."
+			}
+		},
+		"events": {
+			"input": {
+				"description": "Fired as a valid date-time is typed or picked.",
+				"detail": "{ value: string; date: string; time: string; timezone?: string }"
+			},
+			"change": {
+				"description": "Fired when the date-time is committed.",
+				"detail": "{ value: string; date: string; time: string; timezone?: string }"
+			}
+		},
+		"keyboard": [],
+		"accessibility": "Form-associated via ElementInternals and linked to z-field via field-link. Combines date and time inputs with a calendar and time listbox popover.",
+		"cssParts": {
+			"base": "Outer bordered date-time input frame.",
+			"control": "Date text input element.",
+			"trigger": "Calendar and time popover toggle button.",
+			"icon": "Calendar SVG icon.",
+			"panel": "Top-layer calendar and time picker popover.",
+			"option": "Selectable time option row."
+		},
+		"cssProperties": {
+			"--z-datetime-input-bg": {
+				"description": "Background fill of the datetime input.",
+				"default": "var(--control-surface)"
+			},
+			"--z-datetime-input-border-color": {
+				"description": "Border color of the datetime input.",
+				"default": "var(--border-default)"
+			},
+			"--z-datetime-input-radius": {
+				"description": "Corner radius of the datetime input.",
+				"default": "var(--radius-md)"
+			}
 		}
 	}
 }

@@ -29,7 +29,14 @@ const styles = css`
 
 	.footer {
 		padding-top: var(--space-3);
+		border-top: var(--control-border-width) solid var(--border-default);
 	}
+
+	:host([size='sm']) .dialog { --z-alert-dialog-width: 22rem; }
+	:host([size='md']) .dialog { --z-alert-dialog-width: 26rem; }
+	:host([size='lg']) .dialog { --z-alert-dialog-width: 36rem; }
+	:host([size='xl']) .dialog { --z-alert-dialog-width: 48rem; }
+	:host([size='full']) .dialog { width: calc(100vw - 2rem); max-width: calc(100vw - 2rem); }
 `
 
 export const ZAlertDialog = c(
@@ -46,9 +53,14 @@ export const ZAlertDialog = c(
 		}, [isOpen])
 
 		const resolve = (confirmed: boolean) => {
-			setIsOpen(false)
-			if (confirmed) props.confirm()
-			else props.cancel()
+			if (props.isLoading) return
+			if (confirmed) {
+				props.confirm()
+				if (!props.isLoading) setIsOpen(false)
+			} else {
+				setIsOpen(false)
+				props.cancel()
+			}
 		}
 
 		// The dialog and its confirm button now share one accent vocabulary, so
@@ -80,10 +92,10 @@ export const ZAlertDialog = c(
 						<slot />
 					</div>
 					<div class="footer" part="footer">
-						<z-button kind="outline" tone="primary" onclick={() => resolve(false)}>
+						<z-button kind="outline" tone="primary" is-disabled={props.isLoading} onclick={() => resolve(false)}>
 							{props.cancelLabel || t('cancel')}
 						</z-button>
-						<z-button kind="solid" tone={confirmAccent} onclick={() => resolve(true)}>
+						<z-button kind="solid" tone={confirmAccent} is-loading={props.isLoading} is-disabled={props.isLoading} onclick={() => resolve(true)}>
 							{props.confirmLabel || t('confirm')}
 						</z-button>
 					</div>
@@ -94,6 +106,8 @@ export const ZAlertDialog = c(
 	{
 		props: {
 			isOpen: { type: Boolean, reflect: true },
+			isLoading: { type: Boolean, reflect: true },
+			size: { type: oneOf('sm', 'md', 'lg', 'xl', 'full'), reflect: true },
 			heading: String,
 			description: String,
 			confirmLabel: String,

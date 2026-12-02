@@ -4,7 +4,8 @@ import { DocExample } from '@app/docs/DocExample'
 export const ZSidebarDoc = () => (
 	<ComponentDoc
 		tag="z-sidebar"
-		description="A grouped vertical navigation rail for app-level destinations. It owns group disclosure and selection styling; the application owns routing."
+		partTags={['z-sidebar-group', 'z-sidebar-item']}
+		description="A grouped vertical navigation rail for app-level destinations using declarative <z-sidebar-group>/<z-sidebar-item> children or an items array."
 	>
 		<DocExample
 			demo="z-sidebar/app-rail"

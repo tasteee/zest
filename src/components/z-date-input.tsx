@@ -101,6 +101,11 @@ const styles = css`
 	.calendar-button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
 
 	.surface { width: fit-content; max-width: none; padding: var(--space-3); border-radius: var(--radius-lg); }
+	.surface.has-presets:popover-open { display: flex; gap: var(--space-3); align-items: stretch; }
+	.presets { display: flex; flex-direction: column; gap: var(--space-1); padding-inline-end: var(--space-2-5); border-inline-end: var(--control-border-width) solid var(--border-default); min-width: 7.5rem; }
+	.preset-btn { padding: var(--space-1-5) var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font: inherit; font-size: var(--font-size-xs); text-align: start; cursor: pointer; white-space: nowrap; }
+	.preset-btn:hover { background: color-mix(in oklch, var(--tone) 12%, transparent); color: var(--tone); }
+	.preset-btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
 `
 
 type FieldNameT = 'start' | 'end'
@@ -525,7 +530,37 @@ export const ZDateInput = c(
 					)}
 				</div>
 				{hasCalendar && (
-					<div ref={floatRef} part="panel" class="surface" popover="manual" role="dialog" aria-label={calendarLabel}>
+					<div ref={floatRef} part="panel" class={isRange && props.hasPresets ? 'surface has-presets' : 'surface'} popover="manual" role="dialog" aria-label={calendarLabel}>
+						{isRange && props.hasPresets && (
+							<div class="presets">
+								{(() => {
+									const today = getTodayIso()
+									const monthStart = `${today.slice(0, 8)}01` as IsoDateT
+									const presets: Array<{ label: string; range: DateRangeT }> = [
+										{ label: t('today'), range: [today, today] },
+										{ label: t('last7Days'), range: [addDays(today, -6), today] },
+										{ label: t('last30Days'), range: [addDays(today, -29), today] },
+										{ label: t('thisMonth'), range: [monthStart, today] }
+									]
+									return presets.map((p) => (
+										<button
+											key={p.label}
+											type="button"
+											class="preset-btn"
+											onclick={() => {
+												commitBounds(p.range)
+												showBoundsAsText(p.range)
+												announceChange(p.range)
+												setIsOpen(false)
+												startRef.current?.focus()
+											}}
+										>
+											{p.label}
+										</button>
+									))
+								})()}
+							</div>
+						)}
 						<z-calendar
 							ref={calendarRef}
 							isBorderless={true}
@@ -564,6 +599,7 @@ export const ZDateInput = c(
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isRange: { type: Boolean, reflect: true },
 			hasCalendar: { type: Boolean, reflect: true },
+			hasPresets: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
 			isReadOnly: { type: Boolean, reflect: true },
 			isRequired: { type: Boolean, reflect: true },

@@ -32,6 +32,8 @@ export type MenuRowT = {
 	/** a non-focusable section heading (z-menu-label) */
 	isHeading?: boolean
 	isDanger?: boolean
+	/** nested cascading submenu items */
+	children?: MenuRowT[]
 	/** slot name carrying a declarative child's own content */
 	slot?: string
 }

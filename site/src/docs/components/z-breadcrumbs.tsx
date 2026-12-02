@@ -4,8 +4,9 @@ import { DocExample } from '@app/docs/DocExample'
 export const ZBreadcrumbsDoc = () => (
 	<ComponentDoc
 		tag="z-breadcrumbs"
+		partTags={['z-breadcrumb-item']}
 		category="Navigation"
-		description="A compact trail that shows location in a hierarchy. Use it for depth, not as a primary site navigation."
+		description="A compact trail that shows location in a hierarchy using declarative <z-breadcrumb-item> children (including SPA router links) or an items array."
 	>
 		<DocExample
 			demo="z-breadcrumbs/show-the-current-location"

@@ -4,8 +4,9 @@ import { DocExample } from '@app/docs/DocExample'
 export const ZSelectDoc = () => (
 	<ComponentDoc
 		tag="z-select"
+		partTags={['z-option', 'z-option-group']}
 		category="Forms"
-		description="A compact single-choice dropdown driven by an options attribute. Use it when the choice set is known and no search is necessary."
+		description="A compact dropdown supporting declarative <z-option>/<z-option-group> children or an options array, single or multi-select, and cascading submenus."
 	>
 		<DocExample
 			demo="z-select/supply-options-as-a-property"

@@ -7,6 +7,7 @@ import { listOf, oneOf } from '../shared/prop-types'
 import { useCompactBreakpoint } from '../shared/responsive'
 import { useLocale } from '../shared/locale'
 import { trapModalTab } from '../shared/modal'
+import { NavMenuContext } from '../shared/nav-context'
 
 /*
  * z-nav-menu, a horizontal navigation bar driven by an `items` array property:
@@ -506,6 +507,15 @@ export const ZNavMenu = c(
 			}
 		}
 
+		NavMenuContext.useProvider({
+			inNavMenu: true,
+			value: props.value,
+			openKey: openValue,
+			isCompact,
+			select: (val: string) => pick(val),
+			setOpenKey: (key: string | null) => setOpenValue(key)
+		})
+
 		return (
 			<host shadowDom>
 				<nav ref={navRef} part="base" aria-label={accessibleName || undefined}>
@@ -526,7 +536,9 @@ export const ZNavMenu = c(
 							</svg>
 						</button>
 					) : (
-						items.map((item, index) => {
+						<>
+							<slot />
+							{items.map((item, index) => {
 							const key = item.value || item.label || String(index)
 							const isActive = props.value != null && item.value === props.value
 							if (item.children && item.children.length) {
@@ -581,7 +593,8 @@ export const ZNavMenu = c(
 									{item.label}
 								</button>
 							)
-						})
+						})}
+						</>
 					)}
 				</nav>
 

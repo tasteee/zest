@@ -1,13 +1,15 @@
 import { interactionStyles } from '../shared/interaction-styles'
-import { c, css, event, useState, useHost, useEffect, useRef } from 'atomico'
+import { c, css, event, useProp, useState, useHost, useEffect, useRef } from 'atomico'
 import { listOf, oneOf } from '../shared/prop-types'
 import { useChildItems } from '../shared/child-items'
 import { MENU_ROW_ATTRIBUTES, MENU_ROW_TAGS, descriptionId, groupMenuRows, hasCheckableRows, headingId, isSelectableRow, menuItemChecked, menuItemRole, menuRowStyles, readMenuRow, renderCheck, renderRowText, reportMenuRowMisuse, type MenuEntryT, type MenuRowT } from '../shared/menu-rows'
 export type { MenuItemTypeT, MenuRowT } from '../shared/menu-rows'
 import { flashThen } from '../shared/menu-nav'
 import { useVisibilityPhase } from '../shared/transition'
-import { computePosition, autoUpdate, applyPosition } from '../shared/overlay'
+import { computePosition, autoUpdate, applyPosition, showFloating } from '../shared/overlay'
 import { syncPopupTrigger } from '../shared/popup-trigger'
+import { isIconSource } from '../shared/icon-registry'
+import './z-icon'
 
 /*
  * z-menu, a dropdown menu. The trigger is whatever you slot into
@@ -205,11 +207,13 @@ export const ZMenu = c(
 		const triggerSlotRef = useRef<HTMLSlotElement>()
 		const panelRef = useRef<HTMLDivElement>()
 		const search = useRef({ text: '', time: 0 })
-		const [isOpen, setIsOpen] = useState(false)
+		const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
 		const [activeIndex, setActiveIndex] = useState(-1)
+		const [openSubIndex, setOpenSubIndex] = useState(-1)
 		const [flashIndex, setFlashIndex] = useState(-1)
+		const submenuRef = useRef<HTMLDivElement>()
 		const isCommitting = flashIndex >= 0
-		const phase = useVisibilityPhase(isOpen, 140)
+		const phase = useVisibilityPhase(Boolean(isOpen), 140)
 
 		const children = useChildItems(MENU_ROW_TAGS, MENU_ROW_ATTRIBUTES)
 		const childItems: MenuItemT[] = children.map(readMenuRow)
@@ -243,14 +247,35 @@ export const ZMenu = c(
 		}, [isOpen])
 
 		const close = (returnFocus = true) => {
-			const wasOpen = isOpen
+			const wasOpen = Boolean(isOpen)
 			setIsOpen(false)
 			setActiveIndex(-1)
+			setOpenSubIndex(-1)
 			if (wasOpen && returnFocus) focusTrigger()
 		}
 
+		const openSubItem = openSubIndex >= 0 ? items[openSubIndex] : undefined
+		const hasOpenSubmenu = Boolean(isOpen && openSubItem?.children?.length)
+
+		useEffect(() => {
+			const sub = submenuRef.current
+			if (!sub || !hasOpenSubmenu) return
+			const anchor = panelRef.current?.querySelector<HTMLElement>(`#menu-item-${openSubIndex}`)
+			if (!anchor) return
+			const isRtl = getComputedStyle(host.current).direction === 'rtl'
+			const cleanup = autoUpdate(anchor, sub, () => {
+				applyPosition(sub, computePosition(anchor, sub, { placement: isRtl ? 'left-start' : 'right-start', offset: 4, padding: 8 }))
+			})
+			return cleanup
+		}, [hasOpenSubmenu, openSubIndex])
+
 		const commit = (item: MenuItemT, index: number) => {
 			if (item.isSeparator || item.isHeading || item.isDisabled || isCommitting) return
+			if (item.children?.length) {
+				setActiveIndex(index)
+				setOpenSubIndex(index)
+				return
+			}
 			setActiveIndex(index)
 			setFlashIndex(index)
 			flashThen(() => {
@@ -258,6 +283,12 @@ export const ZMenu = c(
 				close()
 				props.select({ value: item.value || item.label || '' })
 			})
+		}
+
+		const commitSubItem = (sub: MenuItemT) => {
+			if (sub.isSeparator || sub.isHeading || sub.isDisabled || isCommitting) return
+			close()
+			props.select({ value: sub.value || sub.label || '' })
 		}
 
 		const move = (dir: number) => {
@@ -323,7 +354,7 @@ export const ZMenu = c(
 			const panel = panelRef.current
 			if (!panel) return
 			if (!panel.isConnected) return
-			if (!panel.matches(':popover-open')) panel.showPopover()
+			showFloating(panel)
 			const placement = props.align === 'end' ? 'bottom-end' : 'bottom-start'
 			const update = () => {
 				const triggerWidth = host.current.getBoundingClientRect().width
@@ -370,13 +401,26 @@ export const ZMenu = c(
 					id={`menu-item-${index}`}
 					tabindex={index === activeIndex ? '0' : '-1'}
 					disabled={item.isDisabled}
-					onmouseenter={() => !isCommitting && setActiveIndex(index)}
+					onmouseenter={() => {
+						if (isCommitting) return
+						setActiveIndex(index)
+						setOpenSubIndex(item.children?.length ? index : -1)
+					}}
 					onclick={() => commit(item, index)}
 				>
 					{renderCheck(item, shouldReserveCheck)}
-					{item.icon && <span class="icon" part="icon" innerHTML={item.icon} />}
+					{item.icon && (
+						<span class="icon" part="icon">
+							{isIconSource(item.icon) ? <z-icon src={item.icon} /> : <z-icon name={item.icon} />}
+						</span>
+					)}
 					{renderRowText(item, index)}
 					{item.shortcut && <span class="shortcut">{item.shortcut}</span>}
+					{item.children?.length ? (
+						<svg style="width:0.875rem;height:0.875rem;flex-shrink:0;stroke:currentColor;stroke-width:2;fill:none;margin-inline-start:auto" viewBox="0 0 24 24" aria-hidden="true">
+							<polyline points="9 6 15 12 9 18" />
+						</svg>
+					) : null}
 				</button>
 			)
 		}
@@ -411,6 +455,34 @@ export const ZMenu = c(
 							})}
 						</div>
 					)}
+					{hasOpenSubmenu && openSubItem?.children && (
+						<div
+							ref={submenuRef}
+							part="panel"
+							class="panel is-submenu"
+							style="display:flex;position:fixed;z-index:calc(var(--layer-menu, 200) + 1)"
+							role="menu"
+						>
+							{openSubItem.children.map((sub, si) =>
+								sub.isSeparator ? (
+									<div key={`sub-sep-${si}`} class="sep" role="separator" />
+								) : (
+									<button
+										key={sub.value || sub.label || si}
+										type="button"
+										class={sub.isDisabled ? 'item is-disabled' : 'item'}
+										part="option"
+										role="menuitem"
+										disabled={sub.isDisabled}
+										onclick={() => commitSubItem(sub)}
+									>
+										<span class="label">{sub.label}</span>
+										{sub.shortcut && <span class="shortcut">{sub.shortcut}</span>}
+									</button>
+								)
+							)}
+						</div>
+					)}
 				</div>
 			</host>
 		)
@@ -418,6 +490,7 @@ export const ZMenu = c(
 	{
 		props: {
 			items: { type: listOf<MenuRowT>() },
+			isOpen: { type: Boolean, reflect: true },
 			align: { type: oneOf('start', 'end'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isHidden: { type: Boolean, reflect: true },

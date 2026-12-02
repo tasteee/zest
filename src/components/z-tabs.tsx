@@ -103,6 +103,103 @@ const styles = css`
 		padding-top: var(--z-tabs-panel-padding-top, var(--space-5));
 		color: var(--text-primary);
 	}
+
+	.list-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	.list-wrap > .list {
+		flex: 1 1 auto;
+		min-width: 0;
+		scrollbar-width: none;
+	}
+
+	.list-wrap > .list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.scroll-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-secondary);
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+	.scroll-btn:hover { color: var(--text-primary); background: color-mix(in oklch, var(--text-primary) 8%, transparent); }
+	.scroll-btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+
+	/* Visual kinds: pill & enclosed */
+	:host([kind='pill']) .list {
+		border-bottom: none;
+		gap: var(--space-1);
+		padding: var(--space-1);
+		background: var(--surface-subtle);
+		border-radius: var(--radius-md);
+	}
+	:host([kind='pill']) .tab {
+		border-bottom: none;
+		margin-bottom: 0;
+		padding: var(--space-1-5) var(--space-3);
+		border-radius: var(--radius-sm);
+	}
+	:host([kind='pill']) .tab.is-active {
+		background: var(--surface-default);
+		color: var(--text-primary);
+		box-shadow: var(--shadow-card);
+	}
+
+	:host([kind='enclosed']) .tab {
+		border: var(--control-border-width) solid transparent;
+		border-bottom: none;
+		border-radius: var(--radius-md) var(--radius-md) 0 0;
+		margin-bottom: calc(var(--control-border-width) * -1);
+	}
+	:host([kind='enclosed']) .tab.is-active {
+		background: var(--surface-default);
+		border-color: var(--z-tabs-border-color, var(--border-default));
+		color: var(--text-primary);
+	}
+
+	/* Vertical orientation */
+	:host([is-vertical]) .base {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-5);
+	}
+	:host([is-vertical]) .list-wrap {
+		flex-direction: column;
+		align-items: stretch;
+		flex-shrink: 0;
+	}
+	:host([is-vertical]) .list {
+		flex-direction: column;
+		border-bottom: none;
+		border-inline-end: var(--control-border-width) solid var(--z-tabs-border-color, var(--border-default));
+	}
+	:host([is-vertical]) .tab {
+		justify-content: flex-start;
+		margin-bottom: 0;
+		margin-inline-end: calc(var(--control-border-width) * -1);
+		border-bottom: none;
+		border-inline-end: 2px solid transparent;
+	}
+	:host([is-vertical]) .tab.is-active {
+		border-inline-end-color: var(--z-tabs-indicator-color, var(--tone));
+	}
+	:host([is-vertical]) .panel {
+		padding-top: 0;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
 `
 
 export type TabItemT = { value: string; label: string; isDisabled?: boolean; slot?: string }
@@ -141,9 +238,37 @@ export const ZTabs = c(
 		// In a right-to-left context the arrows swap: → moves to the tab that is
 		// visually to the right, which is the previous one in document order.
 		const isRightToLeft = () => getComputedStyle(host.current).direction === 'rtl'
+		const listRef = useRef<HTMLDivElement>()
+		const [canScrollStart, setCanScrollStart] = useState(false)
+		const [canScrollEnd, setCanScrollEnd] = useState(false)
+
+		const updateScrollOverflow = () => {
+			const el = listRef.current
+			if (!el || props.isVertical) {
+				setCanScrollStart(false)
+				setCanScrollEnd(false)
+				return
+			}
+			setCanScrollStart(el.scrollLeft > 2)
+			setCanScrollEnd(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+		}
+
+		useEffect(() => {
+			updateScrollOverflow()
+			const el = listRef.current
+			if (!el || typeof ResizeObserver === 'undefined') return
+			const ro = new ResizeObserver(updateScrollOverflow)
+			ro.observe(el)
+			return () => ro.disconnect()
+		}, [tabs.length, props.isVertical])
+
+		const scrollTabs = (dir: number) => {
+			listRef.current?.scrollBy({ left: dir * 160, behavior: 'smooth' })
+		}
+
 		const onKeyDown = (e: KeyboardEvent, index: number) => {
-			const forward = isRightToLeft() ? 'ArrowLeft' : 'ArrowRight'
-			const backward = isRightToLeft() ? 'ArrowRight' : 'ArrowLeft'
+			const forward = props.isVertical ? 'ArrowDown' : (isRightToLeft() ? 'ArrowLeft' : 'ArrowRight')
+			const backward = props.isVertical ? 'ArrowUp' : (isRightToLeft() ? 'ArrowRight' : 'ArrowLeft')
 			let next = index
 			let step = 1
 			if (e.key === forward) next = index + 1
@@ -186,28 +311,44 @@ export const ZTabs = c(
 				<div class="base" part="base">
 					{/* keyed: the panels below are a keyed list, and Atomico rebuilds
 					    unkeyed siblings of one, which would drop focus from the tab */}
-					<div key="tablist" class="list" part="header" role="tablist" aria-label={accessibleName}>
-						{tabs.map((tab, index) => {
-							const isActive = tab.value === active
-							return (
-								<button
-									key={tab.value}
-									type="button"
-									class={isActive ? 'tab is-active' : 'tab'}
-									part="trigger"
-									role="tab"
-									id={`tab-${index}`}
-									aria-controls={`panel-${index}`}
-									aria-selected={isActive ? 'true' : 'false'}
-									tabindex={isActive ? '0' : '-1'}
-									disabled={tab.isDisabled}
-									onclick={() => { if (tab.value !== active) pendingFocus.current = index; commit(tab) }}
-									onkeydown={(e: KeyboardEvent) => onKeyDown(e, index)}
-								>
-									{tab.slot ? <slot name={tab.slot} /> : tab.label}
-								</button>
-							)
-						})}
+					<div key="tablist-wrap" class="list-wrap">
+						{canScrollStart && (
+							<button type="button" class="scroll-btn" tabindex={-1} aria-hidden="true" onclick={() => scrollTabs(-1)}>‹</button>
+						)}
+						<div
+							ref={listRef}
+							class="list"
+							part="header"
+							role="tablist"
+							aria-orientation={props.isVertical ? 'vertical' : 'horizontal'}
+							aria-label={accessibleName}
+							onscroll={updateScrollOverflow}
+						>
+							{tabs.map((tab, index) => {
+								const isActive = tab.value === active
+								return (
+									<button
+										key={tab.value}
+										type="button"
+										class={isActive ? 'tab is-active' : 'tab'}
+										part="trigger"
+										role="tab"
+										id={`tab-${index}`}
+										aria-controls={`panel-${index}`}
+										aria-selected={isActive ? 'true' : 'false'}
+										tabindex={isActive ? '0' : '-1'}
+										disabled={tab.isDisabled}
+										onclick={() => { if (tab.value !== active) pendingFocus.current = index; commit(tab) }}
+										onkeydown={(e: KeyboardEvent) => onKeyDown(e, index)}
+									>
+										{tab.slot ? <slot name={tab.slot} /> : tab.label}
+									</button>
+								)
+							})}
+						</div>
+						{canScrollEnd && (
+							<button type="button" class="scroll-btn" tabindex={-1} aria-hidden="true" onclick={() => scrollTabs(1)}>›</button>
+						)}
 					</div>
 					{/* controller mode: a panel whose slot is empty stays out of the
 					    accessibility tree, so z-tabs can drive content it does not own */}
@@ -238,7 +379,9 @@ export const ZTabs = c(
 		props: {
 			value: { type: String, reflect: true },
 			tabs: { type: listOf<TabItemT>() },
+			kind: { type: oneOf('underline', 'pill', 'enclosed'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
+			isVertical: { type: Boolean, reflect: true },
 			isFitted: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ value: string }>({ bubbles: true, composed: true })

@@ -7,6 +7,7 @@ import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../
 import { hasSlottedContent } from '../shared/slot'
 import { c, css, event, useEffect, useProp, useRef, useState } from 'atomico'
 import { oneOf } from '../shared/prop-types'
+import { useLocale } from '../shared/locale'
 
 /*
  * z-input, single-line text field. Transparent fill, hairline border that
@@ -204,6 +205,50 @@ const styles = css`
 		width: 1.125em;
 		height: 1.125em;
 	}
+
+	.action-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-secondary);
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter);
+	}
+
+	.action-btn:hover {
+		color: var(--text-primary);
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
+	}
+
+	.action-btn:focus-visible {
+		outline: 2px solid var(--border-focus);
+		outline-offset: -2px;
+	}
+
+	.action-btn svg {
+		width: 0.9375rem;
+		height: 0.9375rem;
+		stroke: currentColor;
+		stroke-width: var(--icon-stroke-width);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		fill: none;
+	}
+
+	.count {
+		font-size: var(--font-size-xs);
+		font-variant-numeric: tabular-nums;
+		color: var(--text-secondary);
+		flex-shrink: 0;
+		user-select: none;
+	}
 `
 
 const resolveSizeClass = (size: ControlSizeT): string => {
@@ -215,6 +260,7 @@ const resolveSizeClass = (size: ControlSizeT): string => {
 
 export const ZInput = c(
 	(props) => {
+		const t = useLocale()
 		const fieldRef = useRef<HTMLDivElement>()
 		const inputRef = useRef<HTMLInputElement>()
 		const startSlotRef = useRef<HTMLSlotElement>()
@@ -223,6 +269,7 @@ export const ZInput = c(
 		const defaultValue = useRef(value ?? '')
 		const committedValue = useRef(value ?? '')
 		const [isFocused, setIsFocused] = useState(false)
+		const [isRevealed, setIsRevealed] = useState(false)
 		const [hasStart, setHasStart] = useState(false)
 		const [hasEnd, setHasEnd] = useState(false)
 		const inherited = useGroupContext()
@@ -287,9 +334,10 @@ export const ZInput = c(
 					<input
 						ref={inputRef}
 						part="control"
-						type={props.type || 'text'}
+						type={props.type === 'password' && props.canReveal && isRevealed ? 'text' : (props.type || 'text')}
 						value={value ?? ''}
 						placeholder={props.placeholder}
+						maxlength={props.maxlength}
 						disabled={isDisabled}
 						readonly={props.isReadOnly ? true : undefined}
 						required={props.isRequired}
@@ -314,6 +362,55 @@ export const ZInput = c(
 							props.input({ value: next })
 						}}
 					/>
+					{props.doesShowCount && (
+						<span class="count" aria-live="polite">
+							{props.maxlength ? `${(value ?? '').length}/${props.maxlength}` : `${(value ?? '').length}`}
+						</span>
+					)}
+					{props.canClear && Boolean(value) && !isDisabled && !props.isReadOnly && (
+						<button
+							type="button"
+							part="close"
+							class="action-btn"
+							aria-label={t('clearInput')}
+							onmousedown={(e: MouseEvent) => e.preventDefault()}
+							onclick={() => {
+								setValue('')
+								committedValue.current = ''
+								props.input({ value: '' })
+								props.change({ value: '' })
+								inputRef.current?.focus()
+							}}
+						>
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<line x1="18" y1="6" x2="6" y2="18" />
+								<line x1="6" y1="6" x2="18" y2="18" />
+							</svg>
+						</button>
+					)}
+					{props.type === 'password' && props.canReveal && !isDisabled && (
+						<button
+							type="button"
+							class="action-btn"
+							aria-label={isRevealed ? t('hidePassword') : t('showPassword')}
+							aria-pressed={isRevealed ? 'true' : 'false'}
+							onmousedown={(e: MouseEvent) => e.preventDefault()}
+							onclick={() => setIsRevealed(!isRevealed)}
+						>
+							{isRevealed ? (
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+									<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+									<line x1="1" y1="1" x2="23" y2="23" />
+								</svg>
+							) : (
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+									<circle cx="12" cy="12" r="3" />
+								</svg>
+							)}
+						</button>
+					)}
 					<span class="adornment" hidden={!hasEnd} inert={isDisabled || undefined}>
 						<slot ref={endSlotRef} name="end" onslotchange={syncSlots} />
 					</span>
@@ -331,6 +428,10 @@ export const ZInput = c(
 			name: { type: String, reflect: true },
 			autocomplete: String,
 			inputmode: String,
+			maxlength: { type: Number, reflect: true },
+			canClear: { type: Boolean, reflect: true },
+			canReveal: { type: Boolean, reflect: true },
+			doesShowCount: { type: Boolean, reflect: true },
 			kind: { type: oneOf('outline', 'filled', 'subtle', 'ghost'), reflect: true },
 			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },

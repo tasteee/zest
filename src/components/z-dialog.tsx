@@ -99,6 +99,31 @@ const styles = css`
 	.dialog[data-layout='drawer'] .footer {
 		padding-bottom: max(var(--space-6), env(safe-area-inset-bottom, 0px));
 	}
+
+	:host([size='sm']) .dialog:not([data-layout='drawer']) { --z-dialog-width: 22rem; }
+	:host([size='md']) .dialog:not([data-layout='drawer']) { --z-dialog-width: 30rem; }
+	:host([size='lg']) .dialog:not([data-layout='drawer']) { --z-dialog-width: 42rem; }
+	:host([size='xl']) .dialog:not([data-layout='drawer']) { --z-dialog-width: 56rem; }
+	:host([size='full']) .dialog:not([data-layout='drawer']) {
+		width: calc(100vw - 2rem);
+		max-width: calc(100vw - 2rem);
+		max-height: calc(100dvh - 2rem);
+	}
+
+	.header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 1;
+		background: var(--z-dialog-bg, var(--surface-overlay));
+	}
+
+	.footer {
+		position: sticky;
+		inset-block-end: 0;
+		z-index: 1;
+		background: var(--z-dialog-bg, var(--surface-overlay));
+		border-top: var(--control-border-width) solid var(--border-default);
+	}
 `
 
 const isOutsideDialog = (e: PointerEvent | MouseEvent, dialog: HTMLDialogElement): boolean => {
@@ -268,6 +293,7 @@ export const ZDialog = c(
 			isOpen: { type: Boolean, reflect: true },
 			heading: String,
 			description: String,
+			size: { type: oneOf('sm', 'md', 'lg', 'xl', 'full'), reflect: true },
 			drawerBelow: { type: oneOf('small', 'medium', 'large', 'extra-large'), reflect: true },
 			isCloseHidden: { type: Boolean, reflect: true },
 			isStatic: { type: Boolean, reflect: true },

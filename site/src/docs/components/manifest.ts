@@ -113,6 +113,13 @@ import { ZStepperDoc } from '@app/docs/components/z-stepper'
 import { ZTimelineDoc } from '@app/docs/components/z-timeline'
 import { ZImageDoc } from '@app/docs/components/z-image'
 import { ZImageCropperDoc } from '@app/docs/components/z-image-cropper'
+import { ZAspectRatioDoc } from '@app/docs/components/z-aspect-ratio'
+import { ZBannerDoc } from '@app/docs/components/z-banner'
+import { ZDatetimeInputDoc } from '@app/docs/components/z-datetime-input'
+import { ZIconDoc } from '@app/docs/components/z-icon'
+import { ZMenubarDoc } from '@app/docs/components/z-menubar'
+import { ZTimeInputDoc } from '@app/docs/components/z-time-input'
+import { ZVisuallyHiddenDoc } from '@app/docs/components/z-visually-hidden'
 
 
 // slug → page component for every element doc. Which of them are listed (and
@@ -225,4 +232,11 @@ export const ELEMENT_DOCS: Record<string, ComponentType> = {
 	'z-timeline': ZTimelineDoc,
 	'z-image': ZImageDoc,
 	'z-image-cropper': ZImageCropperDoc,
+	'z-aspect-ratio': ZAspectRatioDoc,
+	'z-banner': ZBannerDoc,
+	'z-datetime-input': ZDatetimeInputDoc,
+	'z-icon': ZIconDoc,
+	'z-menubar': ZMenubarDoc,
+	'z-time-input': ZTimeInputDoc,
+	'z-visually-hidden': ZVisuallyHiddenDoc,
 }

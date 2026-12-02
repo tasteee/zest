@@ -54,7 +54,14 @@ export const ELEMENT_PART_PARENTS: Record<string, string> = {
 	'z-table-row': 'z-table',
 	'z-table-cell': 'z-table',
 	'z-step': 'z-stepper',
-	'z-timeline-item': 'z-timeline'
+	'z-timeline-item': 'z-timeline',
+	'z-option': 'z-select',
+	'z-option-group': 'z-select',
+	'z-breadcrumb-item': 'z-breadcrumbs',
+	'z-sidebar-group': 'z-sidebar',
+	'z-sidebar-item': 'z-sidebar',
+	'z-nav-item': 'z-nav-menu',
+	'z-tree-item': 'z-tree'
 }
 
 // Every page in the Elements section is a z element, so the "z-" prefix is
@@ -144,7 +151,7 @@ const ELEMENTS: SectionT = {
 			items: [
 				{
 					label: 'Primitives',
-					items: elements('z-box', 'z-row', 'z-column', 'z-center', 'z-grid', 'z-spacer')
+					items: elements('z-box', 'z-row', 'z-column', 'z-center', 'z-grid', 'z-spacer', 'z-aspect-ratio', 'z-visually-hidden')
 				},
 				{
 					label: 'Structure',
@@ -179,7 +186,7 @@ const ELEMENTS: SectionT = {
 			label: 'Forms',
 			items: [
 				{ label: 'Text', items: elements('z-field', 'z-fieldset', 'z-input', 'z-copy-field', 'z-textarea', 'z-number-input', 'z-number-range-input', 'z-input-otp', 'z-tag-input') },
-				{ label: 'Date', items: elements('z-date-input', 'z-calendar') },
+				{ label: 'Date & time', items: elements('z-date-input', 'z-time-input', 'z-datetime-input', 'z-calendar') },
 				{
 					label: 'Choice',
 					items: elements('z-checkbox', 'z-checkbox-group', 'z-switch', 'z-radio', 'z-radio-group', 'z-chip', 'z-chip-group', 'z-rating', 'z-select', 'z-combobox', 'z-filter')
@@ -190,14 +197,14 @@ const ELEMENTS: SectionT = {
 		},
 		{
 			label: 'Feedback',
-			items: elements('z-alert', 'z-callout', 'z-toaster', 'z-progress', 'z-meter', 'z-spinner', 'z-skeleton', 'z-status-dot', 'z-empty-state')
+			items: elements('z-alert', 'z-banner', 'z-callout', 'z-toaster', 'z-progress', 'z-meter', 'z-spinner', 'z-skeleton', 'z-status-dot', 'z-empty-state')
 		},
 		{
 			label: 'Overlays',
 			items: [
 				{ label: 'Floating', items: elements('z-tooltip', 'z-popover', 'z-hover-card') },
 				{ label: 'Modal', items: elements('z-dialog', 'z-alert-dialog', 'z-sheet', 'z-drawer') },
-				{ label: 'Menus', items: elements('z-menu', 'z-context-menu', 'z-command') }
+				{ label: 'Menus', items: elements('z-menu', 'z-menubar', 'z-context-menu', 'z-command') }
 			]
 		},
 		{
@@ -217,7 +224,7 @@ const ELEMENTS: SectionT = {
 		{
 			label: 'Data display',
 			items: [
-				{ label: 'Identity', items: elements('z-badge', 'z-avatar', 'z-avatar-stack', 'z-image', 'z-stat', 'z-relative-time') },
+				{ label: 'Identity', items: elements('z-icon', 'z-badge', 'z-avatar', 'z-avatar-stack', 'z-image', 'z-stat', 'z-relative-time') },
 				{
 					label: 'Collections',
 					items: elements('z-list', 'z-table', 'z-tree', 'z-timeline', 'z-carousel')
