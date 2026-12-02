@@ -1,0 +1,383 @@
+/* ── Page-load Walkthrough Spotlight ────────────────────────── */
+.StudioSpotlight {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-overlay);
+	background: color-mix(in oklch, var(--surface-page) 46%, transparent);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 420ms var(--ease-enter);
+}
+
+.StudioSpotlight.is-visible {
+	opacity: 1;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+/* ── Floating Bottom-Center Dock Anchor ─────────────────────── */
+.StudioDockAnchor {
+	position: fixed;
+	inset-inline: 0;
+	bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+	z-index: calc(var(--layer-overlay) + 5);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	padding-inline: var(--space-3);
+	pointer-events: none;
+}
+
+.StudioDockAnchor > * {
+	pointer-events: auto;
+}
+
+/* ── Walkthrough Callout Card ───────────────────────────────── */
+@keyframes studio-walkthrough-rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes studio-walkthrough-drain {
+	from {
+		transform: scaleX(1);
+	}
+	to {
+		transform: scaleX(0);
+	}
+}
+
+.StudioWalkthroughCard {
+	position: relative;
+	max-width: min(28rem, calc(100vw - 2rem));
+	--z-card-padding: 0;
+	--z-card-radius: var(--radius-xl);
+	--z-card-border-color: var(--border-strong);
+	--z-card-shadow: var(--shadow-modal);
+	overflow: hidden;
+	animation: studio-walkthrough-rise 320ms var(--ease-enter) both;
+}
+
+.StudioWalkthroughHead {
+	padding: var(--space-3) var(--space-3-5);
+}
+
+.StudioWalkthroughCopy {
+	flex: 1;
+	min-width: 0;
+}
+
+.StudioWalkthroughIcon {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	flex-shrink: 0;
+	border-radius: var(--radius-full);
+	background: color-mix(in oklch, var(--accent-secondary) 18%, transparent);
+	color: var(--accent-secondary);
+}
+
+.StudioWalkthroughBar {
+	height: 2px;
+	background: var(--surface-subtle);
+	overflow: hidden;
+}
+
+.StudioWalkthroughBar span {
+	display: block;
+	height: 100%;
+	width: 100%;
+	transform-origin: left center;
+	background: linear-gradient(90deg, var(--accent-spark-1), var(--accent-spark-2), var(--accent-spark-4));
+	animation: studio-walkthrough-drain 2600ms linear forwards;
+}
+
+/* ── Floating Pill Dock (z-toolbar) ─────────────────────────── */
+@keyframes studio-dock-shimmer {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}
+
+.StudioDock {
+	--z-toolbar-gap: var(--space-1);
+	--z-toolbar-padding: var(--space-1-5);
+	--z-toolbar-radius: var(--radius-full);
+	--z-toolbar-bg: color-mix(in oklch, var(--surface-overlay) 94%, transparent);
+	--z-button-radius: var(--radius-full);
+	--z-theme-switcher-radius: var(--radius-full);
+	--toolbar-divider-height: 1.25rem;
+	--toolbar-divider-align: center;
+	max-width: calc(100vw - 1.5rem);
+	border: var(--control-border-width) solid var(--border-strong);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	box-shadow: var(--shadow-modal);
+	transition:
+		transform var(--motion-base) var(--ease-enter),
+		box-shadow var(--motion-base) var(--ease-enter);
+}
+
+.StudioDock.is-highlighted {
+	border: 2px solid transparent;
+	--z-toolbar-bg: transparent;
+	background:
+		linear-gradient(var(--surface-overlay), var(--surface-overlay)) padding-box,
+		linear-gradient(
+				115deg,
+				var(--accent-spark-1),
+				var(--accent-spark-2),
+				var(--accent-spark-3),
+				var(--accent-spark-4),
+				var(--accent-spark-5),
+				var(--accent-spark-1)
+			)
+			border-box;
+	background-size: 100% 100%, 240% 240%;
+	animation: studio-dock-shimmer 2.4s linear infinite;
+	transform: translateY(-2px) scale(1.015);
+}
+
+.StudioDockScheme {
+	display: inline-flex;
+	align-items: center;
+}
+
+.StudioDockSwatches {
+	display: inline-flex;
+	align-items: center;
+}
+
+.StudioDockSwatches span {
+	width: 0.625rem;
+	height: 0.625rem;
+	border-radius: var(--radius-full);
+	border: 1.5px solid var(--surface-overlay);
+	margin-inline-start: -3px;
+}
+
+.StudioDockSwatches span:first-child {
+	margin-inline-start: 0;
+}
+
+@media (max-width: 720px) {
+	.StudioDockLabel {
+		display: none;
+	}
+	.StudioDock z-button[kind='solid'] .StudioDockLabel {
+		display: inline;
+	}
+}
+
+/* ── Floating Popover Card above Dock (z-card) ──────────────── */
+@keyframes studio-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.StudioDockPopover {
+	width: min(26rem, calc(100vw - 1.5rem));
+	max-height: min(72vh, 36rem);
+	--z-card-padding: 0;
+	--z-card-radius: var(--radius-xl);
+	--z-card-border-color: var(--border-strong);
+	--z-card-shadow: var(--shadow-modal);
+	overflow: hidden;
+	animation: studio-pop-in 180ms var(--ease-enter) both;
+}
+
+.StudioDockPopover.is-colors,
+.StudioDockPopover.is-type {
+	width: min(28rem, calc(100vw - 1.5rem));
+}
+
+.StudioPopHead {
+	padding: var(--space-2-5) var(--space-3-5);
+	border-bottom: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-default);
+}
+
+.StudioPopBody {
+	padding: var(--space-3-5) var(--space-4);
+	overflow-y: auto;
+	max-height: calc(min(72vh, 36rem) - 3rem);
+}
+
+.StudioFieldLabel {
+	font-size: var(--font-size-2xs);
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.StudioMono {
+	font-family: var(--font-mono);
+	font-size: var(--font-size-2xs);
+	color: var(--text-primary);
+}
+
+.StudioMutedMeta {
+	font-size: var(--font-size-2xs);
+	color: var(--text-tertiary);
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: var(--font-weight-regular);
+}
+
+/* Presets */
+.StudioPresetCard {
+	--z-card-padding: var(--space-2-5) var(--space-3);
+	--z-card-gap: 3px;
+	--z-card-radius: var(--radius-md);
+	cursor: pointer;
+}
+
+.StudioPresetCard.is-active {
+	--z-card-border-color: var(--accent-secondary);
+}
+
+.StudioPresetCard:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: var(--focus-ring-offset);
+}
+
+.StudioPresetDials {
+	font-family: var(--font-mono);
+	font-size: 0.65rem;
+}
+
+/* Neutral & Color Swatches / Ramps */
+.StudioDot {
+	width: 0.625rem;
+	height: 0.625rem;
+	border-radius: var(--radius-full);
+	flex-shrink: 0;
+	border: 1px solid color-mix(in oklch, var(--text-primary) 18%, transparent);
+}
+
+.StudioRampStrip {
+	display: flex;
+	height: 1.125rem;
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	border: var(--control-border-width) solid var(--border-default);
+}
+
+.StudioRampStrip span {
+	flex: 1;
+}
+
+/* Colors & Harmony */
+.StudioRolePill {
+	border: var(--control-border-width) solid var(--border-default);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	overflow: hidden;
+}
+
+.StudioRolePill.is-active {
+	border-color: var(--accent-primary);
+	background: var(--surface-subtle);
+}
+
+.StudioRoleSelect {
+	flex: 1;
+	min-width: 0;
+	--z-button-radius: 0;
+}
+
+.StudioRoleName {
+	text-transform: capitalize;
+	font-size: var(--font-size-2xs);
+}
+
+.StudioColorPanelWrap {
+	--z-color-panel-area-height: 7.25rem;
+}
+
+/* Typography & Google Fonts */
+.StudioTargetCard {
+	--z-card-padding: var(--space-1-5) var(--space-2-5);
+	--z-card-gap: 2px;
+	--z-card-radius: var(--radius-md);
+	cursor: pointer;
+}
+
+.StudioTargetCard.is-active {
+	--z-card-border-color: var(--accent-primary);
+}
+
+.StudioTargetCard:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: var(--focus-ring-offset);
+}
+
+.StudioTargetVal {
+	font-family: var(--font-mono);
+	font-size: 0.65rem;
+	color: var(--text-secondary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.StudioFontSearchInput {
+	flex: 1;
+	min-width: 0;
+}
+
+.StudioFontList {
+	--z-list-radius: var(--radius-md);
+}
+
+.StudioFontRow {
+	--z-list-row-padding: var(--space-2) var(--space-2-5);
+}
+
+.StudioFontRow.is-active {
+	background: color-mix(in oklch, var(--accent-secondary) 12%, transparent);
+}
+
+.StudioFontSample {
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-medium);
+	color: var(--text-primary);
+	flex: 1;
+	min-width: 0;
+}
+
+/* Export Modal */
+.StudioExportCode {
+	max-height: 22rem;
+	overflow: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.StudioSpotlight,
+	.StudioWalkthroughCard,
+	.StudioDockPopover,
+	.StudioDock.is-highlighted {
+		animation: none;
+		transition: none;
+	}
+}

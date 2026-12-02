@@ -8,6 +8,7 @@ import {
 	type CustomColorsT
 } from './palette-storage'
 import { applyPreset, readStoredPreset, THEME_PRESETS, type PresetIdT } from './preset-storage'
+import { buildGoogleFontsImportUrl, formatFontTokenValue, loadGoogleFont } from '../studio/google-fonts'
 
 export type StudioDensityT = 'default' | 'compact'
 export type StudioSurfaceModeT = 'preset' | 'flat' | 'filled' | 'elevated' | 'brutalist'
@@ -23,6 +24,11 @@ export type ThemeStudioStateT = {
 	iconStrokeWidth: string | null
 	density: StudioDensityT
 	fontStack: StudioFontStackT
+	sansFont: string | null
+	headingFont: string | null
+	monoFont: string | null
+	serifFont: string | null
+	headingWeight: string | null
 }
 
 export const DEFAULT_STUDIO_STATE: ThemeStudioStateT = {
@@ -34,7 +40,12 @@ export const DEFAULT_STUDIO_STATE: ThemeStudioStateT = {
 	focusRingOffset: null,
 	iconStrokeWidth: null,
 	density: 'default',
-	fontStack: 'preset'
+	fontStack: 'preset',
+	sansFont: null,
+	headingFont: null,
+	monoFont: null,
+	serifFont: null,
+	headingWeight: null
 }
 
 export const STUDIO_STORAGE_KEY = 'zest-theme-studio-v1'
@@ -82,6 +93,15 @@ const clampNumber = (value: unknown, min: number, max: number): number | null =>
 	return Math.min(max, Math.max(min, value))
 }
 
+const sanitizeFontName = (value: unknown): string | null => {
+	if (typeof value !== 'string') return null
+	const trimmed = value.trim()
+	if (!trimmed || trimmed.length > 80) return null
+	return trimmed
+}
+
+const VALID_HEADING_WEIGHTS = new Set(['400', '500', '600', '700', '800'])
+
 export const readStoredStudio = (): ThemeStudioStateT => {
 	if (typeof window === 'undefined') return { ...DEFAULT_STUDIO_STATE }
 	try {
@@ -97,7 +117,12 @@ export const readStoredStudio = (): ThemeStudioStateT => {
 			focusRingOffset: typeof parsed.focusRingOffset === 'string' && (FOCUS_OFFSET_OPTIONS as readonly string[]).includes(parsed.focusRingOffset) ? parsed.focusRingOffset : null,
 			iconStrokeWidth: typeof parsed.iconStrokeWidth === 'string' && (ICON_STROKE_OPTIONS as readonly string[]).includes(parsed.iconStrokeWidth) ? parsed.iconStrokeWidth : null,
 			density: parsed.density === 'compact' ? 'compact' : 'default',
-			fontStack: typeof parsed.fontStack === 'string' && VALID_FONTS.has(parsed.fontStack) ? (parsed.fontStack as StudioFontStackT) : 'preset'
+			fontStack: typeof parsed.fontStack === 'string' && VALID_FONTS.has(parsed.fontStack) ? (parsed.fontStack as StudioFontStackT) : 'preset',
+			sansFont: sanitizeFontName(parsed.sansFont),
+			headingFont: sanitizeFontName(parsed.headingFont),
+			monoFont: sanitizeFontName(parsed.monoFont),
+			serifFont: sanitizeFontName(parsed.serifFont),
+			headingWeight: typeof parsed.headingWeight === 'string' && VALID_HEADING_WEIGHTS.has(parsed.headingWeight) ? parsed.headingWeight : null
 		}
 	} catch {
 		return { ...DEFAULT_STUDIO_STATE }
@@ -113,7 +138,12 @@ export const isStudioCustomized = (state: ThemeStudioStateT): boolean =>
 	state.focusRingOffset !== null ||
 	state.iconStrokeWidth !== null ||
 	state.density !== 'default' ||
-	state.fontStack !== 'preset'
+	state.fontStack !== 'preset' ||
+	state.sansFont !== null ||
+	state.headingFont !== null ||
+	state.monoFont !== null ||
+	state.serifFont !== null ||
+	state.headingWeight !== null
 
 const writeStoredStudio = (state: ThemeStudioStateT): void => {
 	if (typeof window === 'undefined') return
@@ -158,15 +188,31 @@ const resolveSurfaceDeclarations = (state: ThemeStudioStateT): Record<string, st
 	return out
 }
 
-const resolveFontDeclarations = (fontStack: StudioFontStackT): Record<string, string> => {
-	const meta = FONT_STACK_OPTIONS.find((item) => item.id === fontStack)
-	if (!meta || fontStack === 'preset') return {}
+const resolveFontDeclarations = (state: ThemeStudioStateT): Record<string, string> => {
 	const out: Record<string, string> = {}
-	if (meta.sans) out['--base-sans-font-family'] = meta.sans
-	if (meta.heading) out['--font-heading'] = meta.heading
-	if (meta.headingWeight) out['--font-heading-weight'] = meta.headingWeight
-	if (meta.headingTrackingScale) out['--font-heading-tracking-scale'] = meta.headingTrackingScale
-	if (meta.mono) out['--base-mono-font-family'] = meta.mono
+	const meta = FONT_STACK_OPTIONS.find((item) => item.id === state.fontStack)
+	if (meta && state.fontStack !== 'preset') {
+		if (meta.sans) out['--base-sans-font-family'] = meta.sans
+		if (meta.heading) out['--font-heading'] = meta.heading
+		if (meta.headingWeight) out['--font-heading-weight'] = meta.headingWeight
+		if (meta.headingTrackingScale) out['--font-heading-tracking-scale'] = meta.headingTrackingScale
+		if (meta.mono) out['--base-mono-font-family'] = meta.mono
+	}
+	if (state.sansFont) {
+		out['--base-sans-font-family'] = formatFontTokenValue(state.sansFont)
+	}
+	if (state.monoFont) {
+		out['--base-mono-font-family'] = formatFontTokenValue(state.monoFont)
+	}
+	if (state.serifFont) {
+		out['--base-serif-font-family'] = formatFontTokenValue(state.serifFont)
+	}
+	if (state.headingFont) {
+		out['--font-heading'] = `${formatFontTokenValue(state.headingFont)}, var(--font-sans)`
+	}
+	if (state.headingWeight) {
+		out['--font-heading-weight'] = state.headingWeight
+	}
 	return out
 }
 
@@ -184,6 +230,7 @@ const MANAGED_ROOT_PROPS = [
 	'--icon-stroke-width',
 	'--base-sans-font-family',
 	'--base-mono-font-family',
+	'--base-serif-font-family',
 	'--font-heading',
 	'--font-heading-weight',
 	'--font-heading-tracking-scale'
@@ -219,9 +266,12 @@ export const applyStudioToDocument = (state: ThemeStudioStateT): void => {
 		root.style.setProperty(prop, val)
 	}
 
-	const fontDecls = resolveFontDeclarations(state.fontStack)
+	const fontDecls = resolveFontDeclarations(state)
 	for (const [prop, val] of Object.entries(fontDecls)) {
 		root.style.setProperty(prop, val)
+	}
+	for (const family of [state.sansFont, state.headingFont, state.monoFont, state.serifFont]) {
+		if (family) loadGoogleFont(family)
 	}
 
 	if (state.density === 'compact') {
@@ -291,7 +341,7 @@ const buildOverrideBlocks = (
 		rootDecls.push(`${prop}: ${val};`)
 	}
 
-	for (const [prop, val] of Object.entries(resolveFontDeclarations(state.fontStack))) {
+	for (const [prop, val] of Object.entries(resolveFontDeclarations(state))) {
 		rootDecls.push(`${prop}: ${val};`)
 	}
 
@@ -338,10 +388,12 @@ export const generateThemeCss = (
 	customColors: CustomColorsT = readStoredPalette()
 ): string => {
 	const presetMeta = THEME_PRESETS.find((item) => item.id === preset)
-	const lines: string[] = [
-		'/* Generated by Zest Theme Studio */',
-		'@import "@tasteee/zest/ink.css";'
-	]
+	const googleFontsUrl = buildGoogleFontsImportUrl([state.sansFont, state.headingFont, state.monoFont, state.serifFont])
+	const lines: string[] = ['/* Generated by Zest Theme Studio */']
+	if (googleFontsUrl) {
+		lines.push(`@import url("${googleFontsUrl}");`)
+	}
+	lines.push('@import "@tasteee/zest/ink.css";')
 
 	if (presetMeta?.importPath) {
 		lines.push(`@import "${presetMeta.importPath}";`)
@@ -389,11 +441,13 @@ export const generateTailwindThemeCss = (
 	customColors: CustomColorsT = readStoredPalette()
 ): string => {
 	const presetMeta = THEME_PRESETS.find((item) => item.id === preset)
-	const lines: string[] = [
-		'/* Generated by Zest Theme Studio — Tailwind CSS v4 */',
-		'@import "tailwindcss";',
-		'@import "@tasteee/zest/ink.css";'
-	]
+	const googleFontsUrl = buildGoogleFontsImportUrl([state.sansFont, state.headingFont, state.monoFont, state.serifFont])
+	const lines: string[] = ['/* Generated by Zest Theme Studio — Tailwind CSS v4 */']
+	if (googleFontsUrl) {
+		lines.push(`@import url("${googleFontsUrl}");`)
+	}
+	lines.push('@import "tailwindcss";')
+	lines.push('@import "@tasteee/zest/ink.css";')
 
 	if (presetMeta?.importPath) {
 		lines.push(`@import "${presetMeta.importPath}";`)
