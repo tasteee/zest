@@ -5,8 +5,12 @@ import zestPackage from '@tasteee/zest/package.json'
 import { ColorPalette } from '@app/docs/ColorPalette'
 import { SECTIONS, pagesOf } from '@app/docs/nav'
 import { primeRoll } from '@app/site/Roll'
-import { ShowcaseWorkbench } from '@app/site/ShowcaseWorkbench'
-import { CategoryDirectory, FrameworkBand, LiveComponentShowcase } from '@app/site/HomeSections'
+import {
+	CategoryDirectory,
+	FrameworkBand,
+	LiveComponentShowcase,
+	SellingPointsBand
+} from '@app/site/HomeSections'
 import '@app/docs/shell.css'
 import './home.css'
 
@@ -152,7 +156,12 @@ export const Home = () => {
 					</nav>
 
 					<div className="DocsTopbarEnd">
-						<button type="button" className="DocsSearch HomeSearchBtn" onClick={() => setIsSearchOpen(true)}>
+						<button
+							type="button"
+							className="DocsSearch HomeSearchBtn"
+							aria-label="Search documentation"
+							onClick={() => setIsSearchOpen(true)}
+						>
 							<MagnifyingGlass size={15} aria-hidden="true" />
 							<span className="DocsSearchText">Search</span>
 							<kbd>⌘K</kbd>
@@ -166,26 +175,21 @@ export const Home = () => {
 			</div>
 
 			<main className="HomeMain">
-				{/* 1. Hero — kept crisp, focused, and spacious */}
+				{/* 1. Editorial Hero */}
 				<section className="HomeHero" aria-labelledby="hero-heading">
 					<div className="HomeHeroGridBg" aria-hidden="true" />
-					<z-column alignsX="center" gap="6" isFullWidth doesWrapText className="HomeHeroInner">
-						<z-eyebrow hasRule tone="secondary">
-							Design system · v{zestPackage.version}
-						</z-eyebrow>
-
-						<h1 id="hero-heading" className="HeroHeadline">
-							Crafted web components.
-							<br />
-							<span className="HeroHeadlineMuted">Built to outlast your stack.</span>
+					<div className="HeroCopy">
+						<h1 id="hero-heading">
+							Crafted web components <br />
+							built to <em>outlast your stack.</em>
 						</h1>
 
-						<z-text size="lg" color="muted" className="HeroLede">
-							143 accessible, framework-agnostic custom elements with zero runtime dependencies—built on
-							one CSS token system so you can easily apply any brand or visual identity.
-						</z-text>
+						<p className="HeroLede">
+							143 accessible custom elements with zero runtime dependencies. Built as one cohesive system
+							on an OKLCH token foundation—ready to take on your own brand identity in any framework.
+						</p>
 
-						<z-row gap="3" alignsX="center" doesWrap paddingTop="2" isFullWidth>
+						<div className="HeroActions">
 							<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
 								Get started
 								<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
@@ -193,50 +197,44 @@ export const Home = () => {
 							<z-button size="lg" kind="outline" onClick={() => go('/docs/elements')}>
 								Browse components
 							</z-button>
-						</z-row>
-					</z-column>
+							<div className="HeroInstall">
+								<z-copy-field value="pnpm add @tasteee/zest" />
+							</div>
+						</div>
+					</div>
 				</section>
 
-				{/* 1b. Substantial Hero Product Preview */}
-				<ShowcaseWorkbench />
-
-				{/* 2. Signature Live Component Showcase (Tink split reference) */}
+				{/* 2. Live Component Dreamscape (horizontal scrolling interactive elements) */}
 				<LiveComponentShowcase />
 
-				{/* 3. Stationary Category Index matching real docs */}
+				{/* 3. Explore by Category (uniform 4-column visual card grid) */}
 				<CategoryDirectory />
 
-				{/* 4a. Supporting capability: works in any framework & brand */}
+				{/* 4. Framework Portability & Brand Adaptation */}
 				<FrameworkBand />
 
-				{/* 4b. Closing next step */}
-				<section aria-labelledby="closing-heading">
-					<z-section space="16">
-						<z-surface level="1" isBordered radius="xl" padding="8" isFullWidth>
-							<z-column gap="5" alignsX="center" isFullWidth doesWrapText className="HomeClosingInner">
-								<z-eyebrow hasRule tone="secondary">Get started</z-eyebrow>
-								<z-heading id="closing-heading" tag="h2" size="lg">
-									Install once. Ship anywhere.
-								</z-heading>
-								<z-text color="muted">
-									Import the whole catalog or tree-shake down to individual elements, in plain HTML,
-									React, Vue, Svelte, or Solid.
-								</z-text>
-								<div className="HomeCopyFieldWrap">
-									<z-copy-field value="pnpm add @tasteee/zest" />
-								</div>
-								<z-row gap="3" alignsX="center" doesWrap paddingTop="2">
-									<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
-										Read installation guide
-										<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
-									</z-button>
-									<z-button size="lg" kind="outline" onClick={() => go('/docs/blocks')}>
-										Browse blocks
-									</z-button>
-								</z-row>
-							</z-column>
-						</z-surface>
-					</z-section>
+				{/* 5. Architectural Selling Point Blocks */}
+				<SellingPointsBand />
+
+				{/* 6. Editorial Closing Band */}
+				<section className="HomeClosing" aria-labelledby="closing-heading">
+					<div className="HomeClosingCopy">
+						<h2 id="closing-heading" className="HomeSectionHeading">
+							Start with one element.
+						</h2>
+						<p>
+							Import the whole catalog or tree-shake down to individual custom elements in plain HTML,
+							React, Vue, Svelte, or Solid.
+						</p>
+					</div>
+					<div className="HomeClosingActions">
+						<div className="HomeCopyFieldWrap">
+							<z-copy-field value="pnpm add @tasteee/zest" />
+						</div>
+						<Link className="HomeTextLink" href="/docs/guide/installation">
+							Installation guide <ArrowRight size={16} weight="bold" aria-hidden="true" />
+						</Link>
+					</div>
 				</section>
 			</main>
 

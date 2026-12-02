@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'wouter'
-import { ArrowRight, FastForward } from '@phosphor-icons/react'
+import { ArrowRight, ArrowUpRight, FastForward } from '@phosphor-icons/react'
 import { toaster, type NestedOptionT, type RangeValueT } from '@tasteee/zest'
 import { BLOCKS } from '@app/docs/blocks/blocks'
 import { ELEMENT_PART_PARENTS, isGroup, sectionById, type DocGroupT, type DocPageT } from '@app/docs/nav'
@@ -16,16 +16,14 @@ import { CategoryIllustration } from '@app/site/CategoryIllustrations'
 
 /* ════════════════════════════════════════════════════════════
    Section 2 — Live Component Dreamscape
-   Centered header + 1x / 2x / 5x scroll-speed control, above
-   a clone-free horizontal floating dreamscape of real Zest
-   components arranged in varied-height columns (no wrapper
-   blocks or dead whitespace). Hover, pointer drag, or focus
-   freezes the drift immediately so every visible element is
-   100% live and interactive. Zero navigation links inside.
+   Sharp left-aligned editorial header + 1x / 2x / 5x scroll
+   speed control, above a clone-free horizontal floating
+   dreamscape of real Zest components. Hover, pointer drag,
+   or focus freezes the drift immediately so every visible
+   element is 100% live and interactive.
    ════════════════════════════════════════════════════════════ */
 
 const SPEED_STEPS = [1, 2, 5] as const
-type SpeedStepT = (typeof SPEED_STEPS)[number]
 
 const DEMO_COLOR_OPTIONS: NestedOptionT[] = [
 	{ value: 'oklch', label: 'OKLCH perceptual' },
@@ -170,7 +168,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 					<z-switch label="Strict architecture checks" />
 					<z-checkbox isChecked label="Require hardware passkeys" />
 				</z-column>
-				<z-radio-group value="dark" isHorizontal>
+				<z-radio-group value="light" isHorizontal>
 					<z-radio value="light" label="Light" />
 					<z-radio value="dark" label="Dark" />
 					<z-radio value="auto" label="Auto" />
@@ -234,7 +232,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 		render: () => (
 			<z-column gap="5" isFullWidth>
 				<z-timeline size="sm">
-					<z-timeline-item heading="v2.18.42 promoted" time="4m ago" tone="success">
+					<z-timeline-item heading="v2.0.0-rc.1 promoted" time="4m ago" tone="success">
 						Zero-downtime rollout across 18 edge regions.
 					</z-timeline-item>
 					<z-timeline-item heading="Token contract verified" time="19m ago" tone="secondary">
@@ -376,87 +374,73 @@ export const LiveComponentShowcase = () => {
 	}
 
 	return (
-		<section className="DreamscapeSection" aria-labelledby="showcase-heading">
-			<z-section space="20">
-				<z-column gap="8" isFullWidth>
-					{/* Centered vertical header + 1x / 2x / 5x scroll-speed control */}
-					<z-column alignsX="center" gap="4" isFullWidth doesWrapText className="DreamscapeHeader">
-						<z-eyebrow hasRule tone="secondary">Live components</z-eyebrow>
-						<z-heading id="showcase-heading" tag="h2" size="lg">
-							One language across every primitive.
-						</z-heading>
-						<z-text color="muted" className="DreamscapeLede">
-							Every control floating below is live. Hover anywhere to freeze the stream and interact
-							directly—or cycle the drift speed.
-						</z-text>
+		<section className="HomeBand DreamscapeSection" aria-labelledby="showcase-heading">
+			<header className="HomeSectionBar">
+				<h2 id="showcase-heading" className="HomeSectionHeading">
+					One language across every primitive
+				</h2>
 
-						<z-row alignsX="center" alignsY="center" gap="3" paddingTop="2">
-							<z-button
-								kind="outline"
-								size="sm"
-								className="DreamSpeedBtn"
-								title="Click to cycle scroll speed between 1x, 2x, and 5x"
-								onClick={cycleSpeed}
-							>
-								<FastForward slot="start" size={15} weight="bold" aria-hidden="true" />
-								<span>Scroll speed</span>
-								<z-badge slot="end" kind="soft" tone="secondary" size="sm">
-									{speed}×
-								</z-badge>
-							</z-button>
-						</z-row>
-					</z-column>
+				<z-button
+					kind="outline"
+					size="sm"
+					className="DreamSpeedBtn"
+					title="Click to cycle scroll speed between 1x, 2x, and 5x"
+					onClick={cycleSpeed}
+				>
+					<FastForward slot="start" size={15} weight="bold" aria-hidden="true" />
+					<span>Scroll speed</span>
+					<z-badge slot="end" kind="soft" tone="secondary" size="sm">
+						{speed}×
+					</z-badge>
+				</z-button>
+			</header>
 
-					{/* Clone-free interactive floating dreamscape canvas */}
-					<div
-						ref={stageRef}
-						className={isStaticMode ? 'DreamscapeStage is-static' : 'DreamscapeStage'}
-						aria-label="Horizontally scrolling live component dreamscape"
-						onPointerEnter={() => {
-							isHoveredRef.current = true
-						}}
-						onPointerLeave={() => {
-							isHoveredRef.current = false
-						}}
-						onPointerDown={() => {
-							isDraggingRef.current = true
-						}}
-						onFocusCapture={() => {
-							isFocusedRef.current = true
-						}}
-						onBlurCapture={(e) => {
-							if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-								isFocusedRef.current = false
-							}
-						}}
-					>
-						<div ref={canvasRef} className="DreamscapeCanvas">
-							{DREAM_CLUSTERS.map((cluster, index) => (
-								<div
-									key={cluster.id}
-									ref={(el) => {
-										colRefs.current[index] = el
-									}}
-									className="DreamCluster"
-									style={{ inlineSize: cluster.width }}
-								>
-									{cluster.render()}
-								</div>
-							))}
+			<div
+				ref={stageRef}
+				className={`DreamscapeStage${isStaticMode ? ' is-static' : ''}`}
+				role="region"
+				aria-label="Horizontally scrolling live component dreamscape"
+				onPointerEnter={() => {
+					isHoveredRef.current = true
+				}}
+				onPointerLeave={() => {
+					isHoveredRef.current = false
+				}}
+				onPointerDown={() => {
+					isDraggingRef.current = true
+				}}
+				onFocusCapture={() => {
+					isFocusedRef.current = true
+				}}
+				onBlurCapture={(e) => {
+					if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+						isFocusedRef.current = false
+					}
+				}}
+			>
+				<div ref={canvasRef} className="DreamscapeCanvas">
+					{DREAM_CLUSTERS.map((cluster, index) => (
+						<div
+							key={cluster.id}
+							ref={(el) => {
+								colRefs.current[index] = el
+							}}
+							className="DreamCluster"
+							style={{ inlineSize: cluster.width }}
+						>
+							{cluster.render()}
 						</div>
-					</div>
-				</z-column>
-			</z-section>
+					))}
+				</div>
+			</div>
 		</section>
 	)
 }
 
 /* ════════════════════════════════════════════════════════════
-   Section 3 — Browse Components by Category
-   Clean, uniform 4-column Untitled-UI-inspired visual grid.
-   Each card pairs a uniform 16:10 token-driven illustration
-   with a crisp category title and element count, linking
-   directly to its corresponding docs section.
+   Section 3 — Explore by Category
+   Minimal heading ("Explore by category" only — no eyebrow or
+   lede) above the exact uniform 4-column visual card grid.
    ════════════════════════════════════════════════════════════ */
 
 const flattenPages = (entries: Array<DocPageT | DocGroupT>): DocPageT[] =>
@@ -502,43 +486,101 @@ export const CategoryDirectory = () => {
 	]
 
 	return (
-		<section aria-labelledby="categories-heading">
-			<z-section space="20">
-				<z-column gap="10" isFullWidth>
-					<z-column alignsX="center" gap="4" isFullWidth doesWrapText className="CategoryHeader">
-						<z-eyebrow hasRule tone="secondary">Components</z-eyebrow>
-						<z-heading id="categories-heading" tag="h2" size="lg">
-							Browse components by category
-						</z-heading>
-						<z-text color="muted" className="CategoryHeaderLede">
-							{totalElements} accessible web components and {totalBlocks} ready-to-copy blocks,
-							organized the same way as the documentation.
-						</z-text>
-					</z-column>
+		<section className="HomeBand CategorySection" aria-labelledby="categories-heading">
+			<h2 id="categories-heading" className="HomeSectionHeading CategoryHeading">
+				Explore by category
+			</h2>
 
-					<z-grid columns="1" smallColumns="2" largeColumns="4" gap="5" isFullWidth>
-						{categoryCards.map((item) => (
-							<Link key={item.key} href={item.href} className="CatCardLink">
-								<z-card gap="0" isReactive className="CatVisualCard">
-									<div className="CatVisualStage">
-										<CategoryIllustration category={item.key} />
-									</div>
-									<z-column gap="1" padding="4" className="CatVisualMeta">
-										<span className="CatVisualTitle">{item.title}</span>
-										<span className="CatVisualSubtitle">{item.subtitle}</span>
-									</z-column>
-								</z-card>
-							</Link>
-						))}
-					</z-grid>
-				</z-column>
-			</z-section>
+			<z-grid columns="1" smallColumns="2" largeColumns="4" gap="5" isFullWidth>
+				{categoryCards.map((item) => (
+					<Link key={item.key} href={item.href} className="CatCardLink">
+						<z-card gap="0" isReactive className="CatVisualCard">
+							<div className="CatVisualStage">
+								<CategoryIllustration category={item.key} />
+							</div>
+							<z-column gap="1" padding="4" className="CatVisualMeta">
+								<span className="CatVisualTitle">{item.title}</span>
+								<span className="CatVisualSubtitle">{item.subtitle}</span>
+							</z-column>
+						</z-card>
+					</Link>
+				))}
+			</z-grid>
 		</section>
 	)
 }
 
 /* ════════════════════════════════════════════════════════════
-   Section 4 — Supporting Capability: Any Framework, Your Brand
+   Section 4 — Selling Points: Architectural Pillars
+   Four concrete engineering properties that separate Zest from
+   wrapper-heavy UI kits, presented in a crisp hairline grid.
+   ════════════════════════════════════════════════════════════ */
+
+type PillarT = {
+	index: string
+	title: string
+	body: string
+	href: string
+	linkLabel: string
+}
+
+const SELLING_POINTS: readonly PillarT[] = [
+	{
+		index: '01',
+		title: 'A system, not a pile of parts',
+		body: 'Architected from the ground up rather than stitched together. Forms, slots, validation, and keyboard navigation follow one consistent contract so elements actually work together.',
+		href: '/docs/foundations/principles',
+		linkLabel: 'Architecture principles'
+	},
+	{
+		index: '02',
+		title: 'Your brand, not ours',
+		body: 'How Zest looks here is only a starting point. Shape the palette, typography, radius, surfaces, and density through one OKLCH token layer—or export CSS and Tailwind v4 @theme directly.',
+		href: '/studio',
+		linkLabel: 'Open Theme Studio'
+	},
+	{
+		index: '03',
+		title: 'Zero runtime dependencies',
+		body: 'Ship standard custom elements with per-element subpath exports like @tasteee/zest/z-button. Tree-shake down to a single control with zero framework lock-in.',
+		href: '/docs/guide/installation',
+		linkLabel: 'Installation guide'
+	},
+	{
+		index: '04',
+		title: 'Accessible & agent-ready',
+		body: 'Roving tabindex, logical CSS, documented ::part() styling hooks on every element, plus custom-elements.json and llms.txt published directly in the package.',
+		href: '/docs/guide/theming',
+		linkLabel: 'Styling & parts'
+	}
+]
+
+export const SellingPointsBand = () => (
+	<section className="HomeBand PillarsSection" aria-labelledby="pillars-heading">
+		<h2 id="pillars-heading" className="HomeSectionHeading PillarsHeading">
+			Engineered to hold up
+		</h2>
+
+		<div className="PillarsGrid">
+			{SELLING_POINTS.map((pillar) => (
+				<article key={pillar.index} className="PillarBlock">
+					<span className="PillarIndex" aria-hidden="true">
+						{pillar.index}
+					</span>
+					<h3 className="PillarTitle">{pillar.title}</h3>
+					<p className="PillarBody">{pillar.body}</p>
+					<Link href={pillar.href} className="PillarLink">
+						{pillar.linkLabel}
+						<ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+					</Link>
+				</article>
+			))}
+		</div>
+	</section>
+)
+
+/* ════════════════════════════════════════════════════════════
+   Section 5 — Supporting Capability: Any Framework, Your Brand
    ════════════════════════════════════════════════════════════ */
 
 const STACK_SNIPPETS: Record<FrameworkT, { filename: string; lang: string; code: string }> = {
@@ -653,54 +695,52 @@ export const FrameworkBand = () => {
 	const snippet = STACK_SNIPPETS[framework]
 
 	return (
-		<section aria-labelledby="stack-heading">
-			<z-section space="20">
-				<z-grid columns="1" largeColumns="2" gap="8" alignsY="center" isFullWidth>
-					<z-column gap="5" isFullWidth>
-						<z-eyebrow hasRule tone="primary">Portable by design</z-eyebrow>
-						<z-heading id="stack-heading" tag="h2" size="lg">
-							Works in your framework. Adapts to your brand.
-						</z-heading>
-						<z-text color="muted">
-							Because Zest ships as standard custom elements—with typed React wrappers and native Vue
-							and Svelte typings—the same UI travels across apps without rewrites. Override a handful of
-							CSS custom properties to apply your own brand palette, radius, typography, and surface style.
-						</z-text>
-						<z-row gap="3" doesWrap isFullWidth>
-							<z-button kind="outline" onClick={() => navigate('/docs/guide/theming')}>
-								Theming guide
-								<ArrowRight slot="end" size={16} aria-hidden="true" />
-							</z-button>
-							<z-button kind="ghost" onClick={() => navigate('/docs/foundations/principles')}>
-								Architecture rules
-							</z-button>
-						</z-row>
-					</z-column>
+		<section className="HomeBand FrameworkSection" aria-labelledby="stack-heading">
+			<div className="FrameworkGrid">
+				<div className="FrameworkCopy">
+					<h2 id="stack-heading" className="HomeSectionHeading">
+						Works in your framework. Adapts to your brand.
+					</h2>
+					<p className="FrameworkLede">
+						Standard custom elements with typed React wrappers and first-class Vue, Svelte, and Solid
+						typings mean the same UI travels across stacks without rewrites. Override a handful of CSS
+						custom properties to match any visual identity.
+					</p>
+					<z-row gap="3" doesWrap isFullWidth>
+						<z-button kind="outline" onClick={() => navigate('/docs/guide/theming')}>
+							Theming guide
+							<ArrowRight slot="end" size={16} aria-hidden="true" />
+						</z-button>
+						<z-button kind="ghost" onClick={() => navigate('/docs/guide/typescript')}>
+							Framework setup
+						</z-button>
+					</z-row>
+				</div>
 
-					<z-surface level="1" isBordered radius="xl" padding="5" isFullWidth>
-						<z-column gap="4" isFullWidth>
-							<z-row gap="2" doesWrap isFullWidth role="group" aria-label="Choose code example framework">
-								{FRAMEWORKS.map((fw) => (
-									<z-chip
-										key={fw}
-										size="sm"
-										isSelected={framework === fw}
-										onClick={() => writeStoredFramework(fw)}
-									>
-										{FRAMEWORK_LABELS[fw]}
-									</z-chip>
-								))}
-							</z-row>
-							<z-code-block
-								language={snippet.lang}
-								filename={snippet.filename}
-								code={snippet.code}
-								isFlush
-							/>
-						</z-column>
-					</z-surface>
-				</z-grid>
-			</z-section>
+				<z-surface level="1" isBordered radius="xl" padding="5" isFullWidth className="FrameworkCodeSurface">
+					<z-column gap="4" isFullWidth>
+						<z-row gap="2" doesWrap isFullWidth role="group" aria-label="Choose code example framework">
+							{FRAMEWORKS.map((fw) => (
+								<z-chip
+									key={fw}
+									size="sm"
+									isSelected={framework === fw}
+									onClick={() => writeStoredFramework(fw)}
+								>
+									{FRAMEWORK_LABELS[fw]}
+								</z-chip>
+							))}
+						</z-row>
+						<z-code-block
+							className="FrameworkCodeBlock"
+							language={snippet.lang}
+							filename={snippet.filename}
+							code={snippet.code}
+							isFlush
+						/>
+					</z-column>
+				</z-surface>
+			</div>
 		</section>
 	)
 }
