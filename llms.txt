@@ -1,0 +1,291 @@
+# Zest (@tasteee/zest)
+
+> Zest v1.2.0 is a framework-agnostic web component library and design system (143 public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19 (with auto-generated wrappers), Vue 3 (Volar), Svelte 5, Solid, and SSR/Declarative Shadow DOM.
+
+- **Full single-file reference:** [llms-full.txt](llms-full.txt) — Complete guide, architecture rules, design tokens, all 143 element APIs with examples, and all 60 block recipes.
+- **Install:** `pnpm add @tasteee/zest` · `import '@tasteee/zest/ink.css'` · `import '@tasteee/zest'` (or tree-shaken `@tasteee/zest/z-button` / `@tasteee/zest/react`).
+
+## Essential Rules for AI Code Generation
+
+- **Boolean attributes always use a question prefix** (`is-disabled`, `is-required`, `is-loading`, `is-open`, `is-checked`, `is-full-width`, `can-clear`, `does-wrap`) and default to `false`. Never use bare `disabled`, `required`, `loading`, or `open`.
+- **Wrap form controls in `<z-field label="...">`:** `z-field` owns visible label, description, and error display; the control owns value, `name`, `size`, `is-required`, `is-disabled`, `is-readonly`, and `custom-validity`. Never put `label` on `z-input`/`z-select`/`z-textarea`/`z-slider`, and never use `is-invalid` or field `error`.
+- **One slot vocabulary:** Row-edge & field-region slots are ONLY `start`, `end`, `center`, `below`, and `value` (never `prefix`/`suffix`/`leading`/`trailing`). All overlays use `slot="trigger"` for their opener.
+- **Numeric spacing only:** Layout props (`gap`, `padding`, `padding-x`, `padding-y`) take numeric `--space-N` steps (`gap="2"`, `padding="4"`) or CSS lengths — never `xs..xl` keywords and never `inset*`.
+- **Distinct roles:** `z-badge` is read-only; `z-chip` is interactive/toggle/removable; `z-alert` is compact live status; `z-callout` is static prose (`role="note"`). Color emphasis uses `tone="primary | secondary | tertiary | success | warning | danger"` (never `accent`).
+- **Styling shadow DOM:** Use `::part(base)` and canonical semantic parts, `--z-<component>-*` component tokens, and `--layer-*` z-index tokens.
+
+## Guide
+
+- [Introduction](llms/guide/introduction.txt): What Zest is: framework-agnostic web components, token-driven styling, zero runtime dependencies, and core principles.
+- [Installation](llms/guide/installation.txt): Install @tasteee/zest, tree-shaken subpath imports, all-in-one setup, bundle budgets, SSR/DSD, and CDN usage.
+- [Plain HTML](llms/guide/html.txt): Using Zest in plain HTML and JavaScript: kebab-case attributes, slots, declarative children, properties, and DOM events.
+- [React](llms/guide/react.txt): Using Zest in React 18 & 19 with auto-generated @tasteee/zest/react wrappers or raw custom elements.
+- [Svelte](llms/guide/svelte.txt): Using Zest in Svelte 5: static kebab-case attributes, dynamic camelCase props, events, and svelte-check typings.
+- [Vue](llms/guide/vue.txt): Using Zest in Vue 3: Vite isCustomElement config, dynamic camelCase bindings, @events, and Volar typings.
+- [Solid](llms/guide/solid.txt): Using Zest in Solid 1 and Solid 2: kebab-case static attributes, prop: dynamic bindings, and camelCase event handlers.
+- [Theming](llms/guide/theming.txt): Retheming Zest: base dials, accent colors, 6 theme presets, structural identity dials, ::part(), --z-* tokens, scoped themes, compact density, and Tailwind CSS v4.
+- [Theme Studio](llms/guide/theme-studio.txt): Interactive Theme & Density Studio for tuning neutral hue/chroma, accents, surface material, radius, font stack, and exporting theme.css or Tailwind @theme.
+- [TypeScript](llms/guide/typescript.txt): Self-contained TypeScript declarations for React, Vue (Volar), Svelte (svelte-check), and Solid.
+
+## Foundations
+
+- [Principles](llms/foundations/principles.txt): Core design and architectural principles: flat border-first surfaces, OKLCH dark/light, one typeface, deliberate accents, and single source of truth.
+- [Color](llms/foundations/color.txt): OKLCH color system: surface, text, border, accent, status, chart, and syntax role tokens plus contextual --tone.
+- [Typography](llms/foundations/typography.txt): Font families, type scale (--font-size-2xs..7xl), weights, line heights, and typography elements.
+- [Spacing](llms/foundations/spacing.txt): Numeric spacing scale (--space-N = N × 4px), control height scale (--control-height-xs..lg), and border radii.
+- [Layout](llms/foundations/layout.txt): Layout primitives (z-box, z-row, z-column, z-grid, z-center, z-spacer, z-container, z-section, z-surface, z-card, z-chassis, z-resizable-panels).
+- [Motion](llms/foundations/motion.txt): Motion durations, easing curves, travel distances, and automatic prefers-reduced-motion behavior.
+- [Accessibility](llms/foundations/accessibility.txt): Accessibility guarantees: ARIA semantics, keyboard navigation, roving tabindex, focus trapping, coarse-pointer touch targets, and field-link contracts.
+- [Patterns](llms/foundations/patterns.txt): Standard Zest composition patterns: trigger slot, labeled field, card grid, toolbar with trailing actions, and destructive confirmation.
+
+## Elements (143)
+
+- [All Elements Index](llms/elements.txt): Complete categorized index of all 143 public elements.
+
+### Typography
+
+- [z-text](llms/elements/z-text.txt): Body text in six sizes, with color and weight props.
+- [z-heading](llms/elements/z-heading.txt): A heading in six sizes. It picks the matching h1 to h6 tag.
+- [z-subheading](llms/elements/z-subheading.txt): An uppercase subheading, one step below a heading.
+- [z-display](llms/elements/z-display.txt): Oversized, fluid type for hero titles.
+- [z-eyebrow](llms/elements/z-eyebrow.txt): A small kicker above a page or section title.
+- [z-label](llms/elements/z-label.txt): A small-caps label for controls and metadata.
+- [z-inline](llms/elements/z-inline.txt): Inline text with color and style props, for styling a run inside text.
+- [z-kbd](llms/elements/z-kbd.txt): A keyboard key cap for documenting shortcuts.
+
+### Layout
+
+- [z-box](llms/elements/z-box.txt): A single-purpose box-model base primitive for spacing (padding, margin) and sizing. Use z-row, z-column, or z-grid for flex or grid layout.
+- [z-row](llms/elements/z-row.txt): A horizontal flex line extending the shared box-model base, with numeric gap, axis alignment, wrapping, and responsive stack-below.
+- [z-column](llms/elements/z-column.txt): A vertical flex stack extending the shared box-model base, with numeric gap and axis alignment.
+- [z-center](llms/elements/z-center.txt): Centers its content on both axes.
+- [z-grid](llms/elements/z-grid.txt): A CSS grid layout primitive extending the shared box-model base, with responsive breakpoint columns or auto-fit min-column-width.
+- [z-spacer](llms/elements/z-spacer.txt): An empty element that adds fixed or flexible space.
+- [z-aspect-ratio](llms/elements/z-aspect-ratio.txt): A media frame primitive that constrains its child to a fixed aspect ratio with configurable object-fit and radius.
+- [z-visually-hidden](llms/elements/z-visually-hidden.txt): An accessible screen-reader-only utility element that visually conceals content while keeping it in the accessibility tree.
+- [z-container](llms/elements/z-container.txt): A centered, max-width wrapper with horizontal gutters.
+- [z-section](llms/elements/z-section.txt): A vertical page band with top and bottom spacing.
+- [z-surface](llms/elements/z-surface.txt): A themed container panel with elevation levels, kinds and tones.
+- [z-card](llms/elements/z-card.txt): A bordered surface, optionally with a heading and description.
+- [z-line](llms/elements/z-line.txt): A hairline rule, horizontal or vertical.
+- [z-separator](llms/elements/z-separator.txt): A divider with an optional centered label.
+- [z-scroll-area](llms/elements/z-scroll-area.txt): An overflow container with slim themed scrollbars.
+- [z-bento-grid](llms/elements/z-bento-grid.txt): A grid with fixed row heights for bento cells. (includes z-bento-item)
+- [z-chassis](llms/elements/z-chassis.txt): A device-like application frame with a bezel and a rail.
+- [z-resizable-panels](llms/elements/z-resizable-panels.txt): A production-grade resizable split-pane layout group coordinating `z-panel` panes and `z-panel-handle` separators, with multi-panel push/pull redistribution, `%`/`px` constraints, collapsible panes, nesting, and layout persistence. (includes z-panel, z-panel-handle)
+
+### Actions
+
+- [z-button](llms/elements/z-button.txt): A button with kinds, tones and sizes. It can submit or reset a form.
+- [z-button-group](llms/elements/z-button-group.txt): Joins related controls into one segmented row or column.
+- [z-link](llms/elements/z-link.txt): An inline text link with an animated underline.
+- [z-toggle-button](llms/elements/z-toggle-button.txt): A button that toggles on and off.
+- [z-toggle-button-group](llms/elements/z-toggle-button-group.txt): A set of toggle buttons, one or several on at a time. (includes z-toggle-button-group-item)
+- [z-swap](llms/elements/z-swap.txt): Toggles between two faces, an on state and an off state.
+- [z-toolbar](llms/elements/z-toolbar.txt): An action strip with toolbar semantics and arrow-key navigation. (includes z-toolbar-group)
+- [z-theme-switcher](llms/elements/z-theme-switcher.txt): Switches the page between light, dark and system themes.
+
+### Forms
+
+- [z-field](llms/elements/z-field.txt): Adds a visible label, guidance and an error message around a form control.
+- [z-fieldset](llms/elements/z-fieldset.txt): A titled group of related form controls, with a group description, that can disable everything inside at once.
+- [z-input](llms/elements/z-input.txt): A single-line text field.
+- [z-copy-field](llms/elements/z-copy-field.txt): A read-only value with a copy button.
+- [z-textarea](llms/elements/z-textarea.txt): A multi-line text field that can grow with its content.
+- [z-number-input](llms/elements/z-number-input.txt): A numeric field with optional stepper buttons.
+- [z-number-range-input](llms/elements/z-number-range-input.txt): Two number fields for a lower and upper bound.
+- [z-input-otp](llms/elements/z-input-otp.txt): A row of single-character cells for one-time codes.
+- [z-tag-input](llms/elements/z-tag-input.txt): A text field that turns typed entries into removable chips. Its value is a string[].
+- [z-date-input](llms/elements/z-date-input.txt): A text field for one date or a range of dates, with an optional calendar.
+- [z-time-input](llms/elements/z-time-input.txt): A form-associated time picker supporting 12h/24h formats, min/max bounds, step increments, and a popover time list.
+- [z-datetime-input](llms/elements/z-datetime-input.txt): A form-associated date and time picker combining ISO date, 12h/24h time, optional timezone badge, and a calendar + time popover.
+- [z-calendar](llms/elements/z-calendar.txt): A month grid for picking one day or a range of days.
+- [z-checkbox](llms/elements/z-checkbox.txt): A square checkbox that takes part in forms.
+- [z-checkbox-group](llms/elements/z-checkbox-group.txt): Many-of-many selection across z-checkbox children, with one string[] value, min and max limits, and an optional select-all.
+- [z-switch](llms/elements/z-switch.txt): A binary toggle with a sliding knob.
+- [z-radio](llms/elements/z-radio.txt): A single radio option.
+- [z-radio-group](llms/elements/z-radio-group.txt): Coordinates single selection across radio options.
+- [z-chip](llms/elements/z-chip.txt): A compact toggle chip. Clicking flips `is-selected`; `is-removable` adds an ×. Group them with z-chip-group.
+- [z-chip-group](llms/elements/z-chip-group.txt): A wrapping row of z-chip toggles with one string[] value: single choice by default, several with `is-multiple`.
+- [z-rating](llms/elements/z-rating.txt): A row of stars, hearts or dots that picks a score, with half steps, hover preview and a read-only display mode.
+- [z-select](llms/elements/z-select.txt): A custom dropdown for picking one option. (includes z-option, z-option-group)
+- [z-combobox](llms/elements/z-combobox.txt): A select you can type into to filter the options.
+- [z-filter](llms/elements/z-filter.txt): A pill-based control for picking from a set of options.
+- [z-slider](llms/elements/z-slider.txt): A single-value slider built on a native range input.
+- [z-range](llms/elements/z-range.txt): A slider with two handles for picking a range.
+- [z-color-picker](llms/elements/z-color-picker.txt): A swatch, or any trigger you slot, that floats a full color panel.
+- [z-color-panel](llms/elements/z-color-panel.txt): An inline color editor: area, sliders, format menu, value field, channels, and optional swatches.
+- [z-color-swatch](llms/elements/z-color-swatch.txt): A read-only color chip with its value.
+- [z-dropzone](llms/elements/z-dropzone.txt): A form-associated file drop area with click-to-browse, validation, and localized error reasons.
+- [z-image-cropper](llms/elements/z-image-cropper.txt): Frame part of an image by dragging and zooming it under a fixed crop frame, then export the crop as a canvas, blob or data URL.
+- [z-file-attachment](llms/elements/z-file-attachment.txt): A file attachment card with MIME/extension icon or image thumbnail, file name and size, upload progress/error/retry states, download link, remove action, and trailing `actions` slot.
+- [z-attachment-chip](llms/elements/z-attachment-chip.txt): A compact staged-file chip for upload queues, dropzones, and composers. Displays a thumbnail or file-type icon, file name, size, upload progress, error/retry state, and a remove button.
+
+### Feedback
+
+- [z-alert](llms/elements/z-alert.txt): A live, in-flow UI status notice. Compact single-row by default, expanding to two rows when both heading and body are set, with inline trailing actions.
+- [z-banner](llms/elements/z-banner.txt): A full-width page-level announcement, status, or cookie bar (Rule 29 feedback taxonomy).
+- [z-callout](llms/elements/z-callout.txt): A static prose admonition block with a leading 3px accent bar and optional line-clamped expand toggle. Never dismissable.
+- [z-toaster](llms/elements/z-toaster.txt): Shows toast notifications. Call the toaster singleton to add one.
+- [z-progress](llms/elements/z-progress.txt): A slim linear progress meter, determinate or indeterminate.
+- [z-meter](llms/elements/z-meter.txt): A level inside a known range, coloured by how good it is: native meter semantics with low, high and optimum.
+- [z-spinner](llms/elements/z-spinner.txt): An animated indicator for ongoing work.
+- [z-skeleton](llms/elements/z-skeleton.txt): A loading placeholder with a shimmer.
+- [z-status-dot](llms/elements/z-status-dot.txt): A small presence dot with an optional pulse and label.
+- [z-empty-state](llms/elements/z-empty-state.txt): The placeholder shown when a list, search or page has nothing to display.
+
+### Overlays
+
+- [z-tooltip](llms/elements/z-tooltip.txt): A hover and focus label anchored to its trigger.
+- [z-popover](llms/elements/z-popover.txt): A click-triggered floating panel for rich content.
+- [z-hover-card](llms/elements/z-hover-card.txt): A preview panel that opens when you hover its trigger.
+- [z-dialog](llms/elements/z-dialog.txt): A modal built on the native dialog element.
+- [z-alert-dialog](llms/elements/z-alert-dialog.txt): A confirmation modal for destructive or consequential choices.
+- [z-sheet](llms/elements/z-sheet.txt): A panel that slides in from an edge of the screen.
+- [z-drawer](llms/elements/z-drawer.txt): A bottom drawer with a grab handle and drag to dismiss.
+- [z-menu](llms/elements/z-menu.txt): A dropdown menu opened from a trigger. (includes z-menu-item, z-menu-label, z-menu-separator)
+- [z-menubar](llms/elements/z-menubar.txt): A desktop-grade horizontal menu bar coordinating z-menu children with roving focus (Rule 23).
+- [z-context-menu](llms/elements/z-context-menu.txt): A right-click menu around the element you wrap.
+- [z-command](llms/elements/z-command.txt): A command palette on a native dialog, with search, groups and keyboard control. (includes z-command-item)
+
+### Navigation
+
+- [z-tabs](llms/elements/z-tabs.txt): A tab list with optional panels. (includes z-tab)
+- [z-stepper](llms/elements/z-stepper.txt): Progress through an ordered flow, from z-step children. `value` is the current step's index. (includes z-step)
+- [z-breadcrumbs](llms/elements/z-breadcrumbs.txt): A breadcrumb trail driven by an items array. (includes z-breadcrumb-item)
+- [z-pagination](llms/elements/z-pagination.txt): Numbered page navigation with previous and next arrows.
+- [z-nav-menu](llms/elements/z-nav-menu.txt): A horizontal navigation bar driven by an items array. (includes z-nav-item)
+- [z-sidebar](llms/elements/z-sidebar.txt): A vertical navigation rail driven by an items array. (includes z-sidebar-group, z-sidebar-item)
+- [z-dock](llms/elements/z-dock.txt): A dock that magnifies the items near the pointer. (includes z-dock-item)
+- [z-accordion](llms/elements/z-accordion.txt): A group of collapsible sections with hairline dividers. Open one at a time or several.
+- [z-collapsible](llms/elements/z-collapsible.txt): A single disclosure section with a trigger row.
+
+### Data display
+
+- [z-icon](llms/elements/z-icon.txt): A zero-bundle SVG icon element backed by registerIconLibrary() for plugging in Lucide, Phosphor, Tabler, Heroicons, or custom SVGs.
+- [z-badge](llms/elements/z-badge.txt): A strictly read-only status, count, or metadata pill. Use z-chip for interactive toggles or removable tags.
+- [z-avatar](llms/elements/z-avatar.txt): A circular identity mark. Shows an image and falls back to initials.
+- [z-avatar-stack](llms/elements/z-avatar-stack.txt): Overlaps avatars into one cluster and caps how many are shown.
+- [z-image](llms/elements/z-image.txt): An image that reserves its box, shimmers while it loads, fades in, and falls back cleanly when the file fails.
+- [z-stat](llms/elements/z-stat.txt): A statistic: a large value over a small label.
+- [z-relative-time](llms/elements/z-relative-time.txt): A small, self-updating timestamp such as "2m" or "Yesterday".
+- [z-list](llms/elements/z-list.txt): A vertical stack of rows on a card surface. (includes z-list-row)
+- [z-virtual-list](llms/elements/z-virtual-list.txt): A high-performance virtualized list and multi-column grid container supporting fixed or ResizeObserver-driven dynamic row sizing, scroll anchoring, keyed DOM reuse, horizontal scrolling, and infinite-scroll detection.
+- [z-table](llms/elements/z-table.txt): A composable data table supporting both declarative <z-table-head>/<z-table-row>/<z-table-cell> markup and columns/rows JS properties, with sorting, selection, sticky headers, loading skeletons, expandable rows, and column visibility. (includes z-table-head, z-table-row, z-table-cell)
+- [z-tree](llms/elements/z-tree.txt): A hierarchical tree with expand, collapse, selection and keyboard navigation. (includes z-tree-item)
+- [z-timeline](llms/elements/z-timeline.txt): Events in order down a rail, from z-timeline-item children: an activity feed, a release history, a delivery. (includes z-timeline-item)
+- [z-carousel](llms/elements/z-carousel.txt): A slider that shows one child at a time.
+- [z-chart](llms/elements/z-chart.txt): A dependency-free, interactive, multi-series SVG chart supporting bar, line, area, donut, and sparkline visualizations with auto-scaled axes, floating tooltips, and toggleable legends.
+- [z-code-block](llms/elements/z-code-block.txt): A syntax-highlighted code surface with an optional header and a copy button.
+- [z-terminal](llms/elements/z-terminal.txt): A terminal window for command walkthroughs. Copy a command or any selected snippet, and play a session back with typing, fading and looping.
+- [z-markdown](llms/elements/z-markdown.txt): Renders a markdown string with the Zest design system: GitHub-flavoured markdown, fenced code through z-code-block, sanitized by default.
+
+### Drag & drop
+
+- [z-draggable](llms/elements/z-draggable.txt): An item that can be picked up with the pointer and dropped on a drop target.
+- [z-drop-target](llms/elements/z-drop-target.txt): An area that accepts draggable items.
+- [z-sortable](llms/elements/z-sortable.txt): Drag to reorder its direct children.
+
+### Effects
+
+- [z-marquee](llms/elements/z-marquee.txt): An endless auto-scrolling row or column of content.
+- [z-pointer-follow](llms/elements/z-pointer-follow.txt): A custom cursor that trails the pointer.
+
+## Blocks (60)
+
+- [All Blocks Index](llms/blocks.txt): Complete categorized index of all 60 composition recipes.
+
+### Application
+
+- [App shell](llms/blocks/app-shell.txt): A sidebar-led application frame: brand and account pinned in the sidebar’s header and footer, nested project groups, and a content region that follows the selection.
+- [Settings panel](llms/blocks/settings-panel.txt): Tabs as a pure controller: the panels live outside z-tabs and simply follow its value, with a sticky action row underneath.
+- [Stats overview](llms/blocks/stats-overview.txt): A row of KPI cards: a label, a big number, and a badge for the trend.
+- [Data table](llms/blocks/data-table.txt): A filterable table with a search box, a status select, a live result count, and pagination.
+- [Activity feed](llms/blocks/activity-feed.txt): A card of recent events: avatar, one sentence, and a relative time.
+- [Team members](llms/blocks/team-members.txt): People with an inline role select on each row.
+- [Page header](llms/blocks/page-header.txt): Breadcrumbs, a title with metadata, and the page’s primary actions.
+- [Notification preferences](llms/blocks/notification-prefs.txt): Switches with a label and a one-line description each.
+
+### Forms
+
+- [Sign in](llms/blocks/sign-in.txt): A compact authentication card: labelled fields, a remember-me choice, a pending submit state, and a secondary provider.
+- [Sign up](llms/blocks/sign-up.txt): An account-creation card with name, email, password, and a terms checkbox.
+- [Verification code](llms/blocks/otp-verification.txt): A six-digit code entry that unlocks its button only once complete.
+- [Profile form](llms/blocks/profile-form.txt): Avatar controls, text fields, and a footer action row.
+- [Contact form](llms/blocks/contact-form.txt): A form with a select, a textarea, and a pending submit that ends in a toast.
+- [Payment form](llms/blocks/payment-form.txt): A plan choice and card fields with the right autocomplete hints.
+- [Newsletter signup](llms/blocks/newsletter-signup.txt): A single-line email capture on a quiet surface.
+
+### Feedback
+
+- [Upload progress](llms/blocks/upload-progress.txt): One toast id per job, updated in place from progress to outcome, so a long task never floods the stack.
+- [Empty state](llms/blocks/empty-state.txt): The first-run screen for a collection: what belongs here, and the one or two ways to start.
+- [Not found](llms/blocks/not-found.txt): A 404 screen that says what happened and offers two ways out.
+- [Loading skeleton](llms/blocks/loading-skeleton.txt): Placeholder shapes that match the content they stand in for.
+- [Cookie banner](llms/blocks/cookie-banner.txt): A compact consent bar with a clear accept and reject.
+
+### Overlays
+
+- [Command palette](llms/blocks/command-palette.txt): Rich, declarative command rows (avatars, badges, shortcuts), grouped results, a custom empty state, and a hint footer.
+- [Row actions](llms/blocks/row-actions.txt): An overflow menu on a list row that routes its destructive action through a confirmation dialog.
+- [Invite dialog](llms/blocks/invite-dialog.txt): A dialog with a field, a role select, and a footer action row.
+- [Filter sheet](llms/blocks/filter-sheet.txt): A side sheet of filters with Reset and Show results.
+- [Danger zone](llms/blocks/danger-zone.txt): A destructive action isolated in its own card and gated by a confirm dialog.
+
+### Marketing
+
+- [Hero](llms/blocks/hero.txt): A centered headline, supporting line, and two calls to action.
+- [Pricing](llms/blocks/pricing.txt): Three plan cards with the recommended one accented and badged.
+- [Feature grid](llms/blocks/feature-grid.txt): A bento of feature tiles, where spans signal what matters most.
+- [FAQ](llms/blocks/faq.txt): Questions in a single-open accordion.
+- [Footer](llms/blocks/footer-basic.txt): A brand blurb, two link columns, and a legal row under a divider.
+- [Mega footer](llms/blocks/footer-mega.txt): Four link columns beside a newsletter signup.
+- [Logo strip](llms/blocks/logo-strip.txt): A slow marquee of customer names under a short lead-in.
+- [Testimonials](llms/blocks/testimonial-grid.txt): Quote cards with an avatar, a name, and a role.
+- [Call to action](llms/blocks/cta.txt): A closing banner with one line, one sentence, and two actions.
+- [Compare plans](llms/blocks/compare-plans.txt): Plans side by side in a table, one row per feature.
+
+### Auth
+
+- [Forgot password](llms/blocks/forgot-password.txt): Ask for an email, send a reset link, and confirm with a toast.
+- [Reset password](llms/blocks/reset-password.txt): New password and confirmation, with the mismatch shown once the second field is done.
+- [Magic link](llms/blocks/magic-link.txt): Passwordless sign-in by email, with a fallback to a password.
+- [Two-factor](llms/blocks/two-factor.txt): A code entry with a tab for backup codes.
+- [Verify email](llms/blocks/verify-email.txt): A confirmation screen with the two things people need next.
+
+### Settings
+
+- [Members](llms/blocks/settings-members.txt): A member table under a header with the invite action.
+- [Integrations](llms/blocks/settings-integrations.txt): Connected apps with an on/off switch per row.
+- [API keys](llms/blocks/api-keys.txt): Masked keys with copy and revoke actions.
+- [Billing](llms/blocks/billing.txt): The current plan, seat usage, and an invoice table.
+- [Payment methods](llms/blocks/payment-methods.txt): Saved cards with a default badge and per-row actions.
+- [Invite user](llms/blocks/invite-user.txt): An inline invite form: email, role, send.
+- [User profile](llms/blocks/user-profile.txt): A profile header with status, badges, and a stat row.
+
+### Navigation
+
+- [Sidebar with groups](llms/blocks/sidebar-groups.txt): A sidebar with a pinned brand and account and nav items in labelled groups.
+- [Inset sidebar](llms/blocks/sidebar-inset.txt): A sidebar beside a content area that sits on its own surface.
+- [Simple navbar](llms/blocks/navbar-simple.txt): Brand, three links, and two actions in a bordered bar.
+- [Navbar with dropdowns](llms/blocks/navbar-dropdowns.txt): A navbar whose items open panels with a description under each destination.
+- [Floating navbar](llms/blocks/navbar-floating.txt): A compact pill that floats centered above the page.
+
+### Productivity
+
+- [Kanban](llms/blocks/kanban.txt): Three columns of cards you can reorder by dragging.
+- [Inbox](llms/blocks/inbox.txt): A message list beside a reading pane that follows the selection.
+- [Todo list](llms/blocks/todo-list.txt): Checkboxes with a live count of what’s left.
+- [Issue list](llms/blocks/issue-list.txt): Rows with a status dot, a title, a line of context, and a label.
+- [Leaderboard](llms/blocks/leaderboard.txt): A ranked list with a rank, an avatar, a name, and a score.
+- [Changelog](llms/blocks/changelog.txt): Versions in reverse order, each with a date and a short summary.
+
+### Ecommerce
+
+- [Shopping cart](llms/blocks/shopping-cart.txt): Line items with a name, a detail, and a price, then totals and a checkout button.
+- [Checkout](llms/blocks/checkout.txt): Shipping fields and delivery choice beside an order summary.
+
+## Optional
+
+- [Custom Elements Manifest](custom-elements.json): Machine-readable Custom Elements Manifest for all public elements.
+- [Architecture Reference](llms/architecture.txt): Full Zest Field & Control Architecture specification (Rules 1–33).

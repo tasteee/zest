@@ -4,7 +4,9 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"predev": "node ../scripts/build-llms.mjs",
 		"dev": "vite",
+		"prebuild": "node ../scripts/build-llms.mjs",
 		"build": "tsc --noEmit -p tsconfig.app.json && vite build",
 		"typecheck": "tsc --noEmit -p tsconfig.app.json",
 		"preview": "vite preview"

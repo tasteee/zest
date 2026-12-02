@@ -77,18 +77,23 @@
       "types": "./dist/svelte.d.ts"
     },
     "./custom-elements.json": "./custom-elements.json",
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt",
     "./package.json": "./package.json"
   },
   "files": [
     "dist/**",
     "custom-elements.json",
+    "llms.txt",
+    "llms-full.txt",
     "README.md",
     "CHANGELOG.md",
     "SUPPORT.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/check-css-templates.mjs && vite build && node scripts/copy-fonts.mjs && tsc -p tsconfig.build.json && node scripts/build-cem.mjs && node scripts/build-element-types.mjs && node scripts/build-jsx-types.mjs && node scripts/build-react-wrappers.mjs && node scripts/build-jsr.mjs && node scripts/check-release-surface.mjs",
+    "build": "node scripts/check-css-templates.mjs && vite build && node scripts/copy-fonts.mjs && tsc -p tsconfig.build.json && node scripts/build-cem.mjs && node scripts/build-llms.mjs && node scripts/build-element-types.mjs && node scripts/build-jsx-types.mjs && node scripts/build-react-wrappers.mjs && node scripts/build-jsr.mjs && node scripts/check-release-surface.mjs",
+    "build:llms": "node scripts/build-llms.mjs",
     "dev": "vite build && concurrently -k -n lib,site -c blue,green \"vite build --watch\" \"pnpm --filter @tasteee/zest-site dev\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",

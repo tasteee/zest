@@ -1,4 +1,5 @@
 import { ColorPalette } from '@app/docs/ColorPalette'
+import { PageLlmsLink } from '@app/docs/PageLlmsLink'
 import { PaletteNotice } from '@app/docs/PaletteNotice'
 import { ReportIssue } from '@app/docs/ReportIssue'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
@@ -420,6 +421,7 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 
 				<main className="DocsMain">
 					<PaletteNotice />
+					{section && <PageLlmsLink section={section} slug={slug} />}
 					{children}
 					{section && slug && <Pager section={section} slug={slug} />}
 					{section && <ReportIssue section={section} slug={slug} />}

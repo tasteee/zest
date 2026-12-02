@@ -368,6 +368,10 @@ for (const framework of ['vue', 'svelte']) {
 }
 if (packageJson.exports?.['./*']?.import !== './dist/elements/*.js') failures.push('package element import wildcard is missing')
 if (packageJson.exports?.['./*']?.types !== './dist/elements/*.d.ts') failures.push('package element types wildcard is missing')
+for (const file of ['llms.txt', 'llms-full.txt']) {
+	if (packageJson.exports?.[`./${file}`] !== `./${file}`) failures.push(`package ${file} subpath is missing`)
+	if (!existsSync(join(root, file))) failures.push(`${file} is missing`)
+}
 
 if (!existsSync(join(root, 'jsr.json'))) {
 	failures.push('jsr.json is missing')
