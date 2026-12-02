@@ -1,0 +1,91 @@
+/*
+ * Zest Theme Preset: Brutalist
+ *
+ * Unapologetic neo-brutalist graphic pop. Thick 2px structural ink borders,
+ * hard zero-blur offset card shadows, sharp boxy geometry, warm cream paper
+ * with electric cobalt & magenta accents, and chunky 2.25px icon strokes.
+ *
+ * Usage:
+ *   @import "@tasteee/zest/ink.css";
+ *   @import "@tasteee/zest/themes/brutalist.css";
+ */
+
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Outfit";
+	--base-mono-font-family: "DM Mono";
+	--font-heading: var(--font-sans);
+	--font-heading-weight: 700;
+	--font-heading-tracking-scale: 0.9;
+
+	--base-radius: 0.25rem;
+	--base-neutral-hue: 92;
+	--base-neutral-chroma: 0.012;
+
+	--control-surface: var(--surface-overlay);
+	--control-border-width: 2px;
+	--card-surface: var(--surface-overlay);
+	--card-shadow: var(--shadow-card);
+	--focus-ring-offset: 2px;
+	--icon-stroke-width: 2.25;
+}
+
+/* Dark acid-pop brutalist palette */
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #111111;
+	--color-neutral-1: #1a1a1a;
+	--color-neutral-2: #242424;
+	--color-neutral-3: #e8e8e0;
+	--color-neutral-4: #ffffff;
+	--color-neutral-5: #9a9a90;
+	--color-neutral-6: #c4c4b8;
+	--color-neutral-7: #e2e2d8;
+	--color-neutral-8: #f5f5ec;
+	--color-neutral-9: #ffffff;
+
+	--accent-primary: oklch(0.88 0.21 118);
+	--accent-secondary: oklch(0.73 0.24 342);
+	--accent-tertiary: oklch(0.79 0.16 210);
+	--status-success: oklch(0.82 0.2 145);
+	--status-warning: oklch(0.86 0.18 90);
+	--status-danger: oklch(0.68 0.24 26);
+
+	--on-accent: #111111;
+	--surface-selection: oklch(0.88 0.21 118);
+	--text-selection: #111111;
+
+	--shadow-card: 4px 4px 0 0 #f5f5ec;
+	--shadow-overlay: 5px 5px 0 0 #f5f5ec;
+	--shadow-modal: 8px 8px 0 0 #f5f5ec;
+}
+
+/* Light warm cream & pitch-black ink brutalist palette */
+[data-theme="light"] {
+	--color-neutral-0: oklch(0.968 0.022 95);
+	--color-neutral-1: #ffffff;
+	--color-neutral-2: oklch(0.935 0.032 94);
+	--color-neutral-3: #141414;
+	--color-neutral-4: #000000;
+	--color-neutral-5: #52524c;
+	--color-neutral-6: #383834;
+	--color-neutral-7: #222220;
+	--color-neutral-8: #111111;
+	--color-neutral-9: #000000;
+
+	--accent-primary: oklch(0.55 0.25 264);
+	--accent-secondary: oklch(0.6 0.25 352);
+	--accent-tertiary: oklch(0.64 0.19 152);
+	--status-success: oklch(0.52 0.18 150);
+	--status-warning: oklch(0.58 0.17 72);
+	--status-danger: oklch(0.55 0.23 26);
+
+	--on-accent: #ffffff;
+	--surface-selection: oklch(0.88 0.18 102);
+	--text-selection: #000000;
+
+	--shadow-card: 4px 4px 0 0 #141414;
+	--shadow-overlay: 5px 5px 0 0 #141414;
+	--shadow-modal: 8px 8px 0 0 #141414;
+}
