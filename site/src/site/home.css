@@ -1,0 +1,1865 @@
+/* ════════════════════════════════════════════════════════════
+   Zest Showcase Homepage (/)
+   Token-driven architectural styling. Every color, surface,
+   border, radius, shadow, and font follows live Zest presets,
+   Theme Studio dials, light/dark scheme, and compact density.
+   ════════════════════════════════════════════════════════════ */
+
+.HomePage {
+	--home-max-w: 84rem;
+	--home-gutter: clamp(0.875rem, 2.4vw, 2rem);
+	--home-line: color-mix(in oklch, var(--border-default) 88%, transparent);
+	--home-line-subtle: color-mix(in oklch, var(--border-default) 52%, transparent);
+	min-block-size: 100dvh;
+	background: var(--surface-page);
+	color: var(--text-primary);
+	overflow-x: clip;
+}
+
+/* ── Sticky top navigation bar ────────────────────────────── */
+
+.HomeTopbarBand {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: var(--layer-toolbar, 40);
+	max-inline-size: var(--home-max-w);
+	margin-inline: auto;
+	padding: clamp(0.625rem, 1.4vw, 1rem) var(--home-gutter) 0;
+	background: var(--surface-page);
+}
+
+.HomeTopbarBand::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: 100%;
+	block-size: 1rem;
+	background: linear-gradient(var(--surface-page), transparent);
+	pointer-events: none;
+}
+
+.HomeTopbar {
+	border-width: var(--control-border-width, 1px);
+	border-color: var(--home-line);
+	background: color-mix(in oklab, var(--surface-default) 45%, var(--surface-page));
+}
+
+.HomeMobileMenuBtn {
+	display: none;
+}
+
+.HomeVersionPill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.125rem 0.45rem;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-full, 999px);
+	background: var(--surface-subtle);
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--text-secondary);
+	letter-spacing: 0.02em;
+	flex-shrink: 0;
+}
+
+.HomeSearchBtn {
+	min-inline-size: 11.5rem;
+}
+
+/* ── Main container ───────────────────────────────────────── */
+
+.HomeMain {
+	max-inline-size: var(--home-max-w);
+	margin-inline: auto;
+	padding-inline: var(--home-gutter);
+	padding-block-end: clamp(4rem, 8vw, 7rem);
+}
+
+.HomeMonoTag {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--text-secondary);
+	letter-spacing: 0.02em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+
+.HomeHero {
+	position: relative;
+	padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+	isolation: isolate;
+}
+
+/* Subtle architectural drafting grid — pure 1px hairlines, zero neon glow */
+.HomeHeroGridBg {
+	position: absolute;
+	inset: 0 calc(var(--home-gutter) * -0.5);
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, var(--home-line-subtle) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--home-line-subtle) 1px, transparent 1px);
+	background-size: 48px 48px;
+	background-position: top center;
+	-webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 24%, #000 18%, transparent 78%);
+	mask-image: radial-gradient(ellipse 78% 72% at 50% 24%, #000 18%, transparent 78%);
+	opacity: 0.7;
+}
+
+.HomeHeroInner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	max-inline-size: 62rem;
+	margin-inline: auto;
+}
+
+.HeroEyebrowPill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.3125rem 0.75rem 0.3125rem 0.625rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-full, 999px);
+	background: var(--surface-default);
+	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	text-decoration: none;
+	max-inline-size: 100%;
+	flex-wrap: wrap;
+	justify-content: center;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.HeroEyebrowPill:hover {
+	border-color: var(--border-strong);
+	color: var(--text-primary);
+	background: var(--surface-subtle);
+}
+
+.HeroEyebrowSep {
+	color: var(--text-tertiary);
+}
+
+.HeroHeadline {
+	margin: 1.5rem 0 0;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: clamp(2.35rem, 6.2vw, 4.65rem);
+	font-weight: var(--font-heading-weight, 700);
+	line-height: 1.03;
+	letter-spacing: calc(-0.038em * var(--font-heading-tracking-scale, 1));
+	color: var(--text-strong, var(--text-primary));
+	text-wrap: balance;
+}
+
+.HeroHeadlineMuted {
+	color: var(--text-secondary);
+}
+
+.HeroLede {
+	margin: 1.35rem 0 0;
+	max-inline-size: 58ch;
+	font-size: clamp(0.975rem, 1.55vw, 1.15rem);
+	line-height: 1.6;
+	color: var(--text-secondary);
+	text-wrap: pretty;
+}
+
+.HeroActionRow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.625rem;
+	margin-block-start: 2rem;
+}
+
+/* Interactive package-manager install pill */
+.HeroInstallPill {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: stretch;
+	margin-block-start: 1.5rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--surface-default);
+	box-shadow: var(--card-shadow, none);
+	overflow: clip;
+	max-inline-size: 100%;
+}
+
+.HeroInstallTabs {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+	padding: 0.25rem 0.375rem;
+	border-block-end: 1px solid var(--home-line-subtle);
+	background: var(--surface-subtle);
+}
+
+.HeroInstallTab {
+	appearance: none;
+	border: 0;
+	border-radius: var(--radius-sm);
+	padding: 0.1875rem 0.55rem;
+	background: transparent;
+	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	cursor: pointer;
+	transition:
+		color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.HeroInstallTab:hover {
+	color: var(--text-primary);
+}
+
+.HeroInstallTab.is-active {
+	background: var(--surface-default);
+	color: var(--text-primary);
+}
+
+.HeroInstallRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+	min-inline-size: 0;
+}
+
+.HeroInstallCmd {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--text-primary);
+	white-space: nowrap;
+	overflow-x: auto;
+	min-inline-size: 0;
+}
+
+.HeroInstallPrompt {
+	color: var(--accent-secondary);
+	user-select: none;
+}
+
+.HeroInstallCopy {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	flex-shrink: 0;
+	padding: 0.3125rem 0.625rem;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-sm);
+	background: var(--surface-page);
+	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	cursor: pointer;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.HeroInstallCopy:hover {
+	border-color: var(--border-strong);
+	color: var(--text-primary);
+	background: var(--surface-subtle);
+}
+
+/* 4-column hairline spec strip */
+.HeroSpecStrip {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	inline-size: 100%;
+	margin: 2.75rem 0 0;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--card-surface, transparent);
+	box-shadow: var(--card-shadow, none);
+	overflow: clip;
+}
+
+.HeroSpecCell {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: start;
+	gap: 0.25rem;
+	padding: 1rem 1.125rem;
+	border-inline-end: 1px solid var(--home-line-subtle);
+	min-inline-size: 0;
+}
+
+.HeroSpecCell:last-child {
+	border-inline-end: 0;
+}
+
+.HeroSpecLabel {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-secondary);
+}
+
+.HeroSpecValue {
+	margin: 0;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: 1.75rem;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-strong, var(--text-primary));
+}
+
+.HeroSpecDetail {
+	margin: 0;
+	font-size: 0.75rem;
+	color: var(--text-secondary);
+	line-height: 1.4;
+}
+
+/* ════════════════════════════════════════════════════════════
+   Centerpiece Interactive Showcase Workbench
+   ════════════════════════════════════════════════════════════ */
+
+.HomeWorkbenchSection {
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+}
+
+.WorkbenchControlDeck {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+.WorkbenchAppTabs {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.WorkbenchAppTab {
+	appearance: none;
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 0.625rem 0.875rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--card-surface, transparent);
+	color: var(--text-secondary);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	min-inline-size: 0;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter);
+}
+
+.WorkbenchAppTab:hover {
+	border-color: var(--border-strong);
+	color: var(--text-primary);
+	background: var(--surface-default);
+}
+
+.WorkbenchAppTab.is-active {
+	border-color: var(--accent-primary);
+	background: var(--surface-default);
+	color: var(--text-primary);
+	box-shadow: var(--card-shadow, none);
+}
+
+.WorkbenchAppTabIcon {
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	inline-size: 1.875rem;
+	block-size: 1.875rem;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--home-line-subtle);
+	background: var(--surface-subtle);
+	color: var(--text-secondary);
+	transition: color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter);
+}
+
+.WorkbenchAppTab.is-active .WorkbenchAppTabIcon {
+	background: color-mix(in oklch, var(--accent-secondary) 16%, transparent);
+	border-color: color-mix(in oklch, var(--accent-secondary) 38%, transparent);
+	color: var(--accent-secondary);
+}
+
+.WorkbenchAppTabText {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.WorkbenchAppTabTitle {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.WorkbenchAppTabSub {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--text-secondary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Live Theme & Density Strip */
+.WorkbenchThemeStrip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	padding: 0.5rem 0.75rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--surface-default);
+}
+
+.WorkbenchPresetPills {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-inline-size: 0;
+	flex: 1 1 auto;
+}
+
+.WorkbenchStripLabel {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-secondary);
+	flex-shrink: 0;
+}
+
+.WorkbenchPresetScroll {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	flex-wrap: wrap;
+	min-inline-size: 0;
+}
+
+.WorkbenchPresetBtn {
+	appearance: none;
+	border: 1px solid transparent;
+	border-radius: var(--radius-md);
+	padding: 0.25rem 0.6rem;
+	background: transparent;
+	color: var(--text-secondary);
+	font: inherit;
+	font-size: 0.75rem;
+	font-weight: 500;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter);
+}
+
+.WorkbenchPresetBtn:hover {
+	color: var(--text-primary);
+	background: var(--surface-subtle);
+}
+
+.WorkbenchPresetBtn.is-active {
+	border-color: var(--border-strong);
+	background: var(--surface-page);
+	color: var(--text-primary);
+}
+
+.WorkbenchRightDials {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.WorkbenchDensitySeg {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px;
+	gap: 2px;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+}
+
+.WorkbenchSegBtn {
+	appearance: none;
+	border: 0;
+	border-radius: var(--radius-sm);
+	padding: 0.2rem 0.55rem;
+	background: transparent;
+	color: var(--text-secondary);
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 500;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter);
+}
+
+.WorkbenchSegBtn:hover {
+	color: var(--text-primary);
+}
+
+.WorkbenchSegBtn.is-active {
+	background: var(--surface-subtle);
+	color: var(--text-primary);
+}
+
+.WorkbenchResetBtn {
+	appearance: none;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	color: var(--text-secondary);
+	cursor: pointer;
+}
+
+.WorkbenchResetBtn:hover {
+	color: var(--text-primary);
+	border-color: var(--border-strong);
+}
+
+.WorkbenchStudioLink {
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--text-secondary);
+	text-decoration: none;
+	white-space: nowrap;
+	padding-inline-start: 0.25rem;
+	transition: color var(--motion-fast) var(--ease-enter);
+}
+
+.WorkbenchStudioLink:hover {
+	color: var(--text-primary);
+}
+
+/* Architectural App Frame */
+.WorkbenchFrame {
+	border: var(--control-border-width, 1px) solid var(--border-default);
+	border-radius: var(--radius-xl, var(--radius-lg));
+	background: var(--surface-page);
+	box-shadow: var(--card-shadow, none);
+	overflow: clip;
+	container: workbench / inline-size;
+}
+
+.WorkbenchChromeBar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.625rem 1rem;
+	border-block-end: 1px solid var(--home-line);
+	background: var(--surface-default);
+}
+
+.WorkbenchDots {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	flex-shrink: 0;
+}
+
+.WorkbenchDots span {
+	inline-size: 0.5625rem;
+	block-size: 0.5625rem;
+	border-radius: 999px;
+	border: 1px solid var(--border-strong);
+	background: var(--surface-subtle);
+}
+
+.WorkbenchAddress {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.2rem 0.75rem;
+	border: 1px solid var(--home-line-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--text-secondary);
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.WorkbenchChromeMeta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	flex-shrink: 0;
+}
+
+.WorkbenchChromeSep {
+	color: var(--text-tertiary);
+}
+
+.WorkbenchViewport {
+	padding: clamp(0.875rem, 2vw, 1.375rem);
+	background: var(--surface-page);
+	min-inline-size: 0;
+}
+
+.WorkbenchFooterStrip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	padding: 0.625rem 1rem;
+	border-block-start: 1px solid var(--home-line);
+	background: var(--surface-default);
+	font-size: 0.75rem;
+	color: var(--text-secondary);
+}
+
+.WorkbenchFooterLeft,
+.WorkbenchFooterRight {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-inline-size: 0;
+}
+
+.WorkbenchFooterLeft svg {
+	color: var(--status-success);
+	flex-shrink: 0;
+}
+
+.WorkbenchFooterLeft code {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--text-primary);
+}
+
+/* ── Mini-Apps internals ──────────────────────────────────── */
+
+.MiniApp {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-inline-size: 0;
+}
+
+.MiniAppToolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.MiniAppToolbarGroup {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+	min-inline-size: 0;
+}
+
+.MiniSearchInput {
+	inline-size: min(12.5rem, 100%);
+}
+
+.MiniEnvSelect {
+	inline-size: 8.75rem;
+}
+
+.MiniChipRow {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	flex-wrap: wrap;
+}
+
+.MiniKpiGrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.MiniKpiCard {
+	padding: 0.875rem 1rem;
+}
+
+.MiniKpiHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-block-end: 0.25rem;
+}
+
+.MiniKpiLabel {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-secondary);
+}
+
+.MiniSaasSplit {
+	display: grid;
+	grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+	gap: 0.75rem;
+	align-items: stretch;
+}
+
+.MiniChartCard,
+.MiniSideCard,
+.MiniTableCard,
+.MiniAuthCard {
+	padding: 1rem;
+	min-inline-size: 0;
+}
+
+.MiniCardHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.625rem;
+	flex-wrap: wrap;
+}
+
+.MiniMeterStack,
+.MiniSwitchStack,
+.MiniQuotaStack,
+.MiniStudioControls,
+.MiniAttachmentList,
+.MiniRosterList {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+.MiniTableWrap {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	max-inline-size: 100%;
+}
+
+.MiniStatusCell,
+.MiniOwnerCell {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	white-space: nowrap;
+}
+
+/* Studio Console + AI Workspace split frames */
+.MiniStudioTransport {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.625rem;
+	flex-wrap: wrap;
+	padding: 0.5rem 0.75rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-default);
+}
+
+.MiniTimecode {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+	padding: 0.2rem 0.55rem;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-sm);
+	background: var(--surface-page);
+	color: var(--text-primary);
+}
+
+.MiniSplitFrame {
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--surface-default);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	max-inline-size: 100%;
+}
+
+.MiniSplitFrame > z-resizable-panels {
+	min-block-size: 27rem;
+	min-inline-size: 46rem;
+}
+
+.MiniAiSplitFrame > z-resizable-panels {
+	min-block-size: 34rem;
+}
+
+.MiniPane {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 0.875rem;
+	block-size: 100%;
+	background: var(--surface-page);
+	min-inline-size: 0;
+}
+
+.MiniPaneTitle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-secondary);
+}
+
+.MiniPaneNote {
+	margin-block-start: auto;
+	padding-block-start: 0.625rem;
+	border-block-start: 1px solid var(--home-line-subtle);
+	font-size: 0.72rem;
+	color: var(--text-secondary);
+	line-height: 1.45;
+}
+
+/* AI Workspace chat pane */
+.MiniAiChatPane {
+	justify-content: space-between;
+}
+
+.MiniAiStream {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	max-block-size: 25rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-inline-end: 0.25rem;
+}
+
+.MiniAiBubble {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.75rem;
+	border: 1px solid var(--home-line-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-default);
+}
+
+.MiniAiBubble.is-user {
+	background: var(--surface-subtle);
+}
+
+.MiniAiBubbleMeta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.MiniAiBubbleText {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--text-primary);
+}
+
+.MiniAiCodeWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-inline-size: 0;
+}
+
+.MiniAiComposer {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding-block-start: 0.625rem;
+	border-block-start: 1px solid var(--home-line-subtle);
+}
+
+.MiniComposerRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+/* Access & Auth mini-app */
+.MiniAuthGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	align-items: start;
+}
+
+.MiniAuthRight {
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+	min-inline-size: 0;
+}
+
+.MiniCardFooter {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	padding-block-start: 0.75rem;
+	border-block-start: 1px solid var(--home-line-subtle);
+}
+
+.MiniOtpWrap {
+	display: flex;
+	justify-content: flex-start;
+	overflow-x: auto;
+	padding-block: 0.25rem;
+}
+
+.MiniOtpHint {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.MiniRosterRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding-block: 0.375rem;
+	border-block-start: 1px solid var(--home-line-subtle);
+}
+
+.MiniRosterRow:first-child {
+	border-block-start: 0;
+}
+
+.MiniRosterInfo {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.MiniRosterName {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--text-primary);
+}
+
+.MiniRosterEmail {
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	color: var(--text-secondary);
+}
+
+/* Container queries inside Workbench */
+@container workbench (inline-size < 54rem) {
+	.MiniKpiGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.MiniSaasSplit,
+	.MiniAuthGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container workbench (inline-size < 30rem) {
+	.MiniKpiGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ════════════════════════════════════════════════════════════
+   Shared Section Rhythm
+   ════════════════════════════════════════════════════════════ */
+
+.HomeSection {
+	padding-block-start: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.HomeSectionHead {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+	margin-block-end: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.HomeSectionCopy {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	max-inline-size: 46rem;
+}
+
+.HomeSectionTitle {
+	margin: 0;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+	font-weight: var(--font-heading-weight, 700);
+	line-height: 1.08;
+	letter-spacing: calc(-0.03em * var(--font-heading-tracking-scale, 1));
+	color: var(--text-strong, var(--text-primary));
+	text-wrap: balance;
+}
+
+.HomeSectionLede {
+	margin: 0;
+	font-size: clamp(0.9375rem, 1.3vw, 1.05rem);
+	line-height: 1.6;
+	color: var(--text-secondary);
+	max-inline-size: 60ch;
+	text-wrap: pretty;
+}
+
+.HomeSectionLede code {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+	color: var(--text-primary);
+}
+
+.HomeSectionLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.45rem 0.85rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-default);
+	color: var(--text-primary);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.HomeSectionLink:hover {
+	border-color: var(--border-strong);
+	background: var(--surface-subtle);
+}
+
+/* ════════════════════════════════════════════════════════════
+   01. Seven Identities Gallery
+   ════════════════════════════════════════════════════════════ */
+
+.IdentityGrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.IdentityCard.is-featured {
+	grid-column: span 2;
+}
+
+.IdentityCard {
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+	padding: 1.125rem;
+	border: var(--control-border-width, 1px) solid var(--border-default);
+	border-radius: var(--radius-lg);
+	background: var(--surface-page);
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+	box-shadow: var(--card-shadow, none);
+	min-inline-size: 0;
+	transition: border-color var(--motion-fast) var(--ease-enter);
+}
+
+.IdentityCard.is-active {
+	border-color: var(--accent-primary);
+}
+
+.IdentityCardTop {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.IdentityNameRow {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.IdentityName {
+	margin: 0;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: 1.0625rem;
+	font-weight: var(--font-heading-weight, 700);
+	color: var(--text-strong, var(--text-primary));
+}
+
+.IdentityTagline {
+	margin: 0.3rem 0 0;
+	font-size: 0.78rem;
+	line-height: 1.45;
+	color: var(--text-secondary);
+}
+
+.IdentitySpecimenCard {
+	padding: 0.875rem;
+}
+
+.IdentitySpecimenRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.IdentityFooter {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	margin-block-start: auto;
+	padding-block-start: 0.625rem;
+	border-block-start: 1px solid var(--border-default);
+}
+
+.IdentityDials {
+	font-size: 0.72rem;
+	color: var(--text-secondary);
+}
+
+.IdentityImport {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--text-secondary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ════════════════════════════════════════════════════════════
+   02. Architectural Bento
+   ════════════════════════════════════════════════════════════ */
+
+.BentoGrid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.BentoTile {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 1.25rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--card-surface, var(--surface-default));
+	box-shadow: var(--card-shadow, none);
+	min-inline-size: 0;
+}
+
+.BentoTile.is-wide {
+	grid-column: span 2;
+}
+
+.BentoTile.is-full {
+	grid-column: 1 / -1;
+}
+
+.BentoTileHead {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+}
+
+.BentoIcon {
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	color: var(--accent-secondary);
+}
+
+.BentoTitle {
+	margin: 0;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: 1.025rem;
+	font-weight: var(--font-heading-weight, 650);
+	line-height: 1.25;
+	color: var(--text-strong, var(--text-primary));
+}
+
+.BentoDesc {
+	margin: 0.35rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--text-secondary);
+}
+
+.BentoDesc code {
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+	color: var(--text-primary);
+}
+
+.BentoWell {
+	margin-block-start: auto;
+	padding: 1rem;
+	border: 1px solid var(--home-line-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	min-inline-size: 0;
+}
+
+.BentoSlugPrefix {
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	color: var(--text-secondary);
+}
+
+.BentoDialRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	margin-block-end: 0.75rem;
+}
+
+.BentoDialControl {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	flex: 1 1 8rem;
+	font-size: 0.75rem;
+	color: var(--text-secondary);
+}
+
+.BentoDialControl input[type='range'] {
+	inline-size: 100%;
+	accent-color: var(--accent-secondary);
+	cursor: pointer;
+}
+
+.BentoBorderToggle {
+	display: inline-flex;
+	padding: 2px;
+	gap: 2px;
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-default);
+}
+
+.BentoScopedBox {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.BentoBars {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.BentoBarRow {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.BentoBarMeta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.75rem;
+}
+
+.BentoBarMeta code {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.BentoBarTrack {
+	block-size: 0.375rem;
+	border-radius: var(--radius-full, 999px);
+	background: var(--surface-subtle);
+	overflow: clip;
+}
+
+.BentoBarFill {
+	block-size: 100%;
+	border-radius: var(--radius-full, 999px);
+	background: linear-gradient(90deg, var(--accent-secondary), var(--accent-tertiary));
+}
+
+.BentoA11yWell {
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+}
+
+.BentoKbdRow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.BentoKbdGroup {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-size: 0.75rem;
+	color: var(--text-secondary);
+}
+
+.BentoCodeWrap {
+	margin-block-start: auto;
+	border: 1px solid var(--home-line-subtle);
+	border-radius: var(--radius-md);
+	overflow: clip;
+	min-inline-size: 0;
+}
+
+.BentoAiBanner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	flex-wrap: wrap;
+}
+
+.BentoAiActions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.HomeSubtleBtn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.4375rem 0.75rem;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-page);
+	color: var(--text-primary);
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.HomeSubtleBtn:hover {
+	border-color: var(--border-strong);
+	background: var(--surface-subtle);
+}
+
+/* ════════════════════════════════════════════════════════════
+   03. Multi-Framework Comparison
+   ════════════════════════════════════════════════════════════ */
+
+.FrameworkTabStrip {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px;
+	gap: 2px;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-md);
+	background: var(--surface-default);
+	flex-wrap: wrap;
+}
+
+.FrameworkSplit {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--surface-default);
+	box-shadow: var(--card-shadow, none);
+	overflow: clip;
+}
+
+.FrameworkCodePane {
+	border-inline-end: 1px solid var(--home-line);
+	background: var(--surface-page);
+	min-inline-size: 0;
+}
+
+.FrameworkLivePane {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.FrameworkLiveHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.625rem 1rem;
+	border-block-end: 1px solid var(--home-line-subtle);
+	background: var(--surface-default);
+}
+
+.FrameworkLiveStage {
+	display: grid;
+	place-items: center;
+	flex: 1;
+	padding: clamp(1rem, 3vw, 2rem);
+	background: var(--surface-page);
+}
+
+.FrameworkLiveStage > z-card {
+	inline-size: 100%;
+	max-inline-size: 24rem;
+}
+
+/* ════════════════════════════════════════════════════════════
+   04. Live Component Catalog Explorer
+   ════════════════════════════════════════════════════════════ */
+
+.CatalogFilterBar {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	flex-wrap: wrap;
+	margin-block-end: 1.25rem;
+}
+
+.CatalogGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr));
+	gap: 1rem;
+}
+
+.CatalogCard {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-lg);
+	background: var(--card-surface, transparent);
+	box-shadow: var(--card-shadow, none);
+	overflow: clip;
+	min-inline-size: 0;
+	transition: border-color var(--motion-fast) var(--ease-enter);
+}
+
+.CatalogCard:hover {
+	border-color: var(--border-strong);
+}
+
+.CatalogCardPreview {
+	display: grid;
+	place-items: center;
+	min-block-size: 7.25rem;
+	padding: 1rem;
+	border-block-end: 1px solid var(--home-line-subtle);
+	background: var(--surface-default);
+}
+
+.CatalogCardPreview > * {
+	max-inline-size: 100%;
+}
+
+.CatalogInlineRow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.625rem;
+	flex-wrap: wrap;
+}
+
+.CatalogCardBody {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	padding: 0.875rem 1rem 1rem;
+}
+
+.CatalogCardHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.CatalogCardTitle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	text-decoration: none;
+}
+
+.CatalogCardTitle:hover {
+	color: var(--accent-secondary);
+}
+
+.CatalogTag {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--text-secondary);
+}
+
+.CatalogCardBlurb {
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.45;
+	color: var(--text-secondary);
+}
+
+/* ════════════════════════════════════════════════════════════
+   Closing CTA & Footer
+   ════════════════════════════════════════════════════════════ */
+
+.HomeCtaBand {
+	margin-block-start: clamp(4.5rem, 9vw, 7.5rem);
+	padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+	border: var(--control-border-width, 1px) solid var(--home-line);
+	border-radius: var(--radius-xl, var(--radius-lg));
+	background: var(--surface-default);
+	box-shadow: var(--card-shadow, none);
+}
+
+.HomeCtaInner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 1rem;
+	max-inline-size: 42rem;
+	margin-inline: auto;
+}
+
+.HomeCtaTitle {
+	margin: 0;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+	font-weight: var(--font-heading-weight, 700);
+	line-height: 1.08;
+	letter-spacing: calc(-0.03em * var(--font-heading-tracking-scale, 1));
+	color: var(--text-strong, var(--text-primary));
+	text-wrap: balance;
+}
+
+.HomeCtaCopy {
+	margin: 0;
+	font-size: 0.975rem;
+	line-height: 1.6;
+	color: var(--text-secondary);
+	text-wrap: pretty;
+}
+
+.HomeCtaCopy code {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+	color: var(--text-primary);
+}
+
+.HomeCtaActions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.625rem;
+	margin-block-start: 0.5rem;
+}
+
+.HomeFooter {
+	border-block-start: 1px solid var(--home-line);
+	background: var(--surface-page);
+}
+
+.HomeFooterGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+	gap: 2.5rem;
+	max-inline-size: var(--home-max-w);
+	margin-inline: auto;
+	padding: clamp(2.5rem, 5vw, 4rem) var(--home-gutter);
+}
+
+.HomeFooterBrandCol {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.875rem;
+}
+
+.HomeFooterAbout {
+	margin: 0;
+	max-inline-size: 30ch;
+	font-size: 0.84rem;
+	line-height: 1.55;
+	color: var(--text-secondary);
+}
+
+.HomeFooterCol {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.HomeFooterCol h3 {
+	margin: 0 0 0.25rem;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-secondary);
+}
+
+.HomeFooterCol a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: 0.84rem;
+	color: var(--text-secondary);
+	text-decoration: none;
+	transition: color var(--motion-fast) var(--ease-enter);
+}
+
+.HomeFooterCol a:hover {
+	color: var(--text-primary);
+}
+
+/* Mobile drawer nav */
+.HomeMobileDrawerNav {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.5rem 0;
+}
+
+.HomeMobileDrawerNav a {
+	padding: 0.625rem 0.75rem;
+	border-radius: var(--radius-md);
+	color: var(--text-primary);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.HomeMobileDrawerNav a:hover {
+	background: var(--surface-subtle);
+}
+
+/* Focus indicators */
+.WorkbenchAppTab:focus-visible,
+.WorkbenchPresetBtn:focus-visible,
+.WorkbenchSegBtn:focus-visible,
+.WorkbenchResetBtn:focus-visible,
+.HeroInstallTab:focus-visible,
+.HeroInstallCopy:focus-visible,
+.HomeSubtleBtn:focus-visible,
+.HomeSectionLink:focus-visible,
+.HeroEyebrowPill:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: var(--focus-ring-offset, 0px);
+}
+
+/* ── Progressive-enhancement scroll reveal (Modern Web Guidance) ── */
+@media (prefers-reduced-motion: no-preference) {
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		@keyframes home-section-reveal {
+			from {
+				translate: 0 16px;
+				scale: 0.992;
+			}
+			to {
+				translate: 0 0;
+				scale: 1;
+			}
+		}
+
+		.HomeSection {
+			animation: home-section-reveal auto linear backwards;
+			animation-timeline: view();
+			animation-range: entry 0% entry 24%;
+		}
+	}
+}
+
+/* ── Responsive breakpoints (zero horizontal scroll down to 320px) ── */
+
+@media (max-width: 1180px) {
+	.IdentityGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.IdentityCard.is-featured {
+		grid-column: span 2;
+	}
+}
+
+@media (max-width: 1024px) {
+	.WorkbenchAppTabs {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.BentoGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.BentoTile.is-wide {
+		grid-column: span 2;
+	}
+
+	.FrameworkSplit {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.FrameworkCodePane {
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--home-line);
+	}
+}
+
+@media (max-width: 860px) {
+	.HomeMobileMenuBtn {
+		display: inline-grid;
+	}
+
+	.HomeNavLinks,
+	.HomeVersionPill {
+		display: none;
+	}
+
+	.HomeSearchBtn {
+		min-inline-size: 0;
+	}
+
+	.HeroSpecStrip {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.HeroSpecCell:nth-child(2) {
+		border-inline-end: 0;
+	}
+
+	.HeroSpecCell:nth-child(1),
+	.HeroSpecCell:nth-child(2) {
+		border-block-end: 1px solid var(--home-line-subtle);
+	}
+
+	.HomeFooterGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.WorkbenchAppTabs,
+	.BentoGrid,
+	.IdentityGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.BentoTile.is-wide,
+	.IdentityCard.is-featured {
+		grid-column: span 1;
+	}
+
+	.HomeSearchBtn .DocsSearchText,
+	.HomeSearchBtn kbd {
+		display: none;
+	}
+
+	.HomeSearchBtn {
+		padding: 0;
+		inline-size: 2.25rem;
+		justify-content: center;
+		border-color: transparent;
+		background: transparent;
+	}
+
+	.WorkbenchChromeMeta {
+		display: none;
+	}
+
+	.HeroSpecStrip {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.HeroSpecCell {
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--home-line-subtle);
+	}
+
+	.HeroSpecCell:last-child {
+		border-block-end: 0;
+	}
+
+	.HomeFooterGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

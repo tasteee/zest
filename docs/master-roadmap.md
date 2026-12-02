@@ -127,7 +127,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
   - `z-virtual-list`
   - `z-chart`
   - `z-file-attachment`, `z-attachment-chip`
-- [ ] **Showcase Homepage at `/`:** Replace the `/docs` redirect in [`site/src/App.tsx`](../site/src/App.tsx#L9-L19) with a high-craft interactive showcase proving taste and versatility in 3 seconds — live switchable mini-apps (SaaS Dashboard, Dense Creative/Audio Editor, AI Workspace, Marketing/Auth) wired directly to the live Theme & Density bar.
+- [x] **Showcase Homepage at `/`:** Replace the `/docs` redirect in [`site/src/App.tsx`](../site/src/App.tsx#L9-L19) with a high-craft interactive showcase proving taste and versatility in 3 seconds — live switchable mini-apps (SaaS Dashboard, Dense Creative/Audio Editor, AI Workspace, Marketing/Auth) wired directly to the live Theme & Density bar.
 - [x] **`llms.txt` & AI-Agent Composition Guide:** Auto-generate `llms.txt` and `llms-full.txt` from `custom-elements.json` + `architecture.md` + block recipes so AI coding assistants (Cursor, Antigravity, Claude Code, Copilot) generate accurate, idiomatic Zest code on the first try.
 
 ---

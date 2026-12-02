@@ -181,7 +181,7 @@ export const ColorPalette = () => {
 				<div className="colorPaletteTopHead">
 					<strong>Theme Studio</strong>
 					<div className="colorPaletteTopActions">
-						<Link href="/guide/theme-studio" className="colorPaletteOpenStudio" onClick={closeDetails}>
+						<Link href="~/docs/guide/theme-studio" className="colorPaletteOpenStudio" onClick={closeDetails}>
 							Full Studio
 						</Link>
 						<button
@@ -424,7 +424,7 @@ export const ColorPalette = () => {
 						<pre className="colorPaletteExportPreview">
 							<code>{themeCss}</code>
 						</pre>
-						<Link href="/guide/theme-studio" className="colorPaletteFullLink" onClick={closeDetails}>
+						<Link href="~/docs/guide/theme-studio" className="colorPaletteFullLink" onClick={closeDetails}>
 							Open live multi-app preview →
 						</Link>
 					</div>
