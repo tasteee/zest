@@ -17,10 +17,11 @@ import { CategoryIllustration } from '@app/site/CategoryIllustrations'
 /* ════════════════════════════════════════════════════════════
    Section 2 — Live Component Dreamscape
    Centered header + 1x / 2x / 5x scroll-speed control, above
-   a two-row horizontal dreamscape of real, full-scale Zest
-   components. Hovering or focusing freezes the scroll so
-   visitors can interact directly with every visible element.
-   Zero navigation links or navigating buttons inside.
+   a clone-free horizontal floating dreamscape of real Zest
+   components arranged in varied-height columns (no wrapper
+   blocks or dead whitespace). Hover, pointer drag, or focus
+   freezes the drift immediately so every visible element is
+   100% live and interactive. Zero navigation links inside.
    ════════════════════════════════════════════════════════════ */
 
 const SPEED_STEPS = [1, 2, 5] as const
@@ -36,39 +37,35 @@ const DEMO_RANGE: RangeValueT = [120, 4800]
 const DEMO_RANGE_HANDLES = [{ label: 'Low cut' }, { label: 'High cut', tone: 'tertiary' }]
 const SPARK_DATA = [22, 28, 25, 36, 44, 41, 56, 62, 74]
 
-type DreamTileT = {
+type DreamClusterT = {
 	id: string
-	title: string
+	width: string
 	render: () => React.ReactNode
 }
 
-const DREAM_ROW_A: readonly DreamTileT[] = [
+const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	{
-		id: 'controls',
-		title: 'Selection controls',
+		id: 'calendar-status',
+		width: '19.5rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-row alignsX="between" alignsY="center" doesWrap gap="3" isFullWidth>
-					<z-switch isChecked label="Auto-save" />
-					<z-checkbox isChecked label="Passkeys" />
+				<z-calendar value="2026-12-02" tone="secondary" />
+				<z-row alignsX="between" alignsY="center" isFullWidth>
+					<z-status-dot status="online" doesPulse label="Schedule synced" />
+					<z-badge tone="secondary" size="sm">December</z-badge>
 				</z-row>
-				<z-radio-group value="dark" isHorizontal>
-					<z-radio value="light" label="Light" />
-					<z-radio value="dark" label="Dark" />
-					<z-radio value="auto" label="Auto" />
-				</z-radio-group>
 			</z-column>
 		)
 	},
 	{
-		id: 'slider',
-		title: 'Sliders & ranges',
+		id: 'sliders-meters',
+		width: '20.5rem',
 		render: () => (
-			<z-column gap="4" isFullWidth>
+			<z-column gap="5" isFullWidth>
 				<z-field label="Exposure">
 					<z-slider value={68} min={0} max={100} valueSuffix="%" tone="secondary" doesShowValue />
 				</z-field>
-				<z-field label="Bandpass">
+				<z-field label="Frequency window">
 					<z-range
 						value={DEMO_RANGE}
 						handles={DEMO_RANGE_HANDLES}
@@ -79,79 +76,11 @@ const DREAM_ROW_A: readonly DreamTileT[] = [
 						doesShowValue
 					/>
 				</z-field>
-			</z-column>
-		)
-	},
-	{
-		id: 'actions',
-		title: 'Buttons & chips',
-		render: () => (
-			<z-column gap="4" isFullWidth>
-				<z-row gap="2" doesWrap isFullWidth>
-					<z-button
-						kind="solid"
-						tone="primary"
-						onClick={() => toaster.show({ tone: 'success', title: 'Action triggered', description: 'Live button inside the dreamscape.' })}
-					>
-						Publish
-					</z-button>
-					<z-button kind="outline" tone="secondary">Preview</z-button>
-					<z-button kind="soft" tone="tertiary">Draft</z-button>
-				</z-row>
-				<z-row gap="2" doesWrap isFullWidth>
-					<z-chip isSelected>Accessible</z-chip>
-					<z-chip>Tree-shaken</z-chip>
-					<z-chip>Zero deps</z-chip>
-				</z-row>
-			</z-column>
-		)
-	},
-	{
-		id: 'avatars',
-		title: 'Presence & identity',
-		render: () => (
-			<z-column gap="4" isFullWidth>
-				<z-row alignsX="between" alignsY="center" doesWrap gap="3" isFullWidth>
-					<z-avatar-stack max={4}>
-						<z-avatar initials="EV" name="Elena Vance" status="online" />
-						<z-avatar initials="MC" name="Marcus Chen" status="online" />
-						<z-avatar initials="ST" name="Sora Takahashi" status="busy" />
-						<z-avatar initials="NO" name="Nadia Okafor" />
-						<z-avatar initials="AK" name="Aria Kim" />
-					</z-avatar-stack>
-					<z-badge tone="secondary">Core Team</z-badge>
-				</z-row>
-				<z-status-dot status="online" doesPulse label="4 teammates active right now" />
-			</z-column>
-		)
-	},
-	{
-		id: 'fields',
-		title: 'Fields & selects',
-		render: () => (
-			<z-column gap="3" isFullWidth>
-				<z-field label="Workspace name">
-					<z-input value="Zest Studio" canClear />
-				</z-field>
-				<z-select value="oklch" options={DEMO_COLOR_OPTIONS} aria-label="Color space" />
-			</z-column>
-		)
-	}
-]
-
-const DREAM_ROW_B: readonly DreamTileT[] = [
-	{
-		id: 'meters',
-		title: 'Progress & meters',
-		render: () => (
-			<z-column gap="4" isFullWidth>
-				<z-column gap="2" isFullWidth>
-					<z-row alignsX="between" alignsY="center" isFullWidth>
-						<z-text size="sm">Bundle check</z-text>
-						<z-text size="sm" color="muted">74%</z-text>
-					</z-row>
-					<z-progress value={74} aria-label="Bundle check progress" />
-				</z-column>
+				<z-toggle-button-group value={['grid']} aria-label="Canvas view mode">
+					<z-toggle-button-group-item value="list">List</z-toggle-button-group-item>
+					<z-toggle-button-group-item value="grid">Grid</z-toggle-button-group-item>
+					<z-toggle-button-group-item value="board">Board</z-toggle-button-group-item>
+				</z-toggle-button-group>
 				<z-meter
 					label="Headroom"
 					value={76}
@@ -168,117 +97,279 @@ const DREAM_ROW_B: readonly DreamTileT[] = [
 		)
 	},
 	{
-		id: 'sparkline',
-		title: 'Charts & metrics',
+		id: 'form-actions',
+		width: '21rem',
 		render: () => (
-			<z-column gap="3" isFullWidth>
-				<z-row alignsX="between" alignsY="center" isFullWidth>
-					<z-stat value="1.42M" label="Requests / min" size="md" color="secondary" />
-					<z-badge tone="success">+14.2%</z-badge>
+			<z-column gap="5" isFullWidth>
+				<z-field label="Workspace name">
+					<z-input value="Zest Studio" canClear />
+				</z-field>
+				<z-field label="Color space">
+					<z-select value="oklch" options={DEMO_COLOR_OPTIONS} />
+				</z-field>
+				<z-row gap="2" doesWrap isFullWidth>
+					<z-button
+						kind="solid"
+						tone="primary"
+						onClick={() =>
+							toaster.show({
+								tone: 'success',
+								title: 'Published changes',
+								description: 'Live interactive button inside the component stream.'
+							})
+						}
+					>
+						Publish
+					</z-button>
+					<z-button kind="outline" tone="secondary">Preview</z-button>
+					<z-button kind="soft" tone="tertiary">Draft</z-button>
 				</z-row>
-				<z-chart type="sparkline" curve="smooth" height="58px" data={SPARK_DATA} tone="secondary" />
+				<z-chip-group isMultiple value={['accessible']} aria-label="System highlights">
+					<z-chip value="accessible">Accessible</z-chip>
+					<z-chip value="tree-shaken">Tree-shaken</z-chip>
+					<z-chip value="zero-deps">Zero deps</z-chip>
+				</z-chip-group>
 			</z-column>
 		)
 	},
 	{
-		id: 'toggle-group',
-		title: 'Segmented toggles & scrubbers',
+		id: 'telemetry-alert',
+		width: '21.5rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-toggle-button-group value={['grid']} aria-label="Canvas view mode">
-					<z-toggle-button-group-item value="list">List</z-toggle-button-group-item>
-					<z-toggle-button-group-item value="grid">Grid</z-toggle-button-group-item>
-					<z-toggle-button-group-item value="board">Board</z-toggle-button-group-item>
-				</z-toggle-button-group>
-				<z-number-input
-					value={124}
-					min={40}
-					max={240}
-					valueSuffix=" BPM"
-					canScrub
-					hasStepperButtons
-					aria-label="Scrubbable tempo BPM"
-				/>
+				<z-card gap="3">
+					<z-row alignsX="between" alignsY="center" isFullWidth>
+						<z-stat value="1.42M" label="Requests / min" size="md" color="secondary" />
+						<z-badge tone="success">+14.2%</z-badge>
+					</z-row>
+					<z-chart type="area" curve="smooth" height="112px" data={SPARK_DATA} tone="secondary" />
+				</z-card>
+				<z-alert tone="secondary" heading="Canary healthy">
+					Hover pauses the drift so every control responds immediately.
+				</z-alert>
 			</z-column>
 		)
 	},
 	{
-		id: 'tabs-rating',
-		title: 'Tabs & feedback',
+		id: 'selection-presence',
+		width: '20.5rem',
 		render: () => (
-			<z-column gap="4" isFullWidth>
+			<z-column gap="5" isFullWidth>
+				<z-row alignsX="between" alignsY="center" doesWrap gap="3" isFullWidth>
+					<z-avatar-stack max={4}>
+						<z-avatar initials="EV" name="Elena Vance" status="online" />
+						<z-avatar initials="MC" name="Marcus Chen" status="online" />
+						<z-avatar initials="ST" name="Sora Takahashi" status="busy" />
+						<z-avatar initials="NO" name="Nadia Okafor" />
+						<z-avatar initials="AK" name="Aria Kim" />
+					</z-avatar-stack>
+					<z-rating value={4} aria-label="Component rating" />
+				</z-row>
+				<z-column gap="3" isFullWidth>
+					<z-switch isChecked label="Auto-save workspace" />
+					<z-switch label="Strict architecture checks" />
+					<z-checkbox isChecked label="Require hardware passkeys" />
+				</z-column>
+				<z-radio-group value="dark" isHorizontal>
+					<z-radio value="light" label="Light" />
+					<z-radio value="dark" label="Dark" />
+					<z-radio value="auto" label="Auto" />
+				</z-radio-group>
+				<z-column gap="2" isFullWidth>
+					<z-row alignsX="between" alignsY="center" isFullWidth>
+						<z-text size="sm">Bundle verification</z-text>
+						<z-text size="sm" color="muted">74%</z-text>
+					</z-row>
+					<z-progress value={74} aria-label="Bundle verification progress" />
+				</z-column>
+			</z-column>
+		)
+	},
+	{
+		id: 'tabs-otp-studio',
+		width: '21rem',
+		render: () => (
+			<z-column gap="5" isFullWidth>
 				<z-tabs value="tokens" kind="pill">
 					<z-tab value="tokens">Tokens</z-tab>
 					<z-tab value="parts">Parts</z-tab>
 					<z-tab value="a11y">A11y</z-tab>
 				</z-tabs>
-				<z-row alignsX="between" alignsY="center" isFullWidth>
-					<z-rating value={4} aria-label="Component rating" />
-					<z-badge tone="tertiary">Interactive</z-badge>
-				</z-row>
+				<z-field label="Session tempo" description="Drag horizontally to scrub.">
+					<z-number-input
+						value={124}
+						min={40}
+						max={240}
+						valueSuffix=" BPM"
+						canScrub
+						hasStepperButtons
+					/>
+				</z-field>
+				<z-input-otp length={6} value="482" aria-label="Six-digit demo passcode" />
+				<z-copy-field value="pnpm add @tasteee/zest" />
 			</z-column>
 		)
 	},
 	{
-		id: 'otp-alert',
-		title: 'Passcode & alerts',
+		id: 'tree-attachments',
+		width: '20rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-input-otp length={4} value="48" aria-label="Four-digit demo code" />
-				<z-alert tone="secondary">
-					Hover pauses the stream so every control responds live.
-				</z-alert>
+				<z-tree doesShowGuides selected={['z-field.tsx']}>
+					<z-tree-item value="src" label="zest / src" isExpanded>
+						<z-tree-item slot="children" value="z-field.tsx" label="z-field.tsx" isSelected />
+						<z-tree-item slot="children" value="tokens.css" label="tokens.css" />
+						<z-tree-item slot="children" value="z-chart.tsx" label="z-chart.tsx" />
+					</z-tree-item>
+					<z-tree-item value="llms" label="llms-full.txt" />
+				</z-tree>
+				<z-file-attachment name="llms-full.txt" fileSize="148 KB" type="text/plain" status="ready" kind="subtle" />
+				<z-file-attachment name="custom-elements.json" fileSize="94 KB" type="application/json" status="ready" kind="subtle" />
+			</z-column>
+		)
+	},
+	{
+		id: 'timeline-accordion',
+		width: '20.5rem',
+		render: () => (
+			<z-column gap="5" isFullWidth>
+				<z-timeline size="sm">
+					<z-timeline-item heading="v2.18.42 promoted" time="4m ago" tone="success">
+						Zero-downtime rollout across 18 edge regions.
+					</z-timeline-item>
+					<z-timeline-item heading="Token contract verified" time="19m ago" tone="secondary">
+						OKLCH &amp; OKLab rules passed CI.
+					</z-timeline-item>
+					<z-timeline-item heading="143 elements published" time="1h ago" tone="primary" />
+				</z-timeline>
+				<z-accordion value={['arch']}>
+					<z-collapsible value="arch" label="One source of truth">
+						<z-text size="sm" color="muted">
+							Controls own value, required, disabled, and validity; fields observe and compose them.
+						</z-text>
+					</z-collapsible>
+				</z-accordion>
 			</z-column>
 		)
 	}
 ]
 
-const DreamscapeRow = ({
-	tiles,
-	speed,
-	isReversed
-}: {
-	tiles: readonly DreamTileT[]
-	speed: SpeedStepT
-	isReversed?: boolean
-}) => {
-	const streamRef = useRef<HTMLDivElement>(null)
-
-	useEffect(() => {
-		const el = streamRef.current
-		if (!el || typeof el.getAnimations !== 'function') return
-		for (const anim of el.getAnimations()) {
-			anim.updatePlaybackRate(speed)
-		}
-	}, [speed])
-
-	return (
-		<div className="DreamRowViewport">
-			<div ref={streamRef} className={isReversed ? 'DreamStream is-reversed' : 'DreamStream'}>
-				<div className="DreamTrack">
-					{tiles.map((tile) => (
-						<z-card key={tile.id} gap="4" className="DreamTile">
-							<z-text size="sm" color="muted" weight={500}>{tile.title}</z-text>
-							{tile.render()}
-						</z-card>
-					))}
-				</div>
-				<div className="DreamTrack DreamTrackClone" aria-hidden="true" inert>
-					{tiles.map((tile) => (
-						<z-card key={`clone-${tile.id}`} gap="4" className="DreamTile">
-							<z-text size="sm" color="muted" weight={500}>{tile.title}</z-text>
-							{tile.render()}
-						</z-card>
-					))}
-				</div>
-			</div>
-		</div>
-	)
-}
+const DREAM_COL_GAP = 40
+const DREAM_BASE_PX_PER_SEC = 34
 
 export const LiveComponentShowcase = () => {
 	const [speedIndex, setSpeedIndex] = useState(0)
 	const speed = SPEED_STEPS[speedIndex]
+	const [isStaticMode, setIsStaticMode] = useState(() =>
+		typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+	)
+
+	const stageRef = useRef<HTMLDivElement>(null)
+	const canvasRef = useRef<HTMLDivElement>(null)
+	const colRefs = useRef<Array<HTMLDivElement | null>>([])
+	const speedRef = useRef<number>(speed)
+	speedRef.current = speed
+
+	const isHoveredRef = useRef(false)
+	const isFocusedRef = useRef(false)
+	const isDraggingRef = useRef(false)
+
+	useEffect(() => {
+		const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+		const sync = () => setIsStaticMode(mq.matches)
+		sync()
+		mq.addEventListener('change', sync)
+		return () => mq.removeEventListener('change', sync)
+	}, [])
+
+	useEffect(() => {
+		const onPointerUp = () => {
+			isDraggingRef.current = false
+		}
+		window.addEventListener('pointerup', onPointerUp)
+		window.addEventListener('pointercancel', onPointerUp)
+		return () => {
+			window.removeEventListener('pointerup', onPointerUp)
+			window.removeEventListener('pointercancel', onPointerUp)
+		}
+	}, [])
+
+	useEffect(() => {
+		const canvas = canvasRef.current
+		if (!canvas || isStaticMode) {
+			for (const el of colRefs.current) {
+				if (el) el.style.transform = ''
+			}
+			if (canvas) canvas.style.blockSize = ''
+			return
+		}
+
+		let baseX: number[] = []
+		let totalW = 0
+		let pad = 360
+		let offset = 0
+
+		const measure = () => {
+			let cursor = 0
+			let maxW = 0
+			let maxH = 0
+			baseX = colRefs.current.map((el) => {
+				const x = cursor
+				const w = el ? el.offsetWidth : 320
+				const h = el ? el.offsetHeight : 360
+				if (w > maxW) maxW = w
+				if (h > maxH) maxH = h
+				cursor += w + DREAM_COL_GAP
+				return x
+			})
+			totalW = Math.max(cursor, 1)
+			pad = maxW + DREAM_COL_GAP
+			if (maxH > 0) canvas.style.blockSize = `${Math.ceil(maxH)}px`
+		}
+
+		const layout = () => {
+			for (let i = 0; i < colRefs.current.length; i++) {
+				const el = colRefs.current[i]
+				if (!el) continue
+				const raw = (((baseX[i] - offset) % totalW) + totalW) % totalW
+				const x = raw > totalW - pad ? raw - totalW : raw
+				el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`
+			}
+		}
+
+		measure()
+		layout()
+
+		const ro = new ResizeObserver(() => {
+			measure()
+			layout()
+		})
+		ro.observe(canvas)
+		for (const el of colRefs.current) {
+			if (el) ro.observe(el)
+		}
+
+		let rafId = 0
+		let lastTs = performance.now()
+		const tick = (now: number) => {
+			const dt = Math.min(0.05, Math.max(0, (now - lastTs) / 1000))
+			lastTs = now
+			const stage = stageRef.current
+			const isNativeHover = Boolean(stage && (stage.matches(':hover') || stage.matches(':focus-within')))
+			const isPaused = isNativeHover || isHoveredRef.current || isFocusedRef.current || isDraggingRef.current
+			if (!isPaused && totalW > 0) {
+				offset = (offset + dt * DREAM_BASE_PX_PER_SEC * speedRef.current) % totalW
+				layout()
+			}
+			rafId = window.requestAnimationFrame(tick)
+		}
+		rafId = window.requestAnimationFrame(tick)
+
+		return () => {
+			window.cancelAnimationFrame(rafId)
+			ro.disconnect()
+		}
+	}, [isStaticMode])
 
 	const cycleSpeed = () => {
 		setSpeedIndex((prev) => (prev + 1) % SPEED_STEPS.length)
@@ -288,15 +379,15 @@ export const LiveComponentShowcase = () => {
 		<section className="DreamscapeSection" aria-labelledby="showcase-heading">
 			<z-section space="20">
 				<z-column gap="8" isFullWidth>
-					{/* Centered vertical header + speed swap control */}
+					{/* Centered vertical header + 1x / 2x / 5x scroll-speed control */}
 					<z-column alignsX="center" gap="4" isFullWidth doesWrapText className="DreamscapeHeader">
 						<z-eyebrow hasRule tone="secondary">Live components</z-eyebrow>
 						<z-heading id="showcase-heading" tag="h2" size="lg">
 							One language across every primitive.
 						</z-heading>
 						<z-text color="muted" className="DreamscapeLede">
-							Every tile below is a real, working Zest element. Hover or focus the stream to pause and
-							interact directly—or cycle the drift speed.
+							Every control floating below is live. Hover anywhere to freeze the stream and interact
+							directly—or cycle the drift speed.
 						</z-text>
 
 						<z-row alignsX="center" alignsY="center" gap="3" paddingTop="2">
@@ -316,10 +407,43 @@ export const LiveComponentShowcase = () => {
 						</z-row>
 					</z-column>
 
-					{/* Horizontal dreamscape stage */}
-					<div className="DreamscapeStage" aria-label="Horizontally scrolling live component dreamscape">
-						<DreamscapeRow tiles={DREAM_ROW_A} speed={speed} />
-						<DreamscapeRow tiles={DREAM_ROW_B} speed={speed} isReversed />
+					{/* Clone-free interactive floating dreamscape canvas */}
+					<div
+						ref={stageRef}
+						className={isStaticMode ? 'DreamscapeStage is-static' : 'DreamscapeStage'}
+						aria-label="Horizontally scrolling live component dreamscape"
+						onPointerEnter={() => {
+							isHoveredRef.current = true
+						}}
+						onPointerLeave={() => {
+							isHoveredRef.current = false
+						}}
+						onPointerDown={() => {
+							isDraggingRef.current = true
+						}}
+						onFocusCapture={() => {
+							isFocusedRef.current = true
+						}}
+						onBlurCapture={(e) => {
+							if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+								isFocusedRef.current = false
+							}
+						}}
+					>
+						<div ref={canvasRef} className="DreamscapeCanvas">
+							{DREAM_CLUSTERS.map((cluster, index) => (
+								<div
+									key={cluster.id}
+									ref={(el) => {
+										colRefs.current[index] = el
+									}}
+									className="DreamCluster"
+									style={{ inlineSize: cluster.width }}
+								>
+									{cluster.render()}
+								</div>
+							))}
+						</div>
 					</div>
 				</z-column>
 			</z-section>

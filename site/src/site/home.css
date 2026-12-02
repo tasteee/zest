@@ -122,7 +122,7 @@
 	inline-size: 100%;
 }
 
-/* ── 2. Horizontal Live Component Dreamscape ──────────────── */
+/* ── 2. Floating Live Component Dreamscape (clone-free) ───── */
 
 .DreamscapeHeader {
 	max-inline-size: 44rem;
@@ -136,91 +136,60 @@
 }
 
 .DreamscapeStage {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-	padding-block: 1.5rem;
+	position: relative;
+	padding-block: 2.25rem;
 	border-block: 1px solid var(--home-line-subtle);
+	background-image: radial-gradient(var(--home-line-subtle) 1px, transparent 1px);
+	background-size: 24px 24px;
 	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-	overflow: hidden;
+	overflow: clip;
 }
 
-.DreamRowViewport {
-	overflow: hidden;
-	padding-block: 0.25rem;
+.DreamscapeCanvas {
+	position: relative;
+	inline-size: 100%;
+	min-block-size: 23rem;
 }
 
-.DreamStream {
+.DreamCluster {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
 	display: flex;
-	width: max-content;
+	flex-direction: column;
+	justify-content: center;
+	min-block-size: 100%;
 	will-change: transform;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.DreamStream {
-		animation: home-dream-slide 56s linear infinite;
-	}
-
-	.DreamStream.is-reversed {
-		animation-direction: reverse;
-	}
+/* Reduced-motion / static mode: natural horizontal scroll, no JS transforms */
+.DreamscapeStage.is-static {
+	-webkit-mask-image: none;
+	mask-image: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	padding-inline: 0.5rem;
 }
 
-.DreamscapeStage:hover .DreamStream,
-.DreamscapeStage:focus-within .DreamStream {
-	animation-play-state: paused;
-}
-
-@keyframes home-dream-slide {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(-50%);
-	}
-}
-
-.DreamTrack {
+.DreamscapeStage.is-static .DreamscapeCanvas {
 	display: flex;
-	align-items: stretch;
-	flex-shrink: 0;
+	align-items: center;
+	gap: 2.5rem;
+	width: max-content;
+	min-block-size: auto;
 }
 
-/* Tiles use margin-inline-end (not flex gap) so the live track and
-   inert clone have identical width and translateX(-50%) loops seamlessly. */
-.DreamTile {
-	inline-size: clamp(19rem, 26vw, 23.5rem);
+.DreamscapeStage.is-static .DreamCluster {
+	position: static;
 	flex-shrink: 0;
-	margin-inline-end: 1.25rem;
-	background: var(--surface-default);
+	min-block-size: auto;
+	will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.DreamSpeedBtn {
 		display: none;
-	}
-
-	.DreamscapeStage {
-		-webkit-mask-image: none;
-		mask-image: none;
-	}
-
-	.DreamRowViewport {
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-	}
-
-	.DreamStream {
-		animation: none;
-	}
-
-	.DreamTrackClone {
-		display: none;
-	}
-
-	.DreamTile:last-child {
-		margin-inline-end: 0;
 	}
 }
 
@@ -228,10 +197,6 @@
 	.DreamscapeStage {
 		-webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
 		mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-	}
-
-	.DreamTile {
-		inline-size: min(19rem, 80vw);
 	}
 }
 
