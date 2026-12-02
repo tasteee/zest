@@ -1,0 +1,361 @@
+/* ════════════════════════════════════════════════════════════
+   Zest Showcase Homepage (/)
+   Restrained page chrome only. Surfaces, spacing, borders,
+   controls, and typography come directly from Zest elements
+   at their natural default scale.
+   ════════════════════════════════════════════════════════════ */
+
+.HomePage {
+	--home-max-w: 78rem;
+	--home-gutter: clamp(1rem, 3vw, 2rem);
+	--home-line: color-mix(in oklch, var(--border-default) 85%, transparent);
+	--home-line-subtle: color-mix(in oklch, var(--border-default) 50%, transparent);
+	min-block-size: 100dvh;
+	background: var(--surface-page);
+	color: var(--text-primary);
+	overflow-x: clip;
+}
+
+/* ── Sticky header (shared .DocsTopbar DNA) ───────────────── */
+
+.HomeTopbarBand {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: var(--layer-toolbar, 40);
+	max-inline-size: var(--home-max-w);
+	margin-inline: auto;
+	padding: clamp(0.75rem, 1.6vw, 1.125rem) var(--home-gutter) 0;
+	background: var(--surface-page);
+}
+
+.HomeTopbarBand::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: 100%;
+	block-size: 1rem;
+	background: linear-gradient(var(--surface-page), transparent);
+	pointer-events: none;
+}
+
+.HomeTopbar {
+	border-width: var(--control-border-width, 1px);
+	border-color: var(--home-line);
+	background: var(--surface-page);
+}
+
+.HomeMobileMenuBtn {
+	display: none;
+}
+
+.HomeSearchBtn {
+	min-inline-size: 11.5rem;
+}
+
+/* ── Main container ───────────────────────────────────────── */
+
+.HomeMain {
+	max-inline-size: var(--home-max-w);
+	margin-inline: auto;
+	padding-inline: var(--home-gutter);
+}
+
+/* ── 1. Hero ──────────────────────────────────────────────── */
+
+.HomeHero {
+	position: relative;
+	padding-block: clamp(3.5rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem);
+	isolation: isolate;
+}
+
+.HomeHeroGridBg {
+	position: absolute;
+	inset: 0 calc(var(--home-gutter) * -0.5);
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, var(--home-line-subtle) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--home-line-subtle) 1px, transparent 1px);
+	background-size: 48px 48px;
+	background-position: top center;
+	-webkit-mask-image: radial-gradient(ellipse 78% 75% at 50% 28%, #000 18%, transparent 78%);
+	mask-image: radial-gradient(ellipse 78% 75% at 50% 28%, #000 18%, transparent 78%);
+	opacity: 0.65;
+}
+
+.HomeHeroInner {
+	inline-size: 100%;
+	max-inline-size: 56rem;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.HeroHeadline {
+	margin: 0;
+	max-inline-size: 100%;
+	font-family: var(--font-heading, var(--font-sans));
+	font-size: clamp(2.125rem, 6vw, 4.5rem);
+	font-weight: var(--font-heading-weight, 700);
+	line-height: 1.05;
+	letter-spacing: calc(-0.036em * var(--font-heading-tracking-scale, 1));
+	color: var(--text-strong, var(--text-primary));
+	text-wrap: balance;
+}
+
+.HeroHeadlineMuted {
+	color: var(--text-secondary);
+}
+
+.HeroLede {
+	max-inline-size: min(54ch, 100%);
+	text-wrap: pretty;
+}
+
+/* ── 1b. Substantial Hero Product Preview ─────────────────── */
+
+.HeroPreviewSection {
+	padding-block-end: clamp(1rem, 2vw, 2rem);
+}
+
+.HeroPreviewSurface {
+	display: block;
+	inline-size: 100%;
+}
+
+/* ── 2. Floating Live Component Dreamscape (clone-free) ───── */
+
+.DreamscapeHeader {
+	max-inline-size: 44rem;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.DreamscapeLede {
+	max-inline-size: min(52ch, 100%);
+	text-wrap: pretty;
+}
+
+.DreamscapeStage {
+	position: relative;
+	padding-block: 2.25rem;
+	border-block: 1px solid var(--home-line-subtle);
+	background-image: radial-gradient(var(--home-line-subtle) 1px, transparent 1px);
+	background-size: 24px 24px;
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+	overflow: clip;
+}
+
+.DreamscapeCanvas {
+	position: relative;
+	inline-size: 100%;
+	min-block-size: 23rem;
+}
+
+.DreamCluster {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-block-size: 100%;
+	will-change: transform;
+}
+
+/* Reduced-motion / static mode: natural horizontal scroll, no JS transforms */
+.DreamscapeStage.is-static {
+	-webkit-mask-image: none;
+	mask-image: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	padding-inline: 0.5rem;
+}
+
+.DreamscapeStage.is-static .DreamscapeCanvas {
+	display: flex;
+	align-items: center;
+	gap: 2.5rem;
+	width: max-content;
+	min-block-size: auto;
+}
+
+.DreamscapeStage.is-static .DreamCluster {
+	position: static;
+	flex-shrink: 0;
+	min-block-size: auto;
+	will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.DreamSpeedBtn {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.DreamscapeStage {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+		mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+	}
+}
+
+/* ── 3. Uniform Untitled-UI-Style Category Grid ───────────── */
+
+.CategoryHeader {
+	max-inline-size: 44rem;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.CategoryHeaderLede {
+	max-inline-size: min(52ch, 100%);
+	text-wrap: pretty;
+}
+
+.CatCardLink {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+	border-radius: var(--radius-lg);
+	min-inline-size: 0;
+}
+
+.CatVisualCard {
+	--z-card-padding: 0;
+	overflow: clip;
+	block-size: 100%;
+	background: var(--surface-page);
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		transform var(--motion-fast) var(--ease-enter);
+}
+
+.CatCardLink:hover .CatVisualCard {
+	border-color: var(--border-strong);
+}
+
+.CatVisualStage {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	inline-size: 100%;
+	background: color-mix(in oklab, var(--surface-default) 78%, var(--surface-page));
+	border-block-end: 1px solid var(--home-line-subtle);
+	overflow: clip;
+}
+
+.CatIllustSvg {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	transition: transform var(--motion-base) var(--ease-enter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.CatCardLink:hover .CatIllustSvg {
+		transform: scale(1.025);
+	}
+}
+
+.CatVisualMeta {
+	min-inline-size: 0;
+}
+
+.CatVisualTitle {
+	font-size: var(--font-size-md, 1rem);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--text-strong, var(--text-primary));
+}
+
+.CatVisualSubtitle {
+	font-size: var(--font-size-sm, 0.875rem);
+	line-height: 1.4;
+	color: var(--text-secondary);
+}
+
+/* ── 4. Closing Band & Compact Footer ─────────────────────── */
+
+.HomeClosingInner {
+	max-inline-size: 38rem;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.HomeCopyFieldWrap {
+	inline-size: min(24rem, 100%);
+}
+
+.HomeFooter {
+	padding-block-end: 2rem;
+}
+
+.HomeFooterLink {
+	font-size: var(--font-size-sm, 0.875rem);
+	color: var(--text-secondary);
+	text-decoration: none;
+	transition: color var(--motion-fast) var(--ease-enter);
+}
+
+.HomeFooterLink:hover {
+	color: var(--text-primary);
+}
+
+/* Mobile drawer nav */
+.HomeMobileDrawerNav {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.5rem 0;
+}
+
+.HomeMobileDrawerNav a {
+	padding: 0.625rem 0.75rem;
+	border-radius: var(--radius-md);
+	color: var(--text-primary);
+	font-size: 1rem;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.HomeMobileDrawerNav a:hover {
+	background: var(--surface-subtle);
+}
+
+/* Keyboard focus */
+.CatCardLink:focus-visible,
+.HomeFooterLink:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: var(--focus-ring-offset, 2px);
+}
+
+/* ── Responsive header adjustments ────────────────────────── */
+
+@media (max-width: 860px) {
+	.HomeMobileMenuBtn {
+		display: inline-grid;
+	}
+
+	.HomeNavLinks {
+		display: none;
+	}
+
+	.HomeSearchBtn {
+		min-inline-size: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.HomeSearchBtn .DocsSearchText,
+	.HomeSearchBtn kbd {
+		display: none;
+	}
+
+	.HomeSearchBtn {
+		padding: 0;
+		inline-size: 2.25rem;
+		justify-content: center;
+		border-color: transparent;
+		background: transparent;
+	}
+}

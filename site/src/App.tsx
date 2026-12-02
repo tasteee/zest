@@ -1,5 +1,6 @@
 import { Redirect, Route, Router, Switch } from 'wouter'
 import { Docs } from '@app/docs/Docs'
+import { Home } from '@app/site/Home'
 import { Roll } from '@app/site/Roll'
 
 // Vite's BASE_URL is "/" by default and "/<repo>/" on GitHub Pages. wouter
@@ -11,7 +12,7 @@ const DocsHome = () => <Redirect to="/docs" replace />
 export const App = () => (
 	<Router base={ROUTER_BASE}>
 		<Switch>
-			<Route path="/" component={DocsHome} />
+			<Route path="/" component={Home} />
 			{/* before the docs nest: the player skips the docs chrome */}
 			<Route path="/docs/x" component={Roll} />
 			<Route path="/docs" nest>
