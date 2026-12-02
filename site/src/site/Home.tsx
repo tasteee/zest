@@ -1,20 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'wouter'
-import {
-	ArrowRight,
-	ArrowUpRight,
-	Check,
-	Copy,
-	List,
-	MagnifyingGlass
-} from '@phosphor-icons/react'
-import { toaster } from '@tasteee/zest'
+import { ArrowRight, List, MagnifyingGlass } from '@phosphor-icons/react'
 import zestPackage from '@tasteee/zest/package.json'
 import { ColorPalette } from '@app/docs/ColorPalette'
 import { SECTIONS, pagesOf } from '@app/docs/nav'
 import { primeRoll } from '@app/site/Roll'
 import { ShowcaseWorkbench } from '@app/site/ShowcaseWorkbench'
-import { ArchitectureBento, CatalogExplorer, FrameworkShowcase, IdentityStrip } from '@app/site/HomeSections'
+import { CategoryDirectory, FrameworkBand, LiveComponentShowcase } from '@app/site/HomeSections'
 import '@app/docs/shell.css'
 import './home.css'
 
@@ -42,22 +34,6 @@ const BrandOrb = () => (
 		</span>
 	</span>
 )
-
-type PkgManagerT = 'pnpm' | 'npm' | 'bun' | 'deno'
-
-const INSTALL_COMMANDS: Record<PkgManagerT, string> = {
-	pnpm: 'pnpm add @tasteee/zest',
-	npm: 'npm install @tasteee/zest',
-	bun: 'bun add @tasteee/zest',
-	deno: 'deno add jsr:@tasteink/zest'
-}
-
-const SPEC_METRICS = [
-	{ value: '143', label: 'Public elements', detail: '100% ::part() + CEM documented' },
-	{ value: '0', label: 'Runtime deps', detail: '~3.1 kB ink.css · ~3.7 kB / element' },
-	{ value: '7', label: 'Theme identities', detail: 'OKLCH tokens · Light & Dark' },
-	{ value: '5+', label: 'Frameworks & SSR', detail: 'HTML · React · Vue · Svelte · Solid' }
-] as const
 
 const HomeSearch = ({
 	isOpen,
@@ -98,7 +74,7 @@ const HomeSearch = ({
 	}, [isOpen, setIsOpen])
 
 	return (
-		<z-command ref={ref as never} isOpen={isOpen} placeholder="Search elements, blocks, tokens…">
+		<z-command ref={ref as never} isOpen={isOpen} placeholder="Search docs and elements…">
 			{SECTIONS.flatMap((section) =>
 				pagesOf(section).map((page) => (
 					<z-command-item
@@ -129,60 +105,6 @@ const HomeSearch = ({
 	)
 }
 
-const InstallPill = () => {
-	const [pkg, setPkg] = useState<PkgManagerT>('pnpm')
-	const [copied, setCopied] = useState(false)
-	const command = INSTALL_COMMANDS[pkg]
-
-	const handleCopy = async () => {
-		try {
-			await navigator.clipboard.writeText(command)
-			setCopied(true)
-			toaster.show({
-				tone: 'success',
-				title: 'Copied install command',
-				description: command
-			})
-			window.setTimeout(() => setCopied(false), 1800)
-		} catch {
-			// clipboard unavailable
-		}
-	}
-
-	return (
-		<div className="HeroInstallPill">
-			<div className="HeroInstallTabs" role="group" aria-label="Package manager">
-				{(['pnpm', 'npm', 'bun', 'deno'] as const).map((pm) => (
-					<button
-						key={pm}
-						type="button"
-						aria-pressed={pkg === pm}
-						className={pkg === pm ? 'HeroInstallTab is-active' : 'HeroInstallTab'}
-						onClick={() => setPkg(pm)}
-					>
-						{pm}
-					</button>
-				))}
-			</div>
-			<div className="HeroInstallRow">
-				<code className="HeroInstallCmd">
-					<span className="HeroInstallPrompt" aria-hidden="true">$</span>
-					{command}
-				</code>
-				<button
-					type="button"
-					className="HeroInstallCopy"
-					aria-label={`Copy "${command}"`}
-					onClick={handleCopy}
-				>
-					{copied ? <Check size={14} weight="bold" aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-					<span>{copied ? 'Copied' : 'Copy'}</span>
-				</button>
-			</div>
-		</div>
-	)
-}
-
 export const Home = () => {
 	const [, navigate] = useLocation()
 	const [isSearchOpen, setIsSearchOpen] = useState(false)
@@ -205,7 +127,7 @@ export const Home = () => {
 
 	return (
 		<div className="HomePage">
-			{/* Top architectural navigation bar (shared visual DNA with Docs) */}
+			{/* 1. Focused header */}
 			<div className="HomeTopbarBand">
 				<header className="DocsTopbar HomeTopbar">
 					<button
@@ -222,14 +144,11 @@ export const Home = () => {
 						<span className="DocsBrandWord">zest</span>
 					</Link>
 
-					<span className="HomeVersionPill">v{zestPackage.version}</span>
-
 					<nav className="DocsSections HomeNavLinks" aria-label="Primary navigation">
-						<Link href="/docs/guide/introduction">Guide</Link>
-						<Link href="/docs/foundations/principles">Foundations</Link>
-						<Link href="/docs/elements">Elements</Link>
+						<Link href="/docs/guide/introduction">Docs</Link>
+						<Link href="/docs/elements">Components</Link>
 						<Link href="/docs/blocks">Blocks</Link>
-						<Link href="/docs/guide/theme-studio">Theme Studio</Link>
+						<Link href="/docs/foundations/principles">Foundations</Link>
 					</nav>
 
 					<div className="DocsTopbarEnd">
@@ -247,17 +166,13 @@ export const Home = () => {
 			</div>
 
 			<main className="HomeMain">
-				{/* Hero */}
+				{/* 1. Hero — kept crisp, focused, and spacious */}
 				<section className="HomeHero" aria-labelledby="hero-heading">
 					<div className="HomeHeroGridBg" aria-hidden="true" />
-					<div className="HomeHeroInner">
-						<Link href="/docs/guide/introduction" className="HeroEyebrowPill">
-							<z-status-dot status="online" doesPulse />
-							<span>v{zestPackage.version}</span>
-							<span className="HeroEyebrowSep" aria-hidden="true">·</span>
-							<span>143 elements · Zero deps</span>
-							<ArrowRight size={13} aria-hidden="true" />
-						</Link>
+					<z-column alignsX="center" gap="6" isFullWidth doesWrapText className="HomeHeroInner">
+						<z-eyebrow hasRule tone="secondary">
+							Design system · v{zestPackage.version}
+						</z-eyebrow>
 
 						<h1 id="hero-heading" className="HeroHeadline">
 							Crafted web components.
@@ -265,145 +180,104 @@ export const Home = () => {
 							<span className="HeroHeadlineMuted">Built to outlast your stack.</span>
 						</h1>
 
-						<p className="HeroLede">
-							A framework-agnostic design system engineered on architectural restraint and one source of truth.
-							One OKLCH token engine that shifts seamlessly from quiet developer tools to dense audio studios—in
-							React, Vue, Svelte, Solid, or plain HTML.
-						</p>
+						<z-text size="lg" color="muted" className="HeroLede">
+							143 accessible, framework-agnostic custom elements with zero runtime dependencies—built on
+							one CSS token system so you can easily apply any brand or visual identity.
+						</z-text>
 
-						<div className="HeroActionRow">
+						<z-row gap="3" alignsX="center" doesWrap paddingTop="2" isFullWidth>
 							<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
 								Get started
 								<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
 							</z-button>
 							<z-button size="lg" kind="outline" onClick={() => go('/docs/elements')}>
-								Explore 143 elements
+								Browse components
 							</z-button>
-							<z-button size="lg" kind="ghost" onClick={() => go('/docs/blocks')}>
-								Browse blocks
-							</z-button>
-						</div>
-
-						<InstallPill />
-
-						<dl className="HeroSpecStrip" aria-label="Zest technical specifications">
-							{SPEC_METRICS.map((spec) => (
-								<div key={spec.label} className="HeroSpecCell">
-									<dt className="HeroSpecLabel">{spec.label}</dt>
-									<dd className="HeroSpecValue">{spec.value}</dd>
-									<dd className="HeroSpecDetail">{spec.detail}</dd>
-								</div>
-							))}
-						</dl>
-					</div>
+						</z-row>
+					</z-column>
 				</section>
 
-				{/* Centerpiece Interactive Showcase Workbench */}
+				{/* 1b. Substantial Hero Product Preview */}
 				<ShowcaseWorkbench />
 
-				{/* Seven Curated Identities */}
-				<IdentityStrip />
+				{/* 2. Signature Live Component Showcase (Tink split reference) */}
+				<LiveComponentShowcase />
 
-				{/* Architectural Bento */}
-				<ArchitectureBento />
+				{/* 3. Stationary Category Index matching real docs */}
+				<CategoryDirectory />
 
-				{/* Multi-Framework Comparison */}
-				<FrameworkShowcase />
+				{/* 4a. Supporting capability: works in any framework & brand */}
+				<FrameworkBand />
 
-				{/* Live Component Catalog Explorer */}
-				<CatalogExplorer />
-
-				{/* Closing Call to Action */}
-				<section className="HomeCtaBand" aria-labelledby="cta-heading">
-					<div className="HomeCtaInner">
-						<z-eyebrow hasRule>Start Building</z-eyebrow>
-						<h2 id="cta-heading" className="HomeCtaTitle">
-							Two lines to install. Zero lock-in forever.
-						</h2>
-						<p className="HomeCtaCopy">
-							Drop in <code>ink.css</code> and import the exact elements you need—or generate your own branded
-							theme in Theme Studio and export straight to CSS or Tailwind v4.
-						</p>
-						<div className="HomeCtaActions">
-							<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
-								Read installation guide
-								<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
-							</z-button>
-							<z-button size="lg" kind="outline" onClick={() => go('/docs/guide/theme-studio')}>
-								Open Theme Studio
-							</z-button>
-							<z-button size="lg" kind="ghost" onClick={() => go('/docs/foundations/principles')}>
-								Architecture rules
-							</z-button>
-						</div>
-					</div>
+				{/* 4b. Closing next step */}
+				<section aria-labelledby="closing-heading">
+					<z-section space="16">
+						<z-surface level="1" isBordered radius="xl" padding="8" isFullWidth>
+							<z-column gap="5" alignsX="center" isFullWidth doesWrapText className="HomeClosingInner">
+								<z-eyebrow hasRule tone="secondary">Get started</z-eyebrow>
+								<z-heading id="closing-heading" tag="h2" size="lg">
+									Install once. Ship anywhere.
+								</z-heading>
+								<z-text color="muted">
+									Import the whole catalog or tree-shake down to individual elements, in plain HTML,
+									React, Vue, Svelte, or Solid.
+								</z-text>
+								<div className="HomeCopyFieldWrap">
+									<z-copy-field value="pnpm add @tasteee/zest" />
+								</div>
+								<z-row gap="3" alignsX="center" doesWrap paddingTop="2">
+									<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
+										Read installation guide
+										<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
+									</z-button>
+									<z-button size="lg" kind="outline" onClick={() => go('/docs/blocks')}>
+										Browse blocks
+									</z-button>
+								</z-row>
+							</z-column>
+						</z-surface>
+					</z-section>
 				</section>
 			</main>
 
-			{/* Architectural Footer */}
+			{/* Compact footer composed with Zest primitives */}
 			<footer className="HomeFooter">
-				<div className="HomeFooterGrid">
-					<div className="HomeFooterBrandCol">
-						<Link href="/" className="DocsBrand">
-							<BrandOrb />
-							<span className="DocsBrandWord">zest</span>
-						</Link>
-						<p className="HomeFooterAbout">
-							Border-first, framework-agnostic web components built on restraint, accessibility, and single-source-of-truth
-							architecture.
-						</p>
-						<span className="HomeMonoTag">MIT License · @tasteee/zest v{zestPackage.version}</span>
-					</div>
+				<z-container size="xl" gutter="6">
+					<z-line />
+					<z-row alignsX="between" alignsY="center" doesWrap gap="4" paddingY="8" isFullWidth>
+						<z-row alignsY="center" gap="3" doesWrap>
+							<Link href="/" className="DocsBrand">
+								<BrandOrb />
+								<span className="DocsBrandWord">zest</span>
+							</Link>
+							<z-text tag="span" size="sm" color="muted">
+								v{zestPackage.version} · MIT
+							</z-text>
+						</z-row>
 
-					<div className="HomeFooterCol">
-						<h3>Documentation</h3>
-						<Link href="/docs/guide/introduction">Introduction</Link>
-						<Link href="/docs/guide/installation">Installation</Link>
-						<Link href="/docs/guide/theming">Theming &amp; Presets</Link>
-						<Link href="/docs/guide/theme-studio">Theme Studio</Link>
-						<Link href="/docs/guide/typescript">TypeScript &amp; SSR</Link>
-					</div>
-
-					<div className="HomeFooterCol">
-						<h3>Design System</h3>
-						<Link href="/docs/foundations/principles">33 Architecture Rules</Link>
-						<Link href="/docs/foundations/color">OKLCH Color System</Link>
-						<Link href="/docs/foundations/typography">Typography</Link>
-						<Link href="/docs/foundations/motion">Motion Physics</Link>
-						<Link href="/docs/foundations/accessibility">Accessibility</Link>
-					</div>
-
-					<div className="HomeFooterCol">
-						<h3>Catalog &amp; Ecosystem</h3>
-						<Link href="/docs/elements">All 143 Elements</Link>
-						<Link href="/docs/blocks">Production Blocks</Link>
-						<a href={`${import.meta.env.BASE_URL}llms.txt`}>
-							llms.txt <ArrowUpRight size={12} aria-hidden="true" />
-						</a>
-						<a href={`${import.meta.env.BASE_URL}llms-full.txt`}>
-							llms-full.txt <ArrowUpRight size={12} aria-hidden="true" />
-						</a>
-						<a href={GITHUB_URL} target="_blank" rel="noreferrer">
-							GitHub <ArrowUpRight size={12} aria-hidden="true" />
-						</a>
-						<a href={NPM_URL} target="_blank" rel="noreferrer">
-							npm <ArrowUpRight size={12} aria-hidden="true" />
-						</a>
-						<Link href="/docs/x" onClick={primeRoll}>
-							Roll
-						</Link>
-					</div>
-				</div>
+						<nav aria-label="Footer navigation">
+							<z-row alignsY="center" gap="5" doesWrap>
+								<Link href="/docs/guide/introduction" className="HomeFooterLink">Docs</Link>
+								<Link href="/docs/elements" className="HomeFooterLink">Components</Link>
+								<Link href="/docs/blocks" className="HomeFooterLink">Blocks</Link>
+								<Link href="/docs/foundations/principles" className="HomeFooterLink">Foundations</Link>
+								<a href={`${import.meta.env.BASE_URL}llms.txt`} className="HomeFooterLink">llms.txt</a>
+								<a href={GITHUB_URL} target="_blank" rel="noreferrer" className="HomeFooterLink">GitHub</a>
+								<a href={NPM_URL} target="_blank" rel="noreferrer" className="HomeFooterLink">npm</a>
+								<Link href="/docs/x" onClick={primeRoll} className="HomeFooterLink">Roll</Link>
+							</z-row>
+						</nav>
+					</z-row>
+				</z-container>
 			</footer>
 
 			{/* Mobile navigation sheet */}
 			<z-sheet ref={sheetRef as never} side="left" isOpen={isMobileMenuOpen} heading="zest">
 				<nav className="HomeMobileDrawerNav" aria-label="Mobile navigation">
-					<Link href="/docs/guide/introduction" onClick={() => setIsMobileMenuOpen(false)}>Guide</Link>
-					<Link href="/docs/foundations/principles" onClick={() => setIsMobileMenuOpen(false)}>Foundations</Link>
-					<Link href="/docs/elements" onClick={() => setIsMobileMenuOpen(false)}>Elements (143)</Link>
+					<Link href="/docs/guide/introduction" onClick={() => setIsMobileMenuOpen(false)}>Docs</Link>
+					<Link href="/docs/elements" onClick={() => setIsMobileMenuOpen(false)}>Components</Link>
 					<Link href="/docs/blocks" onClick={() => setIsMobileMenuOpen(false)}>Blocks</Link>
-					<Link href="/docs/guide/theme-studio" onClick={() => setIsMobileMenuOpen(false)}>Theme Studio</Link>
+					<Link href="/docs/foundations/principles" onClick={() => setIsMobileMenuOpen(false)}>Foundations</Link>
 				</nav>
 			</z-sheet>
 

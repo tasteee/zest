@@ -1,8 +1,16 @@
+import { useEffect } from 'react'
 import { Link } from 'wouter'
 import { ELEMENT_PART_PARENTS, isGroup, sectionById, type DocGroupT, type DocPageT } from '@app/docs/nav'
 
 const flatten = (entries: Array<DocPageT | DocGroupT>): DocPageT[] =>
 	entries.flatMap((entry) => (isGroup(entry) ? flatten(entry.items) : [entry]))
+
+export const elementCategorySlug = (label: string): string =>
+	label
+		.toLowerCase()
+		.replace(/&/g, 'and')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')
 
 // /docs/elements: every listed element, grouped the same way as the sidebar.
 export const ElementsIndex = () => {
@@ -11,6 +19,13 @@ export const ElementsIndex = () => {
 	const pageCount = flatten(section.nav).length
 	const partCount = Object.keys(ELEMENT_PART_PARENTS).length
 	const total = pageCount + partCount
+
+	useEffect(() => {
+		const hash = window.location.hash.replace(/^#/, '')
+		if (!hash) return
+		const target = document.getElementById(hash)
+		if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
+	}, [])
 
 	return (
 		<div className="DocsArticle">
@@ -23,8 +38,9 @@ export const ElementsIndex = () => {
 			<div className="DocsIndexGrid">
 				{groups.map((group) => {
 					const pages = flatten(group.items)
+					const id = elementCategorySlug(group.label)
 					return (
-						<section key={group.label} className="DocsIndexCard">
+						<section key={group.label} id={id} className="DocsIndexCard">
 							<header>
 								<h2>{group.label}</h2>
 								<span className="DocsIndexCount">{pages.length}</span>
