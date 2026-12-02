@@ -3,12 +3,7 @@
 // they get no subpath, no manifest entry, no type, and no bundle code.
 // The release gate fails the build if any of them leaks back in.
 export const heldBackTags = [
-	'z-resizable-panels',
-	'z-panel',
-	'z-panel-handle',
-	'z-virtual-list',
 	'z-post-meta',
-	'z-chart',
 	'z-editor-canvas',
 	'z-canvas-item',
 	'z-progressive-blur',
@@ -28,9 +23,7 @@ export const heldBackTags = [
 	'z-delivery-status',
 	'z-read-receipt',
 	'z-quoted-message',
-	'z-file-attachment',
 	'z-image-message',
-	'z-attachment-chip',
 	'z-attachment-tray',
 	'z-typing-indicator',
 	'z-composer',

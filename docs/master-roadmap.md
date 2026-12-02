@@ -122,13 +122,21 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 
 ## Phase 4 — Differentiators, Showcase Launch & Ecosystem Moat (V2 / V3)
 
-- [ ] **Promote high-value held-back elements to Core** (audited against `architecture.md`):
+- [x] **Promote high-value held-back elements to Core** (audited against `architecture.md`, production-grade DX & feature depth):
   - `z-resizable-panels`, `z-panel`, `z-panel-handle`
   - `z-virtual-list`
   - `z-chart`
   - `z-file-attachment`, `z-attachment-chip`
-- [ ] **Ship Optional Domain Packs:**
-  - **`@tasteee/zest/ai`:** `z-chat-shell`, `z-message-list`, `z-message-bubble`, `z-composer`, `z-streaming-text`, `z-thinking`, `z-tool-call`, `z-citation`, `z-sources`, `z-suggestion-chips`, `z-model-picker`, etc.
-  - **`@tasteee/zest/editor`:** `z-slash-menu`, `z-mention-popover`, `z-bubble-menu`, `z-format-toolbar`, `z-selection-toolbar`, `z-comment-thread-panel`, `z-drag-handle`, `z-status-bar`, etc.
 - [ ] **Showcase Homepage at `/`:** Replace the `/docs` redirect in [`site/src/App.tsx`](../site/src/App.tsx#L9-L19) with a high-craft interactive showcase proving taste and versatility in 3 seconds — live switchable mini-apps (SaaS Dashboard, Dense Creative/Audio Editor, AI Workspace, Marketing/Auth) wired directly to the live Theme & Density bar.
 - [ ] **`llms.txt` & AI-Agent Composition Guide:** Auto-generate `llms.txt` and `llms-full.txt` from `custom-elements.json` + `architecture.md` + block recipes so AI coding assistants (Cursor, Antigravity, Claude Code, Copilot) generate accurate, idiomatic Zest code on the first try.
+
+---
+
+## Post-Roadmap / Unscheduled Exploration (Needs Design & Brainstorming)
+
+> [!NOTE]
+> These optional domain packs are intentionally unscheduled until their scope, architecture, and interaction models are thoroughly brainstormed and designed.
+
+- **Optional Domain Packs (TBD):**
+  - **`@tasteee/zest/ai`:** AI workspace & chat primitives (`z-chat-shell`, `z-message-list`, `z-message-bubble`, `z-composer`, `z-streaming-text`, `z-thinking`, `z-tool-call`, `z-citation`, `z-sources`, `z-suggestion-chips`, `z-model-picker`, etc.).
+  - **`@tasteee/zest/editor`:** Rich-text & canvas editor primitives (`z-slash-menu`, `z-mention-popover`, `z-bubble-menu`, `z-format-toolbar`, `z-selection-toolbar`, `z-comment-thread-panel`, `z-drag-handle`, `z-status-bar`, etc.).

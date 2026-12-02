@@ -144,9 +144,9 @@ const resolvePropDescriptor = (node) => {
 			const itemType = value.typeArguments?.[0]?.getText() ?? 'unknown'
 			return buildPropDescriptor(`${itemType}[]`, { isAttribute: false })
 		}
-		// tupleOf<[number, number]>() / objectOf<DragDataT>() — shared/prop-types.ts.
+		// tupleOf<[number, number]>() / objectOf<DragDataT>() / fnOf<...>() — shared/prop-types.ts.
 		// Non-attribute props whose declared type is the exact type argument.
-		if (value.expression.text === 'tupleOf' || value.expression.text === 'objectOf') {
+		if (value.expression.text === 'tupleOf' || value.expression.text === 'objectOf' || value.expression.text === 'fnOf') {
 			const propType = value.typeArguments?.[0]?.getText() ?? 'unknown'
 			return buildPropDescriptor(propType, { isAttribute: false })
 		}

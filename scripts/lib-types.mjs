@@ -32,12 +32,15 @@ const BUILTIN_TYPES = new Set([
 	'ValidityState',
 	'Element',
 	'HTMLElement',
+	'Node',
+	'ScrollBehavior',
 	'Event',
 	'CustomEvent',
 	'Promise'
 ])
 
 const MULTI_WORD_REACT_EVENTS = {
+	collapsechange: 'onCollapseChange',
 	dragend: 'onDragEnd',
 	dragenter: 'onDragEnter',
 	dragleave: 'onDragLeave',
@@ -45,10 +48,16 @@ const MULTI_WORD_REACT_EVENTS = {
 	dragover: 'onDragOver',
 	dragstart: 'onDragStart',
 	dropitem: 'onDropItem',
+	endreached: 'onEndReached',
 	formatchange: 'onFormatChange',
+	layoutchange: 'onLayoutChange',
 	linkclick: 'onLinkClick',
 	monthchange: 'onMonthChange',
-	rowclick: 'onRowClick'
+	pointclick: 'onPointClick',
+	pointhover: 'onPointHover',
+	rowclick: 'onRowClick',
+	sizechange: 'onSizeChange',
+	visiblerangechange: 'onVisibleRangeChange'
 }
 
 export const eventToReactProp = (eventName) =>

@@ -569,6 +569,254 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-attachment-chip",
+          "name": "ZAttachmentChip",
+          "description": "A compact staged-file chip for upload queues, dropzones, and composers. Displays a thumbnail or file-type icon, file name, size, upload progress, error/retry state, and a remove button.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Display file name. Also used to infer the file-type icon when `type` is absent."
+            },
+            {
+              "kind": "field",
+              "name": "fileSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "File size in bytes (formatted automatically as B / KB / MB / GB) or a pre-formatted string."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type (e.g. `image/png`, `application/pdf`) or category (`image`, `video`, `audio`, `archive`, `sheet`, `code`, `pdf`, `document`)."
+            },
+            {
+              "kind": "field",
+              "name": "thumbnail",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional preview image URL (e.g. object URL or data URI) rendered in place of the file-type icon."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Opaque identifier echoed back in `remove` and `retry` event details."
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "'ready' | 'uploading' | 'error'"
+              },
+              "description": "Current transfer state of the attachment."
+            },
+            {
+              "kind": "field",
+              "name": "progress",
+              "type": {
+                "text": "number"
+              },
+              "description": "Upload progress percentage from 0 to 100. Renders a bottom progress bar while below 100."
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Short error text shown in place of the file size when `status=\"error\"`."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction on the chip and its action buttons."
+            },
+            {
+              "kind": "field",
+              "name": "isReadonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the remove and retry buttons so the chip is display-only."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Display file name. Also used to infer the file-type icon when `type` is absent."
+            },
+            {
+              "name": "file-size",
+              "fieldName": "fileSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "File size in bytes (formatted automatically as B / KB / MB / GB) or a pre-formatted string."
+            },
+            {
+              "name": "type",
+              "fieldName": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type (e.g. `image/png`, `application/pdf`) or category (`image`, `video`, `audio`, `archive`, `sheet`, `code`, `pdf`, `document`)."
+            },
+            {
+              "name": "thumbnail",
+              "fieldName": "thumbnail",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional preview image URL (e.g. object URL or data URI) rendered in place of the file-type icon."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Opaque identifier echoed back in `remove` and `retry` event details."
+            },
+            {
+              "name": "status",
+              "fieldName": "status",
+              "type": {
+                "text": "'ready' | 'uploading' | 'error'"
+              },
+              "description": "Current transfer state of the attachment."
+            },
+            {
+              "name": "progress",
+              "fieldName": "progress",
+              "type": {
+                "text": "number"
+              },
+              "description": "Upload progress percentage from 0 to 100. Renders a bottom progress bar while below 100."
+            },
+            {
+              "name": "error-message",
+              "fieldName": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Short error text shown in place of the file size when `status=\"error\"`."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction on the chip and its action buttons."
+            },
+            {
+              "name": "is-readonly",
+              "fieldName": "isReadonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the remove and retry buttons so the chip is display-only."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "events": [
+            {
+              "name": "remove",
+              "type": {
+                "text": "CustomEvent<{ value?: string; name?: string }>"
+              },
+              "detail": "{ value?: string; name?: string }",
+              "description": "Fired when the user activates the remove button."
+            },
+            {
+              "name": "retry",
+              "type": {
+                "text": "CustomEvent<{ value?: string; name?: string }>"
+              },
+              "detail": "{ value?: string; name?: string }",
+              "description": "Fired when the user activates the retry button in `status=\"error\"`."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-attachment-chip-bg",
+              "description": "Background surface of the chip.",
+              "default": "var(--surface-default)"
+            },
+            {
+              "name": "--z-attachment-chip-border",
+              "description": "Border color of the chip.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-attachment-chip-radius",
+              "description": "Corner radius of the chip.",
+              "default": "var(--radius-md)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer chip container."
+            },
+            {
+              "name": "icon",
+              "description": "Thumbnail or file-type icon container."
+            },
+            {
+              "name": "title",
+              "description": "File name text."
+            },
+            {
+              "name": "description",
+              "description": "File size, upload percentage, or error message."
+            },
+            {
+              "name": "close",
+              "description": "Remove button."
+            },
+            {
+              "name": "progress",
+              "description": "Bottom upload progress indicator."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-avatar",
           "name": "ZAvatar",
           "description": "A circular identity mark. Shows an image and falls back to initials.",
@@ -3312,6 +3560,300 @@
             {
               "name": "base",
               "description": "Centered inner content container."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-chart",
+          "name": "ZChart",
+          "description": "A dependency-free, interactive, multi-series SVG chart supporting bar, line, area, donut, and sparkline visualizations with auto-scaled axes, floating tooltips, and toggleable legends.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "data",
+              "type": {
+                "text": "ChartDatumT[]"
+              },
+              "description": "Single-series data array of numbers or `{ label, value, color? }` objects."
+            },
+            {
+              "kind": "field",
+              "name": "series",
+              "type": {
+                "text": "ChartSeriesT[]"
+              },
+              "description": "Multi-series array of `{ name, data, tone?, color? }` objects paired with `labels`."
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Category labels along the X-axis (or slice labels for donut charts)."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "'bar' | 'line' | 'area' | 'donut' | 'sparkline'"
+              },
+              "description": "Chart visualization type."
+            },
+            {
+              "kind": "field",
+              "name": "curve",
+              "type": {
+                "text": "'linear' | 'smooth' | 'step'"
+              },
+              "description": "Interpolation curve used by line, area, and sparkline charts."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Default semantic tone for the primary series."
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height override for the chart stage (defaults to `--z-chart-height`)."
+            },
+            {
+              "kind": "field",
+              "name": "doesShowGrid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws horizontal gridlines aligned with Y-axis ticks."
+            },
+            {
+              "kind": "field",
+              "name": "doesShowYAxis",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Displays formatted Y-axis tick labels along the leading edge."
+            },
+            {
+              "kind": "field",
+              "name": "doesShowLegend",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders an interactive legend allowing users to toggle series or donut slices."
+            },
+            {
+              "kind": "field",
+              "name": "isStacked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks multi-series bars or areas cumulatively instead of grouping/overlaying."
+            },
+            {
+              "kind": "field",
+              "name": "isUnlabeled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides X-axis category labels."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
+              "name": "formatValue",
+              "type": {
+                "text": "ChartFormatValueFnT"
+              },
+              "description": "Optional `(value: number) => string` formatter for Y-axis ticks, tooltips, and donut totals."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data",
+              "fieldName": "data",
+              "type": {
+                "text": "ChartDatumT[]"
+              },
+              "description": "Single-series data array of numbers or `{ label, value, color? }` objects."
+            },
+            {
+              "name": "series",
+              "fieldName": "series",
+              "type": {
+                "text": "ChartSeriesT[]"
+              },
+              "description": "Multi-series array of `{ name, data, tone?, color? }` objects paired with `labels`."
+            },
+            {
+              "name": "labels",
+              "fieldName": "labels",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Category labels along the X-axis (or slice labels for donut charts)."
+            },
+            {
+              "name": "type",
+              "fieldName": "type",
+              "type": {
+                "text": "'bar' | 'line' | 'area' | 'donut' | 'sparkline'"
+              },
+              "description": "Chart visualization type."
+            },
+            {
+              "name": "curve",
+              "fieldName": "curve",
+              "type": {
+                "text": "'linear' | 'smooth' | 'step'"
+              },
+              "description": "Interpolation curve used by line, area, and sparkline charts."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": {
+                "text": "'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Default semantic tone for the primary series."
+            },
+            {
+              "name": "height",
+              "fieldName": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit CSS height override for the chart stage (defaults to `--z-chart-height`)."
+            },
+            {
+              "name": "does-show-grid",
+              "fieldName": "doesShowGrid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws horizontal gridlines aligned with Y-axis ticks."
+            },
+            {
+              "name": "does-show-y-axis",
+              "fieldName": "doesShowYAxis",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Displays formatted Y-axis tick labels along the leading edge."
+            },
+            {
+              "name": "does-show-legend",
+              "fieldName": "doesShowLegend",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders an interactive legend allowing users to toggle series or donut slices."
+            },
+            {
+              "name": "is-stacked",
+              "fieldName": "isStacked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks multi-series bars or areas cumulatively instead of grouping/overlaying."
+            },
+            {
+              "name": "is-unlabeled",
+              "fieldName": "isUnlabeled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides X-axis category labels."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "name": "format-value",
+              "fieldName": "formatValue",
+              "type": {
+                "text": "ChartFormatValueFnT"
+              },
+              "description": "Optional `(value: number) => string` formatter for Y-axis ticks, tooltips, and donut totals."
+            }
+          ],
+          "events": [
+            {
+              "name": "pointclick",
+              "type": {
+                "text": "CustomEvent<ChartPointClickDetailT>"
+              },
+              "detail": "ChartPointClickDetailT",
+              "description": "Fired when a bar, point, slice, or keyboard-focused index is activated."
+            },
+            {
+              "name": "pointhover",
+              "type": {
+                "text": "CustomEvent<ChartPointHoverDetailT>"
+              },
+              "detail": "ChartPointHoverDetailT",
+              "description": "Fired when the active hovered or focused data index changes (`index: -1` when cleared)."
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "description": "Custom empty-state content displayed when no data or series are provided."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-chart-height",
+              "description": "Height of the chart stage.",
+              "default": "240px (48px for sparkline)"
+            },
+            {
+              "name": "--z-chart-radius",
+              "description": "Corner radius of bar segments in SVG units.",
+              "default": "3"
+            },
+            {
+              "name": "--z-chart-stroke-width",
+              "description": "Stroke width of line, area, and sparkline paths.",
+              "default": "2"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer container wrapping the chart stage and optional legend."
+            },
+            {
+              "name": "svg",
+              "description": "The rendered SVG graphic."
+            },
+            {
+              "name": "tooltip",
+              "description": "Floating hover/focus tooltip card."
+            },
+            {
+              "name": "legend",
+              "description": "Interactive series legend bar."
             }
           ]
         },
@@ -10105,6 +10647,280 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-file-attachment",
+          "name": "ZFileAttachment",
+          "description": "A file attachment card with MIME/extension icon or image thumbnail, file name and size, upload progress/error/retry states, download link, remove action, and trailing `actions` slot.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "File name displayed as the title and used for download filename and icon inference."
+            },
+            {
+              "kind": "field",
+              "name": "fileSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "File size in bytes (formatted automatically) or a pre-formatted string."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type or short category (`image`, `video`, `audio`, `archive`, `sheet`, `code`, `pdf`, `document`)."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Download URL. Renders a download anchor only when provided."
+            },
+            {
+              "kind": "field",
+              "name": "thumbnail",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional preview image URL displayed in place of the file-type icon."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Opaque identifier echoed in `remove` and `retry` event details."
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle'"
+              },
+              "description": "Surface style of the attachment card."
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "'ready' | 'uploading' | 'error'"
+              },
+              "description": "Current transfer state."
+            },
+            {
+              "kind": "field",
+              "name": "progress",
+              "type": {
+                "text": "number"
+              },
+              "description": "Upload progress percentage (0–100). Displays a bottom progress bar while uploading."
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error copy shown beneath the file name when `status=\"error\"`."
+            },
+            {
+              "kind": "field",
+              "name": "isRemovable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a remove button that emits `remove`."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "fieldName": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "File name displayed as the title and used for download filename and icon inference."
+            },
+            {
+              "name": "file-size",
+              "fieldName": "fileSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "File size in bytes (formatted automatically) or a pre-formatted string."
+            },
+            {
+              "name": "type",
+              "fieldName": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type or short category (`image`, `video`, `audio`, `archive`, `sheet`, `code`, `pdf`, `document`)."
+            },
+            {
+              "name": "href",
+              "fieldName": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Download URL. Renders a download anchor only when provided."
+            },
+            {
+              "name": "thumbnail",
+              "fieldName": "thumbnail",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional preview image URL displayed in place of the file-type icon."
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Opaque identifier echoed in `remove` and `retry` event details."
+            },
+            {
+              "name": "kind",
+              "fieldName": "kind",
+              "type": {
+                "text": "'outline' | 'filled' | 'subtle'"
+              },
+              "description": "Surface style of the attachment card."
+            },
+            {
+              "name": "status",
+              "fieldName": "status",
+              "type": {
+                "text": "'ready' | 'uploading' | 'error'"
+              },
+              "description": "Current transfer state."
+            },
+            {
+              "name": "progress",
+              "fieldName": "progress",
+              "type": {
+                "text": "number"
+              },
+              "description": "Upload progress percentage (0–100). Displays a bottom progress bar while uploading."
+            },
+            {
+              "name": "error-message",
+              "fieldName": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error copy shown beneath the file name when `status=\"error\"`."
+            },
+            {
+              "name": "is-removable",
+              "fieldName": "isRemovable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a remove button that emits `remove`."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "events": [
+            {
+              "name": "remove",
+              "type": {
+                "text": "CustomEvent<{ name?: string; value?: string }>"
+              },
+              "detail": "{ name?: string; value?: string }",
+              "description": "Fired when the user clicks the remove button."
+            },
+            {
+              "name": "retry",
+              "type": {
+                "text": "CustomEvent<{ name?: string; value?: string }>"
+              },
+              "detail": "{ name?: string; value?: string }",
+              "description": "Fired when the user clicks the retry button in `status=\"error\"`."
+            }
+          ],
+          "slots": [
+            {
+              "name": "actions",
+              "description": "Additional trailing action controls rendered beside the built-in download/remove/retry buttons."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-file-attachment-bg",
+              "description": "Card background surface.",
+              "default": "var(--surface-default)"
+            },
+            {
+              "name": "--z-file-attachment-border",
+              "description": "Card border color.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-file-attachment-radius",
+              "description": "Card corner radius.",
+              "default": "var(--radius-md)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer card container."
+            },
+            {
+              "name": "icon",
+              "description": "Thumbnail or file-type icon container."
+            },
+            {
+              "name": "title",
+              "description": "File name heading."
+            },
+            {
+              "name": "description",
+              "description": "Formatted file size, upload progress, or error message."
+            },
+            {
+              "name": "actions",
+              "description": "Trailing actions container."
+            },
+            {
+              "name": "close",
+              "description": "Remove button."
+            },
+            {
+              "name": "progress",
+              "description": "Bottom upload progress bar."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-filter",
           "name": "ZFilter",
           "description": "A pill-based control for picking from a set of options.",
@@ -15820,6 +16636,309 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-panel",
+          "name": "ZPanel",
+          "description": "A single resizable pane inside `z-resizable-panels`. Declares `%` or `px` size constraints, collapsibility, and imperative `collapse()`, `expand()`, `toggle()`, `resize()`, `getSize()`, `getPixelSize()`, and `isCollapsed()` methods.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "panelId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Stable identifier used for layout persistence (`auto-save-id`) across conditional mounts and `group.getPanel(id)`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial size in `%` or `px` (e.g. `\"25%\"` or `\"240px\"`)."
+            },
+            {
+              "kind": "field",
+              "name": "minSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum size in `%` or `px`. Set equal to `max-size` for a fixed pane."
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum size in `%` or `px`."
+            },
+            {
+              "kind": "field",
+              "name": "isCollapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows the pane to snap to `collapsed-size` when dragged past `collapse-threshold` or collapsed imperatively."
+            },
+            {
+              "kind": "field",
+              "name": "isDefaultCollapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Starts the collapsible pane in its collapsed state when no saved layout exists."
+            },
+            {
+              "kind": "field",
+              "name": "collapsedSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Size in `%` or `px` when collapsed (defaults to `\"0%\"`; e.g. `\"48px\"` for an icon rail)."
+            },
+            {
+              "kind": "field",
+              "name": "collapseThreshold",
+              "type": {
+                "text": "string"
+              },
+              "description": "Drag threshold in `%` or `px` below which a collapsible pane snaps closed (defaults to halfway between `min-size` and `collapsed-size`)."
+            },
+            {
+              "kind": "field",
+              "name": "order",
+              "type": {
+                "text": "number"
+              },
+              "description": "Explicit numeric ordering when conditionally mounting and unmounting panels."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "panel-id",
+              "fieldName": "panelId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Stable identifier used for layout persistence (`auto-save-id`) across conditional mounts and `group.getPanel(id)`."
+            },
+            {
+              "name": "default-size",
+              "fieldName": "defaultSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial size in `%` or `px` (e.g. `\"25%\"` or `\"240px\"`)."
+            },
+            {
+              "name": "min-size",
+              "fieldName": "minSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum size in `%` or `px`. Set equal to `max-size` for a fixed pane."
+            },
+            {
+              "name": "max-size",
+              "fieldName": "maxSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum size in `%` or `px`."
+            },
+            {
+              "name": "is-collapsible",
+              "fieldName": "isCollapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows the pane to snap to `collapsed-size` when dragged past `collapse-threshold` or collapsed imperatively."
+            },
+            {
+              "name": "is-default-collapsed",
+              "fieldName": "isDefaultCollapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Starts the collapsible pane in its collapsed state when no saved layout exists."
+            },
+            {
+              "name": "collapsed-size",
+              "fieldName": "collapsedSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Size in `%` or `px` when collapsed (defaults to `\"0%\"`; e.g. `\"48px\"` for an icon rail)."
+            },
+            {
+              "name": "collapse-threshold",
+              "fieldName": "collapseThreshold",
+              "type": {
+                "text": "string"
+              },
+              "description": "Drag threshold in `%` or `px` below which a collapsible pane snaps closed (defaults to halfway between `min-size` and `collapsed-size`)."
+            },
+            {
+              "name": "order",
+              "fieldName": "order",
+              "type": {
+                "text": "number"
+              },
+              "description": "Explicit numeric ordering when conditionally mounting and unmounting panels."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "events": [
+            {
+              "name": "sizechange",
+              "type": {
+                "text": "CustomEvent<{ size: number; pixelSize: number }>"
+              },
+              "detail": "{ size: number; pixelSize: number }",
+              "description": "Fired when the panel size changes."
+            },
+            {
+              "name": "collapsechange",
+              "type": {
+                "text": "CustomEvent<{ isCollapsed: boolean }>"
+              },
+              "detail": "{ isCollapsed: boolean }",
+              "description": "Fired when the panel collapses or expands."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Content rendered inside the panel."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Inner full-size wrapper around the panel content."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-panel-handle",
+          "name": "ZPanelHandle",
+          "description": "A draggable and keyboard-accessible WAI-ARIA Window Splitter separator between two `z-panel` elements inside `z-resizable-panels`.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "grip",
+              "type": {
+                "text": "'line' | 'pill' | 'none'"
+              },
+              "description": "Visual style of the divider: full-length hairline (`line`), centered tactile pill (`pill`), or hit-area-only (`none`)."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables dragging and keyboard resizing on this handle (combines with group `is-disabled`)."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "grip",
+              "fieldName": "grip",
+              "type": {
+                "text": "'line' | 'pill' | 'none'"
+              },
+              "description": "Visual style of the divider: full-length hairline (`line`), centered tactile pill (`pill`), or hit-area-only (`none`)."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables dragging and keyboard resizing on this handle (combines with group `is-disabled`)."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "events": [
+            {
+              "name": "dragging",
+              "type": {
+                "text": "CustomEvent<{ isDragging: boolean }>"
+              },
+              "detail": "{ isDragging: boolean }",
+              "description": "Fired when a pointer drag begins or ends."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Custom separator content replacing the default grip."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-panel-handle-size",
+              "description": "Inline (or block when vertical) hit-area padding around the grip.",
+              "default": "4px"
+            },
+            {
+              "name": "--z-panel-handle-color",
+              "description": "Resting color of the divider grip.",
+              "default": "var(--border-default)"
+            },
+            {
+              "name": "--z-panel-handle-active-color",
+              "description": "Hover, focus, and active drag color of the divider grip.",
+              "default": "var(--border-focus)"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer hit-area wrapper."
+            },
+            {
+              "name": "grip",
+              "description": "Visible divider hairline or tactile grip indicator."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-pointer-follow",
           "name": "ZPointerFollow",
           "description": "A custom cursor that trails the pointer.",
@@ -17229,6 +18348,144 @@
             {
               "name": "base",
               "description": "Formatted relative `<time>` element."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "z-resizable-panels",
+          "name": "ZResizablePanels",
+          "description": "A production-grade resizable split-pane layout group coordinating `z-panel` panes and `z-panel-handle` separators, with multi-panel push/pull redistribution, `%`/`px` constraints, collapsible panes, nesting, and layout persistence.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks panels vertically instead of side by side."
+            },
+            {
+              "kind": "field",
+              "name": "autoSaveId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Persists panel sizes and collapsed states in storage, keyed by active panel set."
+            },
+            {
+              "kind": "field",
+              "name": "storage",
+              "type": {
+                "text": "PanelStorageT"
+              },
+              "description": "Optional custom storage adapter (`{ getItem, setItem, removeItem? }`), defaulting to safe `localStorage`."
+            },
+            {
+              "kind": "field",
+              "name": "keyboardStep",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Percentage step applied per Arrow key press on a focused `z-panel-handle`."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables resizing across all handles in the group."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "is-vertical",
+              "fieldName": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks panels vertically instead of side by side."
+            },
+            {
+              "name": "auto-save-id",
+              "fieldName": "autoSaveId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Persists panel sizes and collapsed states in storage, keyed by active panel set."
+            },
+            {
+              "name": "storage",
+              "fieldName": "storage",
+              "type": {
+                "text": "PanelStorageT"
+              },
+              "description": "Optional custom storage adapter (`{ getItem, setItem, removeItem? }`), defaulting to safe `localStorage`."
+            },
+            {
+              "name": "keyboard-step",
+              "fieldName": "keyboardStep",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Percentage step applied per Arrow key press on a focused `z-panel-handle`."
+            },
+            {
+              "name": "is-disabled",
+              "fieldName": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables resizing across all handles in the group."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            }
+          ],
+          "events": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "CustomEvent<{ sizes: number[] }>"
+              },
+              "detail": "{ sizes: number[] }",
+              "description": "Fired whenever the panel percentage layout changes."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Direct `z-panel` and `z-panel-handle` children."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-resizable-panels-gap",
+              "description": "Optional gap between panels and handles.",
+              "default": "0px"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Layout container wrapper."
             }
           ]
         },
@@ -25692,6 +26949,291 @@
         {
           "kind": "class",
           "customElement": true,
+          "tagName": "z-virtual-list",
+          "name": "ZVirtualList",
+          "description": "A high-performance virtualized list and multi-column grid container supporting fixed or ResizeObserver-driven dynamic row sizing, scroll anchoring, keyed DOM reuse, horizontal scrolling, and infinite-scroll detection.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "VirtualListItemT[]"
+              },
+              "description": "Array of data items to virtualize."
+            },
+            {
+              "kind": "field",
+              "name": "itemHeight",
+              "type": {
+                "text": "number"
+              },
+              "description": "Fixed item extent in pixels (enables the O(1) arithmetic fast path)."
+            },
+            {
+              "kind": "field",
+              "name": "estimateSize",
+              "type": {
+                "text": "number"
+              },
+              "description": "Estimated item extent in pixels for dynamic variable-size rows measured live via ResizeObserver."
+            },
+            {
+              "kind": "field",
+              "name": "overscan",
+              "type": {
+                "text": "number"
+              },
+              "default": "4",
+              "description": "Number of extra rows rendered above and below the viewport to prevent blank flashes while scrolling."
+            },
+            {
+              "kind": "field",
+              "name": "lanes",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Number of columns (or rows when horizontal) for virtualized grid layouts."
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Spacing in pixels between items and grid lanes."
+            },
+            {
+              "kind": "field",
+              "name": "paddingStart",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Leading scroll padding in pixels before the first item."
+            },
+            {
+              "kind": "field",
+              "name": "paddingEnd",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Trailing scroll padding in pixels after the last item."
+            },
+            {
+              "kind": "field",
+              "name": "endReachedThreshold",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Number of items from the end at which `endreached` fires for infinite scrolling."
+            },
+            {
+              "kind": "field",
+              "name": "isHorizontal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Virtualizes along the horizontal axis instead of vertical."
+            },
+            {
+              "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
+              "name": "renderItem",
+              "type": {
+                "text": "VirtualListRenderFnT"
+              },
+              "description": "Renderer `(item, index) => Node | string | null | undefined` returning the DOM content for each item."
+            },
+            {
+              "kind": "field",
+              "name": "keyFn",
+              "type": {
+                "text": "VirtualListKeyFnT"
+              },
+              "description": "Optional `(item, index) => string | number` returning a stable key to reuse mounted DOM nodes across scrolls."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "items",
+              "fieldName": "items",
+              "type": {
+                "text": "VirtualListItemT[]"
+              },
+              "description": "Array of data items to virtualize."
+            },
+            {
+              "name": "item-height",
+              "fieldName": "itemHeight",
+              "type": {
+                "text": "number"
+              },
+              "description": "Fixed item extent in pixels (enables the O(1) arithmetic fast path)."
+            },
+            {
+              "name": "estimate-size",
+              "fieldName": "estimateSize",
+              "type": {
+                "text": "number"
+              },
+              "description": "Estimated item extent in pixels for dynamic variable-size rows measured live via ResizeObserver."
+            },
+            {
+              "name": "overscan",
+              "fieldName": "overscan",
+              "type": {
+                "text": "number"
+              },
+              "default": "4",
+              "description": "Number of extra rows rendered above and below the viewport to prevent blank flashes while scrolling."
+            },
+            {
+              "name": "lanes",
+              "fieldName": "lanes",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Number of columns (or rows when horizontal) for virtualized grid layouts."
+            },
+            {
+              "name": "gap",
+              "fieldName": "gap",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Spacing in pixels between items and grid lanes."
+            },
+            {
+              "name": "padding-start",
+              "fieldName": "paddingStart",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Leading scroll padding in pixels before the first item."
+            },
+            {
+              "name": "padding-end",
+              "fieldName": "paddingEnd",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Trailing scroll padding in pixels after the last item."
+            },
+            {
+              "name": "end-reached-threshold",
+              "fieldName": "endReachedThreshold",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Number of items from the end at which `endreached` fires for infinite scrolling."
+            },
+            {
+              "name": "is-horizontal",
+              "fieldName": "isHorizontal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Virtualizes along the horizontal axis instead of vertical."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "name": "render-item",
+              "fieldName": "renderItem",
+              "type": {
+                "text": "VirtualListRenderFnT"
+              },
+              "description": "Renderer `(item, index) => Node | string | null | undefined` returning the DOM content for each item."
+            },
+            {
+              "name": "key-fn",
+              "fieldName": "keyFn",
+              "type": {
+                "text": "VirtualListKeyFnT"
+              },
+              "description": "Optional `(item, index) => string | number` returning a stable key to reuse mounted DOM nodes across scrolls."
+            }
+          ],
+          "events": [
+            {
+              "name": "visiblerangechange",
+              "type": {
+                "text": "CustomEvent<{ start: number; end: number }>"
+              },
+              "detail": "{ start: number; end: number }",
+              "description": "Fired when the rendered `[start, end)` item index window changes."
+            },
+            {
+              "name": "endreached",
+              "type": {
+                "text": "CustomEvent<{ index: number; total: number }>"
+              },
+              "detail": "{ index: number; total: number }",
+              "description": "Fired once per list length when scrolling comes within `end-reached-threshold` of the end."
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "description": "Content rendered when `items` is empty."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--z-virtual-list-height",
+              "description": "Viewport height of the scroll container.",
+              "default": "100%"
+            },
+            {
+              "name": "--z-virtual-list-padding",
+              "description": "Inner padding around the scroll content.",
+              "default": "0px"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base",
+              "description": "Outer scroll content wrapper."
+            },
+            {
+              "name": "viewport",
+              "description": "Total virtualized extent sizer element."
+            },
+            {
+              "name": "content",
+              "description": "Translated active window containing mounted items."
+            },
+            {
+              "name": "empty",
+              "description": "Empty-state container shown when `items` is empty."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "customElement": true,
           "tagName": "z-visually-hidden",
           "name": "ZVisuallyHidden",
           "description": "An accessible screen-reader-only utility element that visually conceals content while keeping it in the accessibility tree.",
@@ -25776,6 +27318,14 @@
           "name": "z-aspect-ratio",
           "declaration": {
             "name": "ZAspectRatio",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-attachment-chip",
+          "declaration": {
+            "name": "ZAttachmentChip",
             "module": "dist/zest.js"
           }
         },
@@ -25904,6 +27454,14 @@
           "name": "z-center",
           "declaration": {
             "name": "ZCenter",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-chart",
+          "declaration": {
+            "name": "ZChart",
             "module": "dist/zest.js"
           }
         },
@@ -26157,6 +27715,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-file-attachment",
+          "declaration": {
+            "name": "ZFileAttachment",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-filter",
           "declaration": {
             "name": "ZFilter",
@@ -26405,6 +27971,22 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "z-panel",
+          "declaration": {
+            "name": "ZPanel",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-panel-handle",
+          "declaration": {
+            "name": "ZPanelHandle",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "z-pointer-follow",
           "declaration": {
             "name": "ZPointerFollow",
@@ -26464,6 +28046,14 @@
           "name": "z-relative-time",
           "declaration": {
             "name": "ZRelativeTime",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-resizable-panels",
+          "declaration": {
+            "name": "ZResizablePanels",
             "module": "dist/zest.js"
           }
         },
@@ -26824,6 +28414,14 @@
           "name": "z-tree-item",
           "declaration": {
             "name": "ZTreeItem",
+            "module": "dist/zest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "z-virtual-list",
+          "declaration": {
+            "name": "ZVirtualList",
             "module": "dist/zest.js"
           }
         },

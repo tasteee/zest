@@ -61,7 +61,9 @@ export const ELEMENT_PART_PARENTS: Record<string, string> = {
 	'z-sidebar-group': 'z-sidebar',
 	'z-sidebar-item': 'z-sidebar',
 	'z-nav-item': 'z-nav-menu',
-	'z-tree-item': 'z-tree'
+	'z-tree-item': 'z-tree',
+	'z-panel': 'z-resizable-panels',
+	'z-panel-handle': 'z-resizable-panels'
 }
 
 // Every page in the Elements section is a z element, so the "z-" prefix is
@@ -166,7 +168,7 @@ const ELEMENTS: SectionT = {
 					)
 				},
 				{ label: 'Bento', items: elements('z-bento-grid') },
-				{ label: 'Panels', items: elements('z-chassis') }
+				{ label: 'Panels', items: elements('z-chassis', 'z-resizable-panels') }
 			]
 		},
 		{
@@ -192,7 +194,7 @@ const ELEMENTS: SectionT = {
 					items: elements('z-checkbox', 'z-checkbox-group', 'z-switch', 'z-radio', 'z-radio-group', 'z-chip', 'z-chip-group', 'z-rating', 'z-select', 'z-combobox', 'z-filter')
 				},
 				{ label: 'Range & color', items: elements('z-slider', 'z-range', 'z-color-picker', 'z-color-panel', 'z-color-swatch') },
-				{ label: 'Files & images', items: elements('z-dropzone', 'z-image-cropper') }
+				{ label: 'Files & images', items: elements('z-dropzone', 'z-image-cropper', 'z-file-attachment', 'z-attachment-chip') }
 			]
 		},
 		{
@@ -227,7 +229,7 @@ const ELEMENTS: SectionT = {
 				{ label: 'Identity', items: elements('z-icon', 'z-badge', 'z-avatar', 'z-avatar-stack', 'z-image', 'z-stat', 'z-relative-time') },
 				{
 					label: 'Collections',
-					items: elements('z-list', 'z-table', 'z-tree', 'z-timeline', 'z-carousel')
+					items: elements('z-list', 'z-virtual-list', 'z-table', 'z-tree', 'z-timeline', 'z-carousel', 'z-chart')
 				},
 				{ label: 'Content', items: elements('z-code-block', 'z-terminal', 'z-markdown') }
 			]

@@ -167,7 +167,13 @@ export const englishStrings = {
 	last7Days: 'Last 7 days',
 	last30Days: 'Last 30 days',
 	thisMonth: 'This month',
-	createOption: 'Create "{value}"'
+	createOption: 'Create "{value}"',
+	resizePanels: 'Resize panels',
+	downloadFile: 'Download {name}',
+	removeFile: 'Remove {name}',
+	retryUpload: 'Retry upload',
+	chart: 'Chart',
+	noChartData: 'No chart data'
 } as const
 
 export type LocaleStringsT = { [Key in keyof typeof englishStrings]: string }

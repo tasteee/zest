@@ -1,75 +1,106 @@
 import { defineElement } from '../shared/define-element'
-import { c, css, useHost, useEffect } from 'atomico'
+import { c, css, event, useEffect, useHost, useRef } from 'atomico'
+import { PANEL_GROUP_ENGINE, type PanelGroupEngineT } from './z-resizable-panels'
 
 /*
- * z-panel, a single pane inside z-resizable-panels. Mostly declarative: the group
- * reads its size attributes (default-size / min-size / max-size, all accepting
- * `%` or `px`) and drives its flex-basis. It exposes an imperative API that
- * delegates back to the group, so `panel.collapse()` / `.expand()` / `.resize()`
- * / `.getSize()` / `.isCollapsed()` work off the DOM node.
+ * z-panel — a single pane inside `z-resizable-panels`.
  *
- * Events are dispatched by the group *onto* the panel (not declared as Atomico
- * props here, to avoid colliding with the same-named imperative methods):
- *   • `collapsechange` → { collapsed: boolean }
- *   • `sizechange`     → { size: number }   (percentage)
- * The `is-collapsed` attribute is toggled by the group so you can style the
- * collapsed state (e.g. hide overflowing content).
+ * Sizing constraints (`default-size`, `min-size`, `max-size`, `collapsed-size`,
+ * `collapse-threshold`) accept `%` or `px`. Collapsible panes (`is-collapsible`)
+ * snap cleanly on drag or via imperative `collapse()` / `expand()` / `toggle()`.
  *
- *   min-size == max-size ⇒ a fixed-size panel.
+ * Group-owned collapsed state is reflected as read-only `data-collapsed` /
+ * `is-collapsed` and `:state(collapsed)` via ElementInternals (Rule 20).
  */
+
 const styles = css`
 	:host {
 		display: block;
 		position: relative;
 		min-width: 0;
 		min-height: 0;
-	}
-	:host([is-collapsed]) {
 		overflow: hidden;
+	}
+	:host([is-hidden]) {
+		display: none;
+	}
+	.base {
+		width: 100%;
+		height: 100%;
+		min-width: 0;
+		min-height: 0;
+		box-sizing: border-box;
 	}
 `
 
 export const ZPanel = c(
 	(props) => {
 		const host = useHost()
+		const internalsRef = useRef<ElementInternals | null>(null)
 
 		useEffect(() => {
 			const el = host.current as any
-			const group = () => (host.current as HTMLElement).parentElement as any
-			const index = () => group()?.__panelIndex?.(host.current) ?? -1
+			if (!internalsRef.current && typeof el.attachInternals === 'function') {
+				try {
+					internalsRef.current = el.attachInternals()
+				} catch {
+					// Already attached or unsupported.
+				}
+			}
 
-			el.collapse = () => group()?.__collapsePanel?.(index())
-			el.expand = () => group()?.__expandPanel?.(index())
-			el.resize = (size: number) => {
-				const g = group()
-				if (!g) return
-				const i = index()
-				const cur = g.getLayout()[i] ?? 0
-				// translate a target % into a boundary delta on this panel's trailing handle
-				g.__resizeAt(i, ((size - cur) / 100) * g.__extent())
+			const getEngine = (): PanelGroupEngineT | undefined => el.parentElement?.[PANEL_GROUP_ENGINE]
+			const getIndex = () => getEngine()?.panelIndex(el) ?? -1
+
+			el.__syncCollapsed = (collapsed: boolean) => {
+				el.toggleAttribute('is-collapsed', collapsed)
+				el.toggleAttribute('data-collapsed', collapsed)
+				const states = internalsRef.current?.states
+				if (states) {
+					if (collapsed) states.add('collapsed')
+					else states.delete('collapsed')
+				}
 			}
-			el.getSize = () => {
-				const g = group()
-				return g ? g.getLayout()[index()] ?? 0 : 0
+
+			el.__emitSizeChange = (size: number, pixelSize: number) => {
+				props.sizechange({ size, pixelSize })
 			}
-			el.isCollapsed = () => (host.current as HTMLElement).hasAttribute('is-collapsed')
+
+			el.__emitCollapseChange = (isCollapsed: boolean) => {
+				props.collapsechange({ isCollapsed })
+			}
+
+			// Public imperative API
+			el.collapse = () => getEngine()?.collapsePanel(getIndex())
+			el.expand = () => getEngine()?.expandPanel(getIndex())
+			el.toggle = () => getEngine()?.togglePanel(getIndex())
+			el.resize = (size: number | string) => getEngine()?.resizePanel(getIndex(), size)
+			el.getSize = () => getEngine()?.getPanelSize(getIndex()) ?? 0
+			el.getPixelSize = () => getEngine()?.getPanelPixelSize(getIndex()) ?? 0
+			el.isCollapsed = () => getEngine()?.isPanelCollapsed(getIndex()) ?? false
 		}, [])
 
 		return (
 			<host shadowDom>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},
 	{
 		props: {
+			panelId: { type: String, reflect: true },
 			defaultSize: { type: String, reflect: true },
 			minSize: { type: String, reflect: true },
 			maxSize: { type: String, reflect: true },
 			isCollapsible: { type: Boolean, reflect: true },
+			isDefaultCollapsed: { type: Boolean, reflect: true },
 			collapsedSize: { type: String, reflect: true },
 			collapseThreshold: { type: String, reflect: true },
-			order: { type: Number, reflect: true }
+			order: { type: Number, reflect: true },
+			isHidden: { type: Boolean, reflect: true },
+			sizechange: event<{ size: number; pixelSize: number }>({ bubbles: true, composed: true }),
+			collapsechange: event<{ isCollapsed: boolean }>({ bubbles: true, composed: true })
 		},
 		styles
 	}

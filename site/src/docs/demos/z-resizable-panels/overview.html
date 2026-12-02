@@ -1,0 +1,31 @@
+<div style="height: 280px; border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden;">
+  <z-resizable-panels auto-save-id="docs-workspace-demo">
+    <z-panel id="docs-sidebar" panel-id="sidebar" default-size="26%" min-size="18%" max-size="40%" is-collapsible collapsed-size="0%">
+      <z-column gap="2" padding="3">
+        <z-eyebrow>Explorer</z-eyebrow>
+        <z-text size="sm" tone="muted">src/components</z-text>
+        <z-text size="sm">z-resizable-panels.tsx</z-text>
+        <z-text size="sm">z-virtual-list.tsx</z-text>
+        <z-text size="sm">z-chart.tsx</z-text>
+      </z-column>
+    </z-panel>
+    <z-panel-handle grip="pill"></z-panel-handle>
+    <z-panel panel-id="editor-stack" min-size="40%">
+      <z-resizable-panels is-vertical>
+        <z-panel default-size="68%" min-size="35%">
+          <z-column gap="2" padding="3">
+            <z-eyebrow>Editor</z-eyebrow>
+            <z-text size="sm" tone="muted">Drag any divider to redistribute space across panes. Double-click the left handle to collapse or restore the Explorer.</z-text>
+          </z-column>
+        </z-panel>
+        <z-panel-handle></z-panel-handle>
+        <z-panel default-size="32%" min-size="20%" is-collapsible>
+          <z-column gap="1" padding="3">
+            <z-eyebrow>Terminal</z-eyebrow>
+            <z-text size="xs" tone="muted">$ pnpm test — 7 passed (7)</z-text>
+          </z-column>
+        </z-panel>
+      </z-resizable-panels>
+    </z-panel>
+  </z-resizable-panels>
+</div>
