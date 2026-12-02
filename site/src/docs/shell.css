@@ -991,3 +991,67 @@
 	outline: 2px solid color-mix(in oklch, var(--border-focus) 60%, transparent);
 	outline-offset: 0;
 }
+
+/* per-page llms.txt utility bar at the top of each docs page */
+.DocsLlmsBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--space-1-5);
+	margin-bottom: var(--space-3);
+}
+
+.DocsLlmsAction {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1-5);
+	padding: var(--space-1) var(--space-2);
+	border: 1px solid var(--docs-line);
+	border-radius: var(--radius-sm);
+	background: transparent;
+	font: inherit;
+	font-family: var(--font-mono);
+	font-size: var(--font-size-2xs);
+	line-height: 1.4;
+	color: var(--text-secondary);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		color var(--motion-fast) var(--ease-enter),
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.DocsLlmsAction svg {
+	width: 0.875rem;
+	height: 0.875rem;
+	flex-shrink: 0;
+}
+
+.DocsLlmsAction:hover {
+	color: var(--text-primary);
+	border-color: color-mix(in oklch, var(--text-primary) 24%, transparent);
+	background: var(--surface-subtle);
+}
+
+.DocsLlmsAction:focus-visible,
+.DocsLlmsIndexLink:focus-visible {
+	outline: 2px solid color-mix(in oklch, var(--border-focus) 60%, transparent);
+	outline-offset: 1px;
+}
+
+.DocsLlmsIndexLink {
+	padding: var(--space-1) var(--space-1-5);
+	border-radius: var(--radius-sm);
+	font-family: var(--font-mono);
+	font-size: var(--font-size-2xs);
+	color: var(--text-tertiary);
+	text-decoration: none;
+	transition: color var(--motion-fast) var(--ease-enter);
+}
+
+.DocsLlmsIndexLink:hover {
+	color: var(--text-primary);
+}

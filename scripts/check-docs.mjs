@@ -40,7 +40,9 @@ const contentTypes = {
 	'.svg': 'image/svg+xml',
 	'.png': 'image/png',
 	'.jpg': 'image/jpeg',
-	'.mp4': 'video/mp4'
+	'.mp4': 'video/mp4',
+	'.txt': 'text/plain; charset=utf-8',
+	'.md': 'text/markdown; charset=utf-8'
 }
 
 // Serves dist the way a static host with a single-page fallback does.
@@ -75,7 +77,7 @@ const isInternalPage = (href) => {
 	const isPath = href.startsWith('/') && !href.startsWith('//')
 	if (!isPath) return false
 	const withoutHash = href.split('#')[0]
-	const isAsset = /\.(png|jpe?g|svg|mp4|webp|ico|css|js|json|woff2?)$/.test(withoutHash)
+	const isAsset = /\.(png|jpe?g|svg|mp4|webp|ico|css|js|json|txt|md|woff2?)$/.test(withoutHash)
 	return !isAsset
 }
 
@@ -209,6 +211,16 @@ const checkRoute = async (browser, base, route) => {
 	}
 
 	const links = await page.$$eval('a[href]', (anchors) => anchors.map((anchor) => anchor.getAttribute('href')))
+	// Verify any llms.txt / per-page llms/*.txt links on this page resolve to real non-empty files in dist
+	for (const href of links.filter(Boolean)) {
+		if (/\/llms(-full)?\.txt$|\/llms\/.*\.txt$/.test(href)) {
+			const safe = normalize(href.split('?')[0]).replace(/^(\.\.[/\\])+/, '')
+			const targetFile = join(distDir, safe)
+			if (!existsSync(targetFile) || statSync(targetFile).size === 0) {
+				report(route, `broken llms.txt link: ${href}`)
+			}
+		}
+	}
 	await context.close()
 	return links.filter(Boolean).filter(isInternalPage).map((href) => href.split('#')[0] || '/')
 }
