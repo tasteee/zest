@@ -1,15 +1,14 @@
 /* ════════════════════════════════════════════════════════════
    Zest Showcase Homepage (/)
-   Restrained page chrome only. Surfaces, spacing, borders,
-   controls, and typography come directly from Zest elements
-   at their natural default scale.
+   Editorial typography and restrained page chrome paired with
+   live Zest elements at their natural default scale.
    ════════════════════════════════════════════════════════════ */
 
 .HomePage {
 	--home-max-w: 78rem;
 	--home-gutter: clamp(1rem, 3vw, 2rem);
 	--home-line: color-mix(in oklch, var(--border-default) 85%, transparent);
-	--home-line-subtle: color-mix(in oklch, var(--border-default) 50%, transparent);
+	--home-line-subtle: color-mix(in oklch, var(--border-default) 55%, transparent);
 	min-block-size: 100dvh;
 	background: var(--surface-page);
 	color: var(--text-primary);
@@ -52,7 +51,13 @@
 	min-inline-size: 11.5rem;
 }
 
-/* ── Main container ───────────────────────────────────────── */
+.HomeMobileMenuBtn svg,
+.HomeSearchBtn svg {
+	fill: currentColor;
+	stroke: none;
+}
+
+/* ── Main container & shared editorial typography ─────────── */
 
 .HomeMain {
 	max-inline-size: var(--home-max-w);
@@ -60,11 +65,55 @@
 	padding-inline: var(--home-gutter);
 }
 
-/* ── 1. Hero ──────────────────────────────────────────────── */
+.HomeMain :where(h1, h2, h3, p) {
+	margin: 0;
+}
+
+.HomeMain h1,
+.HomeMain h2,
+.HomeMain h3 {
+	font-family: var(--font-heading, var(--font-sans));
+	color: var(--text-strong, var(--text-primary));
+}
+
+.HomeMain p {
+	color: var(--text-secondary);
+	line-height: 1.58;
+}
+
+.HomeBand {
+	padding-block: clamp(3.25rem, 6.5vw, 5.5rem);
+}
+
+.HomeSectionTitle {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+}
+
+.HomeSectionBar {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-4);
+	flex-wrap: wrap;
+	margin-block-end: var(--space-6);
+}
+
+.HomeSectionHeading {
+	font-size: clamp(1.7rem, 3.2vw, 3rem);
+	font-weight: var(--font-heading-weight, 700);
+	line-height: 1.08;
+	letter-spacing: calc(-0.055em * var(--font-heading-tracking-scale, 1));
+	text-wrap: balance;
+}
+
+/* ── 1. Editorial Hero & Spec Strip ───────────────────────── */
 
 .HomeHero {
 	position: relative;
-	padding-block: clamp(3.5rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem);
+	padding-block: clamp(3rem, 6.5vw, 5.75rem) clamp(2rem, 4vw, 3.25rem);
 	isolation: isolate;
 }
 
@@ -77,63 +126,51 @@
 		linear-gradient(to right, var(--home-line-subtle) 1px, transparent 1px),
 		linear-gradient(to bottom, var(--home-line-subtle) 1px, transparent 1px);
 	background-size: 48px 48px;
-	background-position: top center;
-	-webkit-mask-image: radial-gradient(ellipse 78% 75% at 50% 28%, #000 18%, transparent 78%);
-	mask-image: radial-gradient(ellipse 78% 75% at 50% 28%, #000 18%, transparent 78%);
-	opacity: 0.65;
+	background-position: top left;
+	-webkit-mask-image: radial-gradient(ellipse 80% 78% at 30% 24%, #000 12%, transparent 76%);
+	mask-image: radial-gradient(ellipse 80% 78% at 30% 24%, #000 12%, transparent 76%);
+	opacity: 0.55;
 }
 
-.HomeHeroInner {
-	inline-size: 100%;
+.HeroCopy {
 	max-inline-size: 56rem;
-	margin-inline: auto;
-	text-align: center;
 }
 
-.HeroHeadline {
-	margin: 0;
-	max-inline-size: 100%;
-	font-family: var(--font-heading, var(--font-sans));
-	font-size: clamp(2.125rem, 6vw, 4.5rem);
+.HeroCopy h1 {
+	margin-block: 0 var(--space-5);
+	font-size: clamp(2.75rem, 5.4vw, 4.75rem);
 	font-weight: var(--font-heading-weight, 700);
-	line-height: 1.05;
-	letter-spacing: calc(-0.036em * var(--font-heading-tracking-scale, 1));
-	color: var(--text-strong, var(--text-primary));
+	letter-spacing: calc(-0.058em * var(--font-heading-tracking-scale, 1));
+	line-height: 0.98;
 	text-wrap: balance;
 }
 
-.HeroHeadlineMuted {
-	color: var(--text-secondary);
+.HeroCopy em {
+	font-family: var(--font-serif, Georgia, serif);
+	font-weight: 400;
+	font-style: italic;
+	letter-spacing: -0.03em;
 }
 
 .HeroLede {
-	max-inline-size: min(54ch, 100%);
+	max-inline-size: 56ch;
+	font-size: clamp(1rem, 1.35vw, 1.15rem);
 	text-wrap: pretty;
 }
 
-/* ── 1b. Substantial Hero Product Preview ─────────────────── */
-
-.HeroPreviewSection {
-	padding-block-end: clamp(1rem, 2vw, 2rem);
+.HeroActions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-block-start: var(--space-6);
 }
 
-.HeroPreviewSurface {
-	display: block;
-	inline-size: 100%;
+.HeroInstall {
+	inline-size: min(17.5rem, 100%);
 }
 
 /* ── 2. Floating Live Component Dreamscape (clone-free) ───── */
-
-.DreamscapeHeader {
-	max-inline-size: 44rem;
-	margin-inline: auto;
-	text-align: center;
-}
-
-.DreamscapeLede {
-	max-inline-size: min(52ch, 100%);
-	text-wrap: pretty;
-}
 
 .DreamscapeStage {
 	position: relative;
@@ -176,7 +213,7 @@
 	display: flex;
 	align-items: center;
 	gap: 2.5rem;
-	width: max-content;
+	inline-size: max-content;
 	min-block-size: auto;
 }
 
@@ -193,24 +230,10 @@
 	}
 }
 
-@media (max-width: 640px) {
-	.DreamscapeStage {
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-		mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-	}
-}
+/* ── 3. Explore by Category (uniform visual card grid) ────── */
 
-/* ── 3. Uniform Untitled-UI-Style Category Grid ───────────── */
-
-.CategoryHeader {
-	max-inline-size: 44rem;
-	margin-inline: auto;
-	text-align: center;
-}
-
-.CategoryHeaderLede {
-	max-inline-size: min(52ch, 100%);
-	text-wrap: pretty;
+.CategoryHeading {
+	margin-block-end: var(--space-8);
 }
 
 .CatCardLink {
@@ -274,16 +297,135 @@
 	color: var(--text-secondary);
 }
 
-/* ── 4. Closing Band & Compact Footer ─────────────────────── */
+/* ── 4. Selling Points: Architectural Blocks ──────────────── */
 
-.HomeClosingInner {
-	max-inline-size: 38rem;
-	margin-inline: auto;
-	text-align: center;
+.PillarsHeading {
+	margin-block-end: var(--space-8);
+}
+
+.PillarsGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-5);
+}
+
+.PillarBlock {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	min-inline-size: 0;
+	padding: clamp(1.25rem, 2.5vw, 1.75rem);
+	border: 1px solid var(--home-line);
+	border-radius: var(--radius-xl);
+	background: var(--surface-subtle);
+}
+
+.PillarIndex {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+	color: var(--text-secondary);
+}
+
+.PillarTitle {
+	font-size: 1.15rem;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.025em;
+}
+
+.PillarBody {
+	font-size: var(--font-size-sm, 0.875rem);
+	line-height: 1.55;
+	color: var(--text-secondary);
+}
+
+.PillarLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-block-start: auto;
+	padding-block-start: var(--space-2);
+	font-size: var(--font-size-sm, 0.875rem);
+	font-weight: 600;
+	color: var(--text-primary);
+	text-decoration: none;
+	transition: color var(--motion-fast) var(--ease-enter);
+}
+
+.PillarLink:hover {
+	color: var(--accent-secondary);
+}
+
+/* ── 5. Framework Portability Band ────────────────────────── */
+
+.FrameworkGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: clamp(2rem, 5vw, 4rem);
+	align-items: center;
+}
+
+.FrameworkCopy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+}
+
+.FrameworkLede {
+	max-inline-size: 48ch;
+	text-wrap: pretty;
+}
+
+.FrameworkCodeBlock::part(body) {
+	block-size: 16rem;
+	overflow: auto;
+}
+
+/* ── 6. Editorial Closing Band & Compact Footer ───────────── */
+
+.HomeClosing {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-6);
+	padding-block: clamp(2.5rem, 5vw, 4rem);
+	border-block-start: 1px solid var(--home-line);
+}
+
+.HomeClosingCopy {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	max-inline-size: 38ch;
+}
+
+.HomeClosingActions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-4);
 }
 
 .HomeCopyFieldWrap {
-	inline-size: min(24rem, 100%);
+	inline-size: min(19rem, 100%);
+}
+
+.HomeTextLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.HomeTextLink:hover {
+	color: var(--accent-secondary);
+	text-decoration: underline;
 }
 
 .HomeFooter {
@@ -324,12 +466,20 @@
 
 /* Keyboard focus */
 .CatCardLink:focus-visible,
+.PillarLink:focus-visible,
+.HomeTextLink:focus-visible,
 .HomeFooterLink:focus-visible {
 	outline: 2px solid var(--border-focus);
 	outline-offset: var(--focus-ring-offset, 2px);
 }
 
-/* ── Responsive header adjustments ────────────────────────── */
+/* ── Responsive adjustments ───────────────────────────────── */
+
+@media (max-width: 1024px) {
+	.FrameworkGrid {
+		grid-template-columns: 1fr;
+	}
+}
 
 @media (max-width: 860px) {
 	.HomeMobileMenuBtn {
@@ -357,5 +507,22 @@
 		justify-content: center;
 		border-color: transparent;
 		background: transparent;
+	}
+
+	.HeroCopy h1 br {
+		display: none;
+	}
+
+	.HeroInstall {
+		inline-size: 100%;
+	}
+
+	.DreamscapeStage {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+		mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+	}
+
+	.PillarsGrid {
+		grid-template-columns: 1fr;
 	}
 }
