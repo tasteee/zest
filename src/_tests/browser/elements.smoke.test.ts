@@ -138,10 +138,13 @@ const restingFixtures: Record<string, string> = {
 	'z-table-cell': '<z-table caption="Files"><z-table-head><z-table-row><z-table-cell is-header column="name">Name</z-table-cell></z-table-row></z-table-head><z-table-row row-id="1"><z-table-cell column="name">index.html</z-table-cell></z-table-row></z-table>',
 	'z-image': '<z-image alt="Missing photo" ratio="1"></z-image>',
 	'z-image-cropper': '<z-image-cropper alt="Photo"></z-image-cropper>',
+	'z-breadcrumbs': '<z-breadcrumbs><z-breadcrumb-item href="/">Home</z-breadcrumb-item><z-breadcrumb-item is-current>Docs</z-breadcrumb-item></z-breadcrumbs>',
 	'z-breadcrumb-item': '<z-breadcrumbs><z-breadcrumb-item href="/">Home</z-breadcrumb-item><z-breadcrumb-item is-current>Docs</z-breadcrumb-item></z-breadcrumbs>',
+	'z-menubar': '<z-menubar aria-label="Application"><z-menu><z-button slot="trigger" kind="ghost" size="sm">File</z-button><z-menu-item value="new">New</z-menu-item></z-menu></z-menubar>',
 	'z-sidebar-group': '<z-sidebar><z-sidebar-group label="Main"><z-sidebar-item value="home">Home</z-sidebar-item></z-sidebar-group></z-sidebar>',
 	'z-sidebar-item': '<z-sidebar><z-sidebar-item value="home">Home</z-sidebar-item></z-sidebar>',
 	'z-nav-item': '<z-nav-menu aria-label="Main"><z-nav-item value="home" href="/">Home</z-nav-item></z-nav-menu>',
+	'z-tree': '<z-tree aria-label="Files"><z-tree-item value="src">src</z-tree-item></z-tree>',
 	'z-tree-item': '<z-tree aria-label="Files"><z-tree-item value="src">src</z-tree-item></z-tree>'
 }
 
