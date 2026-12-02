@@ -1,0 +1,982 @@
+/*
+ * Full-screen CRM Dashboard showcase — structure inspired by Customer Journeys,
+ * styled 100% through Zest semantic tokens so every Theme Studio change
+ * (preset, scheme, neutral ramp, colors, surfaces, radius, fonts, density)
+ * transforms the entire interface authentically.
+ */
+
+.DashApp {
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background: var(--surface-page);
+	color: var(--text-primary);
+}
+
+/* ── Top App Bar ────────────────────────────────────────────── */
+.DashTopbar {
+	position: sticky;
+	top: 0;
+	z-index: var(--layer-toolbar);
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-4);
+	min-height: 3.75rem;
+	padding: var(--space-2) var(--space-5);
+	background: color-mix(in oklch, var(--surface-page) 88%, transparent);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: var(--control-border-width) solid var(--border-default);
+}
+
+.DashTopbarStart {
+	display: flex;
+	align-items: center;
+}
+
+.DashBrandBtn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	border: 0;
+	padding: 0;
+	background: transparent;
+	color: var(--text-primary);
+	font: inherit;
+	cursor: pointer;
+}
+
+.DashBrandMark {
+	display: inline-flex;
+	align-items: center;
+}
+
+.DashBrandWord {
+	font-family: var(--font-heading);
+	font-weight: var(--font-heading-weight);
+	font-size: var(--font-size-md);
+	letter-spacing: -0.025em;
+}
+
+.DashTopNav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.DashTopNav::-webkit-scrollbar {
+	display: none;
+}
+
+.DashTopNavPill {
+	appearance: none;
+	border: 1px solid transparent;
+	border-radius: var(--radius-full);
+	background: transparent;
+	color: var(--text-secondary);
+	font: inherit;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-medium);
+	padding: var(--space-1-5) var(--space-3);
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter);
+}
+
+.DashTopNavPill:hover {
+	color: var(--text-primary);
+	background: color-mix(in oklch, var(--text-primary) 6%, transparent);
+}
+
+.DashTopNavPill.is-active {
+	background: var(--accent-primary);
+	color: var(--on-accent);
+	font-weight: var(--font-weight-semibold);
+}
+
+.DashTopbarEnd {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.DashAvatarTrigger {
+	appearance: none;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	cursor: pointer;
+	border-radius: var(--radius-full);
+}
+
+/* ── App Body: Left Icon Rail + Main Stage ──────────────────── */
+.DashBody {
+	flex: 1;
+	display: flex;
+	min-height: 0;
+}
+
+.DashRail {
+	position: sticky;
+	top: 3.75rem;
+	height: calc(100dvh - 3.75rem);
+	width: 3.75rem;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-2) var(--space-4);
+	border-inline-end: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+	transition: width var(--motion-base) var(--ease-enter);
+}
+
+.DashRail.is-expanded {
+	width: 13.5rem;
+	align-items: stretch;
+	padding-inline: var(--space-3);
+}
+
+.DashRailToggle {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	height: 2.25rem;
+	min-width: 2.25rem;
+	padding: 0 var(--space-2);
+	border: var(--control-border-width) solid var(--border-default);
+	border-radius: var(--radius-full);
+	background: var(--control-surface);
+	color: var(--text-secondary);
+	font: inherit;
+	font-size: var(--font-size-xs);
+	cursor: pointer;
+}
+
+.DashRailToggle:hover {
+	color: var(--text-primary);
+	border-color: var(--border-strong);
+}
+
+.DashRailNav {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1-5);
+	align-items: center;
+}
+
+.DashRail.is-expanded .DashRailNav {
+	align-items: stretch;
+}
+
+.DashRailBtn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2-5);
+	height: 2.35rem;
+	width: 2.35rem;
+	padding: 0;
+	border: var(--control-border-width) solid var(--border-default);
+	border-radius: var(--radius-full);
+	background: var(--control-surface);
+	color: var(--text-secondary);
+	font: inherit;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-medium);
+	cursor: pointer;
+	transition:
+		background-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter),
+		border-color var(--motion-fast) var(--ease-enter);
+}
+
+.DashRail.is-expanded .DashRailBtn {
+	width: 100%;
+	justify-content: flex-start;
+	padding-inline: var(--space-3);
+	border-radius: var(--radius-md);
+}
+
+.DashRailBtn:hover {
+	color: var(--text-primary);
+	border-color: var(--border-strong);
+	background: var(--surface-default);
+}
+
+.DashRailBtn.is-active {
+	background: var(--accent-primary);
+	border-color: var(--accent-primary);
+	color: var(--on-accent);
+}
+
+.DashRailIcon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.DashRailLabel {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.DashRailFooter {
+	display: flex;
+	justify-content: center;
+	padding-bottom: var(--space-2);
+}
+
+/* ── Main Content Stage (extra bottom pad for Floating Dock) ── */
+.DashMain {
+	flex: 1;
+	min-width: 0;
+	padding: var(--space-5) var(--space-6) 7rem;
+}
+
+.DashView {
+	max-width: 96rem;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+}
+
+.DashViewHead {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-4);
+	flex-wrap: wrap;
+}
+
+.DashHeadActions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2-5);
+	flex-wrap: wrap;
+}
+
+.DashChipRow {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1-5);
+	flex-wrap: wrap;
+}
+
+/* ── Customer Journeys Hero Workflow Board ──────────────────── */
+.DashJourneyBoard {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	padding: var(--space-5);
+	border-radius: var(--radius-xl);
+	border: var(--control-border-width) solid var(--border-default);
+	background: color-mix(in oklch, var(--surface-default) 80%, var(--surface-page));
+	box-shadow: var(--card-shadow);
+}
+
+.DashJourneyHead {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-4);
+}
+
+.DashJourneyHeadTitle {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.DashRosterPill {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-3-5);
+	border-radius: var(--radius-xl);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+.DashRosterMember {
+	appearance: none;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	border: 0;
+	padding: 2px;
+	background: transparent;
+	cursor: pointer;
+	border-radius: var(--radius-full);
+	transition: transform var(--motion-fast) var(--ease-enter);
+}
+
+.DashRosterMember:hover {
+	transform: translateY(-2px);
+}
+
+.DashRosterMember.is-selected {
+	outline: 2px solid var(--accent-secondary);
+	outline-offset: 2px;
+}
+
+.DashRosterCount {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.15rem;
+	height: 1.15rem;
+	padding: 0 4px;
+	margin-top: -0.45rem;
+	z-index: 1;
+	border-radius: var(--radius-full);
+	border: 1.5px solid var(--surface-page);
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	font-weight: var(--font-weight-semibold);
+	background: var(--accent-secondary);
+	color: var(--on-accent);
+}
+
+.DashRosterCount.is-tertiary {
+	background: var(--accent-tertiary);
+}
+
+.DashRosterCount.is-danger {
+	background: var(--status-danger);
+}
+
+.DashRosterCount.is-empty {
+	background: var(--surface-subtle);
+	color: var(--text-secondary);
+}
+
+.DashJourneyActions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--space-2);
+}
+
+/* 4-Column Stage Workflow + Connectors */
+.DashStageFlow {
+	display: grid;
+	grid-template-columns: minmax(12rem, 1fr) 2.5rem minmax(15rem, 1.25fr) 2.5rem minmax(15rem, 1.25fr) minmax(13rem, 1.05fr);
+	align-items: stretch;
+	gap: 0;
+}
+
+.DashStageFlow > .DashStageCol:last-child {
+	margin-inline-start: var(--space-4);
+}
+
+.DashStageCol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+	min-width: 0;
+}
+
+.DashStageCard {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-1);
+	padding: var(--space-3-5);
+	border-radius: var(--radius-xl);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--card-surface);
+	background-color: var(--surface-page);
+	box-shadow: var(--card-shadow);
+}
+
+.DashStageCard.is-allocation {
+	padding: 0;
+	gap: 0;
+	overflow: hidden;
+}
+
+.DashAllocBlock {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-4);
+	transition: opacity var(--motion-fast) var(--ease-enter);
+}
+
+.DashAllocBlock + .DashAllocBlock {
+	border-top: var(--control-border-width) solid var(--border-default);
+}
+
+.DashAllocText {
+	margin: 0;
+	font-size: var(--font-size-xs);
+	line-height: 1.45;
+	color: var(--text-primary);
+}
+
+.DashTaskRow {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-2-5);
+	padding: var(--space-2) var(--space-2);
+	border-radius: var(--radius-md);
+	transition:
+		background-color var(--motion-fast) var(--ease-enter),
+		opacity var(--motion-fast) var(--ease-enter);
+}
+
+.DashTaskRow:hover {
+	background: var(--surface-default);
+}
+
+.DashTaskRow.is-highlighted .DashTaskTitle {
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-primary);
+}
+
+.DashTaskRow.is-dimmed,
+.DashAllocBlock.is-dimmed {
+	opacity: 0.28;
+}
+
+.DashTaskTitle {
+	font-size: var(--font-size-xs);
+	line-height: 1.35;
+	color: var(--text-secondary);
+}
+
+.DashCheckBtn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.625rem;
+	height: 1.625rem;
+	border: 0;
+	border-radius: var(--radius-full);
+	background: transparent;
+	color: var(--text-tertiary);
+	cursor: pointer;
+}
+
+.DashCheckBtn:hover {
+	color: var(--text-primary);
+	background: var(--surface-subtle);
+}
+
+.DashCheckBtn.is-done {
+	color: var(--status-success);
+}
+
+.DashAssignPlus {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: var(--radius-full);
+	border: var(--control-border-width) dashed var(--border-strong);
+	background: var(--surface-default);
+	color: var(--text-secondary);
+	cursor: pointer;
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter),
+		color var(--motion-fast) var(--ease-enter);
+}
+
+.DashAssignPlus:hover {
+	border-style: solid;
+	border-color: var(--accent-secondary);
+	background: color-mix(in oklch, var(--accent-secondary) 12%, transparent);
+	color: var(--accent-secondary);
+}
+
+.DashStageConnector {
+	display: flex;
+	align-items: stretch;
+	padding-bottom: 1.75rem;
+}
+
+.DashStageConnector svg {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.DashStageConnector path {
+	fill: none;
+	stroke-width: 1.5;
+}
+
+.DashStageConnector path.is-secondary {
+	stroke: color-mix(in oklch, var(--accent-secondary) 62%, transparent);
+}
+
+.DashStageConnector path.is-tertiary {
+	stroke: color-mix(in oklch, var(--accent-tertiary) 62%, transparent);
+}
+
+.DashStageConnector path.is-dashed {
+	stroke-dasharray: 4 3;
+}
+
+.DashStageConnector circle.dot-secondary {
+	fill: var(--accent-secondary);
+}
+
+.DashStageConnector circle.dot-tertiary {
+	fill: var(--accent-tertiary);
+}
+
+/* Column 4: New Tasks 2x3 Template Grid */
+.DashTemplateGrid {
+	flex: 1;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2-5);
+}
+
+.DashTemplateTile {
+	appearance: none;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-start;
+	text-align: left;
+	padding: var(--space-3-5);
+	min-height: 5.75rem;
+	border-radius: var(--radius-lg);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+	color: var(--text-primary);
+	font: inherit;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-medium);
+	line-height: 1.35;
+	cursor: pointer;
+	box-shadow: var(--card-shadow);
+	transition:
+		border-color var(--motion-fast) var(--ease-enter),
+		transform var(--motion-fast) var(--ease-enter),
+		background-color var(--motion-fast) var(--ease-enter);
+}
+
+.DashTemplateTile:hover {
+	border-color: var(--accent-secondary);
+	background: color-mix(in oklch, var(--accent-secondary) 7%, var(--surface-page));
+	transform: translateY(-1px);
+}
+
+.DashTemplatePlus {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.375rem;
+	height: 1.375rem;
+	border-radius: var(--radius-full);
+	background: var(--surface-subtle);
+	color: var(--text-secondary);
+	align-self: flex-end;
+}
+
+.DashStageCaption {
+	text-align: center;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-secondary);
+}
+
+/* ── Lower & Secondary Page Layouts ─────────────────────────── */
+.DashLowerGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: var(--space-5);
+	align-items: start;
+}
+
+.DashSplit2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-5);
+	align-items: start;
+}
+
+.DashSplit2to1 {
+	display: grid;
+	grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr);
+	gap: var(--space-5);
+	align-items: start;
+}
+
+.DashSplit1to2 {
+	display: grid;
+	grid-template-columns: minmax(17rem, 0.9fr) minmax(0, 1.4fr);
+	gap: var(--space-5);
+	align-items: start;
+}
+
+.DashPanelCard {
+	padding: var(--space-5);
+}
+
+.DashDonutWrap {
+	display: flex;
+	justify-content: center;
+}
+
+.DashMiniStats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-2-5);
+}
+
+.DashMiniStat {
+	padding: var(--space-3);
+	border-radius: var(--radius-md);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+}
+
+.DashCapacityList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.DashCapacityRow {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1-5);
+}
+
+.DashStarBtn {
+	appearance: none;
+	border: 0;
+	padding: 2px;
+	background: transparent;
+	color: var(--text-tertiary);
+	cursor: pointer;
+}
+
+.DashStarBtn.is-starred {
+	color: var(--status-warning);
+}
+
+/* Kanban */
+.DashKanbanGrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(14rem, 1fr));
+	gap: var(--space-4);
+	overflow-x: auto;
+	align-items: start;
+}
+
+.DashKanbanCol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-3);
+	border-radius: var(--radius-lg);
+	border: var(--control-border-width) solid var(--border-default);
+	background: color-mix(in oklch, var(--surface-default) 70%, var(--surface-page));
+}
+
+.DashKanbanHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+
+.DashKanbanList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+}
+
+.DashDealCard {
+	padding: var(--space-3-5);
+}
+
+.DashDealAmount {
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+}
+
+.DashDealProb {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* Reports */
+.DashStatGrid4 {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-4);
+}
+
+.DashStatCard {
+	padding: var(--space-4);
+}
+
+/* Accounts & Meta */
+.DashMetaGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2-5);
+}
+
+.DashMetaCell {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: var(--space-2-5);
+	border-radius: var(--radius-md);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+	font-size: var(--font-size-xs);
+}
+
+/* Inbox */
+.DashInboxGrid {
+	display: grid;
+	grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.DashThreadBtn {
+	appearance: none;
+	text-align: left;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: var(--space-3);
+	border-radius: var(--radius-md);
+	border: var(--control-border-width) solid transparent;
+	background: transparent;
+	color: var(--text-primary);
+	font: inherit;
+	font-size: var(--font-size-xs);
+	cursor: pointer;
+}
+
+.DashThreadBtn:hover {
+	background: var(--surface-page);
+}
+
+.DashThreadBtn.is-active {
+	background: var(--surface-page);
+	border-color: var(--accent-secondary);
+}
+
+.DashThreadSubject {
+	font-weight: var(--font-weight-semibold);
+	line-height: 1.35;
+}
+
+.DashMessageStream {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.DashMessageBubble {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border-radius: var(--radius-lg);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+}
+
+.DashMessageBubble.is-mine {
+	align-self: flex-end;
+	max-width: 80%;
+	border-color: var(--accent-secondary);
+	background: color-mix(in oklch, var(--accent-secondary) 10%, var(--surface-page));
+}
+
+.DashReplyBox {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+}
+
+/* Calendar */
+.DashMilestoneList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+}
+
+.DashMilestoneRow {
+	display: grid;
+	grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3);
+	border-radius: var(--radius-md);
+	border: var(--control-border-width) solid var(--border-default);
+	background: var(--surface-page);
+}
+
+.DashMilestoneTime {
+	font-size: var(--font-size-xs);
+	color: var(--text-secondary);
+}
+
+.DashMilestoneBody {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* Settings & Forms */
+.DashFormGrid2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+}
+
+.DashFormStack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.DashSwitchList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+}
+
+.DashSideStack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.DashDialogFooter {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--space-2);
+	width: 100%;
+}
+
+/* Shared helpers */
+.DashRowBetween {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2-5);
+	flex-wrap: wrap;
+}
+
+.DashInline {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.DashMono {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.DashStrongText {
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-primary);
+}
+
+.DashSmallMuted {
+	font-size: var(--font-size-2xs);
+	color: var(--text-secondary);
+}
+
+.DashMuted {
+	font-size: var(--font-size-xs);
+	color: var(--text-secondary);
+}
+
+/* ── Responsive Breakpoints ─────────────────────────────────── */
+@media (max-width: 1200px) {
+	.DashStageFlow {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+	.DashStageConnector {
+		display: none;
+	}
+	.DashStageFlow > .DashStageCol:last-child {
+		margin-inline-start: 0;
+	}
+	.DashJourneyHead {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+	}
+	.DashJourneyActions {
+		justify-content: flex-start;
+	}
+	.DashLowerGrid,
+	.DashSplit2,
+	.DashSplit2to1,
+	.DashSplit1to2,
+	.DashInboxGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.DashStatGrid4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 760px) {
+	.DashTopbar {
+		grid-template-columns: auto auto;
+		padding-inline: var(--space-3);
+	}
+	.DashTopNav {
+		grid-column: 1 / -1;
+		order: 3;
+		justify-content: flex-start;
+	}
+	.DashMain {
+		padding: var(--space-4) var(--space-3) 7rem;
+	}
+	.DashStageFlow,
+	.DashFormGrid2,
+	.DashStatGrid4,
+	.DashMiniStats {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
