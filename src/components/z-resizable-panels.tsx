@@ -1,38 +1,96 @@
-import { c, css, event, useHost, useRef, useEffect } from 'atomico'
-import { oneOf } from '../shared/prop-types'
-import { warnLegacyOrientation } from '../shared/deprecate'
+import { defineElement } from '../shared/define-element'
+import { c, css, event, useEffect, useHost, useRef } from 'atomico'
+import { objectOf } from '../shared/prop-types'
 
 /*
- * z-resizable-panels, a group of resizable panes, modeled on
- * react-resizable-panels. Author it declaratively: z-panel children
- * separated by z-panel-handle separators.
+ * z-resizable-panels — production-grade resizable split-pane layout coordinator.
  *
- *   <z-resizable-panels auto-save-id="editor">       (side by side; is-vertical stacks)
- *     <z-panel default-size="20%" min-size="160px" collapsible>…</z-panel>
- *     <z-panel-handle></z-panel-handle>
- *     <z-panel min-size="30%">…</z-panel>
- *     <z-panel-handle></z-panel-handle>
- *     <z-panel default-size="25%" min-size="200px" max-size="480px">…</z-panel>
- *   </z-resizable-panels>
- *
- * Sizes accept `%` OR `px` (min-size == max-size ⇒ a fixed-size panel). Panels can
- * be `collapsible` (drag below `collapse-threshold` snaps to `collapsed-size`),
- * added/removed at runtime (layout re-normalizes, preserving surviving panes), and
- * persisted via `auto-save-id`. Internally the group keeps a percentage array and
- * drives each panel's flex-basis; handles call back into the group to move a
- * boundary. The group exposes getLayout/setLayout/reset; handles are the drag
- * targets and support keyboard resize.
+ * Features:
+ *   - Horizontal or vertical (`is-vertical`) split panes with arbitrary nesting
+ *   - `%` and `px` constraints (`default-size`, `min-size`, `max-size`, `collapsed-size`, `collapse-threshold`)
+ *   - Cumulative-delta drag engine with multi-panel push/pull redistribution and
+ *     crisp hysteresis-based collapse/expand snapping
+ *   - Live `ResizeObserver` constraint enforcement for `px`-constrained panes
+ *   - Dynamic / conditional panels with `order` and `panel-id` layout preservation
+ *   - Persistent layouts via `auto-save-id` + pluggable `storage` (safe `localStorage` default)
+ *   - Full WAI-ARIA Window Splitter keyboard navigation, double-click collapse/reset, and RTL support
  */
+
+export type PanelStorageT = {
+	getItem: (key: string) => string | null
+	setItem: (key: string, value: string) => void
+	removeItem?: (key: string) => void
+}
+
+export type PanelHandleAriaT = {
+	isVertical: boolean
+	isDisabled: boolean
+	valueNow: number
+	valueMin: number
+	valueMax: number
+	controlsId?: string
+}
+
+export type PanelGroupEngineT = {
+	isVertical: () => boolean
+	isDisabled: () => boolean
+	isRtl: () => boolean
+	extent: () => number
+	keyboardStep: () => number
+	panelIndex: (panel: Element) => number
+	panelIndexOfHandle: (handle: Element) => number
+	startDrag: (handleIndex: number) => void
+	dragTo: (handleIndex: number, totalDeltaPx: number) => void
+	endDrag: (handleIndex: number) => void
+	stepResize: (handleIndex: number, deltaPct: number) => void
+	collapseToMin: (handleIndex: number) => void
+	expandToMax: (handleIndex: number) => void
+	handleDoubleClick: (handleIndex: number) => void
+	collapsePanel: (panelIndex: number) => void
+	expandPanel: (panelIndex: number) => void
+	togglePanel: (panelIndex: number) => void
+	resizePanel: (panelIndex: number, size: number | string) => void
+	getPanelSize: (panelIndex: number) => number
+	getPanelPixelSize: (panelIndex: number) => number
+	isPanelCollapsed: (panelIndex: number) => boolean
+	getHandleAria: (handle: Element) => PanelHandleAriaT
+}
+
+export const PANEL_GROUP_ENGINE = Symbol.for('zest/panel-group-engine')
+
+type PanelConstraintsT = {
+	defaultPct: number | null
+	min: number
+	max: number
+	collapsible: boolean
+	collapsed: number
+	threshold: number
+	defaultCollapsed: boolean
+}
+
+type SavedLayoutT = {
+	sizes: number[]
+	collapsed: boolean[]
+}
+
+const EPSILON = 0.001
+
 const styles = css`
 	:host {
 		display: flex;
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
+		gap: var(--z-resizable-panels-gap, 0px);
 	}
-	:host([is-vertical]),
-	:host([direction='vertical']) {
+	:host([is-hidden]) {
+		display: none;
+	}
+	:host([is-vertical]) {
 		flex-direction: column;
+	}
+	.base {
+		display: contents;
 	}
 	::slotted(z-panel) {
 		overflow: hidden;
@@ -41,371 +99,805 @@ const styles = css`
 	}
 `
 
-// Resolve a "%"/"px" size string against the group's px extent → percentage.
-const toPct = (raw: string | null, groupPx: number, fallback: number): number => {
+const parseSizeToPct = (raw: string | null, groupPx: number, fallback: number): number => {
 	if (!raw) return fallback
-	if (raw.endsWith('%')) return parseFloat(raw)
-	if (raw.endsWith('px')) return groupPx > 0 ? (parseFloat(raw) / groupPx) * 100 : fallback
-	const n = parseFloat(raw)
-	return Number.isFinite(n) ? n : fallback
+	const trimmed = raw.trim()
+	if (!trimmed) return fallback
+	if (trimmed.endsWith('%')) {
+		const n = parseFloat(trimmed)
+		return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : fallback
+	}
+	if (trimmed.endsWith('px')) {
+		const px = parseFloat(trimmed)
+		if (!Number.isFinite(px)) return fallback
+		return groupPx > 0 ? Math.max(0, Math.min(100, (px / groupPx) * 100)) : fallback
+	}
+	const n = parseFloat(trimmed)
+	return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : fallback
 }
 
-// Panel-level events are dispatched by the group onto the panel element (rather
-// than declared as Atomico props on z-panel, which would collide with its
-// same-named imperative methods).
-const dispatch = (el: Element, name: string, detail: unknown) =>
-	el.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }))
-
-// Read from the group element so handles see the same answer as the
-// group. `direction="vertical"` is the deprecated spelling.
-const checkIsVerticalGroup = (group: Element | null | undefined): boolean => {
-	if (!group) return false
-	const hasVerticalFlag = group.hasAttribute('is-vertical')
-	const hasLegacyVertical = group.getAttribute('direction') === 'vertical'
-	return hasVerticalFlag || hasLegacyVertical
+const getSafeLocalStorage = (): PanelStorageT | null => {
+	try {
+		if (typeof window !== 'undefined' && window.localStorage) {
+			return window.localStorage
+		}
+	} catch {
+		// Private browsing / sandboxed iframes can throw on localStorage access.
+	}
+	return null
 }
 
-type Cons = {
-	min: number
-	max: number
-	collapsible: boolean
-	collapsed: number
-	threshold: number
+const readStorage = (storage: PanelStorageT | null, key: string): SavedLayoutT | null => {
+	if (!storage) return null
+	try {
+		const raw = storage.getItem(key)
+		if (!raw) return null
+		const parsed = JSON.parse(raw)
+		if (Array.isArray(parsed) && parsed.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+			return { sizes: parsed, collapsed: parsed.map(() => false) }
+		}
+		if (
+			parsed &&
+			Array.isArray(parsed.sizes) &&
+			parsed.sizes.every((n: unknown) => typeof n === 'number' && Number.isFinite(n))
+		) {
+			return {
+				sizes: parsed.sizes,
+				collapsed: Array.isArray(parsed.collapsed)
+					? parsed.collapsed.map(Boolean)
+					: parsed.sizes.map(() => false)
+			}
+		}
+	} catch {
+		// Ignore corrupted or inaccessible storage.
+	}
+	return null
 }
+
+const writeStorage = (storage: PanelStorageT | null, key: string, value: SavedLayoutT): void => {
+	if (!storage) return
+	try {
+		storage.setItem(key, JSON.stringify(value))
+	} catch {
+		// Ignore quota or security errors.
+	}
+}
+
+const removeStorage = (storage: PanelStorageT | null, key: string): void => {
+	if (!storage) return
+	try {
+		storage.removeItem?.(key)
+	} catch {
+		// Ignore security errors.
+	}
+}
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
 
 export const ZResizablePanels = c(
 	(props) => {
-		warnLegacyOrientation({ tag: 'z-resizable-panels', attribute: 'direction', value: props.direction, flag: 'is-vertical', flagValue: 'vertical' })
 		const host = useHost()
-		// One store object (stable across renders) holds mutable layout state; Atomico's
-		// Ref.current is typed optional, so we assert it non-null once here.
-		const s = useRef({
-			layout: [] as number[], // percentages, one per z-panel
-			sizeOf: new WeakMap<Element, number>(), // survives re-init
-			expandedOf: new WeakMap<Element, number>(), // pre-collapse size
-			inited: false
+		const state = useRef({
+			layout: [] as number[],
+			collapsed: [] as boolean[],
+			sizeOf: new WeakMap<Element, number>(),
+			collapsedOf: new WeakMap<Element, boolean>(),
+			expandedOf: new WeakMap<Element, number>(),
+			initedSignature: '',
+			dragStartLayout: null as number[] | null,
+			dragStartCollapsed: null as boolean[] | null
 		}).current!
 
-		const el = () => host.current as HTMLElement
-		const panels = () =>
-			[...el().querySelectorAll(':scope > z-panel')] as HTMLElement[]
-		const isVertical = Boolean(props.isVertical) || props.direction === 'vertical'
-		const extent = () => (isVertical ? el().clientHeight : el().clientWidth)
-		const isCollapsed = (p: Element) => p.hasAttribute('is-collapsed')
+		const getEl = () => host.current as HTMLElement
+		const isVertical = Boolean(props.isVertical)
+		const getIsRtl = () => !isVertical && getComputedStyle(getEl()).direction === 'rtl'
+		const getStorage = (): PanelStorageT | null => (props.storage as PanelStorageT | undefined) ?? getSafeLocalStorage()
 
-		const cons = (p: HTMLElement, g: number): Cons => {
-			const min = toPct(p.getAttribute('min-size'), g, 0)
-			const collapsed = toPct(p.getAttribute('collapsed-size'), g, 0)
+		const getPanels = (): HTMLElement[] => {
+			const list = [...getEl().querySelectorAll(':scope > z-panel')] as HTMLElement[]
+			const hasOrder = list.some((p) => p.hasAttribute('order'))
+			if (!hasOrder) return list
+			return list
+				.map((panel, domIndex) => ({
+					panel,
+					domIndex,
+					order: panel.hasAttribute('order') ? Number(panel.getAttribute('order')) : domIndex
+				}))
+				.sort((a, b) => (a.order !== b.order ? a.order - b.order : a.domIndex - b.domIndex))
+				.map((entry) => entry.panel)
+		}
+
+		const getHandles = (): HTMLElement[] =>
+			[...getEl().querySelectorAll(':scope > z-panel-handle')] as HTMLElement[]
+
+		const getHandleExtent = (): number =>
+			getHandles().reduce((sum, handle) => sum + (isVertical ? handle.offsetHeight : handle.offsetWidth), 0)
+
+		const getExtent = (): number => {
+			const el = getEl()
+			const raw = isVertical ? el.clientHeight : el.clientWidth
+			const usable = raw - getHandleExtent()
+			return usable > 0 ? usable : raw
+		}
+
+		const getPanelSignature = (ps: HTMLElement[]): string =>
+			ps.map((p, i) => p.getAttribute('panel-id') || p.id || `#${i}`).join('|')
+
+		const getSaveKey = (ps: HTMLElement[]): string | null =>
+			props.autoSaveId ? `z-panels:${props.autoSaveId}:${getPanelSignature(ps)}` : null
+
+		const getConstraints = (panel: HTMLElement, groupPx: number): PanelConstraintsT => {
+			const hasDefault = panel.hasAttribute('default-size')
+			const min = parseSizeToPct(panel.getAttribute('min-size'), groupPx, 0)
+			const max = Math.max(min, parseSizeToPct(panel.getAttribute('max-size'), groupPx, 100))
+			const collapsible = panel.hasAttribute('is-collapsible')
+			const collapsed = Math.min(min, parseSizeToPct(panel.getAttribute('collapsed-size'), groupPx, 0))
+			const defaultThreshold = collapsible ? collapsed + (min - collapsed) * 0.5 : min
+			const threshold = panel.hasAttribute('collapse-threshold')
+				? parseSizeToPct(panel.getAttribute('collapse-threshold'), groupPx, defaultThreshold)
+				: defaultThreshold
 			return {
+				defaultPct: hasDefault ? parseSizeToPct(panel.getAttribute('default-size'), groupPx, 0) : null,
 				min,
-				max: toPct(p.getAttribute('max-size'), g, 100),
-				collapsible: p.hasAttribute('is-collapsible'),
+				max,
+				collapsible,
 				collapsed,
-				threshold: p.hasAttribute('collapse-threshold')
-					? toPct(p.getAttribute('collapse-threshold'), g, min)
-					: Math.max(min, collapsed + 8)
+				threshold,
+				defaultCollapsed: collapsible && panel.hasAttribute('is-default-collapsed')
 			}
 		}
 
-		const saveKey = () => (props.autoSaveId ? `z-panels:${props.autoSaveId}` : null)
-
-		const applyLayout = () => {
-			const ps = panels()
-			ps.forEach((p, i) => {
-				p.style.flex = `0 0 ${s.layout[i]}%`
-				s.sizeOf.set(p, s.layout[i])
-			})
-			props.layout({ sizes: [...s.layout] })
-			const key = saveKey()
-			if (key) localStorage.setItem(key, JSON.stringify(s.layout))
+		const syncHandles = (ps: HTMLElement[], groupPx: number) => {
+			const handles = getHandles()
+			for (const handle of handles) {
+				const idx = engine.panelIndexOfHandle(handle)
+				const panel = ps[idx]
+				const c0 = panel ? getConstraints(panel, groupPx) : null
+				const aria: PanelHandleAriaT = {
+					isVertical,
+					isDisabled: Boolean(props.isDisabled),
+					valueNow: Math.round(state.layout[idx] ?? 0),
+					valueMin: Math.round(c0 ? (c0.collapsible ? c0.collapsed : c0.min) : 0),
+					valueMax: Math.round(c0 ? c0.max : 100),
+					controlsId: panel?.id || undefined
+				}
+				;(handle as any).__syncFromGroup?.(aria)
+			}
 		}
 
-		const initLayout = () => {
-			const g = extent()
-			const ps = panels()
+		const applyLayout = (emitEvents = true, persist = true) => {
+			const ps = getPanels()
+			const groupPx = getExtent()
 			if (!ps.length) return
-			const key = saveKey()
-			const saved = key ? JSON.parse(localStorage.getItem(key) || 'null') : null
+
+			// Normalize sum to 100% cleanly.
+			const sum = state.layout.reduce((acc, v) => acc + v, 0)
+			if (sum > EPSILON && Math.abs(sum - 100) > EPSILON) {
+				state.layout = state.layout.map((v) => (v / sum) * 100)
+			}
+
+			ps.forEach((panel, i) => {
+				const pct = state.layout[i] ?? 0
+				const prevPct = state.sizeOf.get(panel)
+				const isCol = Boolean(state.collapsed[i])
+				const prevCol = Boolean(state.collapsedOf.get(panel))
+
+				panel.style.flex = `1 1 0%`
+				panel.style.flexGrow = String(pct)
+				panel.style.flexShrink = '1'
+				panel.style.flexBasis = '0%'
+				if (panel.hasAttribute('order')) {
+					panel.style.order = panel.getAttribute('order') || ''
+				}
+
+				state.sizeOf.set(panel, pct)
+				state.collapsedOf.set(panel, isCol)
+				;(panel as any).__syncCollapsed?.(isCol)
+
+				if (emitEvents) {
+					if (prevPct !== undefined && Math.abs(prevPct - pct) > EPSILON) {
+						const pixelSize = groupPx > 0 ? Math.round((pct / 100) * groupPx) : 0
+						;(panel as any).__emitSizeChange?.(pct, pixelSize)
+					}
+					if (prevCol !== isCol) {
+						;(panel as any).__emitCollapseChange?.(isCol)
+					}
+				}
+			})
+
+			syncHandles(ps, groupPx)
+
+			if (emitEvents) {
+				props.layout({ sizes: [...state.layout] })
+			}
+
+			if (persist) {
+				const key = getSaveKey(ps)
+				if (key) writeStorage(getStorage(), key, { sizes: [...state.layout], collapsed: [...state.collapsed] })
+			}
+		}
+
+		// Clamp layout against current px/% constraints (e.g. after window resize or setLayout).
+		const enforceConstraints = (sizes: number[], collapsed: boolean[], ps: HTMLElement[], groupPx: number): number[] => {
+			const consList = ps.map((p) => getConstraints(p, groupPx))
+			const next = [...sizes]
+			let deficit = 0
+
+			for (let i = 0; i < ps.length; i++) {
+				const c = consList[i]
+				if (collapsed[i] && c.collapsible) {
+					deficit += next[i] - c.collapsed
+					next[i] = c.collapsed
+				} else {
+					const clamped = clamp(next[i], c.min, c.max)
+					deficit += next[i] - clamped
+					next[i] = clamped
+				}
+			}
+
+			// Redistribute any deficit across panels that still have slack.
+			if (Math.abs(deficit) > EPSILON) {
+				for (let pass = 0; pass < 3 && Math.abs(deficit) > EPSILON; pass++) {
+					const flexible: number[] = []
+					for (let i = 0; i < ps.length; i++) {
+						if (collapsed[i] && consList[i].collapsible) continue
+						if (deficit > 0 && next[i] < consList[i].max - EPSILON) flexible.push(i)
+						if (deficit < 0 && next[i] > consList[i].min + EPSILON) flexible.push(i)
+					}
+					if (!flexible.length) break
+					const share = deficit / flexible.length
+					let applied = 0
+					for (const i of flexible) {
+						const target = clamp(next[i] + share, consList[i].min, consList[i].max)
+						applied += target - next[i]
+						next[i] = target
+					}
+					deficit -= applied
+					if (Math.abs(applied) < EPSILON) break
+				}
+			}
+
+			const total = next.reduce((a, b) => a + b, 0)
+			if (total > EPSILON && Math.abs(total - 100) > EPSILON) {
+				return next.map((v) => (v / total) * 100)
+			}
+			return next
+		}
+
+		const computeDefaultLayout = (ps: HTMLElement[], groupPx: number): { sizes: number[]; collapsed: boolean[] } => {
+			const consList = ps.map((p) => getConstraints(p, groupPx))
+			let specifiedSum = 0
+			let unspecifiedCount = 0
+
+			const collapsed = consList.map((c) => c.defaultCollapsed)
+			const rawSizes = consList.map((c, i) => {
+				if (collapsed[i]) {
+					specifiedSum += c.collapsed
+					return c.collapsed
+				}
+				if (c.defaultPct !== null) {
+					specifiedSum += c.defaultPct
+					return c.defaultPct
+				}
+				unspecifiedCount++
+				return -1
+			})
+
+			const remaining = Math.max(0, 100 - specifiedSum)
+			const fallbackShare = unspecifiedCount > 0 ? remaining / unspecifiedCount : 0
+			const filled = rawSizes.map((v, i) => {
+				if (v >= 0) return v
+				return clamp(fallbackShare, consList[i].min, consList[i].max)
+			})
+
+			return {
+				sizes: enforceConstraints(filled, collapsed, ps, groupPx),
+				collapsed
+			}
+		}
+
+		const initLayout = (forceReset = false) => {
+			const ps = getPanels()
+			if (!ps.length) return
+			const groupPx = getExtent()
+			const sig = getPanelSignature(ps)
+			const key = getSaveKey(ps)
+			const saved = !forceReset && key ? readStorage(getStorage(), key) : null
 
 			let sizes: number[]
-			if (!s.inited && Array.isArray(saved) && saved.length === ps.length) {
-				sizes = saved
-			} else {
-				// Preserve panes we already sized (conditional add/remove); default the rest.
-				sizes = ps.map((p, i) =>
-					s.sizeOf.has(p) ? (s.sizeOf.get(p) as number) : toPct(p.getAttribute('default-size'), g, 100 / ps.length)
+			let collapsed: boolean[]
+
+			if (saved && saved.sizes.length === ps.length) {
+				collapsed = saved.collapsed
+				sizes = enforceConstraints(saved.sizes, collapsed, ps, groupPx)
+			} else if (!forceReset && state.initedSignature && state.initedSignature !== sig) {
+				// Conditional panel added or removed: preserve surviving panels' sizes.
+				const consList = ps.map((p) => getConstraints(p, groupPx))
+				collapsed = ps.map((p, i) =>
+					state.collapsedOf.has(p) ? Boolean(state.collapsedOf.get(p)) : consList[i].defaultCollapsed
 				)
+				sizes = ps.map((p, i) => {
+					if (collapsed[i]) return consList[i].collapsed
+					if (state.sizeOf.has(p)) return state.sizeOf.get(p) as number
+					if (consList[i].defaultPct !== null) return consList[i].defaultPct as number
+					return 100 / ps.length
+				})
+				sizes = enforceConstraints(sizes, collapsed, ps, groupPx)
+			} else {
+				const def = computeDefaultLayout(ps, groupPx)
+				sizes = def.sizes
+				collapsed = def.collapsed
 			}
-			const total = sizes.reduce((a, b) => a + b, 0) || 1
-			s.layout = sizes.map((s) => (s / total) * 100)
-			s.inited = true
-			applyLayout()
+
+			state.layout = sizes
+			state.collapsed = collapsed
+			state.initedSignature = sig
+			applyLayout(false, false)
 		}
 
-		// Move the boundary controlled by handle i (between panel i and i+1).
-		const resizeAt = (i: number, deltaPx: number) => {
-			const ps = panels()
-			if (!ps[i] || !ps[i + 1]) return
-			const g = extent()
-			const total = s.layout[i] + s.layout[i + 1]
-			const ca = cons(ps[i], g)
-			const cb = cons(ps[i + 1], g)
-			let a = s.layout[i] + (deltaPx / g) * 100
+		// Core multi-panel redistribution engine: moves boundary between `handleIndex` and `handleIndex + 1`
+		// by `deltaPct` from a base snapshot, cascading into further panels if an adjacent panel hits min/max,
+		// and handling hysteresis-based collapse/expand snapping.
+		const computeResizedLayout = (
+			baseLayout: number[],
+			baseCollapsed: boolean[],
+			handleIndex: number,
+			deltaPct: number,
+			ps: HTMLElement[],
+			groupPx: number
+		): { sizes: number[]; collapsed: boolean[] } => {
+			const sizes = [...baseLayout]
+			const collapsed = [...baseCollapsed]
+			if (handleIndex < 0 || handleIndex >= ps.length - 1) return { sizes, collapsed }
 
-			// Collapse snapping, dragging a collapsible pane below its threshold.
-			if (ca.collapsible && a < ca.threshold) return collapsePanel(i)
-			if (cb.collapsible && total - a < cb.threshold) return collapsePanel(i + 1)
+			const consList = ps.map((p) => getConstraints(p, groupPx))
+			const leftIdx = handleIndex
+			const rightIdx = handleIndex + 1
+			const leftC = consList[leftIdx]
+			const rightC = consList[rightIdx]
 
-			// Clamp to both panes' [min, max].
-			a = Math.max(ca.min, Math.min(ca.max, a))
-			let b = total - a
-			b = Math.max(cb.min, Math.min(cb.max, b))
-			a = total - b
+			// Handle dragging a collapsed panel back open or snapping a collapsible panel closed.
+			if (deltaPct < 0) {
+				// Shrinking left side, growing right side.
+				const virtualLeft = sizes[leftIdx] + deltaPct
+				if (leftC.collapsible && !collapsed[leftIdx] && virtualLeft < leftC.threshold) {
+					const freed = sizes[leftIdx] - leftC.collapsed
+					state.expandedOf.set(ps[leftIdx], Math.max(leftC.min, sizes[leftIdx]))
+					sizes[leftIdx] = leftC.collapsed
+					collapsed[leftIdx] = true
+					// Give freed space to right side (respecting max, cascading right).
+					let give = freed
+					for (let k = rightIdx; k < ps.length && give > EPSILON; k++) {
+						if (collapsed[k] && consList[k].collapsible) continue
+						const room = Math.max(0, consList[k].max - sizes[k])
+						const add = Math.min(give, room)
+						sizes[k] += add
+						give -= add
+					}
+					return { sizes, collapsed }
+				}
+				if (rightC.collapsible && collapsed[rightIdx]) {
+					const virtualRight = sizes[rightIdx] - deltaPct
+					if (virtualRight < rightC.threshold) {
+						return { sizes, collapsed }
+					}
+					// Snap right panel open to at least min-size (or virtualRight if larger).
+					const targetRight = clamp(Math.max(rightC.min, virtualRight), rightC.min, rightC.max)
+					const needed = targetRight - sizes[rightIdx]
+					let available = 0
+					for (let k = leftIdx; k >= 0; k--) {
+						if (collapsed[k] && consList[k].collapsible) continue
+						available += Math.max(0, sizes[k] - consList[k].min)
+					}
+					if (available >= rightC.min - sizes[rightIdx] - EPSILON) {
+						let take = Math.min(needed, available)
+						sizes[rightIdx] += take
+						collapsed[rightIdx] = false
+						for (let k = leftIdx; k >= 0 && take > EPSILON; k--) {
+							if (collapsed[k] && consList[k].collapsible) continue
+							const canTake = Math.max(0, sizes[k] - consList[k].min)
+							const sub = Math.min(take, canTake)
+							sizes[k] -= sub
+							take -= sub
+						}
+					}
+					return { sizes, collapsed }
+				}
+			} else if (deltaPct > 0) {
+				// Growing left side, shrinking right side.
+				const virtualRight = sizes[rightIdx] - deltaPct
+				if (rightC.collapsible && !collapsed[rightIdx] && virtualRight < rightC.threshold) {
+					const freed = sizes[rightIdx] - rightC.collapsed
+					state.expandedOf.set(ps[rightIdx], Math.max(rightC.min, sizes[rightIdx]))
+					sizes[rightIdx] = rightC.collapsed
+					collapsed[rightIdx] = true
+					let give = freed
+					for (let k = leftIdx; k >= 0 && give > EPSILON; k--) {
+						if (collapsed[k] && consList[k].collapsible) continue
+						const room = Math.max(0, consList[k].max - sizes[k])
+						const add = Math.min(give, room)
+						sizes[k] += add
+						give -= add
+					}
+					return { sizes, collapsed }
+				}
+				if (leftC.collapsible && collapsed[leftIdx]) {
+					const virtualLeft = sizes[leftIdx] + deltaPct
+					if (virtualLeft < leftC.threshold) {
+						return { sizes, collapsed }
+					}
+					const targetLeft = clamp(Math.max(leftC.min, virtualLeft), leftC.min, leftC.max)
+					const needed = targetLeft - sizes[leftIdx]
+					let available = 0
+					for (let k = rightIdx; k < ps.length; k++) {
+						if (collapsed[k] && consList[k].collapsible) continue
+						available += Math.max(0, sizes[k] - consList[k].min)
+					}
+					if (available >= leftC.min - sizes[leftIdx] - EPSILON) {
+						let take = Math.min(needed, available)
+						sizes[leftIdx] += take
+						collapsed[leftIdx] = false
+						for (let k = rightIdx; k < ps.length && take > EPSILON; k++) {
+							if (collapsed[k] && consList[k].collapsible) continue
+							const canTake = Math.max(0, sizes[k] - consList[k].min)
+							const sub = Math.min(take, canTake)
+							sizes[k] -= sub
+							take -= sub
+						}
+					}
+					return { sizes, collapsed }
+				}
+			}
 
-			s.layout[i] = a
-			s.layout[i + 1] = b
-			// Dragging a collapsed pane back open un-collapses it.
-			if (isCollapsed(ps[i]) && a > ca.collapsed + 0.5) ps[i].removeAttribute('is-collapsed')
-			if (isCollapsed(ps[i + 1]) && b > cb.collapsed + 0.5) ps[i + 1].removeAttribute('is-collapsed')
+			// Standard multi-panel push/pull redistribution.
+			const growIndices: number[] = []
+			const shrinkIndices: number[] = []
 
-			applyLayout()
-			dispatch(ps[i], 'sizechange', { size: a })
-			dispatch(ps[i + 1], 'sizechange', { size: b })
+			if (deltaPct > 0) {
+				for (let k = leftIdx; k >= 0; k--) {
+					if (!collapsed[k]) growIndices.push(k)
+				}
+				for (let k = rightIdx; k < ps.length; k++) {
+					if (!collapsed[k]) shrinkIndices.push(k)
+				}
+			} else if (deltaPct < 0) {
+				for (let k = rightIdx; k < ps.length; k++) {
+					if (!collapsed[k]) growIndices.push(k)
+				}
+				for (let k = leftIdx; k >= 0; k--) {
+					if (!collapsed[k]) shrinkIndices.push(k)
+				}
+			} else {
+				return { sizes, collapsed }
+			}
+
+			const want = Math.abs(deltaPct)
+			const maxGrow = growIndices.reduce((acc, k) => acc + Math.max(0, consList[k].max - sizes[k]), 0)
+			const maxShrink = shrinkIndices.reduce((acc, k) => acc + Math.max(0, sizes[k] - consList[k].min), 0)
+			const actual = Math.min(want, maxGrow, maxShrink)
+			if (actual <= EPSILON) return { sizes, collapsed }
+
+			let remGrow = actual
+			for (const k of growIndices) {
+				const room = Math.max(0, consList[k].max - sizes[k])
+				const add = Math.min(remGrow, room)
+				sizes[k] += add
+				remGrow -= add
+				if (remGrow <= EPSILON) break
+			}
+
+			let remShrink = actual
+			for (const k of shrinkIndices) {
+				const room = Math.max(0, sizes[k] - consList[k].min)
+				const sub = Math.min(remShrink, room)
+				sizes[k] -= sub
+				remShrink -= sub
+				if (remShrink <= EPSILON) break
+			}
+
+			return { sizes, collapsed }
 		}
 
-		const collapsePanel = (i: number) => {
-			const ps = panels()
-			const p = ps[i]
-			if (!p || isCollapsed(p)) return
-			const g = extent()
-			const collapsed = toPct(p.getAttribute('collapsed-size'), g, 0)
-			s.expandedOf.set(p, s.layout[i])
-			const delta = s.layout[i] - collapsed
-			const j = ps[i + 1] ? i + 1 : i - 1
-			s.layout[i] = collapsed
-			if (ps[j]) s.layout[j] += delta
-			p.setAttribute('is-collapsed', '')
-			applyLayout()
-			dispatch(p, 'collapsechange', { collapsed: true })
+		const collapsePanel = (index: number) => {
+			const ps = getPanels()
+			const panel = ps[index]
+			if (!panel || state.collapsed[index]) return
+			const groupPx = getExtent()
+			const cons = getConstraints(panel, groupPx)
+			if (!cons.collapsible) return
+
+			state.expandedOf.set(panel, Math.max(cons.min, state.layout[index]))
+			const freed = state.layout[index] - cons.collapsed
+			state.layout[index] = cons.collapsed
+			state.collapsed[index] = true
+
+			// Give freed space to adjacent non-collapsed neighbor (or cascade).
+			const neighborOrder: number[] = []
+			if (index + 1 < ps.length) {
+				for (let k = index + 1; k < ps.length; k++) neighborOrder.push(k)
+			}
+			for (let k = index - 1; k >= 0; k--) neighborOrder.push(k)
+
+			let give = freed
+			for (const k of neighborOrder) {
+				if (state.collapsed[k]) continue
+				const kc = getConstraints(ps[k], groupPx)
+				const room = Math.max(0, kc.max - state.layout[k])
+				const add = Math.min(give, room)
+				state.layout[k] += add
+				give -= add
+				if (give <= EPSILON) break
+			}
+
+			applyLayout(true, true)
 		}
 
-		const expandPanel = (i: number) => {
-			const ps = panels()
-			const p = ps[i]
-			if (!p) return
-			const g = extent()
-			const want = s.expandedOf.get(p) ?? toPct(p.getAttribute('min-size'), g, 20)
-			const delta = want - s.layout[i]
-			const j = ps[i + 1] ? i + 1 : i - 1
-			s.layout[i] = want
-			if (ps[j]) s.layout[j] -= delta
-			p.removeAttribute('is-collapsed')
-			applyLayout()
-			dispatch(p, 'collapsechange', { collapsed: false })
+		const expandPanel = (index: number) => {
+			const ps = getPanels()
+			const panel = ps[index]
+			if (!panel || !state.collapsed[index]) return
+			const groupPx = getExtent()
+			const cons = getConstraints(panel, groupPx)
+			const fallback = cons.defaultPct ?? Math.max(cons.min, 20)
+			const want = clamp(state.expandedOf.get(panel) ?? fallback, cons.min, cons.max)
+			const needed = Math.max(0, want - state.layout[index])
+
+			const neighborOrder: number[] = []
+			if (index + 1 < ps.length) {
+				for (let k = index + 1; k < ps.length; k++) neighborOrder.push(k)
+			}
+			for (let k = index - 1; k >= 0; k--) neighborOrder.push(k)
+
+			let taken = 0
+			for (const k of neighborOrder) {
+				if (state.collapsed[k]) continue
+				const kc = getConstraints(ps[k], groupPx)
+				const avail = Math.max(0, state.layout[k] - kc.min)
+				const sub = Math.min(needed - taken, avail)
+				state.layout[k] -= sub
+				taken += sub
+				if (taken >= needed - EPSILON) break
+			}
+
+			state.layout[index] += taken
+			state.collapsed[index] = false
+			applyLayout(true, true)
+		}
+
+		const togglePanel = (index: number) => {
+			if (state.collapsed[index]) expandPanel(index)
+			else collapsePanel(index)
+		}
+
+		const resizePanel = (index: number, rawSize: number | string) => {
+			const ps = getPanels()
+			if (index < 0 || index >= ps.length) return
+			const groupPx = getExtent()
+			const targetPct =
+				typeof rawSize === 'number'
+					? clamp(rawSize, 0, 100)
+					: parseSizeToPct(rawSize, groupPx, state.layout[index])
+			const cons = getConstraints(ps[index], groupPx)
+
+			if (cons.collapsible && targetPct <= cons.collapsed + EPSILON) {
+				collapsePanel(index)
+				return
+			}
+			if (state.collapsed[index] && targetPct > cons.collapsed + EPSILON) {
+				state.collapsed[index] = false
+			}
+
+			const clampedTarget = clamp(targetPct, cons.min, cons.max)
+			const delta = clampedTarget - state.layout[index]
+			if (Math.abs(delta) <= EPSILON) return
+
+			const handleIdx = index < ps.length - 1 ? index : index - 1
+			const signedDelta = index < ps.length - 1 ? delta : -delta
+			const next = computeResizedLayout(state.layout, state.collapsed, handleIdx, signedDelta, ps, groupPx)
+			state.layout = next.sizes
+			state.collapsed = next.collapsed
+			applyLayout(true, true)
+		}
+
+		const engine: PanelGroupEngineT = {
+			isVertical: () => isVertical,
+			isDisabled: () => Boolean(props.isDisabled),
+			isRtl: getIsRtl,
+			extent: getExtent,
+			keyboardStep: () => props.keyboardStep ?? 5,
+			panelIndex: (panel) => getPanels().indexOf(panel as HTMLElement),
+			panelIndexOfHandle: (handle) => {
+				let idx = -1
+				let node: Element | null = handle
+				while ((node = node.previousElementSibling)) {
+					if (node.tagName.toLowerCase() === 'z-panel') idx++
+				}
+				return idx
+			},
+			startDrag: () => {
+				state.dragStartLayout = [...state.layout]
+				state.dragStartCollapsed = [...state.collapsed]
+			},
+			dragTo: (handleIndex, totalDeltaPx) => {
+				const ps = getPanels()
+				const groupPx = getExtent()
+				if (!ps.length || groupPx <= 0 || !state.dragStartLayout || !state.dragStartCollapsed) return
+				const signedPx = getIsRtl() ? -totalDeltaPx : totalDeltaPx
+				const deltaPct = (signedPx / groupPx) * 100
+				const next = computeResizedLayout(
+					state.dragStartLayout,
+					state.dragStartCollapsed,
+					handleIndex,
+					deltaPct,
+					ps,
+					groupPx
+				)
+				state.layout = next.sizes
+				state.collapsed = next.collapsed
+				applyLayout(true, false)
+			},
+			endDrag: () => {
+				state.dragStartLayout = null
+				state.dragStartCollapsed = null
+				const ps = getPanels()
+				const key = getSaveKey(ps)
+				if (key) writeStorage(getStorage(), key, { sizes: [...state.layout], collapsed: [...state.collapsed] })
+			},
+			stepResize: (handleIndex, deltaPct) => {
+				const ps = getPanels()
+				const groupPx = getExtent()
+				if (!ps.length) return
+				const next = computeResizedLayout(state.layout, state.collapsed, handleIndex, deltaPct, ps, groupPx)
+				state.layout = next.sizes
+				state.collapsed = next.collapsed
+				applyLayout(true, true)
+			},
+			collapseToMin: (handleIndex) => {
+				const ps = getPanels()
+				const panel = ps[handleIndex]
+				if (!panel) return
+				const groupPx = getExtent()
+				const cons = getConstraints(panel, groupPx)
+				if (cons.collapsible && state.layout[handleIndex] <= cons.min + EPSILON) {
+					collapsePanel(handleIndex)
+				} else {
+					resizePanel(handleIndex, cons.min)
+				}
+			},
+			expandToMax: (handleIndex) => {
+				const ps = getPanels()
+				const panel = ps[handleIndex]
+				if (!panel) return
+				const groupPx = getExtent()
+				const cons = getConstraints(panel, groupPx)
+				resizePanel(handleIndex, cons.max)
+			},
+			handleDoubleClick: (handleIndex) => {
+				const ps = getPanels()
+				const left = ps[handleIndex]
+				const right = ps[handleIndex + 1]
+				if (!left || !right) return
+				const leftCollapsible = left.hasAttribute('is-collapsible')
+				const rightCollapsible = right.hasAttribute('is-collapsible')
+				if (leftCollapsible && !rightCollapsible) {
+					togglePanel(handleIndex)
+					return
+				}
+				if (rightCollapsible && !leftCollapsible) {
+					togglePanel(handleIndex + 1)
+					return
+				}
+				// Reset the adjacent pair to their proportional default sizes.
+				const groupPx = getExtent()
+				const def = computeDefaultLayout(ps, groupPx)
+				const pairTotal = state.layout[handleIndex] + state.layout[handleIndex + 1]
+				const defPairTotal = def.sizes[handleIndex] + def.sizes[handleIndex + 1] || 1
+				state.collapsed[handleIndex] = false
+				state.collapsed[handleIndex + 1] = false
+				state.layout[handleIndex] = (def.sizes[handleIndex] / defPairTotal) * pairTotal
+				state.layout[handleIndex + 1] = (def.sizes[handleIndex + 1] / defPairTotal) * pairTotal
+				state.layout = enforceConstraints(state.layout, state.collapsed, ps, groupPx)
+				applyLayout(true, true)
+			},
+			collapsePanel,
+			expandPanel,
+			togglePanel,
+			resizePanel,
+			getPanelSize: (index) => state.layout[index] ?? 0,
+			getPanelPixelSize: (index) => {
+				const groupPx = getExtent()
+				return groupPx > 0 ? Math.round(((state.layout[index] ?? 0) / 100) * groupPx) : 0
+			},
+			isPanelCollapsed: (index) => Boolean(state.collapsed[index]),
+			getHandleAria: (handle) => {
+				const ps = getPanels()
+				const groupPx = getExtent()
+				const idx = engine.panelIndexOfHandle(handle)
+				const panel = ps[idx]
+				const c0 = panel ? getConstraints(panel, groupPx) : null
+				return {
+					isVertical,
+					isDisabled: Boolean(props.isDisabled),
+					valueNow: Math.round(state.layout[idx] ?? 0),
+					valueMin: Math.round(c0 ? (c0.collapsible ? c0.collapsed : c0.min) : 0),
+					valueMax: Math.round(c0 ? c0.max : 100),
+					controlsId: panel?.id || undefined
+				}
+			}
 		}
 
 		useEffect(() => {
-			const g = host.current as any
+			const el = host.current as any
+			el[PANEL_GROUP_ENGINE] = engine
 
-			// Engine surface consumed by z-panel-handle / z-panel.
-			g.__resizeAt = resizeAt
-			g.__extent = extent
-			g.__isDisabled = () => Boolean(props.isDisabled)
-			g.__keyboardStep = () => props.keyboardStep ?? 5
-			g.__panelIndexOfHandle = (handle: Element) => {
-				let i = -1
-				let n: Element | null = handle
-				while ((n = n.previousElementSibling)) if (n.tagName.toLowerCase() === 'z-panel') i++
-				return i
+			el.getLayout = () => [...state.layout]
+			el.setLayout = (sizes: (number | string)[]) => {
+				const ps = getPanels()
+				if (!ps.length || !Array.isArray(sizes) || sizes.length !== ps.length) return
+				const groupPx = getExtent()
+				const parsed = sizes.map((v, i) =>
+					typeof v === 'number' ? clamp(v, 0, 100) : parseSizeToPct(v, groupPx, state.layout[i] ?? 0)
+				)
+				const consList = ps.map((p) => getConstraints(p, groupPx))
+				const nextCollapsed = parsed.map((pct, i) => consList[i].collapsible && pct <= consList[i].collapsed + EPSILON)
+				state.collapsed = nextCollapsed
+				state.layout = enforceConstraints(parsed, nextCollapsed, ps, groupPx)
+				applyLayout(true, true)
 			}
-			g.__panelIndex = (panel: Element) => panels().indexOf(panel as HTMLElement)
-			g.__collapsePanel = collapsePanel
-			g.__expandPanel = expandPanel
-
-			// Public imperative API.
-			g.getLayout = () => [...s.layout]
-			g.setLayout = (sizes: number[]) => {
-				const total = sizes.reduce((a, b) => a + b, 0) || 1
-				s.layout = sizes.map((s) => (s / total) * 100)
-				applyLayout()
+			el.reset = () => {
+				const ps = getPanels()
+				const key = getSaveKey(ps)
+				if (key) removeStorage(getStorage(), key)
+				state.sizeOf = new WeakMap()
+				state.collapsedOf = new WeakMap()
+				state.expandedOf = new WeakMap()
+				state.initedSignature = ''
+				initLayout(true)
+				props.layout({ sizes: [...state.layout] })
 			}
-			g.reset = () => {
-				s.inited = false
-				const key = saveKey()
-				if (key) localStorage.removeItem(key)
-				s.sizeOf = new WeakMap()
-				initLayout()
-			}
+			el.getPanel = (id: string) =>
+				getPanels().find((p) => p.getAttribute('panel-id') === id || p.id === id) ?? null
 
 			initLayout()
 
-			// Conditional panels: re-normalize when children are added/removed.
 			const mo = new MutationObserver(() => initLayout())
-			mo.observe(el(), { childList: true })
-			// Keep px-based constraints honest as the group resizes.
+			mo.observe(getEl(), { childList: true })
+
 			const ro = new ResizeObserver(() => {
-				if (s.layout.length) applyLayout()
+				const ps = getPanels()
+				const groupPx = getExtent()
+				if (!ps.length || groupPx <= 0 || !state.layout.length) return
+				state.layout = enforceConstraints(state.layout, state.collapsed, ps, groupPx)
+				applyLayout(false, false)
 			})
-			ro.observe(el())
+			ro.observe(getEl())
+
 			return () => {
 				mo.disconnect()
 				ro.disconnect()
 			}
-		}, [isVertical, props.autoSaveId, props.isDisabled])
+		}, [isVertical, props.autoSaveId, props.isDisabled, props.keyboardStep, props.storage])
 
 		return (
 			<host shadowDom>
-				<slot />
+				<div class="base" part="base">
+					<slot />
+				</div>
 			</host>
 		)
 	},
 	{
 		props: {
 			isVertical: { type: Boolean, reflect: true },
-			/** @deprecated use is-vertical */
-			direction: { type: oneOf('horizontal', 'vertical'), reflect: true },
 			autoSaveId: { type: String, reflect: true },
-			keyboardStep: { type: Number, reflect: true },
+			storage: { type: objectOf<PanelStorageT>() },
+			keyboardStep: { type: Number, reflect: true, value: () => 5 },
 			isDisabled: { type: Boolean, reflect: true },
+			isHidden: { type: Boolean, reflect: true },
 			layout: event<{ sizes: number[] }>({ bubbles: true, composed: true })
 		},
 		styles
 	}
 )
 
-
-/*
- * z-panel-handle, the draggable separator between two panels. Renders a hairline
- * grip by default, but its slot lets you drop in a custom separator that stays the
- * drag target. Pointer drag moves the adjacent boundary; ←/→ (or ↑/↓ in a vertical
- * group) resize by the group's keyboard-step. Styleable via part="grip".
- */
-const handleStyles = css`
-	:host {
-		flex: 0 0 auto;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		align-self: stretch;
-		background: transparent;
-		touch-action: none;
-		cursor: col-resize;
-		padding: 0 5px; /* horizontal hit area for a row group */
-	}
-	/* Orientation is set imperatively (is-column) from the parent group's
-	   direction, since :host-context isn't universally supported. */
-	:host([is-column]) {
-		cursor: row-resize;
-		padding: 5px 0;
-	}
-	:host([is-disabled]) {
-		cursor: default;
-		pointer-events: none;
-	}
-	.grip {
-		background: var(--border-default);
-		border-radius: var(--radius-full);
-		transition:
-			background var(--motion-fast) var(--ease-enter),
-			width var(--motion-fast) var(--ease-enter),
-			height var(--motion-fast) var(--ease-enter);
-	}
-	:host(:not([is-column])) .grip {
-		width: 1px;
-		align-self: stretch; /* full height */
-	}
-	:host([is-column]) .grip {
-		height: 1px;
-		width: 100%; /* full width */
-	}
-	:host(:not([is-column]):hover) .grip,
-	:host(:not([is-column]).is-dragging) .grip {
-		background: var(--border-focus);
-		width: 2px;
-	}
-	:host([is-column]:hover) .grip,
-	:host([is-column].is-dragging) .grip {
-		background: var(--border-focus);
-		height: 2px;
-	}
-	:host(:focus-visible) {
-		outline: 2px solid var(--border-focus);
-		outline-offset: -2px;
-		border-radius: var(--radius-sm);
-	}
-`
-
-export const ZPanelHandle = c(
-	(props) => {
-		const host = useHost()
-		const s = useRef({ active: false, last: 0 }).current!
-
-		const group = () => (host.current as HTMLElement).parentElement as any
-		const isVertical = () => checkIsVerticalGroup(group())
-
-		// Mirror the group's orientation onto the host so CSS can flip the grip +
-		// cursor without :host-context (which Firefox doesn't support).
-		useEffect(() => {
-			;(host.current as HTMLElement).toggleAttribute('is-column', isVertical())
-		})
-
-		const onDown = (e: PointerEvent) => {
-			const g = group()
-			if (props.isDisabled || g?.__isDisabled?.()) return
-			s.active = true
-			s.last = isVertical() ? e.clientY : e.clientX
-			;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
-			;(host.current as HTMLElement).classList.add('is-dragging')
-			props.dragging({ isDragging: true })
-		}
-		const onMove = (e: PointerEvent) => {
-			if (!s.active) return
-			const g = group()
-			const pos = isVertical() ? e.clientY : e.clientX
-			g.__resizeAt(g.__panelIndexOfHandle(host.current), pos - s.last)
-			s.last = pos
-		}
-		const onUp = () => {
-			if (!s.active) return
-			s.active = false
-			;(host.current as HTMLElement).classList.remove('is-dragging')
-			props.dragging({ isDragging: false })
-		}
-		const onKey = (e: KeyboardEvent) => {
-			const g = group()
-			if (props.isDisabled || !g) return
-			const col = isVertical()
-			const forward = col ? 'ArrowDown' : 'ArrowRight'
-			const back = col ? 'ArrowUp' : 'ArrowLeft'
-			if (e.key !== forward && e.key !== back) return
-			e.preventDefault()
-			const stepPx = (g.__keyboardStep() / 100) * g.__extent()
-			g.__resizeAt(g.__panelIndexOfHandle(host.current), e.key === forward ? stepPx : -stepPx)
-		}
-
-		return (
-			<host
-				shadowDom
-				role="separator"
-				tabindex={props.isDisabled ? '-1' : '0'}
-				aria-orientation={isVertical() ? 'horizontal' : 'vertical'}
-				onpointerdown={onDown}
-				onpointermove={onMove}
-				onpointerup={onUp}
-				onpointercancel={onUp}
-				onkeydown={onKey}
-			>
-				<slot>
-					<div class="grip" part="grip" />
-				</slot>
-			</host>
-		)
-	},
-	{
-		props: {
-			isDisabled: { type: Boolean, reflect: true },
-			dragging: event<{ isDragging: boolean }>({ bubbles: true, composed: true })
-		},
-		styles: handleStyles
-	}
-)
+defineElement('z-resizable-panels', ZResizablePanels)

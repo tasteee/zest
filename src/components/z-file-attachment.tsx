@@ -1,200 +1,266 @@
 import { defineElement } from '../shared/define-element'
-import { c, css } from 'atomico'
+import { c, css, event } from 'atomico'
+import { oneOf } from '../shared/prop-types'
+import { useLocale } from '../shared/locale'
+import { formatFileSize, renderFileCategoryIcon, resolveFileCategory } from '../shared/file-meta'
 
 /*
- * z-file-attachment, a sent file inside a message bubble: a type icon, the file
- * name and size, and a download affordance (an anchor when `href` is set).
- *
- *   <z-file-attachment name="proposal.pdf" size="248000" href="/files/proposal.pdf"></z-file-attachment>
+ * z-file-attachment — rich file attachment card with MIME/extension icon or
+ * image thumbnail, file metadata, upload progress/error/retry states, download
+ * link, optional remove action, and custom trailing `actions` slot.
  */
-// Icon per `type`. Unknown/absent types fall back to the generic document page.
-const ICONS: Record<string, any> = {
-	image: (
-		<>
-			<rect x="3" y="3" width="18" height="18" rx="2" />
-			<circle cx="9" cy="9" r="2" />
-			<path d="M21 15l-5-5L5 21" />
-		</>
-	),
-	video: (
-		<>
-			<rect x="2" y="4" width="15" height="16" rx="2" />
-			<path d="M17 9l5-3v12l-5-3" />
-		</>
-	),
-	audio: (
-		<>
-			<path d="M9 18V5l12-2v13" />
-			<circle cx="6" cy="18" r="3" />
-			<circle cx="18" cy="16" r="3" />
-		</>
-	),
-	archive: (
-		<>
-			<rect x="3" y="4" width="18" height="16" rx="2" />
-			<path d="M3 9h18" />
-			<path d="M10 13h4" />
-		</>
-	),
-	sheet: (
-		<>
-			<rect x="3" y="3" width="18" height="18" rx="2" />
-			<path d="M3 9h18M3 15h18M9 3v18" />
-		</>
-	),
-	code: (
-		<>
-			<path d="M9 9l-3 3 3 3" />
-			<path d="M15 9l3 3-3 3" />
-		</>
-	),
-	document: (
-		<>
-			<path d="M14 3v5h5" />
-			<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-		</>
-	)
-}
-
-// Accepts a real MIME type ("image/png", "application/zip", …) or one of the
-// short category names above ("image", "archive", …) — whichever the caller
-// has on hand.
-const resolveIcon = (type: unknown): any => {
-	const raw = String(type ?? '').toLowerCase()
-	if (!raw) return ICONS.document
-	if (ICONS[raw]) return ICONS[raw]
-
-	const category = raw.split('/')[0]
-	if (category === 'image' || category === 'video' || category === 'audio') return ICONS[category]
-	if (/zip|compressed|tar|gzip|7z|rar/.test(raw)) return ICONS.archive
-	if (/sheet|csv|excel/.test(raw)) return ICONS.sheet
-	if (/json|javascript|typescript|xml|code/.test(raw)) return ICONS.code
-	return ICONS.document
-}
-
-const fmtSize = (raw: unknown): string => {
-	if (raw == null || raw === '') return ''
-	const n = Number(raw)
-	if (Number.isNaN(n)) return String(raw)
-	if (n < 1024) return `${n} B`
-	if (n < 1024 * 1024) return `${(n / 1024).toFixed(1).replace(/\.0$/, '')} KB`
-	return `${(n / (1024 * 1024)).toFixed(1).replace(/\.0$/, '')} MB`
-}
 
 const styles = css`
 	:host {
 		display: block;
+		font-family: var(--font-sans);
 	}
 	:host([is-hidden]) {
 		display: none;
 	}
-	.file {
+	.base {
+		position: relative;
 		display: flex;
 		align-items: center;
-		gap: var(--space-2-5);
+		gap: var(--space-3);
 		min-width: 12rem;
-		max-width: 20rem;
+		max-width: 100%;
 		box-sizing: border-box;
-		border-radius: var(--radius-md);
-		background: color-mix(in oklch, var(--text-primary) 6%, transparent);
-		padding: var(--space-2) var(--space-2-5);
+		border-radius: var(--z-file-attachment-radius, var(--radius-md));
+		border: var(--control-border-width, 1px) solid var(--z-file-attachment-border, var(--border-default));
+		background: var(--z-file-attachment-bg, var(--surface-default));
+		padding: var(--space-2-5) var(--space-3);
+		overflow: hidden;
+		transition: border-color var(--motion-fast) var(--ease-enter);
+	}
+	:host([kind='filled']) .base {
+		background: var(--z-file-attachment-bg, var(--surface-subtle));
+		border-color: transparent;
+	}
+	:host([kind='subtle']) .base {
+		background: var(--z-file-attachment-bg, color-mix(in oklch, var(--text-primary) 4%, transparent));
+		border-color: transparent;
+	}
+	:host([status='error']) .base {
+		border-color: var(--status-danger);
+		background: color-mix(in oklab, var(--status-danger) 6%, var(--surface-default));
 	}
 	.icon {
 		flex: 0 0 auto;
-		width: 2.25rem;
-		height: 2.25rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		border-radius: var(--radius-sm);
-		background: color-mix(in oklch, var(--accent-primary) 16%, transparent);
-		color: var(--text-primary);
+		background: color-mix(in oklch, var(--accent-primary) 12%, transparent);
+		color: var(--accent-primary);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		overflow: hidden;
+	}
+	:host([status='error']) .icon {
+		background: color-mix(in oklch, var(--status-danger) 14%, transparent);
+		color: var(--status-danger);
+	}
+	.icon img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
 	}
 	.icon svg {
 		width: 1.25rem;
 		height: 1.25rem;
 		stroke: currentColor;
 		fill: none;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width, 2);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
 	.meta {
 		flex: 1;
 		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
 	}
-	.name {
+	.title {
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-medium);
+		color: var(--text-primary);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+		line-height: var(--leading-snug);
 	}
-	.size {
-		font-size: var(--font-size-2xs);
+	.description {
+		font-size: var(--font-size-xs);
 		color: var(--text-secondary);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		line-height: var(--leading-snug);
 	}
-	.download {
+	:host([status='error']) .description {
+		color: var(--status-danger);
+	}
+	.actions {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+	}
+	.action-btn {
+		position: relative;
 		flex: 0 0 auto;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		width: 2rem;
 		height: 2rem;
-		border-radius: var(--radius-full);
+		border-radius: var(--radius-sm);
 		border: none;
 		background: transparent;
 		color: var(--text-secondary);
 		cursor: pointer;
 		text-decoration: none;
+		padding: 0;
+		transition:
+			background var(--motion-fast) var(--ease-enter),
+			color var(--motion-fast) var(--ease-enter);
 	}
-	.download:hover {
-		background: color-mix(in oklch, var(--text-primary) 10%, transparent);
+	@media (pointer: coarse) {
+		.action-btn::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+		}
+	}
+	.action-btn:hover {
+		background: color-mix(in oklch, var(--text-primary) 8%, transparent);
 		color: var(--text-primary);
 	}
-	.download svg {
-		width: 1.1rem;
-		height: 1.1rem;
+	.action-btn:focus-visible {
+		outline: 2px solid var(--border-focus);
+		outline-offset: var(--focus-ring-offset, 0px);
+	}
+	.action-btn svg {
+		width: 1rem;
+		height: 1rem;
 		stroke: currentColor;
 		fill: none;
-		stroke-width: 2;
+		stroke-width: var(--icon-stroke-width, 2);
 		stroke-linecap: round;
 		stroke-linejoin: round;
+	}
+	.progress {
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block-end: 0;
+		height: 2px;
+		background: var(--accent-primary);
+		transition: width var(--motion-base) var(--ease-enter);
 	}
 `
 
 export const ZFileAttachment = c(
-	(props) => (
-		<host shadowDom>
-			<div class="file">
-				<span class="icon" aria-hidden="true">
-					<svg viewBox="0 0 24 24">{resolveIcon(props.type)}</svg>
-				</span>
-				<div class="meta">
-					<div class="name">{props.name}</div>
-					{fmtSize(props.size) && <div class="size">{fmtSize(props.size)}</div>}
+	(props) => {
+		const t = useLocale()
+		const category = resolveFileCategory(props.type, props.name)
+		const formattedSize = formatFileSize(props.fileSize)
+		const progress = props.progress != null ? Math.max(0, Math.min(100, Number(props.progress))) : undefined
+		const isError = props.status === 'error'
+		const isUploading = props.status === 'uploading' || (progress != null && progress < 100 && !isError)
+		const subtitle = isError
+			? props.errorMessage || formattedSize
+			: isUploading && progress != null
+				? `${formattedSize ? `${formattedSize} · ` : ''}${Math.round(progress)}%`
+				: formattedSize
+
+		return (
+			<host shadowDom>
+				<div class="base" part="base">
+					<span class="icon" part="icon" aria-hidden={props.thumbnail ? undefined : 'true'}>
+						{props.thumbnail ? (
+							<img src={props.thumbnail} alt={props.name || ''} />
+						) : (
+							<svg viewBox="0 0 24 24">{renderFileCategoryIcon(category)}</svg>
+						)}
+					</span>
+					<div class="meta">
+						<div class="title" part="title" title={props.name || ''}>
+							{props.name}
+						</div>
+						{subtitle && (
+							<div class="description" part="description">
+								{subtitle}
+							</div>
+						)}
+					</div>
+					<div class="actions" part="actions">
+						<slot name="actions" />
+						{isError && (
+							<button
+								class="action-btn"
+								type="button"
+								aria-label={t('retryUpload')}
+								onclick={() => props.retry({ name: props.name, value: props.value })}
+							>
+								<svg viewBox="0 0 24 24">
+									<path d="M21 12a9 9 0 1 1-2.64-6.36" />
+									<path d="M21 3v6h-6" />
+								</svg>
+							</button>
+						)}
+						{props.href && !isError && !isUploading && (
+							<a
+								class="action-btn"
+								href={props.href}
+								download={props.name || ''}
+								aria-label={t('downloadFile', { name: props.name || t('files') })}
+							>
+								<svg viewBox="0 0 24 24">
+									<path d="M12 4v12M6 12l6 6 6-6" />
+									<path d="M4 20h16" />
+								</svg>
+							</a>
+						)}
+						{props.isRemovable && (
+							<button
+								class="action-btn"
+								part="close"
+								type="button"
+								aria-label={t('removeFile', { name: props.name || t('files') })}
+								onclick={() => props.remove({ name: props.name, value: props.value })}
+							>
+								<svg viewBox="0 0 24 24">
+									<path d="M6 6l12 12M18 6l-12 12" />
+								</svg>
+							</button>
+						)}
+					</div>
+					{isUploading && progress != null && (
+						<span class="progress" part="progress" style={{ width: `${progress}%` }} />
+					)}
 				</div>
-				<a
-					class="download"
-					href={props.href || '#'}
-					download={props.name || ''}
-					aria-label={`Download ${props.name || 'file'}`}
-				>
-					<svg viewBox="0 0 24 24">
-						<path d="M12 4v12M6 12l6 6 6-6" />
-						<path d="M4 20h16" />
-					</svg>
-				</a>
-			</div>
-		</host>
-	),
+			</host>
+		)
+	},
 	{
 		props: {
 			name: { type: String, reflect: true },
-			size: { type: String, reflect: true },
+			fileSize: { type: String, reflect: true },
 			type: { type: String, reflect: true },
 			href: { type: String, reflect: true },
-			isHidden: { type: Boolean, reflect: true }
+			thumbnail: { type: String, reflect: true },
+			value: { type: String, reflect: true },
+			kind: { type: oneOf('outline', 'filled', 'subtle'), reflect: true, value: () => 'outline' as 'outline' | 'filled' | 'subtle' },
+			status: { type: oneOf('ready', 'uploading', 'error'), reflect: true, value: () => 'ready' as 'ready' | 'uploading' | 'error' },
+			progress: { type: Number, reflect: true },
+			errorMessage: { type: String, reflect: true },
+			isRemovable: { type: Boolean, reflect: true },
+			isHidden: { type: Boolean, reflect: true },
+			remove: event<{ name?: string; value?: string }>({ bubbles: true, composed: true }),
+			retry: event<{ name?: string; value?: string }>({ bubbles: true, composed: true })
 		},
 		styles
 	}

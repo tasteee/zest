@@ -21,6 +21,11 @@ import { ZSectionDoc } from '@app/docs/components/z-section'
 import { ZSurfaceDoc } from '@app/docs/components/z-surface'
 import { ZSpacerDoc } from '@app/docs/components/z-spacer'
 import { ZChassisDoc } from '@app/docs/components/z-chassis'
+import { ZResizablePanelsDoc } from '@app/docs/components/z-resizable-panels'
+import { ZVirtualListDoc } from '@app/docs/components/z-virtual-list'
+import { ZChartDoc } from '@app/docs/components/z-chart'
+import { ZFileAttachmentDoc } from '@app/docs/components/z-file-attachment'
+import { ZAttachmentChipDoc } from '@app/docs/components/z-attachment-chip'
 
 import { ZButtonDoc } from '@app/docs/components/z-button'
 import { ZButtonGroupDoc } from '@app/docs/components/z-button-group'
@@ -239,4 +244,9 @@ export const ELEMENT_DOCS: Record<string, ComponentType> = {
 	'z-menubar': ZMenubarDoc,
 	'z-time-input': ZTimeInputDoc,
 	'z-visually-hidden': ZVisuallyHiddenDoc,
+	'z-resizable-panels': ZResizablePanelsDoc,
+	'z-virtual-list': ZVirtualListDoc,
+	'z-chart': ZChartDoc,
+	'z-file-attachment': ZFileAttachmentDoc,
+	'z-attachment-chip': ZAttachmentChipDoc,
 }

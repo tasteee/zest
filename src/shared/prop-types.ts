@@ -39,3 +39,11 @@ export const tupleOf = <Tuple extends readonly unknown[]>() => atomicoType<Tuple
  * and dist/react.d.ts carry the exact object shape.
  */
 export const objectOf = <Shape extends object>() => atomicoType<Shape>(Object)
+
+/*
+ * Typed function/callback props.
+ *
+ * Runtime stays plain Function; TypeScript declarations, custom-elements.json,
+ * and dist/react.d.ts carry the exact function signature.
+ */
+export const fnOf = <Fn extends (...args: any[]) => any>() => atomicoType<Fn>(Function)
