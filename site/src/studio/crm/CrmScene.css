@@ -1,9 +1,10 @@
 /* ════════════════════════════════════════════════════════════
    Fieldline Sales CRM — Zest Theme Studio Scene
    Built with real Zest elements (z-sidebar, z-card, z-stat,
-   z-grid, z-row, z-column, z-heading, z-text, z-callout,
-   z-table, z-chart, z-tabs, z-meter, z-progress, z-timeline,
-   z-dialog, z-field, z-input, z-select, z-button, z-badge).
+   z-grid, z-row, z-column, z-heading, z-text, z-label,
+   z-callout, z-table, z-chart, z-tabs, z-meter, z-progress,
+   z-timeline, z-dialog, z-field, z-input, z-select, z-button,
+   z-badge) bound strictly to active Zest semantic tokens.
    ════════════════════════════════════════════════════════════ */
 
 .CrmShell {
@@ -84,14 +85,12 @@
 .CrmMain {
 	padding: var(--space-5) var(--space-6) calc(var(--space-24) + var(--space-4));
 	min-inline-size: 0;
+	text-wrap: pretty;
 }
 
 /* ── Zest Cards & Section Framing ─────────────────────────── */
 
-.CrmKpiCard {
-	--z-card-padding: var(--space-4);
-}
-
+.CrmKpiCard,
 .CrmInspectorCard {
 	--z-card-padding: var(--space-4);
 }
@@ -110,6 +109,10 @@
 	padding: var(--space-4);
 }
 
+.CrmSectionHead {
+	min-block-size: var(--control-height-sm);
+}
+
 .CrmMonoStat {
 	font-family: var(--font-mono);
 	font-size: var(--font-size-xs);
@@ -117,19 +120,11 @@
 	color: var(--text-secondary);
 }
 
-.CrmMetaLabel {
-	font-size: var(--font-size-2xs);
-	font-weight: var(--font-weight-medium);
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
-	color: var(--text-secondary);
-}
-
 /* ── Primary Two-Column Split Grid ────────────────────────── */
 
 .CrmSplitGrid {
 	display: grid;
-	grid-template-columns: minmax(0, 1.65fr) minmax(calc(var(--space-40) + var(--space-40)), 1fr);
+	grid-template-columns: minmax(0, 1.85fr) minmax(calc(var(--space-40) + var(--space-36)), 1fr);
 	gap: var(--space-5);
 	align-items: start;
 }
@@ -145,11 +140,14 @@
 	min-inline-size: 0;
 }
 
-/* ── Deals Table ──────────────────────────────────────────── */
+/* ── Deals, Accounts & Contacts Tables ────────────────────── */
 
-.CrmTableScroll {
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
+.CrmTable {
+	--z-table-cell-padding: var(--space-2-5) var(--space-3);
+	display: block;
+	border-radius: var(--radius-lg);
+	background: var(--card-surface);
+	box-shadow: var(--card-shadow);
 }
 
 .CrmDealRow {
@@ -158,12 +156,11 @@
 }
 
 .CrmDealRow.is-selected {
-	background: color-mix(in oklch, var(--accent-primary) 7%, transparent);
-	box-shadow: inset var(--space-0-5) 0 0 0 var(--accent-primary);
+	background: color-mix(in oklch, var(--accent-primary) 8%, transparent);
 }
 
-.CrmEmptyWrap {
-	padding: var(--space-8) var(--space-4);
+.CrmEmptyCard {
+	--z-card-padding: var(--space-8) var(--space-4);
 }
 
 /* ── Selected Deal Inspector ──────────────────────────────── */
@@ -181,7 +178,11 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	gap: var(--space-4);
-	align-items: end;
+	align-items: start;
+}
+
+.CrmInspectorMetaCol {
+	padding-block-start: var(--space-0-5);
 }
 
 .CrmTaskDue {
@@ -202,20 +203,26 @@
 	}
 }
 
-@media (max-width: 860px) {
+@media (max-width: 47.98rem) {
 	.CrmShell {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.CrmSidebar {
-		position: static;
+		position: fixed;
+		inset-block-start: var(--space-2-5);
+		inset-inline-start: var(--space-3);
+		z-index: var(--layer-overlay);
 		block-size: auto;
-		border-inline-end: 0;
-		border-block-end: var(--control-border-width) solid var(--border-default);
+		padding: 0;
+		border: 0;
+		background: transparent;
 	}
 
 	.CrmTopbar {
-		padding-inline: var(--space-4);
+		padding-block: var(--space-2-5);
+		padding-inline-start: calc(var(--space-3) + var(--control-height-sm) + var(--space-2-5));
+		padding-inline-end: var(--space-4);
 	}
 
 	.CrmMain {
@@ -224,6 +231,10 @@
 
 	.CrmSearchInput {
 		inline-size: 100%;
+	}
+
+	.CrmInspectorFields {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 

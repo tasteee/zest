@@ -278,10 +278,12 @@ export const CrmScene = () => {
 
 	return (
 		<div className="CrmShell">
-			{/* Zest Sidebar navigation rail */}
+			{/* Zest Sidebar navigation rail (collapses to native drawer below 48rem) */}
 			<z-sidebar
 				ref={sidebarRef as never}
 				isDocked
+				collapseBelow="medium"
+				collapseMode="drawer"
 				value={sidebarValue}
 				className="CrmSidebar"
 				aria-label="Workspace navigation"
@@ -387,7 +389,7 @@ export const CrmScene = () => {
 						{/* Page title bar */}
 						<z-row alignsX="between" alignsY="end" gap="4" doesWrap>
 							<z-column gap="1">
-								<z-heading tag="h1" size="xs">{NAV_LABELS[activeNav]}</z-heading>
+								<z-heading tag="h1" size="sm">{NAV_LABELS[activeNav]}</z-heading>
 								<z-text size="xs" color="muted">
 									Q4 2026 · Next 30 days · {deals.length} active opportunities
 								</z-text>
@@ -438,7 +440,9 @@ export const CrmScene = () => {
 								</z-row>
 								<z-stat
 									value={formatCurrency(metrics.weightedTotal)}
+									label={`of ${formatCurrency(Q4_QUOTA)} Q4 quota`}
 									size="xs"
+									labelSize="xs"
 								/>
 								<z-progress
 									value={metrics.quotaPct}
@@ -479,36 +483,37 @@ export const CrmScene = () => {
 							<div className="CrmSplitGrid">
 								{/* Left column: Active Deals Table + Weekly Forecast Chart */}
 								<z-column gap="5" className="CrmColumnFill">
-									<z-card className="CrmFlushCard" aria-label="Active pipeline deals">
-										<z-row className="CrmCardHeader" alignsX="between" alignsY="center" gap="3" doesWrap>
-											<z-row gap="2" alignsY="center">
-												<z-text tag="h2" size="sm" weight={600}>Active deals</z-text>
-												<z-badge size="sm">{filteredDeals.length}</z-badge>
+									<section aria-label="Active pipeline deals">
+										<z-column gap="3">
+											<z-row className="CrmSectionHead" alignsX="between" alignsY="center" gap="3" doesWrap>
+												<z-row gap="2" alignsY="center">
+													<z-text tag="h2" size="sm" weight={600}>Active deals</z-text>
+													<z-badge size="sm">{filteredDeals.length}</z-badge>
+												</z-row>
+												<z-tabs ref={tabsRef as never} value={stageFilter} kind="underline">
+													<z-tab value="all">All</z-tab>
+													<z-tab value="Closing">Closing</z-tab>
+													<z-tab value="Negotiation">Negotiation</z-tab>
+													<z-tab value="Proposal">Proposal</z-tab>
+													<z-tab value="Discovery">Discovery</z-tab>
+												</z-tabs>
 											</z-row>
-											<z-tabs ref={tabsRef as never} value={stageFilter} kind="underline">
-												<z-tab value="all">All</z-tab>
-												<z-tab value="Closing">Closing</z-tab>
-												<z-tab value="Negotiation">Negotiation</z-tab>
-												<z-tab value="Proposal">Proposal</z-tab>
-												<z-tab value="Discovery">Discovery</z-tab>
-											</z-tabs>
-										</z-row>
 
-										<div className="CrmTableScroll">
 											{filteredDeals.length > 0 ? (
 												<z-table
 													ref={tableRef as never}
+													className="CrmTable"
 													caption="Active Q4 sales pipeline deals"
 													isClickable
 												>
 													<z-table-head>
 														<z-table-row>
-															<z-table-cell isHeader isSortable column="company">Deal &amp; account</z-table-cell>
-															<z-table-cell isHeader isSortable column="stage">Stage</z-table-cell>
-															<z-table-cell isHeader isSortable sortType="number" align="end" column="value">Value</z-table-cell>
-															<z-table-cell isHeader isSortable sortType="number" align="end" column="prob">Prob.</z-table-cell>
-															<z-table-cell isHeader isSortable column="close">Close</z-table-cell>
-															<z-table-cell isHeader column="owner">Owner</z-table-cell>
+															<z-table-cell isHeader isSortable column="company" width="minmax(11rem, 1.8fr)">Deal &amp; account</z-table-cell>
+															<z-table-cell isHeader isSortable column="stage" width="max-content">Stage</z-table-cell>
+															<z-table-cell isHeader isSortable sortType="number" align="end" column="value" width="max-content">Value</z-table-cell>
+															<z-table-cell isHeader isSortable sortType="number" align="end" column="prob" width="max-content">Prob.</z-table-cell>
+															<z-table-cell isHeader isSortable column="close" width="max-content">Close</z-table-cell>
+															<z-table-cell isHeader column="owner" width="max-content">Owner</z-table-cell>
 														</z-table-row>
 													</z-table-head>
 													{filteredDeals.map((deal) => {
@@ -518,6 +523,7 @@ export const CrmScene = () => {
 															<z-table-row
 																key={deal.id}
 																rowId={deal.id}
+																aria-current={isSelected ? 'true' : undefined}
 																className={isSelected ? 'CrmDealRow is-selected' : 'CrmDealRow'}
 																onClick={() => setSelectedDealId(deal.id)}
 															>
@@ -540,7 +546,7 @@ export const CrmScene = () => {
 																</z-table-cell>
 																<z-table-cell isMono>{deal.closeDate}</z-table-cell>
 																<z-table-cell>
-																	<z-row gap="2" alignsY="center">
+																	<z-row gap="1-5" alignsY="center">
 																		<z-avatar initials={rep.initials} name={rep.name} size="xs" />
 																		<z-text size="xs">{rep.name.split(' ')[0]}</z-text>
 																	</z-row>
@@ -550,7 +556,7 @@ export const CrmScene = () => {
 													})}
 												</z-table>
 											) : (
-												<div className="CrmEmptyWrap">
+												<z-card className="CrmEmptyCard">
 													<z-empty-state
 														heading="No matching deals"
 														description="Adjust the stage filter or clear your search query to view all opportunities."
@@ -567,10 +573,10 @@ export const CrmScene = () => {
 															Clear filters
 														</z-button>
 													</z-empty-state>
-												</div>
+												</z-card>
 											)}
-										</div>
-									</z-card>
+										</z-column>
+									</section>
 
 									{/* Weekly Pipeline Forecast Chart */}
 									<z-card className="CrmFlushCard" aria-label="Weekly revenue forecast">
@@ -620,8 +626,8 @@ export const CrmScene = () => {
 													options={DEAL_STAGE_SELECT_OPTIONS}
 												/>
 											</z-field>
-											<z-column gap="0-5">
-												<span className="CrmMetaLabel">Expected close</span>
+											<z-column gap="1-5" className="CrmInspectorMetaCol">
+												<z-label>Expected close</z-label>
 												<z-text size="xs" weight={500}>{selectedDeal.closeDate}, 2026</z-text>
 											</z-column>
 										</div>
@@ -642,7 +648,7 @@ export const CrmScene = () => {
 										<z-separator />
 
 										<z-column gap="2">
-											<span className="CrmMetaLabel">Primary contact</span>
+											<z-label>Primary contact</z-label>
 											<z-row gap="2-5" alignsY="center">
 												<z-avatar
 													initials={selectedDeal.contactName
@@ -664,17 +670,17 @@ export const CrmScene = () => {
 											</z-link>
 										</z-column>
 
-										<z-grid columns="3" gap="3">
-											<z-column gap="0-5">
-												<span className="CrmMetaLabel">Owner</span>
+										<z-grid columns="2" smallColumns="3" gap="3">
+											<z-column gap="1">
+												<z-label>Owner</z-label>
 												<z-text size="xs" weight={500}>{selectedRep.name}</z-text>
 											</z-column>
-											<z-column gap="0-5">
-												<span className="CrmMetaLabel">Seats</span>
+											<z-column gap="1">
+												<z-label>Seats</z-label>
 												<z-text size="xs" weight={500}>{selectedDeal.seats}</z-text>
 											</z-column>
-											<z-column gap="0-5">
-												<span className="CrmMetaLabel">Region</span>
+											<z-column gap="1">
+												<z-label>Region</z-label>
 												<z-text size="xs" weight={500}>{selectedDeal.region}</z-text>
 											</z-column>
 										</z-grid>
@@ -740,7 +746,7 @@ export const CrmScene = () => {
 											<z-separator />
 
 											<z-column gap="2-5">
-												<span className="CrmMetaLabel">Upcoming follow-ups</span>
+												<z-label>Upcoming follow-ups</z-label>
 												<z-column gap="2">
 													{followUps.map((task) => (
 														<z-row key={task.id} alignsX="between" alignsY="start" gap="2">
@@ -769,13 +775,13 @@ export const CrmScene = () => {
 
 						{/* Secondary View: Accounts */}
 						{activeNav === 'accounts' && (
-							<z-card className="CrmFlushCard" aria-label="Accounts directory">
-								<z-row className="CrmCardHeader" alignsX="between" alignsY="center" gap="3">
-									<z-text tag="h2" size="sm" weight={600}>Active accounts</z-text>
-									<span className="CrmMonoStat">{deals.length} accounts</span>
-								</z-row>
-								<div className="CrmTableScroll">
-									<z-table caption="CRM accounts directory">
+							<section aria-label="Accounts directory">
+								<z-column gap="3">
+									<z-row className="CrmSectionHead" alignsX="between" alignsY="center" gap="3">
+										<z-text tag="h2" size="sm" weight={600}>Active accounts</z-text>
+										<span className="CrmMonoStat">{deals.length} accounts</span>
+									</z-row>
+									<z-table className="CrmTable" caption="CRM accounts directory">
 										<z-table-head>
 											<z-table-row>
 												<z-table-cell isHeader isSortable column="company">Account</z-table-cell>
@@ -812,19 +818,19 @@ export const CrmScene = () => {
 											)
 										})}
 									</z-table>
-								</div>
-							</z-card>
+								</z-column>
+							</section>
 						)}
 
 						{/* Secondary View: Contacts */}
 						{activeNav === 'contacts' && (
-							<z-card className="CrmFlushCard" aria-label="Buying committee contacts">
-								<z-row className="CrmCardHeader" alignsX="between" alignsY="center" gap="3">
-									<z-text tag="h2" size="sm" weight={600}>Primary contacts</z-text>
-									<span className="CrmMonoStat">{deals.length} decision makers</span>
-								</z-row>
-								<div className="CrmTableScroll">
-									<z-table caption="Primary customer contacts">
+							<section aria-label="Buying committee contacts">
+								<z-column gap="3">
+									<z-row className="CrmSectionHead" alignsX="between" alignsY="center" gap="3">
+										<z-text tag="h2" size="sm" weight={600}>Primary contacts</z-text>
+										<span className="CrmMonoStat">{deals.length} decision makers</span>
+									</z-row>
+									<z-table className="CrmTable" caption="Primary customer contacts">
 										<z-table-head>
 											<z-table-row>
 												<z-table-cell isHeader column="name">Contact</z-table-cell>
@@ -851,8 +857,8 @@ export const CrmScene = () => {
 											</z-table-row>
 										))}
 									</z-table>
-								</div>
-							</z-card>
+								</z-column>
+							</section>
 						)}
 
 						{/* Secondary View: Forecast */}
@@ -894,7 +900,7 @@ export const CrmScene = () => {
 													<z-row alignsX="between" alignsY="center" gap="2">
 														<z-row gap="2" alignsY="center">
 															<z-badge tone={STAGE_TONE[row.stage]} size="sm">{row.stage}</z-badge>
-															<span className="CrmMetaLabel">{row.count} deals</span>
+															<z-label>{row.count} deals</z-label>
 														</z-row>
 														<span className="CrmMonoStat">{formatCurrency(row.total)}</span>
 													</z-row>
@@ -916,7 +922,7 @@ export const CrmScene = () => {
 									<z-separator />
 
 									<z-column className="CrmCardBody" gap="2-5">
-										<span className="CrmMetaLabel">Quota by owner</span>
+										<z-label>Quota by owner</z-label>
 										{SALES_REPS.map((rep) => {
 											const repTotal = deals
 												.filter((d) => d.ownerId === rep.id)

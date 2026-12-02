@@ -1096,6 +1096,7 @@ export const StudioDock = () => {
 						size="sm"
 						kind="solid"
 						tone="primary"
+						aria-label="Export CSS"
 						onClick={() => {
 							setIsSpotlightActive(false)
 							setOpenMenu(null)
