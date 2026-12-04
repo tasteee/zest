@@ -1,4 +1,4 @@
-# Zest (@tasteee/zest) v1.2.0 — Complete LLM Reference
+# Zest (@tasteee/zest) v2.0.0-rc.1 — Complete LLM Reference
 
 > Auto-generated single-file reference for AI coding assistants. Covers installation, framework usage (HTML, React 18/19, Vue 3, Svelte 5, Solid, TypeScript, SSR/DSD), architectural rules (Rules 1–33), design tokens, all 143 public custom elements with full API tables and examples, and all 60 block recipes.
 
@@ -8,7 +8,7 @@
 
 # Zest — Introduction
 
-> Zest (`@tasteee/zest` v1.2.0) is a framework-agnostic design system and web component library (143 public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19, Vue 3, Svelte 5, Solid, Astro, Next.js, and Remix.
+> Zest (`@tasteee/zest` v2.0.0-rc.1) is a framework-agnostic design system and web component library (143 public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19, Vue 3, Svelte 5, Solid, Astro, Next.js, and Remix.
 
 - **Docs route:** `/docs/guide/introduction`
 - **Package:** `@tasteee/zest` (npm) · `jsr:@tasteink/zest` (JSR)

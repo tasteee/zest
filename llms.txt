@@ -1,6 +1,6 @@
 # Zest (@tasteee/zest)
 
-> Zest v1.2.0 is a framework-agnostic web component library and design system (143 public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19 (with auto-generated wrappers), Vue 3 (Volar), Svelte 5, Solid, and SSR/Declarative Shadow DOM.
+> Zest v2.0.0-rc.1 is a framework-agnostic web component library and design system (143 public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19 (with auto-generated wrappers), Vue 3 (Volar), Svelte 5, Solid, and SSR/Declarative Shadow DOM.
 
 - **Full single-file reference:** [llms-full.txt](llms-full.txt) — Complete guide, architecture rules, design tokens, all 143 element APIs with examples, and all 60 block recipes.
 - **Install:** `pnpm add @tasteee/zest` · `import '@tasteee/zest/ink.css'` · `import '@tasteee/zest'` (or tree-shaken `@tasteee/zest/z-button` / `@tasteee/zest/react`).

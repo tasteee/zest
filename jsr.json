@@ -1,6 +1,6 @@
 {
 	"name": "@tasteink/zest",
-	"version": "1.2.0",
+	"version": "2.0.0-rc.1",
 	"license": "MIT",
 	"imports": {
 		"react": "npm:react@^19.0.0"
