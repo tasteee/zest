@@ -7,6 +7,23 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ## [Unreleased]
 
+## [2.0.0]
+
+### Added
+
+- Interactive Theme Studio for previewing and exporting custom design tokens.
+- Per-element imports, Declarative Shadow DOM server rendering, and a Tailwind v4 bridge.
+- Typed React wrappers and Vue and Svelte integrations, plus runnable examples for React, Vue, Svelte, and Solid.
+
+### Changed
+
+- Form controls own their validity, and fields present it. Control slots, component parts, and theme tokens now follow consistent naming rules.
+- Updated keyboard and focus behavior in menus, tabs, dialogs, and related controls.
+
+### Removed
+
+- JSR distribution. Install `@tasteee/zest` from npm.
+
 ## [1.2.0]
 
 ### Added

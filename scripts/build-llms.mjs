@@ -507,7 +507,7 @@ const GUIDE_PAGES = [
 > Zest (\`@tasteee/zest\` v${pkg.version}) is a framework-agnostic design system and web component library (${totalPublicElements} public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19, Vue 3, Svelte 5, Solid, Astro, Next.js, and Remix.
 
 - **Docs route:** \`/docs/guide/introduction\`
-- **Package:** \`@tasteee/zest\` (npm) · \`jsr:@tasteink/zest\` (JSR)
+- **Package:** \`@tasteee/zest\` (npm)
 - **Browser support:** Chrome 125+, Safari 17.5+, Firefox 129+
 
 ## What you get
@@ -555,7 +555,6 @@ ${AI_COMPOSITION_RULES}`
 \`\`\`bash
 pnpm add @tasteee/zest
 # or: npm install @tasteee/zest | yarn add @tasteee/zest | bun add @tasteee/zest
-# JSR / Deno: deno add jsr:@tasteink/zest
 \`\`\`
 
 ## Tree-shaken per-element imports (recommended for production)
