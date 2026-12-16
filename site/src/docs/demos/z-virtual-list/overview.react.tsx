@@ -27,6 +27,9 @@ const renderItem = (item: Row) => {
 
 export const Example = () => (
   <z-virtual-list
+    role="region"
+    aria-label="Event list"
+    tabIndex={0}
     itemHeight={44}
     gap={4}
     overscan={4}

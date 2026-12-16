@@ -113,6 +113,12 @@
 	min-block-size: var(--control-height-sm);
 }
 
+/* The tab strip itself scrolls when its labels cannot fit the heading row. */
+.CrmSectionHead > z-tabs {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
 .CrmMonoStat {
 	font-family: var(--font-mono);
 	font-size: var(--font-size-xs);

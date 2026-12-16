@@ -28,6 +28,9 @@
 </script>
 
 <z-virtual-list
+  role="region"
+  aria-label="Event list"
+  tabindex="0"
   item-height="44"
   gap="4"
   overscan="4"
