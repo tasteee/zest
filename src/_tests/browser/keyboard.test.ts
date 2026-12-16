@@ -532,7 +532,11 @@ describe('<z-menu>', () => {
 		['{Shift>}{Tab}{/Shift}', 'before']
 	])('%s — closes and moves focus outside the menu', async (key, target) => {
 		const { wrapper, host } = await setup()
-		await userEvent.keyboard(`{ArrowDown}${key}`)
+		await userEvent.keyboard('{ArrowDown}')
+		await settle(wrapper)
+		expect(isOpen(host)).toBe(true)
+		expect(activeText()).toBe('New')
+		await userEvent.keyboard(key)
 		await settle(wrapper)
 		expect(isOpen(host)).toBe(false)
 		expect(document.activeElement?.id).toBe(target)

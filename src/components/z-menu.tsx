@@ -246,12 +246,12 @@ export const ZMenu = c(
 			return () => document.removeEventListener('pointerdown', onDocumentPointerDown)
 		}, [isOpen])
 
-		const close = (returnFocus = true) => {
+		const close = () => {
 			const wasOpen = Boolean(isOpen)
 			setIsOpen(false)
 			setActiveIndex(-1)
 			setOpenSubIndex(-1)
-			if (wasOpen && returnFocus) focusTrigger()
+			if (wasOpen) focusTrigger()
 		}
 
 		const openSubItem = openSubIndex >= 0 ? items[openSubIndex] : undefined
@@ -308,10 +308,13 @@ export const ZMenu = c(
 				return
 			}
 			if (e.key === 'Tab') {
-				// WebKit computes sequential focus from the popover's position.
-				// Close from the trigger instead so native Tab (either direction)
-				// continues from the menu's original place in the page.
-				close()
+				// Native Tab runs before the next render. Remove the popup from
+				// this keypress's focus order, then continue from the trigger.
+				if (isOpen) {
+					if (panelRef.current) panelRef.current.inert = true
+					if (submenuRef.current) submenuRef.current.inert = true
+					close()
+				}
 				return
 			}
 			if (e.key === 'ArrowDown') {
