@@ -10,7 +10,7 @@ export const Installation = () => (
 	>
 		<h2>Install</h2>
 		<Code language="bash" code={`pnpm add @tasteee/zest`} />
-		<p>npm, yarn, bun, and JSR (<code>deno add jsr:@tasteink/zest</code>) work the same way.</p>
+		<p>Zest is published to npm. You can install it with npm, pnpm, Yarn, or Bun.</p>
 
 		<h2>Tree-shaken per-element imports (recommended for production)</h2>
 		<p>

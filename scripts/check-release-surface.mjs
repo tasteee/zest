@@ -310,7 +310,6 @@ for (const name of ['tokens.css', 'document.css', 'tailwind.css', 'ssr.css']) {
 if (packageJson.exports?.['./ssr']?.import !== './dist/ssr.js') failures.push('package ssr runtime subpath is missing')
 if (packageJson.exports?.['./ssr']?.types !== './dist/ssr.d.ts') failures.push('package ssr typings subpath is missing')
 if (!existsSync(join(root, 'dist', 'ssr.js'))) failures.push('dist/ssr.js is missing')
-else if (!readFileSync(join(root, 'dist', 'ssr.js'), 'utf8').startsWith('// @ts-self-types="./ssr.d.ts"')) failures.push('dist/ssr.js is missing @ts-self-types pragma')
 if (!existsSync(join(root, 'dist', 'ssr.d.ts'))) failures.push('dist/ssr.d.ts is missing')
 if (packageJson.exports?.['./themes/*.css'] !== './dist/themes/*.css') failures.push('package themes/*.css subpath is missing')
 const srcThemesDir = join(root, 'src', 'themes')
@@ -332,7 +331,6 @@ if (!existsSync(join(root, 'dist', 'react.js'))) {
 	failures.push('dist/react.js is missing')
 } else {
 	const reactJs = readFileSync(join(root, 'dist', 'react.js'), 'utf8')
-	if (!reactJs.startsWith('// @ts-self-types="./react.d.ts"')) failures.push('dist/react.js is missing @ts-self-types pragma')
 	for (const entry of elementEntries) {
 		if (!reactJs.includes(`export const ${entry.className} =`)) failures.push(`dist/react.js has no wrapper export for ${entry.className}`)
 	}
@@ -371,28 +369,6 @@ if (packageJson.exports?.['./*']?.types !== './dist/elements/*.d.ts') failures.p
 for (const file of ['llms.txt', 'llms-full.txt']) {
 	if (packageJson.exports?.[`./${file}`] !== `./${file}`) failures.push(`package ${file} subpath is missing`)
 	if (!existsSync(join(root, file))) failures.push(`${file} is missing`)
-}
-
-if (!existsSync(join(root, 'jsr.json'))) {
-	failures.push('jsr.json is missing')
-} else {
-	const jsrJson = JSON.parse(readFileSync(join(root, 'jsr.json'), 'utf8'))
-	if (jsrJson.name !== '@tasteink/zest') failures.push(`jsr.json name must be @tasteink/zest (found ${jsrJson.name})`)
-	if (jsrJson.version !== packageJson.version) failures.push(`jsr.json version (${jsrJson.version}) does not match package.json (${packageJson.version})`)
-	if (jsrJson.exports?.['.'] !== './dist/zest.js') failures.push('jsr.json root export is missing')
-	if (jsrJson.exports?.['./ssr'] !== './dist/ssr.js') failures.push('jsr.json ./ssr export is missing')
-	if (jsrJson.exports?.['./react'] !== './dist/react.js') failures.push('jsr.json ./react export must point to ./dist/react.js')
-	if (jsrJson.exports?.['./vue'] !== './dist/vue.d.ts') failures.push('jsr.json ./vue export is missing')
-	if (jsrJson.exports?.['./svelte'] !== './dist/svelte.d.ts') failures.push('jsr.json ./svelte export is missing')
-	for (const tag of entryTags) {
-		if (jsrJson.exports?.[`./${tag}`] !== `./dist/elements/${tag}.js`) failures.push(`jsr.json missing export for ./${tag}`)
-		const elementJs = readFileSync(join(root, 'dist', 'elements', `${tag}.js`), 'utf8')
-		if (!elementJs.startsWith(`// @ts-self-types="./${tag}.d.ts"`)) failures.push(`dist/elements/${tag}.js is missing @ts-self-types pragma`)
-	}
-	for (const tag of heldBackTags) {
-		if (jsrJson.exports?.[`./${tag}`]) failures.push(`held-back tag ${tag} leaked into jsr.json exports`)
-	}
-	if (!bundle.startsWith('// @ts-self-types="./index.d.ts"')) failures.push('dist/zest.js is missing @ts-self-types pragma')
 }
 
 if (failures.length) {

@@ -33,8 +33,6 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
-      - uses: denoland/setup-deno@v2
-
       # A tag that disagrees with package.json would publish the wrong version.
       - name: Tag matches package version
         run: |
@@ -59,6 +57,8 @@ jobs:
 
       - run: pnpm typecheck
 
+      - run: pnpm check:framework-demos
+
       - run: pnpm build:site
 
       - run: pnpm check:docs
@@ -71,6 +71,3 @@ jobs:
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish to JSR
-        run: deno publish --allow-slow-types

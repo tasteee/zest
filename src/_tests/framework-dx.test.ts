@@ -92,7 +92,6 @@ describe('Phase 2B framework DX & zero-Atomico public declarations', () => {
 			.filter((d: { customElement?: boolean }) => d.customElement)
 
 		const reactJs = readFileSync(join(distDir, 'react.js'), 'utf8')
-		expect(reactJs.startsWith('// @ts-self-types="./react.d.ts"')).toBe(true)
 		expect(reactJs).not.toMatch(/^import\s+['"]\.\/(?:zest|elements\/)/m)
 
 		for (const decl of declarations) {

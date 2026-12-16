@@ -214,8 +214,8 @@ export type CropRectT = { x: number; y: number; width: number; height: number }
 export type CropDetailT = CropRectT & { zoom: number }
 export type CropCanvasOptionsT = { width?: number; height?: number }
 // The <canvas> toCanvas() returns, described by the parts a caller uses.
-// Public declarations name no DOM element types (JSR checks them without
-// the DOM library); cast to HTMLCanvasElement to insert it into a page.
+// Use the structural type in the public API; cast to HTMLCanvasElement
+// when inserting it into a page.
 export type CropCanvasT = {
 	width: number
 	height: number

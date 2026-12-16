@@ -20,7 +20,7 @@ export const Example = () => {
       <z-image-cropper src="/media/dunes.jpg" alt="Cover image" aspect="16/9" style="width: min(100%, 24rem)" onChange={handleChange}></z-image-cropper>
       <z-column gap="2" style="width: 10rem">
         <z-text size="xs" color="muted">Preview</z-text>
-        <z-image alt="Cropped cover" ratio="16/9" src={previewSource()}></z-image>
+        <z-image alt="Cropped cover" ratio="16/9" prop:src={previewSource()}></z-image>
         <z-text size="xs" color="muted" style="font-family: var(--font-mono)">{cropText()}</z-text>
       </z-column>
     </z-row>
