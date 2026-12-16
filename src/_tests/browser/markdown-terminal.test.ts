@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest'
+import { page, userEvent } from 'vitest/browser'
 import { mount } from './form-helpers'
 
 const render = async (markup: string, content: string) => {
@@ -73,13 +74,14 @@ it('z-terminal offers to copy a selected snippet', async () => {
 	await new Promise((resolve) => setTimeout(resolve, 30))
 	const root = terminal.shadowRoot!
 	expect(root.querySelector('.copy-selection')).toBeNull()
-	const output = root.querySelector('.output') as HTMLElement
-	const range = document.createRange()
-	range.selectNodeContents(output)
-	const selection = (root.getSelection?.() ?? document.getSelection())!
-	selection.removeAllRanges()
-	selection.addRange(range)
-	document.dispatchEvent(new Event('selectionchange'))
+	// Select the rendered text with a real mouse. WebKit does not accept a
+	// shadow-tree Range through document Selection.addRange().
+	const output = page.getByText('nothing to commit', { exact: true })
+	const { width, height } = output.element().getBoundingClientRect()
+	await userEvent.dragAndDrop(output, output, {
+		sourcePosition: { x: 1, y: height / 2 },
+		targetPosition: { x: width - 1, y: height / 2 }
+	})
 	await new Promise((resolve) => setTimeout(resolve, 50))
 	const button = root.querySelector('.copy-selection') as HTMLElement
 	expect(button).not.toBeNull()

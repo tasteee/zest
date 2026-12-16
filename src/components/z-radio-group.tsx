@@ -72,16 +72,15 @@ export const ZRadioGroup = c(
 		const defaultValue = useRef(value)
 		const parentGroup = useGroupContext()
 		const hasValue = value != null && value !== ''
-		// The group has no native control of its own, so the browser's validation
-		// bubble (and the focus that comes with it) is anchored to the checked
-		// radio, or the first one that can be chosen.
+		// Let native validation focus the group host. The host then forwards
+		// focus to a radio below; a slotted custom radio is not a reliable
+		// validation focus anchor in WebKit.
 		const radios = readRadios(host.current)
 		const selectedRadio = hasValue ? radios.find((radio) => readRadioValue(radio) === value) : undefined
 		const anchorRef = { current: selectedRadio ?? radios.find((radio) => !isRadioOwnDisabled(radio)) }
 		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: hasValue ? value : null,
 			isDisabled: resolveControlDisabled(props.isDisabled, parentGroup),
-			control: anchorRef,
 			validity: props.isRequired && !hasValue
 				? { flags: { valueMissing: true }, message: t('selectOneOfTheseOptions') }
 				: { flags: {} },

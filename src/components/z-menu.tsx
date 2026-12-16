@@ -308,7 +308,10 @@ export const ZMenu = c(
 				return
 			}
 			if (e.key === 'Tab') {
-				close(false)
+				// WebKit computes sequential focus from the popover's position.
+				// Close from the trigger instead so native Tab (either direction)
+				// continues from the menu's original place in the page.
+				close()
 				return
 			}
 			if (e.key === 'ArrowDown') {

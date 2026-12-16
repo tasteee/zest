@@ -95,6 +95,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: library
+      # Playwright WebKit follows macOS's Keyboard navigation preference.
+      # Use full keyboard navigation so plain Tab tests have the same meaning
+      # as Firefox and Chromium, without changing production focus behavior.
+      # https://github.com/microsoft/playwright/issues/41808
+      - name: Enable full keyboard navigation for Playwright WebKit
+        run: defaults write org.webkit.Playwright AppleKeyboardUIMode -int 2
       - run: pnpm test:browser
 
   # Builds the docs site, then crawls it in Chromium: console errors, broken

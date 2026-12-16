@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { deepActiveElement, flatContains, innerOf, mount, mountForm, settle } from './form-helpers'
 import { expectNoA11yViolations } from './a11y-helpers'
@@ -11,6 +11,14 @@ import { toaster } from '../../components/z-toaster'
  * on a checkbox, Escape on a <dialog> — is the platform's, not a simulation.
  * axe runs after each state the keys produce.
  */
+
+// Keep native focus sentinels legible in axe's scan regardless of browser
+// button defaults or the document's ambient light/dark color scheme.
+beforeEach(() => {
+	const style = document.createElement('style')
+	style.textContent = 'button:is(#before, #after) { color: #111; background: #fff; }'
+	document.body.append(style)
+})
 
 const options = [
 	{ value: 'apple', label: 'Apple' },
@@ -437,7 +445,7 @@ describe('<z-menu>', () => {
 		{ value: 'duplicate', label: 'Duplicate' }
 	]
 	const setup = async () => {
-		const wrapper = await mount('<z-menu><z-button slot="trigger">File</z-button></z-menu><button id="after">After</button>')
+		const wrapper = await mount('<button id="before">Before</button><z-menu><z-button slot="trigger">File</z-button></z-menu><button id="after">After</button>')
 		const host = wrapper.querySelector<HTMLElement & { items?: typeof items }>('z-menu')!
 		host.items = items
 		await settle(wrapper)
@@ -519,12 +527,15 @@ describe('<z-menu>', () => {
 		expect(deepActiveElement()).toBe(trigger)
 	})
 
-	it('Tab — closes and moves on', async () => {
+	it.each([
+		['{Tab}', 'after'],
+		['{Shift>}{Tab}{/Shift}', 'before']
+	])('%s — closes and moves focus outside the menu', async (key, target) => {
 		const { wrapper, host } = await setup()
-		await userEvent.keyboard('{ArrowDown}{Tab}')
+		await userEvent.keyboard(`{ArrowDown}${key}`)
 		await settle(wrapper)
 		expect(isOpen(host)).toBe(false)
-		expect(document.activeElement?.id).toBe('after')
+		expect(document.activeElement?.id).toBe(target)
 	})
 })
 
