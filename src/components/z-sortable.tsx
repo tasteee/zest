@@ -2,6 +2,7 @@ import { defineElement } from '../shared/define-element'
 import { c, css, event, useHost, useRef } from 'atomico'
 import { oneOf } from '../shared/prop-types'
 import { warnLegacyOrientation } from '../shared/deprecate'
+import { coerceSize, sizeProp } from '../shared/layout-schema'
 
 /*
  * z-sortable, drag-to-reorder for its direct children. On pickup the dragged
@@ -11,13 +12,13 @@ import { warnLegacyOrientation } from '../shared/deprecate'
  * where the placeholder sits. Operates on real light-DOM children, so the app
  * keeps ownership of the list, it just also gets a `sort` event to sync state.
  *
- *   <z-sortable handle=".grip">            (a vertical list)
+ *   <z-sortable handle=".grip" gap="2">    (a vertical list)
  *   <z-sortable is-horizontal>             (a row)
+ *   <z-sortable group="board" gap="2">     (linked lists that accept drops from each other)
  *     <div>…</div> <div>…</div> …
  *   </z-sortable>
  *
- * Events: `start` {index} · `sort` {oldIndex,newIndex} · `end`.
- * Cross-list dragging and FLIP easing are future enhancements, not public props.
+ * Events: `start` {index} · `sort` {oldIndex,newIndex,from?,to?} · `end`.
  */
 const styles = css`
 	:host {
@@ -27,21 +28,25 @@ const styles = css`
 	:host([axis='x']) {
 		display: flex;
 	}
+	:host([group]) {
+		min-height: var(--space-12);
+	}
 	:host([is-disabled]) {
 		opacity: 0.6;
 	}
 	.base {
-		display: block;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 		width: 100%;
 		height: 100%;
+		min-height: inherit;
 	}
 	:host([is-horizontal]) .base,
 	:host([axis='x']) .base {
-		display: flex;
-		flex-direction: inherit;
+		flex-direction: row;
 		align-items: inherit;
 		justify-content: inherit;
-		gap: inherit;
 	}
 	::slotted(*) {
 		touch-action: none;
@@ -63,6 +68,7 @@ export const ZSortable = c(
 		const s = useRef({
 			dragged: null as HTMLElement | null,
 			placeholder: null as HTMLElement | null,
+			target: null as HTMLElement | null,
 			oldIndex: -1,
 			grabX: 0,
 			grabY: 0
@@ -70,10 +76,27 @@ export const ZSortable = c(
 
 		const el = () => host.current as HTMLElement
 		// `axis="x"` is the deprecated spelling of is-horizontal
-		const axis = () => {
-			const isHorizontal = Boolean(props.isHorizontal) || props.axis === 'x'
-			if (isHorizontal) return 'x'
-			return 'y'
+		const axisOf = (node: HTMLElement) => {
+			if (node === el()) {
+				const isHorizontal = Boolean(props.isHorizontal) || props.axis === 'x'
+				return isHorizontal ? 'x' : 'y'
+			}
+			return node.hasAttribute('is-horizontal') || node.getAttribute('axis') === 'x' ? 'x' : 'y'
+		}
+
+		const findTarget = (clientX: number, clientY: number): HTMLElement => {
+			const group = props.group as string | undefined
+			if (!group) return el()
+			const root = el().getRootNode() as Document | ShadowRoot
+			const lists = [...root.querySelectorAll('z-sortable')] as HTMLElement[]
+			for (const list of lists) {
+				if (list.getAttribute('group') !== group || list.hasAttribute('is-disabled')) continue
+				const r = list.getBoundingClientRect()
+				if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+					return list
+				}
+			}
+			return s.target ?? el()
 		}
 
 		const childOf = (e: PointerEvent): HTMLElement | null => {
@@ -96,6 +119,7 @@ export const ZSortable = c(
 
 			const kids = [...el().children] as HTMLElement[]
 			s.dragged = child
+			s.target = el()
 			s.oldIndex = kids.indexOf(child)
 			const r = child.getBoundingClientRect()
 			s.grabX = e.clientX - r.left
@@ -126,41 +150,54 @@ export const ZSortable = c(
 
 		const onMove = (e: PointerEvent) => {
 			if (!s.dragged || !s.placeholder) return
-			const a = axis()
-			if (a !== 'x') s.dragged.style.top = `${e.clientY - s.grabY}px`
-			if (a !== 'y') s.dragged.style.left = `${e.clientX - s.grabX}px`
+			const a = axisOf(el())
+			if (props.group || a !== 'x') s.dragged.style.top = `${e.clientY - s.grabY}px`
+			if (props.group || a !== 'y') s.dragged.style.left = `${e.clientX - s.grabX}px`
 
-			const sibs = [...el().children].filter(
+			const target = findTarget(e.clientX, e.clientY)
+			s.target = target
+			const targetAxis = axisOf(target)
+
+			const sibs = [...target.children].filter(
 				(c) => c !== s.dragged && c !== s.placeholder
 			) as HTMLElement[]
 			let placed = false
 			for (const sib of sibs) {
 				const r = sib.getBoundingClientRect()
-				const mid = a === 'x' ? r.left + r.width / 2 : r.top + r.height / 2
-				const p = a === 'x' ? e.clientX : e.clientY
+				const mid = targetAxis === 'x' ? r.left + r.width / 2 : r.top + r.height / 2
+				const p = targetAxis === 'x' ? e.clientX : e.clientY
 				if (p < mid) {
-					if (sib.previousElementSibling !== s.placeholder) el().insertBefore(s.placeholder, sib)
+					if (sib.previousElementSibling !== s.placeholder) target.insertBefore(s.placeholder, sib)
 					placed = true
 					break
 				}
 			}
-			if (!placed && el().lastElementChild !== s.placeholder) el().appendChild(s.placeholder)
+			if (!placed && target.lastElementChild !== s.placeholder) target.appendChild(s.placeholder)
 		}
 
 		const onUp = () => {
 			if (!s.dragged || !s.placeholder) return
+			const source = el()
+			const target = s.placeholder.parentElement || s.target || source
 			const child = s.dragged
-			el().insertBefore(child, s.placeholder)
+			target.insertBefore(child, s.placeholder)
 			s.placeholder.remove()
 			for (const prop of ['position', 'left', 'top', 'width', 'height', 'margin', 'zIndex', 'pointerEvents', 'outline', 'background'])
 				child.style.removeProperty(prop.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase()))
 
-			const newIndex = [...el().children].indexOf(child)
+			const newIndex = [...target.children].indexOf(child)
 			s.dragged = null
 			s.placeholder = null
-			if (newIndex !== s.oldIndex) props.sort({ oldIndex: s.oldIndex, newIndex })
+			s.target = null
+			if (target !== source) {
+				props.sort({ oldIndex: s.oldIndex, newIndex, from: source, to: target })
+			} else if (newIndex !== s.oldIndex) {
+				props.sort({ oldIndex: s.oldIndex, newIndex })
+			}
 			props.end()
 		}
+
+		const gap = coerceSize(props.gap)
 
 		return (
 			<host
@@ -170,7 +207,7 @@ export const ZSortable = c(
 				onpointerup={onUp}
 				onpointercancel={onUp}
 			>
-				<div class="base" part="base">
+				<div class="base" part="base" style={gap ? { gap } : undefined}>
 					<slot />
 				</div>
 			</host>
@@ -181,10 +218,12 @@ export const ZSortable = c(
 			isHorizontal: { type: Boolean, reflect: true },
 			/** @deprecated use is-horizontal */
 			axis: { type: oneOf('x', 'y'), reflect: true },
+			group: { type: String, reflect: true },
+			gap: sizeProp,
 			handle: { type: String },
 			isDisabled: { type: Boolean, reflect: true },
 			start: event<{ index: number }>({ bubbles: true, composed: true }),
-			sort: event<{ oldIndex: number; newIndex: number }>({ bubbles: true, composed: true }),
+			sort: event<{ oldIndex: number; newIndex: number; from?: HTMLElement; to?: HTMLElement }>({ bubbles: true, composed: true }),
 			end: event<void>({ bubbles: true, composed: true })
 		},
 		styles
