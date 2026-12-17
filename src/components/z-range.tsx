@@ -4,7 +4,8 @@ import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessi
 import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
 import { useLocale } from '../shared/locale'
-import { c, css, event, useHost, useProp, useEffect, useRef } from 'atomico'
+import { c, css, event, useHost, useProp, useEffect, useRef, useState } from 'atomico'
+import { hasSlottedContent } from '../shared/slot'
 import { listOf, tupleOf } from '../shared/prop-types'
 
 /*
@@ -48,29 +49,31 @@ const styles = css`
 	}
 
 
-	/* Value pill row when does-show-value is set; visible labels belong to z-field. */
-	.value-row {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		margin-bottom: var(--space-1-5);
-	}
+	.track-row {
+display: flex;
+align-items: center;
+gap: var(--space-2-5);
+width: 100%;
+min-width: 0;
+}
 
-	.value {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1-5);
-		/* margin-left keeps the value flush-right even when there's no label. */
-		margin-inline-start: auto;
-		font-size: var(--font-size-xs);
-		font-weight: var(--font-weight-semibold);
-		font-variant-numeric: tabular-nums;
-		background: color-mix(in oklch, var(--text-secondary) 12%, transparent);
-		padding: var(--space-0-5) var(--space-2);
-		border-radius: var(--radius-full);
-		line-height: var(--line-height-snug);
-		white-space: nowrap;
-	}
+.value {
+flex-shrink: 0;
+display: inline-flex;
+align-items: center;
+gap: var(--space-1-5);
+font-size: var(--font-size-xs);
+font-weight: var(--font-weight-semibold);
+font-variant-numeric: tabular-nums;
+padding: var(--space-0-5) var(--space-2);
+border-radius: var(--radius-full);
+background: color-mix(in oklch, var(--tone) 12%, transparent);
+line-height: var(--line-height-snug);
+white-space: nowrap;
+}
+.value[hidden] {
+display: none;
+}
 	.value .left {
 		color: var(--left-accent, var(--tone));
 	}
@@ -87,7 +90,8 @@ const styles = css`
 		display: flex;
 		align-items: center;
 		height: var(--z-range-thumb-size, 1rem);
-		width: 100%;
+		flex: 1 1 auto;
+min-width: 0;
 	}
 
 	/* Layered track segments, all non-interactive. */
@@ -313,6 +317,14 @@ export const ZRange = c(
 		const upperValue = value[1]
 		const defaultValue = useRef<RangeValueT | null>(null)
 		const lowerInputRef = useRef<HTMLInputElement>()
+const valueSlotRef = useRef<HTMLSlotElement>()
+const [hasSlottedValue, setHasSlottedValue] = useState(false)
+
+const syncValueSlot = () => {
+const next = hasSlottedContent(valueSlotRef.current)
+setHasSlottedValue((prev) => (prev === next ? prev : next))
+}
+useEffect(syncValueSlot, [])
 
 		if (defaultValue.current === null) defaultValue.current = value
 
@@ -389,29 +401,14 @@ export const ZRange = c(
 				style={{ '--left-accent': config.lower.tone, '--right-accent': config.upper.tone }}
 			>
 				<div
-					part="base"
+					class="track-row"
+part="base"
 					role="group"
 					aria-label={accessibleName}
 					aria-describedby={describedBy(descriptionText, errorText)}
 					aria-invalid={formControl.isUserInvalid ? 'true' : undefined}
 				>
-					{props.doesShowValue && (
-						<div class="value-row">
-							<span class="value" part="value">
-								<span class="left">
-									{props.valuePrefix}
-									{lowerValue}
-									{props.valueSuffix}
-								</span>
-								<span class="dash">–</span>
-								<span class="right">
-									{props.valuePrefix}
-									{upperValue}
-									{props.valueSuffix}
-								</span>
-							</span>
-						</div>
-					)}
+					
 					<div class="rail" part="rail">
 						<div class="track" part="track" />
 						<div class="cap" style={{ left: '0', width: `${lowerCapWidth}%` }} />
@@ -445,6 +442,21 @@ export const ZRange = c(
 							onchange={(changeEvent: any) => commit(changeEvent.target, 'upper', 'change')}
 						/>
 					</div>
+<span class="value" part="value" hidden={!(Boolean(props.doesShowValue) || hasSlottedValue)}>
+<slot ref={valueSlotRef} name="value" onslotchange={syncValueSlot}>
+<span class="left">
+{props.valuePrefix}
+{lowerValue}
+{props.valueSuffix}
+</span>
+<span class="dash">–</span>
+<span class="right">
+{props.valuePrefix}
+{upperValue}
+{props.valueSuffix}
+</span>
+</slot>
+</span>
 				</div>
 				{renderDescriptions(descriptionText, errorText)}
 			</host>
