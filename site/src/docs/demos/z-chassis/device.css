@@ -67,21 +67,3 @@
   grid-row: span 2;
 }
 
-/* rows whose labels fade with --chassis-label-opacity while the rail is collapsed */
-.chassis-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 2.5rem;
-  min-width: 0;
-  padding: 0 0.5rem;
-  overflow: hidden;
-  white-space: nowrap;
-  color: var(--text-secondary);
-}
-
-.chassis-row span {
-  font-size: var(--font-size-sm);
-  opacity: var(--chassis-label-opacity, 1);
-  transition: opacity var(--motion-fast) var(--ease-enter);
-}
