@@ -5,27 +5,27 @@ export const ZDockDoc = () => (
 	<ComponentDoc
 		tag="z-dock"
 		partTags={['z-dock-item']}
-		description="A pointer-responsive icon dock for a very small set of high-frequency destinations. It is app chrome, not a substitute for a full navigation model."
+		description="Keep a handful of frequent destinations within reach. Use z-sidebar for grouped navigation or long labels."
 	>
 		<DocExample
 			demo="z-dock/compose-with-dock-items"
-			title="Compose with dock items"
-			description="The dock owns restrained magnification; each child owns its label, action, and active indicator. Give every icon a label."
+			title="Label each icon"
+			description="Give each z-dock-item a label. It names the icon for screen readers and appears on hover."
 		/>
 		<DocExample
 			demo="z-dock/tune-the-physical-footprint"
-			title="Tune the physical footprint"
-			description="Magnification is capped at a subtle 12% and eases off further when items sit close together. item-size and gap accept CSS sizes."
+			title="Adjust icon size and spacing"
+			description="Set item-size and gap with CSS lengths. Adjust magnification to control how much icons grow on hover."
 		/>
 		<DocExample
 			demo="z-dock/floating"
-			title="Float it"
+			title="Pin the dock to the viewport"
 			description="is-floating fixes the dock to the bottom center of the viewport. This preview acts as its own viewport, so the dock floats inside it instead of over the docs."
 			isContained
 		/>
 		<ComponentPart
 			tag="z-dock-item"
-			description="One labeled icon action inside the dock. The dock supplies magnification and the item supplies semantics."
+			description="Use a dock item for a destination or a command."
 		>
 			<DocExample
 				demo="z-dock-item/use-a-label-and-active"

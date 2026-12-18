@@ -5,7 +5,7 @@ export const ZRatingDoc = () => (
 	<ComponentDoc
 		tag="z-rating"
 		category="Forms"
-		description="Pick a score with stars, hearts or dots. Works like a slider from the keyboard."
+		description="Ask for a score on a small scale or show an average. Make a published score read-only."
 	>
 		<DocExample
 			demo="z-rating/collect-a-score"

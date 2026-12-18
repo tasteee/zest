@@ -5,8 +5,8 @@ export const ZSkeletonDoc = () => (
 	<ComponentDoc
 		tag="z-skeleton"
 		category="Data Display"
-		description="A loading placeholder, circle, rect, or multi-line text shapes."
+		description="Reserve the shape of content while it loads. Use z-empty-state once you know the result is empty."
 	>
-		<DocExample demo="z-skeleton/overview" title="Overview" description="" />
+		<DocExample demo="z-skeleton/overview" title="Reserve space while loading" description="Match the shapes and widths to the content that will replace them." />
 	</ComponentDoc>
 )

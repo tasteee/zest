@@ -5,7 +5,7 @@ export const ZTabsDoc = () => (
 	<ComponentDoc
 		tag="z-tabs"
 		partTags={['z-tab']}
-		description="A local view switcher with keyboard navigation. Use tabs for peer views that change in place, not as a route substitute."
+		description="Switch between related views in the same space. For navigation to separate pages, use z-nav-menu."
 	>
 		<DocExample
 			demo="z-tabs/compound"

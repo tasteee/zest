@@ -5,7 +5,7 @@ export const ZChipDoc = () => (
 	<ComponentDoc
 		tag="z-chip"
 		category="Forms"
-		description="A compact toggle. Click to select, × to remove. The building block of z-chip-group."
+		description="Let people toggle a filter or remove a tag. For a status that cannot change on click, use z-badge."
 	>
 		<DocExample
 			demo="z-chip/toggle-and-remove"

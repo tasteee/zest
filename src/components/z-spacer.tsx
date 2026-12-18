@@ -9,6 +9,7 @@ import { baseStyles, coerceSize } from '../shared/layout-schema'
 const styles = css`
 	:host {
 		display: block;
+		position: relative;
 		flex: none;
 		width: var(--z-spacer-size, 0);
 		height: var(--z-spacer-size, 0);
@@ -22,9 +23,19 @@ const styles = css`
 	}
 
 	.base {
-		display: block;
-		width: 100%;
-		height: 100%;
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		opacity: var(--z-spacer-debug, 0);
+		color: var(--accent-secondary, #8461e7);
+		outline: 1px dashed currentColor;
+		outline-offset: -1px;
+		border-radius: var(--radius-xs);
+		background: repeating-linear-gradient(
+			-45deg,
+			color-mix(in oklch, currentColor 22%, transparent) 0 1px,
+			color-mix(in oklch, currentColor 6%, transparent) 1px 5px
+		);
 	}
 `
 

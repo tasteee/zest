@@ -5,17 +5,17 @@ export const ZSheetDoc = () => (
 	<ComponentDoc
 		tag="z-sheet"
 		category="Overlays"
-		description="A modal panel entering from a page edge. Use it for supporting work such as filters or navigation that benefits from more room than a popover."
+		description="Open a panel from the edge for filters or navigation that need more room than a z-popover."
 	>
 		<DocExample
 			demo="z-sheet/keep-filter-actions-available"
 			title="Keep filter actions available"
-			description="Use the default slot for controls and footer for the commit action. This preserves the action while a long filter list scrolls."
+			description="The trigger opens the sheet. The built-in close button, Escape and backdrop click all dismiss it. Listen for close to reset unsaved filters."
 		/>
 		<DocExample
 			demo="z-sheet/choose-the-edge-to-match"
-			title="Choose the edge to match the job"
-			description="Right is a natural secondary workspace or inspector; left fits navigation. Like dialogs, sheets are modal and should not be stacked."
+			title="Open from the left"
+			description="Set side='left' for a navigation panel. Add is-static to ignore Escape and backdrop clicks. The close button stays available unless you set is-close-hidden."
 		/>
 	</ComponentDoc>
 )

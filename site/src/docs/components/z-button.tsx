@@ -5,32 +5,32 @@ export const ZButtonDoc = () => (
 	<ComponentDoc
 		tag="z-button"
 		category="Actions"
-		description="A native-button-backed action. Choose a single primary action per decision, then let hierarchy make the rest quiet."
+		description="Run an action, submit a form or open a panel. Use z-link for a destination that someone might open in another tab."
 	>
 		<DocExample
 			demo="z-button/establish-action-hierarchy"
-			title="Establish action hierarchy"
-			description="Solid is the primary commitment. Outline and plain actions support it without competing."
+			title="Primary and secondary actions"
+			description="Give the submit button a solid fill and use outline or plain for alternatives."
 		/>
 		<DocExample
 			demo="z-button/choose-kind-before-color"
-			title="Choose kind before color"
-			description="Kind communicates priority; tone communicates meaning or brand emphasis. Each row is one tone across every kind."
+			title="Combine kind and tone"
+			description="Change kind to adjust the fill and border. Change tone to apply a color role."
 		/>
 		<DocExample
 			demo="theming/compact-editor-toolbar"
-			title="Compose a compact settings trigger"
-			description="Compose a labeled menu or popover trigger with kind=&quot;outline&quot;, size=&quot;xs&quot;, and optional start or end slots for icons and disclosure chevrons."
+			title="Compact settings trigger"
+			description="Set size=&quot;xs&quot; and place an icon or chevron in the start or end slot."
 		/>
 		<DocExample
 			demo="z-button/represent-pending-work-honestly"
-			title="Represent pending work honestly"
-			description="Loading disables the native button, preventing a duplicate submission while keeping the action visible."
+			title="Prevent repeat submissions"
+			description="Set is-loading while the request runs. It disables the button until you clear it."
 		/>
 		<DocExample
 			demo="z-button/use-a-button-inside-a"
-			title="Use a button inside a form"
-			description="The default type is button. Set submit explicitly when it submits the nearest form."
+			title="Submit a form"
+			description="Set type=&quot;submit&quot; to submit the nearest form. The default type is button."
 		/>
 	</ComponentDoc>
 )

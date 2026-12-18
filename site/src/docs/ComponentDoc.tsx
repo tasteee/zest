@@ -1,3 +1,4 @@
+import { Link } from 'wouter'
 import type { ReactNode } from 'react'
 import { ApiReference } from '@app/docs/ApiReference'
 import { elementGroupOf } from '@app/docs/nav'
@@ -27,6 +28,16 @@ export const ComponentPart = (props: ComponentPartPropsT) => (
 	</section>
 )
 
+// Keep tag references usable without repeating a second list of related elements.
+const UsageNote = ({ text }: { text: string }) => (
+	<aside className="DocsUsageNote">
+		<strong>When to use it</strong>
+		<p>{text.split(/\b(z-[a-z][a-z-]+)\b/).map((part, i) =>
+			i % 2 ? <Link key={i} href={`/elements/${part}`}>{part}</Link> : part
+		)}</p>
+	</aside>
+)
+
 // Shared chrome for the one-page-per-z-element reference docs: a compact
 // header (group eyebrow, tag, summary), the live examples, then the API.
 export const ComponentDoc = (props: ComponentDocPropsT) => {
@@ -38,7 +49,7 @@ export const ComponentDoc = (props: ComponentDocPropsT) => {
 			<header className="DocsElementHeader">
 				<z-eyebrow hasRule>{groupLabel}</z-eyebrow>
 				<h1 className="DocsElementTag">{props.tag}</h1>
-				{props.description && <p className="DocsLede">{props.description}</p>}
+				{props.description && <UsageNote text={props.description} />}
 			</header>
 			{props.children}
 			<ApiReference tag={props.tag} />

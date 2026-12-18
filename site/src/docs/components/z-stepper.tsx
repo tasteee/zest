@@ -5,7 +5,7 @@ export const ZStepperDoc = () => (
 	<ComponentDoc
 		tag="z-stepper"
 		category="Navigation"
-		description="Where someone is in an ordered flow. value is the current step; everything else follows."
+		description="Show the current stage of a multi-step task. Use z-timeline for events that have already happened."
 		partTags={['z-step']}
 	>
 		<DocExample

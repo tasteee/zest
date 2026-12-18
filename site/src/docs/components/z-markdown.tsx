@@ -5,14 +5,14 @@ export const ZMarkdownDoc = () => (
 	<ComponentDoc
 		tag="z-markdown"
 		category="Specialized"
-		description="Renders a markdown string with the Zest design system. GitHub-flavoured markdown, fenced code through z-code-block, and sanitized by default."
+		description="Render Markdown supplied as text, such as a release note or message. Use z-text for plain text."
 	>
-		<DocExample demo="z-markdown/overview" title="Overview" description="set content to a markdown string" />
+		<DocExample demo="z-markdown/overview" title="Render a document" description="Set the content property to the Markdown source." />
 		<DocExample
 			demo="z-markdown/anchors"
-			title="Heading anchors"
-			description="has-heading-anchors gives every heading an id and a # permalink"
+			title="Link to a heading"
+			description="Use has-heading-anchors to generate heading IDs and permalinks."
 		/>
-		<DocExample demo="z-markdown/links" title="Links" description="linkclick reports the href of a clicked link" />
+		<DocExample demo="z-markdown/links" title="Handle links" description="Read the destination from the linkclick event." />
 	</ComponentDoc>
 )

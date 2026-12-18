@@ -5,7 +5,7 @@ export const ZImageDoc = () => (
 	<ComponentDoc
 		tag="z-image"
 		category="Data display"
-		description="An image that holds its box, shimmers while it loads, fades in, and falls back cleanly."
+		description="Reserve space for a photo and control how it fits or falls back. Use z-avatar for a person’s photo with initials."
 	>
 		<DocExample
 			demo="z-image/reserve-the-box"

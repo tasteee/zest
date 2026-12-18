@@ -5,22 +5,22 @@ export const ZGridDoc = () => (
 	<ComponentDoc
 		tag="z-grid"
 		category="Layout"
-		description="A grid for repeated peers. Choose a fixed columns count, responsive small-columns through extra-large-columns tracks, or min-column-width when available space should decide."
+		description="Line up items across rows and columns. Use z-row when items can wrap independently."
 	>
 		<DocExample
 			demo="z-grid/use-a-known-track-count"
-			title="Use a known track count"
-			description="A fixed count is ideal when the visual rhythm matters more than fluid density."
+			title="Set the column count"
+			description="Choose columns when every row should have the same number of cells."
 		/>
 		<DocExample
 			demo="z-grid/let-available-space-decide"
-			title="Let available space decide"
-			description="min-column-width creates as many equal tracks as will fit without media-query bookkeeping."
+			title="Fit columns to available space"
+			description="Set min-column-width to fit as many equal columns as the container allows."
 		/>
 		<DocExample
 			demo="z-grid/make-repeated-information-scannable"
-			title="Make repeated information scannable"
-			description="Keep item structure consistent; a grid should not become a collection of unrelated cards."
+			title="Compare repeated items"
+			description="Keep each record’s title and value in the same position across cells."
 		/>
 	</ComponentDoc>
 )

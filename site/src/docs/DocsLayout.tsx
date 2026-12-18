@@ -423,7 +423,7 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 					<PaletteNotice />
 					{section && <PageLlmsLink section={section} slug={slug} />}
 					{children}
-					{section && slug && <Pager section={section} slug={slug} />}
+					{section && slug && !(section.id === 'guide' && slug === 'introduction') && <Pager section={section} slug={slug} />}
 					{section && <ReportIssue section={section} slug={slug} />}
 				</main>
 			</div>

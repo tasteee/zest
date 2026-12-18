@@ -5,17 +5,17 @@ export const ZPopoverDoc = () => (
 	<ComponentDoc
 		tag="z-popover"
 		category="Overlays"
-		description="A click-triggered, non-modal floating panel for compact contextual controls. Use a dialog when the task needs focus or a multi-step decision."
+		description="Open a small panel beside its trigger while the rest of the page stays available. Use z-dialog for a task that must hold focus."
 	>
 		<DocExample
 			demo="z-popover/anchor-compact-controls-to-a"
-			title="Anchor compact controls to a trigger"
-			description="Place the trigger in its named slot and the panel contents in the default slot. Clicking outside or pressing Escape dismisses the popover."
+			title="Attach a panel to a button"
+			description="Place the button in the trigger slot. Click outside or press Escape to dismiss the panel."
 		/>
 		<DocExample
 			demo="z-popover/observe-open-state"
-			title="Observe open state"
-			description="toggle provides the resulting state, useful for analytics or synchronizing nearby UI. It does not turn the component into a modal."
+			title="Track open state"
+			description="Read the resulting state from toggle to update the surrounding UI."
 		/>
 	</ComponentDoc>
 )

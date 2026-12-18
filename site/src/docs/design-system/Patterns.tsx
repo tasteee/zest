@@ -1,159 +1,31 @@
-import { DocsLink } from '@app/docs/DocsLink'
-import { DocsDemo, DocsFooter, DocsHero, DocsSection } from '@app/docs/DocsChrome'
-import { MarkupCode } from '@app/docs/frameworks/MarkupCode'
-
-const TRIGGER_SLOT_HTML = `<z-dialog heading="Edit profile">
-  <z-button slot="trigger" kind="solid">Open dialog</z-button>
-  <!-- default slot = panel content -->
-</z-dialog>`
+import { Link } from 'wouter'
+import { Article, Code } from '@app/docs/Prose'
+import { DocExample } from '@app/docs/DocExample'
 
 export const Patterns = () => (
-	<div className="DocsPage">
-		<DocsHero
-			eyebrow="Foundations"
-			title="Patterns"
-			lede={
-				<>
-					Common compositions, not new components.{' '}
-					<z-inline color="muted" weight={400}>
-						Every example here is existing z elements, arranged.
-					</z-inline>
-				</>
-			}
-		/>
+	<Article eyebrow="Foundations" title="Patterns">
+		<h2 id="form-field">Clear a server error on edit</h2>
+		<p>
+			Set the message on the input when the server rejects a value. The field displays it immediately.
+			Put a recovery link in <code>error-action</code> so it appears only while the field shows an error.
+		</p>
+		<Code code={`<z-field label="Email">
+  <z-input id="email" name="email" type="email" is-required></z-input>
+  <z-link slot="error-action" href="/sign-in">Sign in</z-link>
+</z-field>`} />
+		<Code language="js" code={`const email = document.querySelector('#email')
 
-		<DocsSection
-			id="trigger"
-			tone="secondary"
-			title="The trigger slot"
-			sub={
-				<>
-					Every overlay (<DocsLink href="/elements/z-dialog">z-dialog</DocsLink>,{' '}
-					<DocsLink href="/elements/z-popover">z-popover</DocsLink>, <DocsLink href="/elements/z-menu">z-menu</DocsLink>,{' '}
-					<DocsLink href="/elements/z-sheet">z-sheet</DocsLink>, <DocsLink href="/elements/z-tooltip">z-tooltip</DocsLink>,{' '}
-					<DocsLink href="/elements/z-command">z-command</DocsLink>) shares one anchoring shape: a{' '}
-					<code className="inline">slot="trigger"</code> element opens it, default-slotted children are the panel content.
-				</>
-			}
-		>
-			<DocsDemo>
-				<MarkupCode html={TRIGGER_SLOT_HTML} isBare />
-			</DocsDemo>
-		</DocsSection>
+// After the server rejects this address:
+email.setCustomValidity('This email is already registered.')
+email.addEventListener('input', () => email.setCustomValidity(''), { once: true })`} />
+		<p>Clearing the custom message restores the input’s required and email checks. Ignore late responses for values the user has already changed.</p>
 
-		<DocsSection
-			id="form-field"
-			tone="tertiary"
-			title="Labeled field"
-			sub={
-				<>
-					Wrap any form control in <DocsLink href="/elements/z-field">z-field</DocsLink>. The field owns the visible
-					label, description, and error display; the control owns its value, constraints, and validity.
-				</>
-			}
-		>
-			<DocsDemo>
-				<z-field label="Email" description="We'll never share this." style={{ maxWidth: '20rem' }}>
-					<z-input type="email" placeholder="you@example.com" />
-				</z-field>
-			</DocsDemo>
-		</DocsSection>
-
-		<DocsSection
-			id="card-grid"
-			tone="secondary"
-			title="Card grid"
-			sub={
-				<>
-					<DocsLink href="/elements/z-grid">z-grid</DocsLink> plus <code className="inline">z-card isReactive</code>, the
-					shape behind this site's own doc index cards.
-				</>
-			}
-		>
-			<DocsDemo>
-				<z-grid columns="2" gap="3">
-					<z-card isReactive gap="2">
-						<z-heading size="xs" tag="h3">
-							One
-						</z-heading>
-						<z-text size="sm" color="muted">
-							Card content
-						</z-text>
-					</z-card>
-					<z-card isReactive gap="2">
-						<z-heading size="xs" tag="h3">
-							Two
-						</z-heading>
-						<z-text size="sm" color="muted">
-							Card content
-						</z-text>
-					</z-card>
-				</z-grid>
-			</DocsDemo>
-		</DocsSection>
-
-		<DocsSection
-			id="toolbar"
-			tone="tertiary"
-			title="Toolbar, trailing actions"
-			sub={
-				<>
-					<DocsLink href="/elements/z-spacer">z-spacer</DocsLink> <code className="inline">grow</code> inside a row pushes
-					everything after it to the far edge, no <code className="inline">margin-left: auto</code> needed.
-				</>
-			}
-		>
-			<DocsDemo>
-				<z-row gap="3" alignsY="center">
-					<z-heading size="xs" tag="h3">
-						Project Alpha
-					</z-heading>
-					<z-spacer can-grow />
-					<z-button kind="outline" size="sm">
-						Cancel
-					</z-button>
-					<z-button tone="secondary" kind="solid" size="sm">
-						Save
-					</z-button>
-				</z-row>
-			</DocsDemo>
-		</DocsSection>
-
-		<DocsSection
-			id="destructive-confirm"
-			tone="secondary"
-			title="Destructive confirmation"
-			sub={
-				<>
-					Anything that deletes or can't be undone routes through{' '}
-					<DocsLink href="/elements/z-alert-dialog">z-alert-dialog</DocsLink> with{' '}
-					<code className="inline">tone="danger"</code>, never a bare button with no confirm step.
-				</>
-			}
-		>
-			<DocsDemo>
-				<z-alert-dialog
-					tone="danger"
-					heading="Delete project?"
-					description="This permanently removes the project and all of its data."
-					confirmLabel="Delete"
-				>
-					<z-button slot="trigger" kind="outline" tone="danger">
-						Delete…
-					</z-button>
-				</z-alert-dialog>
-			</DocsDemo>
-		</DocsSection>
-
-		<DocsFooter
-			links={
-				<>
-					<DocsLink href="/foundations/principles">Design rules</DocsLink> · <DocsLink href="/foundations/color">Color</DocsLink> ·{' '}
-					<DocsLink href="~/">Home</DocsLink>
-				</>
-			}
-		>
-			zest · patterns
-		</DocsFooter>
-	</div>
+		<h2 id="trigger">Confirm a destructive action</h2>
+		<p>
+			A button in <code>slot="trigger"</code> opens the <Link href="/elements/z-alert-dialog">alert dialog</Link>.
+			Run the delete request in the dialog’s <code>confirm</code> handler. Closing the dialog alone tells you nothing about the choice.
+		</p>
+		<DocExample demo="z-alert-dialog/perform-the-action-only-after" title="Compare confirm and cancel"
+			description="Try both paths. The preview logs the result without deleting any data." />
+	</Article>
 )

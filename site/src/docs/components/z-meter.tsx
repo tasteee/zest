@@ -5,7 +5,7 @@ export const ZMeterDoc = () => (
 	<ComponentDoc
 		tag="z-meter"
 		category="Feedback"
-		description="A level inside a known range, coloured by how good it is."
+		description="Show a measurement against a known scale, such as storage usage. Use z-progress to show how much work is done."
 	>
 		<DocExample
 			demo="z-meter/let-the-regions-pick-the-color"

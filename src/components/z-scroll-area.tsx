@@ -115,10 +115,38 @@ const getHostStyle = (props: {
 	return style
 }
 
+// Translate only a plain vertical wheel gesture. Leave trackpads, zoom,
+// modified gestures and nested vertical scrollers to the browser.
+const scrollOnWheel = (event: WheelEvent) => {
+	if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+	const mode = event.deltaMode
+	if (event.deltaX || !event.deltaY) return
+	const viewport = event.currentTarget as HTMLElement
+	if (viewport.scrollWidth <= viewport.clientWidth) return
+	for (const node of event.composedPath()) {
+		if (node === viewport) break
+		if (!(node instanceof HTMLElement) || node.scrollHeight <= node.clientHeight) continue
+		if (/^(auto|scroll)$/.test(getComputedStyle(node).overflowY)) return
+	}
+	const style = getComputedStyle(viewport)
+	const unit = mode === WheelEvent.DOM_DELTA_PAGE ? viewport.clientWidth
+		: mode === WheelEvent.DOM_DELTA_LINE ? parseFloat(style.lineHeight) || 16 : 1
+	const before = viewport.scrollLeft
+	const delta = event.deltaY * unit * (style.direction === 'rtl' ? -1 : 1)
+	viewport.scrollBy({ left: delta, behavior: 'instant' })
+	// At either end let the page continue scrolling.
+	if (viewport.scrollLeft !== before) event.preventDefault()
+}
+
 export const ZScrollArea = c(
 	(props) => (
 		<host shadowDom style={getHostStyle(props)}>
-			<div class='viewport' part='base viewport' tabindex='0'>
+			<div
+				class="viewport"
+				part="base viewport"
+				tabindex="0"
+				onwheel={props.direction === 'horizontal' && props.isWheelHorizontal ? scrollOnWheel : undefined}
+			>
 				<slot />
 			</div>
 		</host>
@@ -126,6 +154,7 @@ export const ZScrollArea = c(
 	{
 		props: {
 			direction: { type: oneOf('vertical', 'horizontal', 'both'), reflect: true },
+			isWheelHorizontal: { type: Boolean, reflect: true },
 			maxHeight: String,
 			height: String,
 			isHidden: { type: Boolean, reflect: true },

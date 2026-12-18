@@ -5,12 +5,12 @@ export const ZAttachmentChipDoc = () => (
 	<ComponentDoc
 		tag="z-attachment-chip"
 		category="Forms"
-		description="Compact staged-file chip for upload queues, dropzones, and composers with thumbnail or file-type icon, upload progress bar, error/retry state, and remove button."
+		description="Show files waiting to be sent in a compact composer. Use z-file-attachment when each file needs progress or retry controls."
 	>
 		<DocExample
 			demo="z-attachment-chip/overview"
-			title="Staged file chips"
-			description="Compact inline chips for pending uploads, completed files, and failed transfers."
+			title="Reflect upload state"
+			description="Update progress during upload. Handle retry and remove using the file’s value."
 		/>
 	</ComponentDoc>
 )

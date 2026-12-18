@@ -1,43 +1,37 @@
-import { Article } from '@app/docs/Prose'
+import { Link } from 'wouter'
+import { Article, RefTable } from '@app/docs/Prose'
+import { MarkupCode } from '@app/docs/frameworks/MarkupCode'
 
 export const Accessibility = () => (
-	<Article
-		eyebrow="Foundations"
-		title="Accessibility"
-		lede="Zest leans on the platform first: native buttons, <dialog>, and the Popover API bring focus management, Esc, and top-layer stacking for free. The rest is a short list of commitments."
-	>
-		<h2>Keyboard</h2>
-		<ul>
-			<li>Every interactive element is reachable and operable by keyboard, with a visible focus ring.</li>
-			<li>Lists (menus, tabs, command palette) use arrow keys, skip disabled rows, and commit with Enter.</li>
-			<li>Overlays close on Esc and return focus to what opened them.</li>
-		</ul>
-
-		<h2>Names and roles</h2>
-		<ul>
-			<li>
-				Icon-only controls still need an accessible name (<code>aria-label</code>); a tooltip is supplementary, never the
-				label.
-			</li>
-			<li>
-				Fields get their accessible name from <code>z-field</code>’s label, forwarded across the shadow boundary.
-			</li>
-			<li>Toasts announce politely; danger toasts announce assertively.</li>
-		</ul>
-
-		<h2>Time</h2>
-		<ul>
-			<li>Toast countdowns pause while the stack is hovered or focused, and while the tab is hidden.</li>
-			<li>Nothing essential lives only in a transient surface. Decisions belong in dialogs, not toasts.</li>
-		</ul>
-
-		<h2>Motion</h2>
-		<p>Reduced-motion preferences remove all travel and scale, keeping only fades. See Motion.</p>
-
-		<h2>Contrast</h2>
+	<Article eyebrow="Foundations" title="Accessibility" lede="Check what people can hear, reach and activate in the interface you build.">
+		<h2>Name each control</h2>
 		<p>
-			Text tokens meet WCAG AA against their intended surfaces. Tooltips use the inverse surface so they stay legible over
-			any UI.
+			Wrap a single input in <Link href="/elements/z-field">z-field</Link>. Click the label to check that focus moves to the input.
+			In the accessibility tree, check that the input has the same name as the visible label.
 		</p>
+		<MarkupCode html={`<z-field label="Project name" description="Shown in the project list.">
+  <z-input name="project" is-required></z-input>
+</z-field>`} />
+		<p>For an icon button, name the action on the button and hide the decorative glyph from assistive technology.</p>
+		<MarkupCode html={`<z-button is-icon aria-label="Close preview">
+  <span aria-hidden="true">×</span>
+</z-button>`} />
+
+		<h2>Test without a pointer</h2>
+		<RefTable head={['Try', 'Check']} rows={[
+			['Tab / Shift+Tab', 'Focus stays visible, follows the reading order and skips disabled controls.'],
+			['Arrow keys', 'In a toolbar, focus moves between enabled actions without invoking them.'],
+			['Space / Enter', 'The focused button activates once.'],
+			['Escape', 'Closing a dialog returns focus to the button that opened it.']
+		]} />
+		<p>Check the Keyboard section of the element reference for controls with their own navigation, such as <Link href="/elements/z-tabs">tabs</Link>.</p>
+
+		<h2>Keep errors available</h2>
+		<p>
+			Submit an empty required input. Check that the field displays the error and that a screen reader announces it when you return to the input.
+			For a server error, <Link href="/foundations/patterns">set custom validity</Link> so the message stays with the field.
+		</p>
+		<h2>Check theme changes</h2>
+		<p>Test the focus ring and text against the actual background in both themes. Enable reduced motion and check that <Link href="/foundations/motion">custom transitions</Link> respect it.</p>
 	</Article>
 )

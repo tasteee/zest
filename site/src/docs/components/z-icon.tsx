@@ -5,7 +5,7 @@ export const ZIconDoc = () => (
 	<ComponentDoc
 		tag="z-icon"
 		category="Data Display"
-		description="A zero-bundle icon primitive backed by registerIconLibrary(). Plug in Lucide, Phosphor, Tabler, Heroicons, or inline SVGs with unified size and --icon-stroke-width tokens."
+		description="Align an icon with nearby text or controls. Give icon-only actions a name on the enclosing button."
 	>
 		<DocExample
 			demo="z-icon/overview"

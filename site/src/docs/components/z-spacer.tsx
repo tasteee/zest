@@ -1,31 +1,38 @@
 import { ComponentDoc } from '@app/docs/ComponentDoc'
 import { DocExample } from '@app/docs/DocExample'
+import { Code } from '@app/docs/Prose'
 
 export const ZSpacerDoc = () => (
 	<ComponentDoc
 		tag="z-spacer"
 		category="Layout"
-		description="Flexible or fixed empty space inside a flex layout. It makes a deliberate push or separation explicit when gap alone cannot express the relationship."
+		description="Push trailing actions to the end of a row or add a single exceptional gap. Set gap on the parent for uniform spacing."
 	>
 		<DocExample
 			demo="z-spacer/size-reference"
-			title="Size reference"
-			description="Every size token, measured between two markers."
+			title="Compare fixed gaps"
+			description="The markers show the width of each spacing step at the default scale."
 		/>
 		<DocExample
 			demo="z-spacer/push-a-trailing-action"
-			title="Push a trailing action"
-			description="grow absorbs remaining room and keeps the final action at the far edge."
+			title="Push an action to the end"
+			description="Set can-grow to absorb the remaining room. The hatched area is the spacer."
 		/>
+		<h2>Show every spacer during development</h2>
+		<p>
+			Put this rule in a stylesheet that your app loads only in development.
+			The outline has no effect on layout. Set the variable to 0 on a container to hide its outlines.
+		</p>
+		<Code language="css" code={':root { --z-spacer-debug: 1; }'} />
 		<DocExample
 			demo="z-spacer/create-a-deliberate-fixed-gap"
-			title="Create a deliberate fixed gap"
-			description="Use size when a gap must be larger than the parent’s general rhythm."
+			title="Add extra space between two items"
+			description="Set size for a single gap that differs from the surrounding spacing."
 		/>
 		<DocExample
 			demo="z-spacer/prefer-gap-for-ordinary-siblings"
-			title="Prefer gap for ordinary siblings"
-			description="Most layouts need gap. Spacer is the exception for a push or singular separation."
+			title="Space every item evenly"
+			description="Use gap on the parent to avoid adding a spacer between each pair."
 		/>
 	</ComponentDoc>
 )

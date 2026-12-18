@@ -1,8 +1,8 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
-import { c, css, event, useRef, useProp, useEffect } from 'atomico'
+import { c, css, event } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal, trapModalTab } from '../shared/modal'
+import { useModal } from '../shared/modal'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 import './z-button'
@@ -10,10 +10,8 @@ import './z-button'
 /*
  * z-alert-dialog, a confirmation modal for destructive or consequential
  * choices. Same native-<dialog> foundation and chrome as z-dialog, but it owns
- * its two actions (cancel + confirm) instead of a free-form footer, and it is
- * intentionally non-light-dismissable: clicking the backdrop does nothing, and
- * Esc resolves as an explicit cancel. `tone="danger"` paints the confirm button
- * with the destructive color. Fires `confirm` and `cancel`.
+ * its two actions (cancel + confirm) instead of a free-form footer. A backdrop click or Escape
+ * cancels unless is-static is set. Loading blocks both choices.
  */
 const styles = css`
 	.trigger {
@@ -42,15 +40,7 @@ const styles = css`
 export const ZAlertDialog = c(
 	(props) => {
 		const t = useLocale()
-		const dialogRef = useRef<HTMLDialogElement>()
-		const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
-
-		useEffect(() => {
-			const dialog = dialogRef.current
-			if (!dialog) return
-			if (isOpen) openModal(dialog)
-			else closeModal(dialog)
-		}, [isOpen])
+		const { dialogRef, setIsOpen, handlers } = useModal(props, () => resolve(false))
 
 		const resolve = (confirmed: boolean) => {
 			if (props.isLoading) return
@@ -80,11 +70,7 @@ export const ZAlertDialog = c(
 					role="alertdialog"
 					aria-labelledby={props.heading ? 'alert-dialog-title' : undefined}
 					aria-describedby={props.description ? 'alert-dialog-description' : undefined}
-					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
-					oncancel={(e: Event) => {
-						e.preventDefault()
-						resolve(false)
-					}}
+					{...handlers}
 				>
 					<div class="body" part="body">
 						{props.heading && <h2 id="alert-dialog-title" class="title" part="title">{props.heading}</h2>}
@@ -106,6 +92,7 @@ export const ZAlertDialog = c(
 	{
 		props: {
 			isOpen: { type: Boolean, reflect: true },
+			isStatic: { type: Boolean, reflect: true },
 			isLoading: { type: Boolean, reflect: true },
 			size: { type: oneOf('sm', 'md', 'lg', 'xl', 'full'), reflect: true },
 			heading: String,
@@ -113,6 +100,8 @@ export const ZAlertDialog = c(
 			confirmLabel: String,
 			cancelLabel: String,
 			tone: { type: oneOf('primary', 'secondary', 'tertiary', 'danger'), reflect: true },
+			open: event<void>({ bubbles: true, composed: true }),
+			close: event<void>({ bubbles: true, composed: true }),
 			confirm: event<void>({ bubbles: true, composed: true }),
 			cancel: event<void>({ bubbles: true, composed: true })
 		},

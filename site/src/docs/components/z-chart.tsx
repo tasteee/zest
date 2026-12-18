@@ -5,7 +5,7 @@ export const ZChartDoc = () => (
 	<ComponentDoc
 		tag="z-chart"
 		category="Data Display"
-		description="Dependency-free, interactive, multi-series SVG chart supporting bar, line, area, donut, and sparkline visualizations with auto-scaled axes, floating tooltips, toggleable legends, and keyboard scrubbing."
+		description="Show how values change or compare across series. Include a table when readers need the exact numbers."
 	>
 		<DocExample
 			demo="z-chart/overview"

@@ -5,7 +5,7 @@ export const ZSidebarDoc = () => (
 	<ComponentDoc
 		tag="z-sidebar"
 		partTags={['z-sidebar-group', 'z-sidebar-item']}
-		description="A grouped vertical navigation rail for app-level destinations using declarative <z-sidebar-group>/<z-sidebar-item> children or an items array."
+		description="Keep grouped destinations visible as people move through an app. Use z-tabs to switch views within the same page."
 	>
 		<DocExample
 			demo="z-sidebar/app-rail"

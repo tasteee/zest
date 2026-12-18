@@ -6,8 +6,8 @@ export const ZTreeDoc = () => (
 		tag="z-tree"
 		partTags={['z-tree-item']}
 		category="Data Display"
-		description="A hierarchical tree supporting declarative <z-tree-item> children or a recursive items array, with expand/collapse, single/multiple selection, and full keyboard navigation."
+		description="Browse nested items such as folders and files. Use z-list when the items have no parent-child relationships."
 	>
-		<DocExample demo="z-tree/overview" title="Overview" description="" />
+		<DocExample demo="z-tree/overview" title="Expand a file tree" description="Pass nested children in the items array. Use stable IDs so selection survives a change of label." />
 	</ComponentDoc>
 )

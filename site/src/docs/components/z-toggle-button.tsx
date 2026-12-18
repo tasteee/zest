@@ -5,7 +5,7 @@ export const ZToggleButtonDoc = () => (
 	<ComponentDoc
 		tag="z-toggle-button"
 		category="Actions"
-		description="A standalone pressed/unpressed button. Use it for a persistent local setting or formatting state, not for a one-time command."
+		description="Turn a mode such as bold on or off while keeping the same label. Use z-button for a one-time action."
 	>
 		<DocExample
 			demo="z-toggle-button/make-state-visible"

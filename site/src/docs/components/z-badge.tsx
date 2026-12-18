@@ -5,13 +5,13 @@ export const ZBadgeDoc = () => (
 	<ComponentDoc
 		tag="z-badge"
 		category="Data Display"
-		description="Read-only status pill or metadata label in soft, solid, and outline kinds. For interactive toggles or removable tags, use z-chip."
+		description="Mark a read-only status or count, such as “Draft” or “3 unread”. Use z-chip if the reader can select or remove it."
 	>
-		<DocExample demo="z-badge/tints-kinds" title="Tints & kinds" description="" />
+		<DocExample demo="z-badge/tints-kinds" title="Choose a fill" description="Compare soft, solid and outline badges against the same background." />
 		<DocExample
 			demo="z-badge/interactive"
-			title="Status dots & slots"
-			description="is-dot marks live status; start and end slots attach icons or counts."
+			title="Add an icon or count"
+			description="Place content in the start and end slots. Use is-dot to add a status dot."
 		/>
 	</ComponentDoc>
 )

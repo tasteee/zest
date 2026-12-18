@@ -1,57 +1,72 @@
 .colorPalette { position: static; }
 .colorPalette summary { list-style: none; cursor: pointer; }
 .colorPalette summary::-webkit-details-marker { display: none; }
-.colorPalettePanel { position: absolute; right: var(--space-2); top: calc(100% + var(--space-2) + var(--space-0-5) / 2); z-index: 20; width: min(21rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - var(--docs-top-offset) - var(--space-4)); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4); background: var(--surface-overlay); border: 1px solid var(--border-default); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay); }
-.colorPaletteTopHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
-.colorPaletteTopActions { display: inline-flex; align-items: center; gap: var(--space-2); }
-.colorPaletteOpenStudio { font-size: var(--font-size-xs); color: var(--accent-secondary); text-decoration: none; font-weight: var(--font-weight-medium); }
-.colorPaletteOpenStudio:hover { text-decoration: underline; }
-.colorPaletteTabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; margin-bottom: var(--space-3); border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--surface-page); }
-.colorPaletteTab { appearance: none; border: 0; border-radius: var(--radius-sm); padding: var(--space-1) var(--space-1-5); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); cursor: pointer; }
-.colorPaletteTab:hover { color: var(--text-primary); }
-.colorPaletteTab.is-active { background: var(--surface-subtle); color: var(--text-primary); }
-.colorPaletteTabBody { display: flex; flex-direction: column; gap: var(--space-2-5); }
-.colorPaletteRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
-.colorPaletteFieldBlock { display: flex; flex-direction: column; gap: var(--space-1-5); }
-.colorPaletteSegRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-1-5); }
-.colorPaletteChipRow { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
-.colorPaletteChip { appearance: none; padding: var(--space-1) var(--space-2); border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--surface-page); color: var(--text-secondary); font: inherit; font-size: var(--font-size-xs); cursor: pointer; }
-.colorPaletteChip:hover { color: var(--text-primary); border-color: var(--border-strong); }
-.colorPaletteChip.is-active { border-color: var(--accent-primary); background: color-mix(in oklch, var(--accent-primary) 12%, transparent); color: var(--text-primary); }
-.colorPaletteSlider { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--font-size-xs); color: var(--text-secondary); }
-.colorPaletteSlider input[type='range'] { width: 100%; accent-color: var(--accent-primary); cursor: pointer; }
-.colorPaletteSliderHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
-.colorPaletteMono { font-family: var(--font-mono); font-size: var(--font-size-2xs); color: var(--text-primary); }
-.colorPaletteHint { margin: 0; font-size: var(--font-size-xs); color: var(--text-secondary); }
-.colorPaletteExportButtons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.colorPaletteExportPreview { margin: 0; padding: var(--space-3); border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--surface-page); color: var(--text-primary); font-family: var(--font-mono); font-size: var(--font-size-2xs); max-height: 12rem; overflow: auto; }
-.colorPaletteFullLink { display: inline-flex; align-items: center; font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); color: var(--accent-secondary); text-decoration: none; }
-.colorPaletteFullLink:hover { text-decoration: underline; }
-.colorPaletteRole { margin-top: var(--space-2); }
-.colorPaletteLabel { display: flex; justify-content: space-between; align-items: center; text-transform: capitalize; color: var(--text-primary); font-size: var(--font-size-xs); }
-.colorPaletteLabel input { width: 2rem; height: 1.75rem; padding: 0; border: 1px solid var(--border-default); background: transparent; cursor: pointer; }
-.colorPaletteScale { display: flex; height: 1.25rem; margin-top: var(--space-1-5); overflow: hidden; border-radius: var(--radius-sm); }
-.colorPaletteScale span { flex: 1; }
-.colorPaletteHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
-.colorPaletteResetAll { appearance: none; display: inline-flex; align-items: center; gap: var(--space-1-5); padding: var(--space-1) var(--space-2); border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.75rem; cursor: pointer; }
-.colorPaletteResetAll svg { width: 0.75rem; height: 0.75rem; }
-.colorPaletteResetAll:hover:not(:disabled) { color: var(--text-primary); border-color: var(--border-strong); }
-.colorPaletteResetAll:disabled { opacity: 0.4; cursor: default; }
-.colorPaletteRoleName { display: inline-flex; align-items: center; gap: var(--space-2); }
-.colorPaletteResetRole { appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; }
-.colorPaletteResetRole svg { width: 0.8125rem; height: 0.8125rem; }
-.colorPaletteResetRole:hover { color: var(--text-primary); background: color-mix(in oklch, var(--text-primary) 8%, transparent); }
+
+.colorPalettePanel {
+	position: absolute;
+	inset-inline-end: var(--space-2);
+	top: calc(100% + var(--space-2));
+	z-index: 20;
+	box-sizing: border-box;
+	width: min(21rem, calc(100vw - 1.5rem));
+	max-height: calc(100dvh - var(--docs-top-offset, 4rem) - var(--space-4));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: var(--space-4);
+	background: var(--surface-overlay);
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-overlay);
+	display: grid;
+	gap: var(--space-3);
+	container-type: inline-size;
+}
+
+.colorPaletteRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem);
+	align-items: center;
+	gap: var(--space-2);
+	color: var(--text-primary);
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-medium);
+}
+
+.colorPaletteRow select {
+	width: 100%;
+	height: var(--control-height-sm);
+	padding-inline: var(--space-2);
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-md);
+	background: var(--control-surface);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.colorPaletteRow :is(.ScaleControlRoot, z-theme-switcher) {
+	justify-self: end;
+}
+
+.colorPaletteRow:last-child {
+	border-top: 1px solid var(--border-default);
+	padding-top: var(--space-3);
+}
+
+@container (max-width: 18.5rem) {
+	.colorPaletteRow z-theme-switcher::part(label) { display: none; }
+}
+
+@container (max-width: 15rem) {
+	.colorPaletteRow { grid-template-columns: minmax(0, 1fr); }
+	.colorPaletteRow :is(.ScaleControlRoot, z-theme-switcher) { justify-self: start; }
+}
 
 /* sticks under the top bar so it stays in view; the padding is the gap
    below it, on the page color so scrolled content never shows through */
 .PaletteNoticeBar { position: sticky; top: var(--docs-top-offset); z-index: 30; padding-bottom: var(--space-6); background: var(--surface-page); }
 .PaletteNoticeBar z-callout { display: block; }
 .PaletteNoticeBar .PaletteNoticeReset { appearance: none; display: inline; height: auto; min-height: 0; padding: 0; border: 0; box-shadow: none; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
-.colorPaletteSectionTitle { display: block; margin-bottom: var(--space-1); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
-.colorPalettePresetLabel { display: flex; flex-direction: column; }
-.colorPalettePresetSelect { width: 100%; height: var(--control-height-sm); padding: 0 var(--space-2-5); border: var(--control-border-width) solid var(--border-default); border-radius: var(--radius-md); background: var(--control-surface); color: var(--text-primary); font: inherit; font-size: var(--font-size-xs); cursor: pointer; }
-.colorPaletteDivider { height: 0; margin: var(--space-2) 0; border: 0; border-top: 1px solid var(--border-default); }
-
 /* Studio live neutral hue & chroma overrides (both dark and light modes) */
 :root[data-studio-neutral],
 :root[data-studio-neutral] [data-theme="dark"] {

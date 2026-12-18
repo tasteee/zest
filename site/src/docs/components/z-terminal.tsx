@@ -5,27 +5,27 @@ export const ZTerminalDoc = () => (
 	<ComponentDoc
 		tag="z-terminal"
 		category="Specialized"
-		description="A terminal window for command walkthroughs. Copy a command line, or select any snippet and copy just that. It can play a session back, line by line, and loop."
+		description="Present a command and its output as a transcript. Use z-code-block for source files."
 	>
 		<DocExample
 			demo="z-terminal/overview"
-			title="Overview"
-			description="lines that start with the prompt are commands · hover a command to copy it without the prompt"
+			title="Separate commands from output"
+			description="Lines starting with the prompt are commands. Copying a command omits the prompt."
 		/>
 		<DocExample
 			demo="z-terminal/copy"
-			title="Copy"
-			description="copy-lines picks which lines have a copy button · select text to copy a snippet"
+			title="Choose which lines to copy"
+			description="Set copy-lines to control which lines offer a copy button."
 		/>
 		<DocExample
 			demo="z-terminal/animate"
-			title="Animate and loop"
-			description="does-animate types commands and fades output in · does-loop restarts it · play(), pause() and restart() control it"
+			title="Replay a session"
+			description="Enable does-animate to type commands. Use play(), pause() and restart() to control playback."
 		/>
 		<DocExample
 			demo="z-terminal/timing"
-			title="Per-line timing"
-			description="lines takes { text, type, delay, typeSpeed, fade } so a slow step can hold longer"
+			title="Time individual lines"
+			description="Set delay, typeSpeed and fade on a line to control when it appears."
 		/>
 	</ComponentDoc>
 )

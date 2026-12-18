@@ -5,22 +5,22 @@ export const ZColumnDoc = () => (
 	<ComponentDoc
 		tag="z-column"
 		category="Layout"
-		description="The vertical counterpart to z-row. It makes reading order and spacing explicit without turning every grouping into a boxed container."
+		description="Stack items vertically and control the space between them. Use z-grid when items in adjacent columns must line up."
 	>
 		<DocExample
 			demo="z-column/a-content-stack"
-			title="A content stack"
-			description="Use a column for a small, semantically connected run of content."
+			title="Stack content"
+			description="Set gap on the column to space all children evenly."
 		/>
 		<DocExample
 			demo="z-column/vertical-distribution"
-			title="Vertical distribution"
-			description="Give the column a height only when distributing its children is meaningful."
+			title="Distribute extra space"
+			description="Give the column a height before distributing unused vertical space."
 		/>
 		<DocExample
 			demo="z-column/center-a-focused-state"
-			title="Center a focused state"
-			description="Centering should be a deliberate composition, not a replacement for normal document flow."
+			title="Center a group"
+			description="Use aligns-x=&quot;center&quot; to center children horizontally."
 		/>
 	</ComponentDoc>
 )

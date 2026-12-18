@@ -5,7 +5,7 @@ export const ZNumberRangeInputDoc = () => (
 	<ComponentDoc
 		tag="z-number-range-input"
 		category="Forms"
-		description="Two number fields for a lower and an upper bound. Use it when people should type exact values; reach for z-range when dragging is better."
+		description="Let someone type precise lower and upper bounds. Use z-range to adjust an interval by dragging."
 	>
 		<DocExample
 			demo="z-number-range-input/set-a-price-interval"

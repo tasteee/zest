@@ -5,17 +5,17 @@ export const ZComboboxDoc = () => (
 	<ComponentDoc
 		tag="z-combobox"
 		category="Forms"
-		description="A searchable single-choice control. Use it when a select’s options are numerous enough that typing is faster than scanning."
+		description="Let people narrow a long list by typing. For a short list that fits in a dropdown, use z-select."
 	>
 		<DocExample
 			demo="z-combobox/search-a-known-option-set"
-			title="Search a known option set"
-			description="Options are an array attribute, and the field filters by label as people type. z-field supplies the visible and accessible name."
+			title="Filter by label"
+			description="Pass an array to the options property. Typing narrows the list by label."
 		/>
 		<DocExample
 			demo="z-combobox/store-the-committed-choice"
-			title="Store the committed choice"
-			description="The change event reports the chosen option’s stable value."
+			title="Read the selection"
+			description="Use the change event to store the selected value separately from the search text."
 		/>
 	</ComponentDoc>
 )

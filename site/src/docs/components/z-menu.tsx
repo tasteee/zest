@@ -5,32 +5,32 @@ export const ZMenuDoc = () => (
 	<ComponentDoc
 		tag="z-menu"
 		partTags={['z-menu-item', 'z-menu-label', 'z-menu-separator']}
-		description="A dropdown of commands for an object or view. Picking a row confirms it with a quick double flash, then the menu closes and fires select."
+		description="Offer actions for the current object. Use z-select when the choice is a value to submit with a form."
 	>
 		<DocExample
 			demo="z-menu/collect-object-actions"
-			title="Collect object actions"
-			description="Slot any trigger, then write the rows as z-menu-item children. Separators group related commands; is-danger makes irreversible actions easy to spot."
+			title="Group commands"
+			description="Put the button in the trigger slot and separate groups of commands with z-menu-separator."
 		/>
 		<DocExample
 			demo="z-menu/rich-rows"
-			title="Compose rich rows"
-			description="A z-menu-item’s own content becomes its row: icons, avatars, badges, anything."
+			title="Customize a row"
+			description="Put icons, avatars or badges inside a menu item."
 		/>
 		<DocExample
 			demo="z-menu/offer-a-choice"
-			title="Offer a choice"
-			description="type=radio rows pick one option of a set and type=checkbox rows toggle one; is-checked marks the chosen ones. A description adds a hint line, and z-menu-label names the group. Your app owns is-checked: update it when select fires."
+			title="Manage checked items"
+			description="Use radio rows for a single choice and checkbox rows for independent options. Update is-checked when select fires."
 		/>
 		<DocExample
 			demo="z-menu/align-to-the-trigger-edge"
-			title="Align to the trigger edge"
-			description="Use align=end when the trigger sits at the right edge of a card or toolbar, so the panel stays inside the surface."
+			title="Align to the end"
+			description="Set align=&quot;end&quot; near the edge of a card to align the menu with its trigger."
 		/>
 		<DocExample
 			demo="z-menu/handle-the-selected-command"
-			title="Handle the selected command"
-			description="select fires once the picked row has flashed, as the menu closes. Whatever the command opens (a dialog, a route) arrives after the menu has visibly confirmed the choice. Keyboard picks (Enter/Space) behave the same."
+			title="Run a command"
+			description="Listen for select on the menu to handle pointer and keyboard choices in the same place."
 		/>
 		<DocExample
 			demo="z-menu/from-data"

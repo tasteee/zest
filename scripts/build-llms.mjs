@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -253,32 +253,6 @@ const parseBlocks = () => {
 const blockGroups = parseBlocks()
 const allBlocks = blockGroups.flatMap((g) => g.items)
 
-// ── parse theme presets & tokens ──────────────────────────────
-
-const readThemePresets = () => {
-	const themesDir = join(root, 'src', 'themes')
-	if (!existsSync(themesDir)) return []
-	return readdirSync(themesDir)
-		.filter((f) => f.endsWith('.css'))
-		.sort()
-		.map((file) => {
-			const name = file.replace(/\.css$/, '')
-			const content = readFileSync(join(themesDir, file), 'utf8')
-			const commentMatch = content.match(/\/\*([\s\S]*?)\*\//)
-			const firstLine = commentMatch
-				? commentMatch[1]
-						.split('\n')
-						.map((l) => l.replace(/^\s*\*?\s*/, '').trim())
-						.filter(Boolean)
-						.slice(0, 2)
-						.join(' — ')
-				: ''
-			return { name, file, importPath: `@tasteee/zest/themes/${file}`, summary: firstLine }
-		})
-}
-
-const themePresets = readThemePresets()
-
 const extractTokenSummaryFromCss = () => {
 	// Collect unique custom property declarations from :where(:root) and dark/derived blocks
 	const lines = tokensCss.split('\n')
@@ -435,589 +409,126 @@ const renderElementApiSection = (tag, headingLevel = '##') => {
 
 // ── architecture & composition cheat sheet ────────────────────
 
-const AI_COMPOSITION_RULES = `## Critical Zest Composition Rules (Read Before Generating Code)
-
-These architectural invariants prevent the most common LLM hallucinations when writing Zest code:
-
-1. **One source of truth per responsibility (Rule 1):**
-   - A **field** (\`z-field\`) composes: visible label, description, and error display.
-   - A **control** (\`z-input\`, \`z-select\`, \`z-slider\`, etc.) operates: value, \`name\`, \`size\`, \`is-required\`, \`is-disabled\`, \`is-readonly\`, validation constraints, and \`custom-validity\`.
-   - A **group** (\`z-fieldset\`, \`z-radio-group\`, \`z-checkbox-group\`, \`z-chip-group\`, \`z-toggle-button-group\`) organizes related controls and propagates inherited defaults via \`group-context\`.
-   - A **layout primitive** (\`z-box\`, \`z-row\`, \`z-column\`, \`z-grid\`, \`z-center\`, \`z-spacer\`) arranges only — never carries field semantics.
-
-2. **Boolean attributes ALWAYS use a question prefix & default to false:**
-   - Use \`is-disabled\`, \`is-required\`, \`is-readonly\`, \`is-loading\`, \`is-open\`, \`is-checked\`, \`is-full-width\`, \`is-icon\`, \`is-multiple\`, \`can-clear\`, \`can-reveal\`, \`has-fade\`, \`does-wrap\`.
-   - **Never** write \`disabled\`, \`required\`, \`readonly\`, \`loading\`, \`open\`, or \`checked\` on Zest elements.
-   - In HTML attributes use kebab-case (\`is-disabled\`). In JS / React / Vue / Svelte dynamic bindings use camelCase (\`isDisabled\`).
-
-3. **Visible field labels belong to \`z-field\`; standalone controls use \`aria-label\` (Rules 2, 3, 17):**
-   - Wrap inputs, selects, textareas, sliders, and pickers in \`<z-field label="Email"><z-input name="email"></z-input></z-field>\`.
-   - Do **not** pass \`label="..."\` on \`z-input\`, \`z-select\`, \`z-textarea\`, \`z-slider\`, etc. (Only intrinsic option controls — \`z-checkbox\`, \`z-radio\`, \`z-switch\`, \`z-chip\` — render their own visible \`label\`.)
-   - Standalone controls without a \`z-field\` use \`aria-label="..."\`. Never rely on \`placeholder\` as an accessible name.
-
-4. **One validity model — NO \`is-invalid\` and NO \`error\` prop on \`z-field\` (Rules 7, 18):**
-   - Put native constraints (\`is-required\`, \`minlength\`, \`maxlength\`, \`pattern\`, \`min\`, \`max\`) or \`custom-validity="That email is taken."\` on the **control**, never on \`z-field\`.
-   - Non-empty \`custom-validity\` enters \`:state(user-invalid)\` immediately (ideal for async/server validation).
-   - \`z-field\` automatically displays the control's \`validationMessage\`. For actionable error links, use \`<z-link slot="error-action" href="...">...</z-link>\` inside \`z-field\`.
-
-5. **Control owns \`is-required\`, \`is-disabled\`, \`is-readonly\`, and \`size\` (Rules 8, 19, 22):**
-   - Put \`is-required\` and \`size="xs | sm | md | lg"\` on the control; \`z-field\` observes and matches them automatically.
-   - Icon-only buttons use \`is-icon\` + \`aria-label="..."\`.
-   - Dense editor regions apply \`data-density="compact"\` on a container.
-
-6. **One slot vocabulary (Rules 26, 27):**
-   - Row-edge and field-region slots use ONLY \`start\`, \`end\`, \`center\`, \`below\`, and \`value\`.
-   - **Never** use \`prefix\`, \`suffix\`, \`leading\`, \`trailing\`, or \`leading-icon\`.
-   - Overlays (\`z-dialog\`, \`z-alert-dialog\`, \`z-sheet\`, \`z-drawer\`, \`z-popover\`, \`z-tooltip\`, \`z-hover-card\`, \`z-menu\`, \`z-command\`) all share \`slot="trigger"\` for their opener and the default slot for panel content.
-
-7. **Distinct pill/action roles (Rule 28):**
-   - \`z-badge\` is strictly read-only status/metadata (not selectable/removable).
-   - \`z-chip\` is interactive/toggleable/removable.
-   - \`z-button\` uses \`kind="solid | outline | soft | ghost | plain"\` and \`start\`/\`end\` slots (no \`kind="chip"\`).
-   - Color emphasis uses \`tone="primary | secondary | tertiary | success | warning | danger"\` (never \`accent\`).
-
-8. **Four-element feedback taxonomy (Rule 29):**
-   - \`z-alert\`: compact live in-flow UI status (optional \`actions\` slot and \`is-dismissable\`).
-   - \`z-callout\`: static prose admonition (\`role="note"\`, leading 3px bar, never dismissable).
-   - \`z-banner\`: full-bleed page announcement strip.
-   - \`z-toaster\` + \`toaster.show()\` / \`toaster.promise()\`: transient action confirmations.
-
-9. **Numeric spacing scale & clean box model (Rule 30):**
-   - Spacing attributes (\`gap\`, \`padding\`, \`padding-x\`, \`padding-y\`, \`margin\`, etc.) use **numeric steps** (\`gap="2"\`, \`padding="4"\` mapping 1:1 to \`--space-N\`, where \`1 = 4px\`) or CSS lengths (\`1.5rem\`). **Never** use \`gap="sm"\` or \`gap="md"\`, and **never** use \`inset\`/\`inset-x\`/\`inset-y\`.
-   - Use \`z-box\` for box model, \`z-row\` for horizontal flex, \`z-column\` for vertical flex, \`z-grid\` for CSS grid, \`z-center\` for centering, \`z-spacer can-grow\` to push trailing items.
-
-10. **Styling shadow DOM (Rules 24, 31, 32, 33):**
-    - Every public element exposes \`::part(base)\` plus semantic parts (\`control\`, \`trigger\`, \`panel\`, \`header\`, \`title\`, \`description\`, \`body\`, \`footer\`, \`label\`, \`icon\`, \`option\`, \`row\`, \`cell\`, \`close\`).
-    - Component customization hooks use \`--z-<component>-*\`. Floating z-index uses \`--layer-toolbar | menu | overlay | toast\`.
-    - Color tints: \`color-mix(in oklch, var(--accent-secondary) 12%, transparent)\` or \`color-mix(in oklab, var(--accent-secondary) 12%, var(--surface-default))\`. Never mix against opaque neutrals in \`oklch\`.`
-
-// ── Guide pages content ───────────────────────────────────────
-
 const totalPublicElements = declarations.length
 const totalElementPages = elementGroups.reduce((acc, g) => acc + g.tags.length, 0)
 
-const GUIDE_PAGES = [
-	{
-		slug: 'introduction',
-		label: 'Introduction',
-		group: 'Getting started',
-		summary: 'What Zest is: framework-agnostic web components, token-driven styling, zero runtime dependencies, and core principles.',
-		body: `# Zest — Introduction
-
-> Zest (\`@tasteee/zest\` v${pkg.version}) is a framework-agnostic design system and web component library (${totalPublicElements} public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19, Vue 3, Svelte 5, Solid, Astro, Next.js, and Remix.
-
-- **Docs route:** \`/docs/guide/introduction\`
-- **Package:** \`@tasteee/zest\` (npm)
-- **Browser support:** Chrome 125+, Safari 17.5+, Firefox 129+
-
-## What you get
-
-- **${totalPublicElements} public custom elements** (\`<z-button>\`, \`<z-input>\`, \`<z-dialog>\`, \`<z-table>\`, \`<z-chart>\`, etc.) with shadow DOM encapsulation, native form participation (\`ElementInternals\`), and full WCAG 2.2 accessibility.
-- **Design tokens in \`ink.css\`** (or \`tokens.css\` without document resets): OKLCH color system, dark + light themes, 6 drop-in theme presets, structural visual-identity dials, compact density mode, and a Tailwind CSS v4 \`@theme inline\` bridge.
-- **Zero runtime dependencies:** Atomico is bundled internally and stripped from all shipped \`.d.ts\` files.
-- **First-class framework ergonomics:** Auto-generated React 18/19 wrappers (\`@tasteee/zest/react\`), Vue Volar typings (\`@tasteee/zest/vue\`), Svelte 5 typings (\`@tasteee/zest/svelte\`), and DOM-free Declarative Shadow DOM SSR helpers (\`@tasteee/zest/ssr\`).
-
-## Package Exports
-
-\`\`\`json
-{
-  ".": "@tasteee/zest (all elements + toaster + registerIconLibrary + types)",
-  "./z-*": "@tasteee/zest/z-button (tree-shaken single-element subpath)",
-  "./react": "Typed React 18/19 wrappers (ZButton, ZSelect, ...) + JSX intrinsic types",
-  "./vue": "Vue 3 / Volar template typings",
-  "./svelte": "Svelte 5 / svelte-check template typings",
-  "./ssr": "Declarative Shadow DOM SSR helpers (injectDeclarativeShadowDom, renderDeclarativeShadowDom, getFoucStyleTag)",
-  "./ink.css": "All design tokens + document surface, scrollbar, selection, and theme fade",
-  "./tokens.css": "Design tokens only (zero element selectors)",
-  "./document.css": "Document surface, scrollbar, selection, and theme fade only",
-  "./fonts.css": "Google Sans, DM Mono, and DM Serif Display font faces",
-  "./tailwind.css": "Tailwind CSS v4 @theme inline bridge",
-  "./ssr.css": "Zero-CLS / zero-FOUC :not(:defined) CSS rules",
-  "./themes/*.css": "Drop-in theme presets (editorial, haze, soft-elevated, studio, brutalist, high-contrast, presets)",
-  "./languages": "Opt-in extra highlight.js grammars for z-code-block",
-  "./custom-elements.json": "Custom Elements Manifest"
-}
-\`\`\`
-
-${AI_COMPOSITION_RULES}`
-	},
-	{
-		slug: 'installation',
-		label: 'Installation',
-		group: 'Getting started',
-		summary: 'Install @tasteee/zest, tree-shaken subpath imports, all-in-one setup, bundle budgets, SSR/DSD, and CDN usage.',
-		body: `# Zest — Installation
-
-- **Docs route:** \`/docs/guide/installation\`
-
-## Install
-
-\`\`\`bash
-pnpm add @tasteee/zest
-# or: npm install @tasteee/zest | yarn add @tasteee/zest | bun add @tasteee/zest
-\`\`\`
-
-## Tree-shaken per-element imports (recommended for production)
-
-Every public element has a self-contained subpath export that registers the element and any sibling element it renders inside its shadow DOM:
-
-\`\`\`js
-import '@tasteee/zest/ink.css'
-import '@tasteee/zest/z-button'
-import '@tasteee/zest/z-input'
-import '@tasteee/zest/z-field'
-\`\`\`
-
-React wrappers from \`@tasteee/zest/react\` tree-shake automatically — each wrapper (\`ZButton\`, \`ZSelect\`, \`ZTable\`) imports only its own element subpath.
-
-## All-in-one import (fastest setup)
-
-\`\`\`js
-import '@tasteee/zest'
-import '@tasteee/zest/ink.css'
-import '@tasteee/zest/fonts.css'
-\`\`\`
-
-Use \`@tasteee/zest/tokens.css\` instead of \`ink.css\` if your app manages its own \`html\`/\`body\` styles and scrollbars.
-
-## Bundle budgets
-
-Per-element imports share one \`~5.4 kB\` gzipped core runtime chunk:
-
-| Import | Gzipped size | What you get |
-| --- | --- | --- |
-| \`@tasteee/zest/ink.css\` | ~3.1 kB | All design tokens + document surface, scrollbar, and theme-fade styles |
-| \`@tasteee/zest/tailwind.css\` | ~1.7 kB | Tailwind CSS v4 \`@theme inline\` bridge for Zest semantic tokens |
-| \`@tasteee/zest/ssr.css\` | ~1.2 kB | Zero-CLS / zero-FOUC \`:not(:defined)\` rules for SSR pages |
-| \`@tasteee/zest/z-button\` | ~3.6 kB (+5.4 kB core once) | Single element subpath (typical element: 1.2–6.1 kB gzipped) |
-| \`@tasteee/zest/z-input\` | ~2.7 kB (+core) | Form-associated input with full constraint validation |
-| \`@tasteee/zest/z-dialog\` | ~1.2 kB (+core) | Native \`<dialog>\` modal with focus trap and exit choreography |
-| \`@tasteee/zest\` | All ${totalPublicElements} elements | Complete catalog including markdown & syntax highlighting |
-| \`@tasteee/zest/languages\` | ~43.9 kB | Opt-in extra highlight.js grammars for \`z-code-block\` |
-
-## Server rendering (SSR, Declarative Shadow DOM & zero-FOUC)
-
-Include \`@tasteee/zest/ssr.css\` in \`<head>\` to reserve control heights (zero CLS) and prevent FOUC. For styled first paint before JavaScript runs, use the DOM-free \`@tasteee/zest/ssr\` module:
-
-\`\`\`ts
-import { injectDeclarativeShadowDom, renderDeclarativeShadowDom, getFoucStyleTag } from '@tasteee/zest/ssr'
-
-// Post-process SSR HTML from React renderToString, Astro, Remix, Vue, or Svelte:
-const html = injectDeclarativeShadowDom(renderedAppHtml)
-const head = getFoucStyleTag()
-\`\`\`
-
-When Zest upgrades each element on the client, \`[data-zest-dsd]\` placeholders are replaced in place with live shadow DOM with zero duplicate nodes.
-
-## Without a bundler (CDN)
-
-\`\`\`html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tasteee/zest/dist/ink.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tasteee/zest/dist/fonts.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@tasteee/zest/dist/zest.js"></script>
-\`\`\``
-	},
-	{
-		slug: 'html',
-		label: 'Plain HTML',
-		group: 'Usage',
-		summary: 'Using Zest in plain HTML and JavaScript: kebab-case attributes, slots, declarative children, properties, and DOM events.',
-		body: `# Zest — Plain HTML Usage
-
-- **Docs route:** \`/docs/guide/html\`
-
-## Attributes
-
-Options are kebab-case HTML attributes. Boolean attributes always use a question prefix (\`is-\`, \`has-\`, \`can-\`, \`should-\`, \`does-\`) and default to \`false\`:
-
-\`\`\`html
-<z-button kind="outline" tone="secondary" is-loading>Saving</z-button>
-\`\`\`
-
-## Content: slots and declarative child elements
-
-Content goes inside the element. Named slots use \`slot="trigger"\`, \`slot="start"\`, \`slot="end"\`, \`slot="footer"\`, etc. Menus, selects, tables, breadcrumbs, sidebars, nav menus, and trees also support declarative child elements:
-
-\`\`\`html
-<z-menu>
-  <z-button slot="trigger" kind="outline">Actions</z-button>
-  <z-menu-item value="rename" shortcut="⌘R">Rename</z-menu-item>
-  <z-menu-separator></z-menu-separator>
-  <z-menu-item value="delete" is-danger>Delete</z-menu-item>
-</z-menu>
-\`\`\`
-
-## Arrays and objects (JavaScript properties)
-
-Because HTML attributes are strings, assign arrays, objects, and callbacks to the camelCase DOM property:
-
-\`\`\`js
-const sidebar = document.querySelector('z-sidebar')
-sidebar.items = [
-  { value: 'inbox', label: 'Inbox' },
-  { value: 'drafts', label: 'Drafts' }
-]
-\`\`\`
-
-## Events
-
-Elements dispatch \`CustomEvent\` instances that bubble and cross shadow boundaries (\`composed: true\`). Read payloads from \`event.detail\`:
-
-\`\`\`js
-document.querySelector('z-menu').addEventListener('select', (event) => {
-  console.log(event.detail.value)
+const guide = (slug, label, summary, body) => ({
+	slug,
+	label,
+	summary,
+	body: `# Zest — ${label}\n\n/docs/guide/${slug}\n\n${body}`
 })
-\`\`\``
-	},
-	{
-		slug: 'react',
-		label: 'React',
-		group: 'Usage',
-		summary: 'Using Zest in React 18 & 19 with auto-generated @tasteee/zest/react wrappers or raw custom elements.',
-		body: `# Zest — React Usage
 
-- **Docs route:** \`/docs/guide/react\`
-
-## React wrappers (recommended for React 18 & 19)
-
-Every public element has a tree-shakeable, strongly typed wrapper exported from \`@tasteee/zest/react\` (\`ZButton\`, \`ZInput\`, \`ZField\`, \`ZSelect\`, \`ZTable\`, etc.):
-- Idiomatic camelCase event handlers (\`onChange\`, \`onSelect\`, \`onRowClick\`) with typed \`CustomEvent<...>\` payloads
-- Safe array/object property syncing on mount and hydration
-- Safe SSR rendering without touching DOM globals
-- Automatic per-element tree-shaking
-
-\`\`\`tsx
-import { useState } from 'react'
-import '@tasteee/zest/ink.css'
-import { ZButton, ZField, ZSelect, type NestedOptionT } from '@tasteee/zest/react'
-
-const styleOptions: NestedOptionT[] = [
-  { value: 'calm', label: 'Calm' },
-  { value: 'electric', label: 'Electric' }
-]
-
-export const StylePicker = () => {
-  const [selectedStyle, setSelectedStyle] = useState('electric')
-
-  return (
-    <>
-      <ZField label="Style">
-        <ZSelect
-          value={selectedStyle}
-          options={styleOptions}
-          onChange={(event) => setSelectedStyle(event.detail.value)}
-        />
-      </ZField>
-      <ZButton kind="outline">Save</ZButton>
-    </>
-  )
+// Use the same working select example as each framework page.
+const selectDemo = 'z-select/handle-a-committed-choice'
+const usage = (slug, label, summary, instructions, suffix, language) => {
+	const example = suffix
+		? ['```' + language, readFileSync(join(demosRoot, selectDemo + suffix), 'utf8').trim(), '```'].join('\n')
+		: renderDemoMarkdown(readDemo(selectDemo))
+	return guide(slug, label, summary, instructions + '\n\n' + example)
 }
-\`\`\`
 
-## Raw custom elements (React 19)
-
-React 19 supports custom elements natively. Use camelCase props (\`isLoading\`, \`items\`) and **lowercase** event handlers (\`onchange\`, \`onselect\`):
-
-\`\`\`tsx
-import '@tasteee/zest'
+const allImports = `import '@tasteee/zest'
 import '@tasteee/zest/ink.css'
+import '@tasteee/zest/fonts.css'`
 
-// In src/zest.d.ts: /// <reference types="@tasteee/zest/react" />
+const GUIDE_PAGES = [
+	guide('introduction', 'Introduction', 'Label a control and submit its value.',
+		`Zest is a design system shipped as framework-agnostic web components with zero runtime dependencies.
 
-export const Inbox = ({ route, saving }: { route: string; saving: boolean }) => (
-  <>
-    <z-sidebar value={route} items={[{ value: 'inbox', label: 'Inbox' }]} />
-    <z-button kind="outline" isLoading={saving}>Save</z-button>
-  </>
-)
-\`\`\``
-	},
-	{
-		slug: 'svelte',
-		label: 'Svelte',
-		group: 'Usage',
-		summary: 'Using Zest in Svelte 5: static kebab-case attributes, dynamic camelCase props, events, and svelte-check typings.',
-		body: `# Zest — Svelte Usage
-
-- **Docs route:** \`/docs/guide/svelte\`
-
-Svelte 5 passes props straight to custom elements without wrappers.
-
-\`\`\`svelte
-<script lang="ts">
-  import '@tasteee/zest'
-
-  const items = [
-    { value: 'inbox', label: 'Inbox' },
-    { value: 'drafts', label: 'Drafts' }
-  ]
-
-  let value = $state('inbox')
-  const handleSelect = (event: CustomEvent<{ value: string }>) => (value = event.detail.value)
-</script>
-
-<z-sidebar {items} {value} onselect={handleSelect}></z-sidebar>
-<z-button kind="outline" is-loading>Saving</z-button>
+\`\`\`html
+<z-field label="Work email">
+  <z-input type="email" name="email" is-required></z-input>
+</z-field>
 \`\`\`
 
-## Rules for Svelte 5
+The field displays the label and validation message. Put the submission name and constraints on the input.`),
+	guide('installation', 'Installation', 'Install the package and register the elements in the browser.',
+		`\`\`\`sh
+pnpm add @tasteee/zest
+\`\`\`
 
-- Write static options as kebab-case attributes (\`kind="outline"\`, \`is-loading\`).
-- Pass dynamic values, arrays, and objects using camelCase property names (\`items={items}\`, \`isOpen={isOpen}\`).
-- Import \`@tasteee/zest\` before mount so Svelte sees the element's properties.
-- Listen to DOM events with lowercase \`on<event>\` attributes (\`onselect\`, \`onchange\`).
-- Add \`/// <reference types="@tasteee/zest/svelte" />\` to \`src/app.d.ts\` for full \`svelte-check\` autocomplete and strict prop/event typing.`
-	},
-	{
-		slug: 'vue',
-		label: 'Vue',
-		group: 'Usage',
-		summary: 'Using Zest in Vue 3: Vite isCustomElement config, dynamic camelCase bindings, @events, and Volar typings.',
-		body: `# Zest — Vue 3 Usage
+Browser entry point:
 
-- **Docs route:** \`/docs/guide/vue\`
+\`\`\`js
+${allImports}
+\`\`\`
 
-## Vite compiler configuration
+Skip fonts.css if you supply your own fonts. Replace ink.css with tokens.css to keep your page styles.
+For individual imports see /docs/elements#imports. For server rendering see /docs/guide/ssr.
 
-Mark \`z-*\` tags as custom elements so Vue does not try to resolve them as Vue components:
+Without a bundler, add these tags to the document head:
+
+\`\`\`html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tasteee/zest@2/dist/ink.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tasteee/zest@2/dist/fonts.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@tasteee/zest@2/dist/zest.js"></script>
+\`\`\``),
+	usage('html', 'Plain HTML', 'Set attributes and listen for DOM events.',
+		'Use kebab-case attributes. A bare `is-loading` enables loading. Remove the attribute or set `button.isLoading = false` to stop it. Assign arrays as properties after registration.'),
+	usage('react', 'React', 'Choose wrappers or raw JSX tags.',
+		'React 18 and 19 wrappers from `@tasteee/zest/react` accept `<ZButton isLoading={saving}>Save</ZButton>` and `<ZSelect onChange={handleChange} />`. For React 19 raw tags, register before rendering and use lowercase event names.',
+		'.react.tsx', 'tsx'),
+	usage('svelte', 'Svelte', 'Bind Svelte 5 state to custom elements.',
+		'Register elements before mount. Bind Booleans as properties, e.g. `isLoading={saving}`. Listen with `onchange`.',
+		'.svelte', 'svelte'),
+	usage('vue', 'Vue', 'Configure Vue 3 and bind properties.',
+		'In @vitejs/plugin-vue set `template.compilerOptions.isCustomElement` to `tag => tag.startsWith("z-")`. Register before mounting. Use `:isLoading.prop="saving"` for dynamic Booleans and `@change` for events.',
+		'.vue', 'vue'),
+	usage('solid', 'Solid', 'Pass signals and arrays to custom elements.',
+		'Bind properties with `prop:`, e.g. `prop:isLoading={saving()}`. Read `event.detail.value` in the change handler.',
+		'.solid.tsx', 'tsx'),
+	guide('theming', 'Theming', 'Override global, scoped and component tokens.',
+		`Load overrides after ink.css. Set base values on :root. Add data-zest-scope to a container to recompute derived scales there. Use data-theme="light" or "dark" to switch palettes and data-density="compact" to reduce control heights.
+
+\`\`\`css
+:root {
+  --base-radius: 0.5rem;
+  --accent-primary: #2563eb;
+}
+
+z-input { --z-input-radius: var(--radius-full); }
+z-card::part(title) { letter-spacing: -0.02em; }
+\`\`\`
+
+For Tailwind v4, import tailwindcss, @tasteee/zest/ink.css and @tasteee/zest/tailwind.css in that order.
+See /docs/guide/theming for the searchable token list and /studio for CSS export.
+
+${formatTokenTable(['--base-neutral-', '--shadow-', '--layer-'], 'Neutrals, shadows and stacking')}`),
+	guide('ssr', 'Server rendering', 'Reserve space and render shadow templates before registration.',
+		`Include @tasteee/zest/ssr.css in the initial styles, or insert getFoucStyleTag() from @tasteee/zest/ssr in the document head. To add placeholders, process the rendered body on the server:
 
 \`\`\`ts
-// vite.config.ts
-import vue from '@vitejs/plugin-vue'
-
-export default {
-  plugins: [
-    vue({
-      template: {
-        compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('z-')
-        }
-      }
-    })
-  ]
-}
+import { injectDeclarativeShadowDom } from '@tasteee/zest/ssr'
+const body = injectDeclarativeShadowDom(renderedAppHtml)
 \`\`\`
 
-## Template usage
+Register the elements in the browser for interaction.`),
+	guide('typescript', 'TypeScript', 'Enable template and JSX checks.',
+		`React wrappers include types. For raw React 19 JSX, add the following to a .d.ts file included by tsconfig.json:
 
-\`\`\`vue
-<script setup lang="ts">
-import '@tasteee/zest'
-import { ref } from 'vue'
+\`\`\`ts
+/// <reference types="@tasteee/zest/react" />
+\`\`\`
 
-const items = [
-  { value: 'inbox', label: 'Inbox' },
-  { value: 'drafts', label: 'Drafts' }
+For Vue use @tasteee/zest/vue in src/env.d.ts. For Svelte 5 use @tasteee/zest/svelte in src/app.d.ts.
+For Solid augment JSX.IntrinsicElements in the solid-js module with the tags and props you use.
+Use type-only imports such as import type { SidebarEntryT } from '@tasteee/zest'.`)
 ]
-const value = ref('inbox')
-const handleSelect = (event: CustomEvent<{ value: string }>) => {
-  value.value = event.detail.value
-}
-</script>
-
-<template>
-  <z-sidebar :value="value" :items="items" @select="handleSelect"></z-sidebar>
-  <z-button kind="outline" is-loading>Saving</z-button>
-</template>
-\`\`\`
-
-## Rules for Vue 3
-
-- Use kebab-case for static attributes (\`is-loading\`) and camelCase for dynamic bindings (\`:items\`, \`:isOpen\`, or \`:items.prop="items"\`).
-- Listen with \`@select\`, \`@change\`, etc. and read \`event.detail\`.
-- Add \`/// <reference types="@tasteee/zest/vue" />\` to \`src/env.d.ts\` for Volar / \`vue-tsc\` autocomplete and type checking.`
-	},
-	{
-		slug: 'solid',
-		label: 'Solid',
-		group: 'Usage',
-		summary: 'Using Zest in Solid 1 and Solid 2: kebab-case static attributes, prop: dynamic bindings, and camelCase event handlers.',
-		body: `# Zest — Solid Usage
-
-- **Docs route:** \`/docs/guide/solid\`
-
-\`\`\`tsx
-import '@tasteee/zest'
-import { createSignal } from 'solid-js'
-
-const items = [
-  { value: 'inbox', label: 'Inbox' },
-  { value: 'drafts', label: 'Drafts' }
-]
-
-export const Inbox = () => {
-  const [value, setValue] = createSignal('inbox')
-  const handleSelect = (event: CustomEvent<{ value: string }>) => setValue(event.detail.value)
-
-  return (
-    <>
-      <z-sidebar prop:value={value()} prop:items={items} onSelect={handleSelect} />
-      <z-button kind="outline" is-loading="">Saving</z-button>
-    </>
-  )
-}
-\`\`\`
-
-## Rules for Solid 1 & 2
-
-- Write static options as plain kebab-case string attributes (\`kind="outline"\`, \`is-loading=""\`).
-- Pass dynamic values, arrays, and objects with \`prop:\` and camelCase property names (\`prop:items\`, \`prop:isOpen\`).
-- Use camelCase event handlers (\`onSelect\`, \`onChange\`) and read \`event.detail\`.`
-	},
-	{
-		slug: 'theming',
-		label: 'Theming',
-		group: 'Configuration',
-		summary: 'Retheming Zest: base dials, accent colors, 6 theme presets, structural identity dials, ::part(), --z-* tokens, scoped themes, compact density, and Tailwind CSS v4.',
-		body: `# Zest — Theming
-
-- **Docs route:** \`/docs/guide/theming\`
-
-Every element reads its appearance from CSS custom properties in \`@tasteee/zest/ink.css\` (or \`@tasteee/zest/tokens.css\` without document resets).
-
-## Base dials
-
-\`\`\`css
-:root {
-  --base-neutral-hue: 146.4;
-  --base-neutral-chroma: 0.0137;
-  --base-radius: 0.625rem;
-  --base-spacing: 0.25rem;
-  --base-font-size: 16px;
-  --accent-primary: #2563eb;
-  --accent-secondary: oklch(0.72 0.19 295);
-  --accent-tertiary: oklch(0.75 0.18 355);
-}
-\`\`\`
-
-## Drop-in Theme Presets
-
-Import a single preset stylesheet after \`ink.css\`, or import \`@tasteee/zest/themes/presets.css\` and set \`data-zest-preset="<name>"\` on \`<html>\` or a container:
-
-| Preset | Import | Description |
-| --- | --- | --- |
-${themePresets.map((p) => `| \`${p.name}\` | \`${p.importPath}\` | ${escapeTableCell(p.summary)} |`).join('\n')}
-
-## Structural Visual-Identity Dials (Rule 33)
-
-Zest is flat and hairline-bordered by default. Override these tokens to change the material identity globally or in a scoped region:
-
-\`\`\`css
-:root {
-  --control-surface: var(--surface-default); /* default: transparent */
-  --control-border-width: 1.5px;             /* default: 1px */
-  --card-surface: var(--surface-default);    /* default: transparent */
-  --card-shadow: var(--shadow-card);         /* default: none */
-  --focus-ring-offset: 2px;                  /* default: 0px */
-  --icon-stroke-width: 1.5;                  /* default: 2 */
-}
-\`\`\`
-
-Form controls also support \`kind="outline | filled | subtle | ghost"\`, and \`z-card\` supports \`kind="outline | filled | subtle | elevated"\`.
-
-## Styling Shadow DOM (\`::part()\` & \`--z-*\` tokens)
-
-Every public element exposes \`::part(base)\` plus semantic parts (\`control\`, \`trigger\`, \`panel\`, \`header\`, \`title\`, \`description\`, \`body\`, \`footer\`, \`label\`, \`icon\`, \`option\`, \`row\`, \`cell\`, \`close\`) and \`--z-<component>-*\` tokens:
-
-\`\`\`css
-z-card::part(title) { letter-spacing: -0.02em; }
-z-input { --z-input-radius: var(--radius-full); }
-\`\`\`
-
-Floating z-index layers use \`--layer-toolbar\` (40), \`--layer-menu\` (50), \`--layer-overlay\` (60), and \`--layer-toast\` (1000).
-
-## Light, Dark, Scoped Themes, and Compact Density
-
-- Dark is default. Set \`data-theme="light"\` on \`<html>\` or any subtree, or use \`<z-theme-switcher>\`.
-- To override \`--base-radius\`, \`--base-spacing\`, or \`--base-font-size\` on a subtree, add \`data-zest-scope\` so derived tokens re-evaluate inside that subtree.
-- Add \`data-density="compact"\` on dense editor/studio regions (14px base font, 24/28/30/40px control heights).
-
-## Tinting Colors (Rule 24)
-
-Mix against \`transparent\` in \`oklch\`, or against an opaque neutral in \`oklab\`:
-
-\`\`\`css
-/* Correct */
-background: color-mix(in oklch, var(--accent-secondary) 12%, transparent);
-background: color-mix(in oklab, var(--accent-secondary) 12%, var(--surface-default));
-\`\`\`
-
-## Tailwind CSS v4 Bridge
-
-\`\`\`css
-@import "tailwindcss";
-@import "@tasteee/zest/ink.css";
-@import "@tasteee/zest/tailwind.css";
-\`\`\`
-
-Utilities like \`bg-surface-default\`, \`text-text-primary\`, \`border-border-default\`, \`bg-accent-secondary\`, \`rounded-md\`, and \`p-4\` dynamically follow dark/light themes, presets, scopes, and compact density.`
-	},
-	{
-		slug: 'theme-studio',
-		label: 'Theme Studio',
-		group: 'Configuration',
-		summary: 'Interactive Theme & Density Studio for tuning neutral hue/chroma, accents, surface material, radius, font stack, and exporting theme.css or Tailwind @theme.',
-		body: `# Zest — Theme Studio
-
-- **Docs route:** \`/docs/guide/theme-studio\`
-
-The interactive Theme Studio in the docs lets you configure and export a complete \`theme.css\` or Tailwind CSS v4 \`@theme\` override sheet controlling:
-
-- **Theme preset:** Ink (default), Editorial, Haze, Soft Elevated, Studio, Brutalist, High Contrast
-- **Neutral ramp:** \`--base-neutral-hue\`, \`--base-neutral-chroma\`
-- **Accents:** \`--accent-primary\`, \`--accent-secondary\`, \`--accent-tertiary\`
-- **Structural material dials:** \`--control-surface\`, \`--control-border-width\`, \`--card-surface\`, \`--card-shadow\`, \`--focus-ring-offset\`, \`--icon-stroke-width\`
-- **Scale & density:** \`--base-radius\`, \`--base-spacing\`, \`--base-font-size\`, \`data-density="compact"\`
-- **Typography:** \`--base-sans-font-family\`, \`--base-mono-font-family\`, \`--base-serif-font-family\`, \`--font-heading-weight\``
-	},
-	{
-		slug: 'typescript',
-		label: 'TypeScript',
-		group: 'Configuration',
-		summary: 'Self-contained TypeScript declarations for React, Vue (Volar), Svelte (svelte-check), and Solid.',
-		body: `# Zest — TypeScript Setup
-
-- **Docs route:** \`/docs/guide/typescript\`
-
-All public \`.d.ts\` files are self-contained with zero runtime dependencies (Atomico types are stripped at build time) and zero \`unknown\` prop/event fallbacks.
-
-| Setup | Configuration |
-| --- | --- |
-| React wrappers (\`@tasteee/zest/react\`) | Automatic — import \`ZButton\`, \`ZSelect\`, \`ZTable\`, etc. directly |
-| React raw \`<z-*>\` JSX | Add \`/// <reference types="@tasteee/zest/react" />\` in \`src/zest.d.ts\` |
-| Vue 3 / Volar / \`vue-tsc\` | Add \`/// <reference types="@tasteee/zest/vue" />\` in \`src/env.d.ts\` |
-| Svelte 5 / \`svelte-check\` | Add \`/// <reference types="@tasteee/zest/svelte" />\` in \`src/app.d.ts\` |
-| Plain HTML / JS | No setup needed |
-
-> **Important:** Do NOT set \`"compilerOptions": { "types": ["@tasteee/zest/react"] }\` in \`tsconfig.json\` unless you manage your full \`@types/*\` list manually — setting \`types\` disables automatic loading of \`@types/node\`, etc. Use a triple-slash reference in a \`.d.ts\` file included by \`tsconfig.json\` instead.
-
-## Exported data & event types
-
-All array, object, and event payload types (\`ToastOptionsT\`, \`HideToastT\`, \`TableColumnT\`, \`TableRowT\`, \`SidebarEntryT\`, \`TreeNodeT\`, \`NestedOptionT\`, \`ColorDetailT\`, \`RangeValueT\`, \`MenuRowT\`, etc.) are exported from both \`@tasteee/zest\` and \`@tasteee/zest/react\`.`
-	}
-]
-
-// ── Foundations pages content ─────────────────────────────────
 
 const FOUNDATIONS_PAGES = [
 	{
 		slug: 'principles',
 		label: 'Principles',
-		group: 'Design language',
-		summary: 'Core design and architectural principles: flat border-first surfaces, OKLCH dark/light, one typeface, deliberate accents, and single source of truth.',
-		body: `# Zest — Design Principles & Architecture
+		summary: 'Choose surface depth, action priority, color roles and heading levels.',
+		body: `# Zest — Principles
 
-- **Docs route:** \`/docs/foundations/principles\`
+/docs/foundations/principles
 
-## Visual principles
-
-1. **Flat, with shadows only where something floats:** Resting UI (cards, fields, buttons, switches) is a surface + 1px border (\`--border-default\`), no shadow. Floating overlays use \`--shadow-overlay\` (menus, popovers, tooltips, toasts) and \`--shadow-modal\` (dialogs, sheets, drawers). Opt-in elevation is available via structural dials (\`--card-shadow\`, \`kind="elevated"\`).
-2. **Dark and light, OKLCH throughout:** Dark is default; light activates via \`data-theme="light"\` or \`<z-theme-switcher>\`.
-3. **One typeface, one scale:** Google Sans for UI & headings, DM Mono for code/tokens/mono readouts.
-4. **Use accent tones deliberately:** \`tone="primary | secondary | tertiary"\` for emphasis; \`tone="danger"\` is reserved exclusively for destructive actions and error states.
-5. **Tokens, not literals:** Every color, space, radius, font size, and duration reads \`var(--token)\`.
-
-${AI_COMPOSITION_RULES}`
+- Separate resting surfaces with borders. Use --shadow-overlay for anchored menus and --shadow-modal for dialogs.
+- Give the primary action a solid fill. Reserve danger for destructive actions and errors.
+- Use color roles such as --text-secondary so text follows the theme.
+- Set tag on z-heading to preserve the page outline independently of size.`
 	},
 	{
 		slug: 'color',
@@ -1071,7 +582,7 @@ ${formatTokenTable(['--line-height-'], 'Line Height Tokens')}`
 
 ## Numeric spacing attributes (Rule 30)
 
-All layout primitives (\`z-box\`, \`z-row\`, \`z-column\`, \`z-grid\`, \`z-center\`, \`z-surface\`, \`z-card\`, \`z-section\`) accept **numeric spacing steps** (\`gap="0"\`, \`gap="2"\`, \`gap="4"\`, \`padding="6"\`, \`padding-x="4"\`, \`padding-y="3"\`) mapping 1:1 to \`--space-N\` (\`N × --base-spacing\`, default \`0.25rem = 4px\`), or any CSS length. Never use \`xs..xl\` keywords for spacing or \`inset*\` attributes.
+For z-row, z-column and z-grid, set gap between children and padding inside the container. Use a step such as 3 or 1-5, or a CSS length such as 6px.
 
 ${formatTokenTable(['--base-spacing', '--base-radius', '--space-', '--radius-'], 'Spacing & Radius Tokens')}
 
@@ -1093,7 +604,7 @@ Layout primitives arrange content only; they never carry form field semantics (R
 - \`z-column\`: Vertical flex container (\`gap\`, \`aligns-x\`, \`aligns-y\`, \`is-full-width\`).
 - \`z-grid\`: CSS Grid container (\`columns\`, \`min-column-width\`, \`gap\`, responsive column props).
 - \`z-center\`: Centers children horizontally/vertically.
-- \`z-spacer\`: Flexible space (\`can-grow\` pushes trailing siblings to the end of a row).
+- \`z-spacer\`: Flexible space (\`can-grow\` pushes trailing siblings to the end of a row). To show outlines, load \`:root { --z-spacer-debug: 1; }\` in development CSS only.
 - \`z-aspect-ratio\`: Locks child media to an aspect ratio.
 - \`z-visually-hidden\`: Screen-reader-only utility.
 - \`z-container\`, \`z-section\`, \`z-surface\`, \`z-card\`, \`z-bento-grid\`, \`z-scroll-area\`, \`z-chassis\`, \`z-resizable-panels\`: Higher-level structural containers.`
@@ -1107,7 +618,7 @@ Layout primitives arrange content only; they never carry form field semantics (R
 
 - **Docs route:** \`/docs/foundations/motion\`
 
-All entrances and exits share one scale. Under \`prefers-reduced-motion: reduce\`, \`--motion-travel\` becomes \`0\`, scale transitions collapse, and theme fades turn instant.
+Under \`prefers-reduced-motion: reduce\`, \`--motion-travel\` becomes \`0\`, scale transitions collapse, and theme fades turn instant.
 
 ${formatTokenTable(['--motion-', '--ease-', '--theme-fade-'], 'Motion Tokens')}`
 	},
@@ -1115,95 +626,45 @@ ${formatTokenTable(['--motion-', '--ease-', '--theme-fade-'], 'Motion Tokens')}`
 		slug: 'accessibility',
 		label: 'Accessibility',
 		group: 'Practice',
-		summary: 'Accessibility guarantees: ARIA semantics, keyboard navigation, roving tabindex, focus trapping, coarse-pointer touch targets, and field-link contracts.',
+		summary: 'Check accessible names, focus order, validation and reduced motion.',
 		body: `# Zest — Accessibility
 
-- **Docs route:** \`/docs/foundations/accessibility\`
+/docs/foundations/accessibility
 
-Accessibility is a system invariant (Architecture §6):
-
-- **Labeling:** \`z-field\` connects its visible label, description, and validation message to the control across shadow boundaries via the public \`field-link\` contract. Standalone controls accept \`aria-label\` / \`aria-labelledby\`.
-- **Validation:** Controls expose \`:state(invalid)\` and \`:state(user-invalid)\` via \`ElementInternals.states\`, binding \`aria-invalid\` to \`user-invalid\`.
-- **Keyboard & roving focus (Rule 23):** Composite groups (\`z-radio-group\`, \`z-tabs\`, \`z-toggle-button-group\`, \`z-toolbar\`, \`z-menubar\`, \`z-menu\`, \`z-tree\`) act as a single tab stop with arrow-key navigation.
-- **Modals & overlays:** \`z-dialog\`, \`z-alert-dialog\`, \`z-sheet\`, and \`z-drawer\` trap Tab focus, restore focus on close, and respect \`Escape\` (unless \`is-static\`). \`z-tooltip\` is WCAG 1.4.13 hoverable and dismissible via \`Escape\`.
-- **Touch targets (WCAG 2.2):** On \`@media (pointer: coarse)\`, compact \`xs\`/\`sm\` interactive controls expand their invisible hit area via \`::after { inset: -6px }\`.
-- **Misuse reporting (Rule 21):** Invalid compositions (e.g. \`z-field\` with 0 or >1 controls, or conflicting \`aria-label\`) emit a clear \`console.warn\` via \`reportMisuse\`.`
+- Wrap a single input in z-field. Check that clicking the label focuses the control and its accessible name matches the visible label.
+- Name icon-only buttons with aria-label. Hide decorative glyphs with aria-hidden="true".
+- Test Tab order, arrow navigation in toolbars and Escape returning focus from a dialog.
+- Submit an empty required field. Check the validation message with a screen reader.
+- Test focus rings in both themes and enable reduced motion when checking custom transitions.`
 	},
 	{
 		slug: 'patterns',
 		label: 'Patterns',
-		group: 'Practice',
-		summary: 'Standard Zest composition patterns: trigger slot, labeled field, card grid, toolbar with trailing actions, and destructive confirmation.',
-		body: `# Zest — Composition Patterns
+		summary: 'Handle server errors and confirm destructive actions.',
+		body: `# Zest — Patterns
 
-- **Docs route:** \`/docs/foundations/patterns\`
+/docs/foundations/patterns
 
-## 1. The trigger slot (all overlays)
-
-Every overlay (\`z-dialog\`, \`z-alert-dialog\`, \`z-sheet\`, \`z-drawer\`, \`z-popover\`, \`z-menu\`, \`z-tooltip\`, \`z-hover-card\`, \`z-command\`) takes \`slot="trigger"\` for its opener and default children for its panel:
-
-\`\`\`html
-<z-dialog heading="Edit profile">
-  <z-button slot="trigger" kind="solid">Open dialog</z-button>
-  <p>Dialog body content.</p>
-</z-dialog>
-\`\`\`
-
-## 2. Labeled form field
-
-\`\`\`html
-<z-field label="Email" description="We'll never share this.">
-  <z-input name="email" type="email" placeholder="you@example.com" is-required></z-input>
-</z-field>
-\`\`\`
-
-With async/server validation error and optional actionable link:
+## Show a server error until the next edit
 
 \`\`\`html
 <z-field label="Email">
-  <z-input name="email" custom-validity="That email is already registered."></z-input>
-  <z-link slot="error-action" href="/sign-in">Sign in instead</z-link>
+  <z-input id="email" name="email" type="email" is-required></z-input>
+  <z-link slot="error-action" href="/sign-in">Sign in</z-link>
 </z-field>
 \`\`\`
 
-## 3. Card grid
-
-\`\`\`html
-<z-grid columns="2" gap="3">
-  <z-card is-reactive gap="2">
-    <z-heading size="xs" tag="h3">One</z-heading>
-    <z-text size="sm" color="muted">Card content</z-text>
-  </z-card>
-  <z-card is-reactive gap="2">
-    <z-heading size="xs" tag="h3">Two</z-heading>
-    <z-text size="sm" color="muted">Card content</z-text>
-  </z-card>
-</z-grid>
+\`\`\`js
+const email = document.querySelector('#email')
+email.setCustomValidity('This email is already registered.')
+email.addEventListener('input', () => email.setCustomValidity(''), { once: true })
 \`\`\`
 
-## 4. Toolbar with trailing actions
+## Confirm a destructive action
 
-\`\`\`html
-<z-row gap="3" aligns-y="center" is-full-width>
-  <z-heading size="xs" tag="h3">Project Alpha</z-heading>
-  <z-spacer can-grow></z-spacer>
-  <z-button kind="outline" size="sm">Cancel</z-button>
-  <z-button tone="secondary" kind="solid" size="sm">Save</z-button>
-</z-row>
-\`\`\`
+Run the request only on confirm. Closing the dialog also occurs on cancel.
 
-## 5. Destructive confirmation
-
-\`\`\`html
-<z-alert-dialog
-  tone="danger"
-  heading="Delete project?"
-  description="This permanently removes the project and all of its data."
-  confirm-label="Delete"
->
-  <z-button slot="trigger" kind="outline" tone="danger">Delete…</z-button>
-</z-alert-dialog>
-\`\`\``
+${renderDemoMarkdown(readDemo('z-alert-dialog/perform-the-action-only-after'))}`
 	}
 ]
 
@@ -1236,9 +697,7 @@ const buildElementPageMarkdown = (tag) => {
 		`> ${description}`,
 		'',
 		`- **Category:** ${group}`,
-		`- **Docs route:** \`/docs/elements/${tag}\``,
-		`- **Subpath import:** \`import '@tasteee/zest/${tag}'\``,
-		`- **React wrapper:** \`import { ${toPascalCase(tag)} } from '@tasteee/zest/react'\``
+		`- **Docs route:** \`/docs/elements/${tag}\``
 	]
 	if (partTags.length) {
 		lines.push(`- **Child elements documented here:** ${partTags.map((t) => `\`${t}\``).join(', ')}`)
@@ -1285,7 +744,17 @@ const buildElementsIndexMarkdown = () => {
 	const lines = [
 		`# Zest — All Elements (${totalPublicElements} public elements)`,
 		'',
-		'> Complete catalog of Zest custom elements grouped by category. Every element is also available as a tree-shaken subpath (`@tasteee/zest/<tag>`) and as a typed React wrapper (`@tasteee/zest/react`).',
+		'Register every element in the browser:',
+		'', '```js', allImports, '```', '',
+		'Or import every tag in your markup, including children such as z-tab inside z-tabs.',
+		'Each element loads its internal dependencies and component styles. Use tokens.css instead of ink.css to keep existing page styles. Skip fonts.css if you supply your own fonts.',
+		'', '```js',
+		"import '@tasteee/zest/ink.css'",
+		"import '@tasteee/zest/fonts.css'",
+		"import '@tasteee/zest/z-field'",
+		"import '@tasteee/zest/z-input'",
+		"import '@tasteee/zest/z-button'",
+		'```',
 		''
 	]
 	for (const group of elementGroups) {
@@ -1305,7 +774,7 @@ const buildBlocksIndexMarkdown = () => {
 	const lines = [
 		`# Zest — All Blocks (${allBlocks.length} recipes)`,
 		'',
-		'> Production-ready UI recipes composed from Zest elements. Copy, paste, and adapt.',
+		'> Each recipe includes the markup and any scripts or styles it needs.',
 		''
 	]
 	for (const group of blockGroups) {
@@ -1324,19 +793,16 @@ const buildLlmsIndex = () => {
 	const lines = [
 		`# Zest (@tasteee/zest)`,
 		'',
-		`> Zest v${pkg.version} is a framework-agnostic web component library and design system (${totalPublicElements} public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19 (with auto-generated wrappers), Vue 3 (Volar), Svelte 5, Solid, and SSR/Declarative Shadow DOM.`,
+		`> Zest v${pkg.version} is a design system of ${totalPublicElements} framework-agnostic web components.`,
 		'',
 		`- **Full single-file reference:** [llms-full.txt](llms-full.txt) — Complete guide, architecture rules, design tokens, all ${totalPublicElements} element APIs with examples, and all ${allBlocks.length} block recipes.`,
 		`- **Install:** \`pnpm add @tasteee/zest\` · \`import '@tasteee/zest/ink.css'\` · \`import '@tasteee/zest'\` (or tree-shaken \`@tasteee/zest/z-button\` / \`@tasteee/zest/react\`).`,
 		'',
-		'## Essential Rules for AI Code Generation',
+		'## Using elements',
 		'',
-		'- **Boolean attributes always use a question prefix** (`is-disabled`, `is-required`, `is-loading`, `is-open`, `is-checked`, `is-full-width`, `can-clear`, `does-wrap`) and default to `false`. Never use bare `disabled`, `required`, `loading`, or `open`.',
-		'- **Wrap form controls in `<z-field label="...">`:** `z-field` owns visible label, description, and error display; the control owns value, `name`, `size`, `is-required`, `is-disabled`, `is-readonly`, and `custom-validity`. Never put `label` on `z-input`/`z-select`/`z-textarea`/`z-slider`, and never use `is-invalid` or field `error`.',
-		'- **One slot vocabulary:** Row-edge & field-region slots are ONLY `start`, `end`, `center`, `below`, and `value` (never `prefix`/`suffix`/`leading`/`trailing`). All overlays use `slot="trigger"` for their opener.',
-		'- **Numeric spacing only:** Layout props (`gap`, `padding`, `padding-x`, `padding-y`) take numeric `--space-N` steps (`gap="2"`, `padding="4"`) or CSS lengths — never `xs..xl` keywords and never `inset*`.',
-		'- **Distinct roles:** `z-badge` is read-only; `z-chip` is interactive/toggle/removable; `z-alert` is compact live status; `z-callout` is static prose (`role="note"`). Color emphasis uses `tone="primary | secondary | tertiary | success | warning | danger"` (never `accent`).',
-		'- **Styling shadow DOM:** Use `::part(base)` and canonical semantic parts, `--z-<component>-*` component tokens, and `--layer-*` z-index tokens.',
+		'- Use HTML attributes such as `is-loading` and camelCase properties such as `isLoading`. Check the element API for defaults.',
+		'- Put the visible label on `z-field`. Put `name`, `size`, `is-required` and `custom-validity` on its control.',
+		'- Use numeric spacing steps or CSS lengths for gap and padding. Check the element’s slots and parts before customizing it.',
 		'',
 		'## Guide',
 		'',
@@ -1394,7 +860,7 @@ const buildLlmsFull = (elementPageContents, blockPageContents) => {
 	const parts = [
 		`# Zest (@tasteee/zest) v${pkg.version} — Complete LLM Reference`,
 		'',
-		`> Auto-generated single-file reference for AI coding assistants. Covers installation, framework usage (HTML, React 18/19, Vue 3, Svelte 5, Solid, TypeScript, SSR/DSD), architectural rules (Rules 1–33), design tokens, all ${totalPublicElements} public custom elements with full API tables and examples, and all ${allBlocks.length} block recipes.`,
+		`> Includes setup, design tokens, ${totalPublicElements} element APIs, ${allBlocks.length} recipes and the architecture specification.`,
 		'',
 		'---',
 		'',

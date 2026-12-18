@@ -5,22 +5,22 @@ export const ZCardDoc = () => (
 	<ComponentDoc
 		tag="z-card"
 		category="Foundations"
-		description="A bordered grouping for content that needs to read as one object. It brings no shadow or default padding; compose its interior intentionally."
+		description="Group information about one object, such as a project and its actions. Use z-surface when you only need a background."
 	>
 		<DocExample
 			demo="z-card/a-compact-project-summary"
-			title="A compact project summary"
-			description="Use a card when the whole group is one target or one record."
+			title="Group a project summary"
+			description="Set gap on the card to separate its children."
 		/>
 		<DocExample
 			demo="z-card/make-a-card-interactive"
-			title="Make a card interactive"
-			description="Hover treatment is only for a card whose entire surface is actionable."
+			title="Add hover feedback"
+			description="The is-reactive flag changes the appearance on hover. Supply a link or button for the action."
 		/>
 		<DocExample
 			demo="z-card/use-plain-layout-for-ordinary"
-			title="Use plain layout for ordinary sections"
-			description="Do not wrap every related sentence in a card. A heading and spacing are often enough."
+			title="Group content without a border"
+			description="Use a column to keep a heading and its supporting copy together."
 		/>
 	</ComponentDoc>
 )

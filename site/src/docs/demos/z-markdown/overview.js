@@ -1,7 +1,7 @@
 const markdown = document.querySelector('#markdown')
 markdown.content = `# Release notes
 
-Zest is **framework-agnostic**. It works in plain HTML, React or anywhere else.
+The editor now supports **tables** in release notes.
 
 - Lists
 - Tables

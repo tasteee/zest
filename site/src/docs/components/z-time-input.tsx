@@ -5,7 +5,7 @@ export const ZTimeInputDoc = () => (
 	<ComponentDoc
 		tag="z-time-input"
 		category="Forms"
-		description="A form-associated time picker with 12h/24h formatting, step/min/max constraints, and keyboard-accessible time selection."
+		description="Collect a time of day without a date, such as opening hours. For a specific appointment, use z-datetime-input."
 	>
 		<DocExample
 			demo="z-time-input/overview"

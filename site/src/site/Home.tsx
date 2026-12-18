@@ -3,6 +3,7 @@ import { Link, useLocation } from 'wouter'
 import { ArrowRight, List, MagnifyingGlass } from '@phosphor-icons/react'
 import zestPackage from '@tasteee/zest/package.json'
 import { ColorPalette } from '@app/docs/ColorPalette'
+import { FRAMEWORK_LABELS, useFramework } from '@app/docs/frameworks/framework-storage'
 import { SECTIONS, pagesOf } from '@app/docs/nav'
 import { primeRoll } from '@app/site/Roll'
 import {
@@ -111,6 +112,7 @@ const HomeSearch = ({
 
 export const Home = () => {
 	const [, navigate] = useLocation()
+	const framework = useFramework()
 	const [isSearchOpen, setIsSearchOpen] = useState(false)
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 	const sheetRef = useRef<HTMLElement>(null)
@@ -131,7 +133,6 @@ export const Home = () => {
 
 	return (
 		<div className="HomePage">
-			{/* 1. Focused header */}
 			<div className="HomeTopbarBand">
 				<header className="DocsTopbar HomeTopbar">
 					<button
@@ -149,10 +150,11 @@ export const Home = () => {
 					</Link>
 
 					<nav className="DocsSections HomeNavLinks" aria-label="Primary navigation">
-						<Link href="/docs/guide/introduction">Docs</Link>
-						<Link href="/docs/elements">Components</Link>
-						<Link href="/docs/blocks">Blocks</Link>
-						<Link href="/docs/foundations/principles">Foundations</Link>
+						{SECTIONS.map((section) => (
+							<Link key={section.id} href={`/docs/${section.id}`}>
+								{section.label}
+							</Link>
+						))}
 					</nav>
 
 					<div className="DocsTopbarEnd">
@@ -175,27 +177,26 @@ export const Home = () => {
 			</div>
 
 			<main className="HomeMain">
-				{/* 1. Editorial Hero */}
 				<section className="HomeHero" aria-labelledby="hero-heading">
 					<div className="HomeHeroGridBg" aria-hidden="true" />
 					<div className="HeroCopy">
 						<h1 id="hero-heading">
-							Crafted web components <br />
-							built to <em>outlast your stack.</em>
+							Web components that <br />
+							look like <em>you built them.</em>
 						</h1>
 
 						<p className="HeroLede">
-							143 accessible custom elements with zero runtime dependencies. Built as one cohesive system
-							on an OKLCH token foundation—ready to take on your own brand identity in any framework.
+							Zest works with any framework or plain HTML and has zero runtime dependencies.
+							Use our light and dark themes as they are, or make them yours with a few CSS variables.
 						</p>
 
 						<div className="HeroActions">
 							<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
-								Get started
+								Install Zest
 								<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
 							</z-button>
-							<z-button size="lg" kind="outline" onClick={() => go('/docs/elements')}>
-								Browse components
+							<z-button size="lg" kind="outline" onClick={() => go('/studio')}>
+								Try Theme Studio
 							</z-button>
 							<div className="HeroInstall">
 								<z-copy-field value="pnpm add @tasteee/zest" />
@@ -204,35 +205,30 @@ export const Home = () => {
 					</div>
 				</section>
 
-				{/* 2. Live Component Dreamscape (horizontal scrolling interactive elements) */}
 				<LiveComponentShowcase />
 
-				{/* 3. Explore by Category (uniform 4-column visual card grid) */}
 				<CategoryDirectory />
 
-				{/* 4. Framework Portability & Brand Adaptation */}
 				<FrameworkBand />
 
-				{/* 5. Architectural Selling Point Blocks */}
 				<SellingPointsBand />
 
-				{/* 6. Editorial Closing Band */}
 				<section className="HomeClosing" aria-labelledby="closing-heading">
 					<div className="HomeClosingCopy">
 						<h2 id="closing-heading" className="HomeSectionHeading">
-							Start with one element.
+							Borrow our settings panel.
 						</h2>
 						<p>
-							Import the whole catalog or tree-shake down to individual custom elements in plain HTML,
-							React, Vue, Svelte, or Solid.
+							The tabs and notification switches already work. Copy the {FRAMEWORK_LABELS[framework]} example and connect the Save button to your API.
 						</p>
 					</div>
 					<div className="HomeClosingActions">
-						<div className="HomeCopyFieldWrap">
-							<z-copy-field value="pnpm add @tasteee/zest" />
-						</div>
-						<Link className="HomeTextLink" href="/docs/guide/installation">
-							Installation guide <ArrowRight size={16} weight="bold" aria-hidden="true" />
+						<z-button size="lg" tone="primary" onClick={() => go('/docs/blocks/settings-panel')}>
+							Try the settings panel
+							<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
+						</z-button>
+						<Link className="HomeTextLink" href="/docs/blocks">
+							Browse all blocks <ArrowRight size={16} weight="bold" aria-hidden="true" />
 						</Link>
 					</div>
 				</section>
@@ -255,10 +251,11 @@ export const Home = () => {
 
 						<nav aria-label="Footer navigation">
 							<z-row alignsY="center" gap="5" doesWrap>
-								<Link href="/docs/guide/introduction" className="HomeFooterLink">Docs</Link>
-								<Link href="/docs/elements" className="HomeFooterLink">Components</Link>
-								<Link href="/docs/blocks" className="HomeFooterLink">Blocks</Link>
-								<Link href="/docs/foundations/principles" className="HomeFooterLink">Foundations</Link>
+								{SECTIONS.map((section) => (
+									<Link key={section.id} href={`/docs/${section.id}`} className="HomeFooterLink">
+										{section.label}
+									</Link>
+								))}
 								<a href={`${import.meta.env.BASE_URL}llms.txt`} className="HomeFooterLink">llms.txt</a>
 								<a href={GITHUB_URL} target="_blank" rel="noreferrer" className="HomeFooterLink">GitHub</a>
 								<a href={NPM_URL} target="_blank" rel="noreferrer" className="HomeFooterLink">npm</a>
@@ -272,10 +269,11 @@ export const Home = () => {
 			{/* Mobile navigation sheet */}
 			<z-sheet ref={sheetRef as never} side="left" isOpen={isMobileMenuOpen} heading="zest">
 				<nav className="HomeMobileDrawerNav" aria-label="Mobile navigation">
-					<Link href="/docs/guide/introduction" onClick={() => setIsMobileMenuOpen(false)}>Docs</Link>
-					<Link href="/docs/elements" onClick={() => setIsMobileMenuOpen(false)}>Components</Link>
-					<Link href="/docs/blocks" onClick={() => setIsMobileMenuOpen(false)}>Blocks</Link>
-					<Link href="/docs/foundations/principles" onClick={() => setIsMobileMenuOpen(false)}>Foundations</Link>
+					{SECTIONS.map((section) => (
+						<Link key={section.id} href={`/docs/${section.id}`} onClick={() => setIsMobileMenuOpen(false)}>
+							{section.label}
+						</Link>
+					))}
 				</nav>
 			</z-sheet>
 

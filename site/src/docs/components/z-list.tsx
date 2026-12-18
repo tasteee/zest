@@ -6,13 +6,13 @@ export const ZListDoc = () => (
 		tag="z-list"
 		partTags={['z-list-row']}
 		category="Data Display"
-		description="A vertical stack of hairline-divided rows on a card surface. Compose with z-list-row, whose second child grows to fill the row."
+		description="Arrange records in rows with optional leading and trailing content. Use z-table when readers need to compare columns."
 	>
-		<DocExample demo="z-list/rows" title="Rows" description="icon · growing title block · trailing action" />
+		<DocExample demo="z-list/rows" title="Align row actions" description="The second child expands to keep the last action at the edge." />
 		<DocExample
 			demo="z-list/wrapping-content"
-			title="Wrapping content"
-			description="is-wrap drops a child onto its own full-width line"
+			title="Wrap a child"
+			description="Add the is-wrap class to move a child onto its own line."
 		/>
 		<ComponentPart
 			tag="z-list-row"

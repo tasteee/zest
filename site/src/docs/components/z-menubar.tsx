@@ -5,7 +5,7 @@ export const ZMenubarDoc = () => (
 	<ComponentDoc
 		tag="z-menubar"
 		category="Navigation"
-		description="A desktop-grade horizontal menu bar (File / Edit / View) composing z-menu children with roving tabindex, RTL-aware arrow movement, and hover switching."
+		description="Group an application’s commands into persistent menus such as File and Edit. For page destinations, use z-nav-menu."
 	>
 		<DocExample
 			demo="z-menubar/overview"

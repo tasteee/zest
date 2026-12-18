@@ -5,17 +5,17 @@ export const ZRadioGroupDoc = () => (
 	<ComponentDoc
 		tag="z-radio-group"
 		category="Forms"
-		description="A semantic exclusive-choice set that owns value and coordinates z-radio children."
+		description="Ask for one answer from a visible set of options. Use z-select when the list needs to collapse."
 	>
 		<DocExample
 			demo="z-radio-group/ask-one-clear-question"
-			title="Ask one clear question"
-			description="Use label to name the selection set for people using assistive technology."
+			title="Name the group"
+			description="Use aria-label on a standalone group. Give each option a distinct value."
 		/>
 		<DocExample
 			demo="z-radio-group/persist-the-selected-value"
-			title="Persist the selected value"
-			description="Listen on the group rather than every child."
+			title="Save the selection"
+			description="Listen for change on the group and read event.detail.value."
 		/>
 	</ComponentDoc>
 )

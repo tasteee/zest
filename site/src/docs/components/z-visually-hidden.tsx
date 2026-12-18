@@ -5,7 +5,7 @@ export const ZVisuallyHiddenDoc = () => (
 	<ComponentDoc
 		tag="z-visually-hidden"
 		category="Layout"
-		description="A screen-reader-only utility element that keeps content in the accessibility tree while concealing it visually. Set is-focusable for skip links."
+		description="Keep context available to screen readers, such as the item name in a repeated action. Use a focusable skip link for keyboard navigation."
 	>
 		<DocExample
 			demo="z-visually-hidden/overview"

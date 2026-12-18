@@ -5,12 +5,12 @@ export const ZFileAttachmentDoc = () => (
 	<ComponentDoc
 		tag="z-file-attachment"
 		category="Forms"
-		description="A file attachment card with MIME/extension icon or image thumbnail, formatted size, upload progress, error and retry states, download link, remove action, and custom trailing actions slot."
+		description="Show an individual file with upload progress, recovery actions or a download link. Use z-attachment-chip in a compact draft."
 	>
 		<DocExample
 			demo="z-file-attachment/overview"
-			title="Ready, uploading, and error attachment cards"
-			description="Automatic MIME and file-extension icon resolution with optional download, retry, and remove actions."
+			title="Track an upload"
+			description="Set progress while uploading and show a retry action if the transfer fails."
 		/>
 	</ComponentDoc>
 )

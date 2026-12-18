@@ -5,10 +5,8 @@ export const ZDropTargetDoc = () => (
 	<ComponentDoc
 		tag="z-drop-target"
 		category="Specialized"
-		description={
-			'The drop surface for z-draggable. It matches a draggable when their group is equal and accept includes the draggable’s type (or accept is "*"), a mismatched drag over it shows the reject state via data-state="reject".'
-		}
+		description="Mark where a z-draggable item can land. For files dragged from the desktop, use z-dropzone."
 	>
-		<DocExample demo="z-drop-target/overview" title="Overview" description="" />
+		<DocExample demo="z-drop-target/overview" title="Accept a card" description="Choose which types to accept from the same group. A mismatched item puts the target in the reject state." />
 	</ComponentDoc>
 )

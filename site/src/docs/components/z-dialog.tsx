@@ -5,22 +5,22 @@ export const ZDialogDoc = () => (
 	<ComponentDoc
 		tag="z-dialog"
 		category="Overlays"
-		description="A focus-trapped modal for a bounded task that must temporarily take priority. Keep the task short and make leaving predictable."
+		description="Keep focus on a short task without leaving the page. Use z-alert-dialog when the task is simply to confirm or cancel."
 	>
 		<DocExample
 			demo="z-dialog/structure-an-editing-task"
-			title="Structure an editing task"
-			description="The trigger opens the dialog. Place the task in the default slot and persistent commits in the footer slot, where they remain visible while content scrolls."
+			title="Open from a trigger"
+			description="Put the opener in the trigger slot. The dialog provides a close button and closes on Escape or a backdrop click. Set is-static to block Escape and backdrop clicks."
 		/>
 		<DocExample
 			demo="z-dialog/control-state-from-the-application"
-			title="Control state from the application"
-			description="is-open is reflected. Open and close events let the host coordinate routing, unsaved-change state, or returning focus."
+			title="Control a dialog from your app"
+			description="Set isOpen to true to open the dialog and false after a successful save. Listen for close to catch every dismissal, including the built-in close button."
 		/>
 		<DocExample
 			demo="z-dialog/adapt-into-a-mobile-drawer"
-			title="Adapt into a mobile drawer"
-			description="Set drawer-below to automatically transform the modal into a drag-to-dismiss bottom drawer on narrow viewports."
+			title="Switch to a drawer"
+			description="Set drawer-below to use a bottom drawer on narrow screens."
 		/>
 	</ComponentDoc>
 )

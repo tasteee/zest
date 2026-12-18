@@ -14,20 +14,11 @@ import {
 } from '@app/docs/frameworks/framework-storage'
 import { CategoryIllustration } from '@app/site/CategoryIllustrations'
 
-/* ════════════════════════════════════════════════════════════
-   Section 2 — Live Component Dreamscape
-   Sharp left-aligned editorial header + 1x / 2x / 5x scroll
-   speed control, above a clone-free horizontal floating
-   dreamscape of real Zest components. Hover, pointer drag,
-   or focus freezes the drift immediately so every visible
-   element is 100% live and interactive.
-   ════════════════════════════════════════════════════════════ */
-
 const SPEED_STEPS = [1, 2, 5] as const
 
 const DEMO_COLOR_OPTIONS: NestedOptionT[] = [
-	{ value: 'oklch', label: 'OKLCH perceptual' },
-	{ value: 'oklab', label: 'OKLab neutral mix' },
+	{ value: 'oklch', label: 'OKLCH' },
+	{ value: 'oklab', label: 'OKLab' },
 	{ value: 'p3', label: 'Display P3' }
 ]
 
@@ -49,8 +40,8 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 			<z-column gap="4" isFullWidth>
 				<z-calendar value="2026-12-02" tone="secondary" />
 				<z-row alignsX="between" alignsY="center" isFullWidth>
-					<z-status-dot status="online" doesPulse label="Schedule synced" />
-					<z-badge tone="secondary" size="sm">December</z-badge>
+					<z-status-dot status="online" doesPulse label="Calendar synced" />
+					<z-badge tone="secondary" size="sm">Team calendar</z-badge>
 				</z-row>
 			</z-column>
 		)
@@ -60,10 +51,10 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 		width: '20.5rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
-				<z-field label="Exposure">
+				<z-field label="Volume">
 					<z-slider value={68} min={0} max={100} valueSuffix="%" tone="secondary" doesShowValue />
 				</z-field>
-				<z-field label="Frequency window">
+				<z-field label="Frequency range">
 					<z-range
 						value={DEMO_RANGE}
 						handles={DEMO_RANGE_HANDLES}
@@ -74,7 +65,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 						doesShowValue
 					/>
 				</z-field>
-				<z-toggle-button-group value={['grid']} aria-label="Canvas view mode">
+				<z-toggle-button-group value={['grid']} aria-label="Track view">
 					<z-toggle-button-group-item value="list">List</z-toggle-button-group-item>
 					<z-toggle-button-group-item value="grid">Grid</z-toggle-button-group-item>
 					<z-toggle-button-group-item value="board">Board</z-toggle-button-group-item>
@@ -99,33 +90,24 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 		width: '21rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
-				<z-field label="Workspace name">
-					<z-input value="Zest Studio" canClear />
+				<z-field label="Project name">
+					<z-input value="Album artwork" canClear />
 				</z-field>
 				<z-field label="Color space">
 					<z-select value="oklch" options={DEMO_COLOR_OPTIONS} />
 				</z-field>
 				<z-row gap="2" doesWrap isFullWidth>
-					<z-button
-						kind="solid"
-						tone="primary"
-						onClick={() =>
-							toaster.show({
-								tone: 'success',
-								title: 'Published changes',
-								description: 'Live interactive button inside the component stream.'
-							})
-						}
-					>
+					<z-button onClick={() => toaster.show({ tone: 'success', title: 'Artwork published' })}>
 						Publish
 					</z-button>
-					<z-button kind="outline" tone="secondary">Preview</z-button>
-					<z-button kind="soft" tone="tertiary">Draft</z-button>
+					<z-button kind="outline" tone="secondary" onClick={() => toaster.show('Draft saved')}>
+						Save draft
+					</z-button>
 				</z-row>
-				<z-chip-group isMultiple value={['accessible']} aria-label="System highlights">
-					<z-chip value="accessible">Accessible</z-chip>
-					<z-chip value="tree-shaken">Tree-shaken</z-chip>
-					<z-chip value="zero-deps">Zero deps</z-chip>
+				<z-chip-group isMultiple value={['print']} aria-label="Export formats">
+					<z-chip value="print">Print</z-chip>
+					<z-chip value="web">Web</z-chip>
+					<z-chip value="social">Social</z-chip>
 				</z-chip-group>
 			</z-column>
 		)
@@ -142,8 +124,8 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 					</z-row>
 					<z-chart type="area" curve="smooth" height="112px" data={SPARK_DATA} tone="secondary" />
 				</z-card>
-				<z-alert tone="secondary" heading="Canary healthy">
-					Hover pauses the drift so every control responds immediately.
+				<z-alert tone="secondary" heading="Traffic is up">
+					Requests are up 14.2% from last week. Response times are steady.
 				</z-alert>
 			</z-column>
 		)
@@ -161,24 +143,24 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 						<z-avatar initials="NO" name="Nadia Okafor" />
 						<z-avatar initials="AK" name="Aria Kim" />
 					</z-avatar-stack>
-					<z-rating value={4} aria-label="Component rating" />
+					<z-rating value={4} aria-label="Rate this mix" />
 				</z-row>
 				<z-column gap="3" isFullWidth>
-					<z-switch isChecked label="Auto-save workspace" />
-					<z-switch label="Strict architecture checks" />
-					<z-checkbox isChecked label="Require hardware passkeys" />
+					<z-switch isChecked label="Save drafts automatically" />
+					<z-switch label="Notify me about comments" />
+					<z-checkbox isChecked label="Allow downloads" />
 				</z-column>
-				<z-radio-group value="light" isHorizontal>
-					<z-radio value="light" label="Light" />
-					<z-radio value="dark" label="Dark" />
-					<z-radio value="auto" label="Auto" />
+				<z-radio-group value="mp3" isHorizontal aria-label="Audio format">
+					<z-radio value="mp3" label="MP3" />
+					<z-radio value="wav" label="WAV" />
+					<z-radio value="flac" label="FLAC" />
 				</z-radio-group>
 				<z-column gap="2" isFullWidth>
 					<z-row alignsX="between" alignsY="center" isFullWidth>
-						<z-text size="sm">Bundle verification</z-text>
+						<z-text size="sm">Exporting audio</z-text>
 						<z-text size="sm" color="muted">74%</z-text>
 					</z-row>
-					<z-progress value={74} aria-label="Bundle verification progress" />
+					<z-progress value={74} aria-label="Audio export progress" />
 				</z-column>
 			</z-column>
 		)
@@ -188,10 +170,10 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 		width: '21rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
-				<z-tabs value="tokens" kind="pill">
-					<z-tab value="tokens">Tokens</z-tab>
-					<z-tab value="parts">Parts</z-tab>
-					<z-tab value="a11y">A11y</z-tab>
+				<z-tabs value="tracks" kind="pill">
+					<z-tab value="tracks">Tracks</z-tab>
+					<z-tab value="mix">Mix</z-tab>
+					<z-tab value="notes">Notes</z-tab>
 				</z-tabs>
 				<z-field label="Session tempo" description="Drag horizontally to scrub.">
 					<z-number-input
@@ -204,7 +186,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 					/>
 				</z-field>
 				<z-input-otp length={6} value="482" aria-label="Six-digit demo passcode" />
-				<z-copy-field value="pnpm add @tasteee/zest" />
+				<z-copy-field value="https://studio.example/s/482" />
 			</z-column>
 		)
 	},
@@ -213,16 +195,16 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 		width: '20rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
-				<z-tree doesShowGuides selected={['z-field.tsx']}>
-					<z-tree-item value="src" label="zest / src" isExpanded>
-						<z-tree-item slot="children" value="z-field.tsx" label="z-field.tsx" isSelected />
-						<z-tree-item slot="children" value="tokens.css" label="tokens.css" />
-						<z-tree-item slot="children" value="z-chart.tsx" label="z-chart.tsx" />
+				<z-tree doesShowGuides selected={['vocals.wav']}>
+					<z-tree-item value="tracks" label="Studio tracks" isExpanded>
+						<z-tree-item slot="children" value="vocals.wav" label="vocals.wav" isSelected />
+						<z-tree-item slot="children" value="bass.wav" label="bass.wav" />
+						<z-tree-item slot="children" value="drums.wav" label="drums.wav" />
 					</z-tree-item>
-					<z-tree-item value="llms" label="llms-full.txt" />
+					<z-tree-item value="mix" label="rough-mix.mp3" />
 				</z-tree>
-				<z-file-attachment name="llms-full.txt" fileSize="148 KB" type="text/plain" status="ready" kind="subtle" />
-				<z-file-attachment name="custom-elements.json" fileSize="94 KB" type="application/json" status="ready" kind="subtle" />
+				<z-file-attachment name="rough-mix.mp3" fileSize="4.8 MB" type="audio/mpeg" status="ready" kind="subtle" />
+				<z-file-attachment name="cover.jpg" fileSize="820 KB" type="image/jpeg" status="ready" kind="subtle" />
 			</z-column>
 		)
 	},
@@ -232,18 +214,18 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 		render: () => (
 			<z-column gap="5" isFullWidth>
 				<z-timeline size="sm">
-					<z-timeline-item heading="v2.0.0-rc.1 promoted" time="4m ago" tone="success">
-						Zero-downtime rollout across 18 edge regions.
+					<z-timeline-item heading="Mix approved" time="4m ago" tone="success">
+						Elena approved the final mix.
 					</z-timeline-item>
-					<z-timeline-item heading="Token contract verified" time="19m ago" tone="secondary">
-						OKLCH &amp; OKLab rules passed CI.
+					<z-timeline-item heading="Feedback resolved" time="19m ago" tone="secondary">
+						Marcus turned up the vocals in the chorus.
 					</z-timeline-item>
-					<z-timeline-item heading="143 elements published" time="1h ago" tone="primary" />
+					<z-timeline-item heading="New mix uploaded" time="1h ago" tone="primary" />
 				</z-timeline>
-				<z-accordion value={['arch']}>
-					<z-collapsible value="arch" label="One source of truth">
+				<z-accordion value={['notes']}>
+					<z-collapsible value="notes" label="Session notes">
 						<z-text size="sm" color="muted">
-							Controls own value, required, disabled, and validity; fields observe and compose them.
+							Use take three for the intro. Leave the count-in on the rehearsal track.
 						</z-text>
 					</z-collapsible>
 				</z-accordion>
@@ -377,14 +359,14 @@ export const LiveComponentShowcase = () => {
 		<section className="HomeBand DreamscapeSection" aria-labelledby="showcase-heading">
 			<header className="HomeSectionBar">
 				<h2 id="showcase-heading" className="HomeSectionHeading">
-					One language across every primitive
+					Go ahead, click around.
 				</h2>
 
 				<z-button
 					kind="outline"
 					size="sm"
 					className="DreamSpeedBtn"
-					title="Click to cycle scroll speed between 1x, 2x, and 5x"
+					title="Cycle through 1×, 2×, and 5× speed"
 					onClick={cycleSpeed}
 				>
 					<FastForward slot="start" size={15} weight="bold" aria-hidden="true" />
@@ -399,7 +381,7 @@ export const LiveComponentShowcase = () => {
 				ref={stageRef}
 				className={`DreamscapeStage${isStaticMode ? ' is-static' : ''}`}
 				role="region"
-				aria-label="Horizontally scrolling live component dreamscape"
+				aria-label="Interactive component examples"
 				onPointerEnter={() => {
 					isHoveredRef.current = true
 				}}
@@ -437,14 +419,21 @@ export const LiveComponentShowcase = () => {
 	)
 }
 
-/* ════════════════════════════════════════════════════════════
-   Section 3 — Explore by Category
-   Minimal heading ("Explore by category" only — no eyebrow or
-   lede) above the exact uniform 4-column visual card grid.
-   ════════════════════════════════════════════════════════════ */
-
 const flattenPages = (entries: Array<DocPageT | DocGroupT>): DocPageT[] =>
 	entries.flatMap((entry) => (isGroup(entry) ? flattenPages(entry.items) : [entry]))
+
+const CATEGORY_EXAMPLES: Record<string, string> = {
+	Typography: 'Headings, labels, shortcuts',
+	Layout: 'Grids, cards, resizable panels',
+	Actions: 'Buttons, toggles, toolbars',
+	Forms: 'Inputs, calendars, file uploads',
+	Feedback: 'Toasts, alerts, progress bars',
+	Overlays: 'Dialogs, sheets, menus',
+	Navigation: 'Sidebars, tabs, breadcrumbs',
+	'Data display': 'Tables, charts, timelines',
+	'Drag & drop': 'Sortable lists and drop targets',
+	Effects: 'Marquees and pointer tracking'
+}
 
 type CategoryCardItemT = {
 	key: string
@@ -462,25 +451,24 @@ export const CategoryDirectory = () => {
 
 	const categoryCards: CategoryCardItemT[] = [
 		...groups.map((group) => {
-			const count = flattenPages(group.items).length
 			const slug = elementCategorySlug(group.label)
 			return {
 				key: group.label,
 				title: group.label,
-				subtitle: `${count} ${count === 1 ? 'component' : 'components'}`,
+				subtitle: CATEGORY_EXAMPLES[group.label] ?? flattenPages(group.items).slice(0, 3).map(page => page.label).join(', '),
 				href: `/docs/elements#${slug}`
 			}
 		}),
 		{
 			key: 'Blocks',
 			title: 'Blocks',
-			subtitle: `${totalBlocks} composed recipes`,
+			subtitle: `${totalBlocks} examples to copy`,
 			href: '/docs/blocks'
 		},
 		{
 			key: 'All elements',
 			title: 'All components',
-			subtitle: `${totalElements} total elements`,
+			subtitle: `${totalElements} web components`,
 			href: '/docs/elements'
 		}
 	]
@@ -488,7 +476,7 @@ export const CategoryDirectory = () => {
 	return (
 		<section className="HomeBand CategorySection" aria-labelledby="categories-heading">
 			<h2 id="categories-heading" className="HomeSectionHeading CategoryHeading">
-				Explore by category
+				Find a component
 			</h2>
 
 			<z-grid columns="1" smallColumns="2" largeColumns="4" gap="5" isFullWidth>
@@ -510,181 +498,137 @@ export const CategoryDirectory = () => {
 	)
 }
 
-/* ════════════════════════════════════════════════════════════
-   Section 4 — Selling Points: Architectural Pillars
-   Four concrete engineering properties that separate Zest from
-   wrapper-heavy UI kits, presented in a crisp hairline grid.
-   ════════════════════════════════════════════════════════════ */
-
 type PillarT = {
 	index: string
 	title: string
 	body: string
 	href: string
 	linkLabel: string
+	file?: boolean
 }
 
 const SELLING_POINTS: readonly PillarT[] = [
 	{
 		index: '01',
-		title: 'A system, not a pile of parts',
-		body: 'Architected from the ground up rather than stitched together. Forms, slots, validation, and keyboard navigation follow one consistent contract so elements actually work together.',
-		href: '/docs/foundations/principles',
-		linkLabel: 'Architecture principles'
-	},
-	{
-		index: '02',
-		title: 'Your brand, not ours',
-		body: 'How Zest looks here is only a starting point. Shape the palette, typography, radius, surfaces, and density through one OKLCH token layer—or export CSS and Tailwind v4 @theme directly.',
+		title: 'See your brand on a real screen',
+		body: 'Change the typeface, tighten the spacing, or try your brand colors on a live dashboard. Export the result as CSS or a Tailwind theme.',
 		href: '/studio',
 		linkLabel: 'Open Theme Studio'
 	},
 	{
+		index: '02',
+		title: 'Try it without a mouse',
+		body: 'Open a dialog and press Tab. Focus stays inside until you close it. Press Escape and you’re back on the button that opened it.',
+		href: '/docs/elements/z-dialog',
+		linkLabel: 'Try the dialog'
+	},
+	{
 		index: '03',
-		title: 'Zero runtime dependencies',
-		body: 'Ship standard custom elements with per-element subpath exports like @tasteee/zest/z-button. Tree-shake down to a single control with zero framework lock-in.',
-		href: '/docs/guide/installation',
-		linkLabel: 'Installation guide'
+		title: 'Typed props and events',
+		body: 'Zest includes TypeScript definitions and React wrappers. Your editor can suggest button props and show you exactly what a switch sends to onChange.',
+		href: '/docs/guide/typescript',
+		linkLabel: 'See the TypeScript setup'
 	},
 	{
 		index: '04',
-		title: 'Accessible & agent-ready',
-		body: 'Roving tabindex, logical CSS, documented ::part() styling hooks on every element, plus custom-elements.json and llms.txt published directly in the package.',
-		href: '/docs/guide/theming',
-		linkLabel: 'Styling & parts'
+		title: 'Give your coding agent the docs',
+		body: 'Ask your agent to build a date picker and give it llms.txt. It can look up how Zest handles date ranges and copy a working calendar example.',
+		href: `${import.meta.env.BASE_URL}llms.txt`,
+		file: true,
+		linkLabel: 'Open llms.txt'
 	}
 ]
 
 export const SellingPointsBand = () => (
 	<section className="HomeBand PillarsSection" aria-labelledby="pillars-heading">
 		<h2 id="pillars-heading" className="HomeSectionHeading PillarsHeading">
-			Engineered to hold up
+			Why Zest?
 		</h2>
 
 		<div className="PillarsGrid">
-			{SELLING_POINTS.map((pillar) => (
-				<article key={pillar.index} className="PillarBlock">
-					<span className="PillarIndex" aria-hidden="true">
-						{pillar.index}
-					</span>
-					<h3 className="PillarTitle">{pillar.title}</h3>
-					<p className="PillarBody">{pillar.body}</p>
-					<Link href={pillar.href} className="PillarLink">
-						{pillar.linkLabel}
-						<ArrowUpRight size={15} weight="bold" aria-hidden="true" />
-					</Link>
-				</article>
-			))}
+			{SELLING_POINTS.map(pillar => {
+				const Destination = pillar.file ? 'a' : Link
+				return (
+					<article key={pillar.index} className="PillarBlock">
+						<span className="PillarIndex" aria-hidden="true">
+							{pillar.index}
+						</span>
+						<h3 className="PillarTitle">{pillar.title}</h3>
+						<p className="PillarBody">{pillar.body}</p>
+						<Destination href={pillar.href} className="PillarLink">
+							{pillar.linkLabel}
+							<ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+						</Destination>
+					</article>
+				)
+			})}
 		</div>
 	</section>
 )
 
-/* ════════════════════════════════════════════════════════════
-   Section 5 — Supporting Capability: Any Framework, Your Brand
-   ════════════════════════════════════════════════════════════ */
+const SIGNUP_FORM = `<form action="/subscribe" method="post">
+  <z-field label="Email">
+    <z-input
+      type="email"
+      name="email"
+      is-required
+    ></z-input>
+  </z-field>
+  <z-button type="submit">Subscribe</z-button>
+</form>`
 
 const STACK_SNIPPETS: Record<FrameworkT, { filename: string; lang: string; code: string }> = {
-	html: {
-		filename: 'index.html',
-		lang: 'html',
-		code: `<z-field label="Workspace name">
-  <z-input
-    name="workspace"
-    value="acme-edge"
-    is-required
-  ></z-input>
-</z-field>
-
-<z-button kind="solid" tone="primary">
-  Save changes
-</z-button>`
-	},
+	html: { filename: 'index.html', lang: 'html', code: SIGNUP_FORM },
 	react: {
-		filename: 'WorkspaceForm.tsx',
+		filename: 'SignupForm.tsx',
 		lang: 'tsx',
 		code: `import {
   ZField, ZInput, ZButton
 } from '@tasteee/zest/react'
 
-export function WorkspaceForm() {
+export function SignupForm() {
   return (
-    <>
-      <ZField label="Workspace name">
-        <ZInput
-          name="workspace"
-          value="acme-edge"
-          isRequired
-        />
+    <form action="/subscribe" method="post">
+      <ZField label="Email">
+        <ZInput type="email" name="email" isRequired />
       </ZField>
-      <ZButton kind="solid" tone="primary">
-        Save changes
-      </ZButton>
-    </>
+      <ZButton type="submit">Subscribe</ZButton>
+    </form>
   )
 }`
 	},
 	vue: {
-		filename: 'WorkspaceForm.vue',
+		filename: 'SignupForm.vue',
 		lang: 'html',
-		code: `<script setup lang="ts">
-import '@tasteee/zest/z-field'
-import '@tasteee/zest/z-input'
-import '@tasteee/zest/z-button'
+		code: `<script setup>
+import '@tasteee/zest'
 </script>
 
 <template>
-  <z-field label="Workspace name">
-    <z-input
-      name="workspace"
-      value="acme-edge"
-      is-required
-    />
-  </z-field>
-  <z-button kind="solid" tone="primary">
-    Save changes
-  </z-button>
+  ${SIGNUP_FORM.replaceAll('\n', '\n  ')}
 </template>`
 	},
 	svelte: {
-		filename: 'WorkspaceForm.svelte',
+		filename: 'SignupForm.svelte',
 		lang: 'html',
-		code: `<script lang="ts">
-  import '@tasteee/zest/z-field'
-  import '@tasteee/zest/z-input'
-  import '@tasteee/zest/z-button'
+		code: `<script>
+  import '@tasteee/zest'
 </script>
 
-<z-field label="Workspace name">
-  <z-input
-    name="workspace"
-    value="acme-edge"
-    is-required
-  />
-</z-field>
-<z-button kind="solid" tone="primary">
-  Save changes
-</z-button>`
+${SIGNUP_FORM}`
 	},
 	solid: {
-		filename: 'WorkspaceForm.tsx',
+		filename: 'SignupForm.tsx',
 		lang: 'tsx',
-		code: `import '@tasteee/zest/z-field'
-import '@tasteee/zest/z-input'
-import '@tasteee/zest/z-button'
+		code: `import '@tasteee/zest'
 
-export const WorkspaceForm = () => (
-  <>
-    <z-field label="Workspace name">
-      <z-input
-        name="workspace"
-        value="acme-edge"
-        is-required
-      />
+export const SignupForm = () => (
+  <form action="/subscribe" method="post">
+    <z-field label="Email">
+      <z-input type="email" name="email" is-required="" />
     </z-field>
-    <z-button kind="solid" tone="primary">
-      Save changes
-    </z-button>
-  </>
+    <z-button type="submit">Subscribe</z-button>
+  </form>
 )`
 	}
 }
@@ -699,20 +643,19 @@ export const FrameworkBand = () => {
 			<div className="FrameworkGrid">
 				<div className="FrameworkCopy">
 					<h2 id="stack-heading" className="HomeSectionHeading">
-						Works in your framework. Adapts to your brand.
+						A signup form in {FRAMEWORK_LABELS[framework]}
 					</h2>
 					<p className="FrameworkLede">
-						Standard custom elements with typed React wrappers and first-class Vue, Svelte, and Solid
-						typings mean the same UI travels across stacks without rewrites. Override a handful of CSS
-						custom properties to match any visual identity.
+						Zest inputs work with native forms. The browser checks the email address and includes it in
+						the submission. Your server handles the signup.
 					</p>
 					<z-row gap="3" doesWrap isFullWidth>
-						<z-button kind="outline" onClick={() => navigate('/docs/guide/theming')}>
-							Theming guide
+						<z-button kind="outline" onClick={() => navigate(`/docs/guide/${framework}`)}>
+							{FRAMEWORK_LABELS[framework]} guide
 							<ArrowRight slot="end" size={16} aria-hidden="true" />
 						</z-button>
-						<z-button kind="ghost" onClick={() => navigate('/docs/guide/typescript')}>
-							Framework setup
+						<z-button kind="ghost" onClick={() => navigate('/docs/guide/installation')}>
+							Install Zest
 						</z-button>
 					</z-row>
 				</div>

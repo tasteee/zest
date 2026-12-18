@@ -5,18 +5,18 @@ export const ZCodeBlockDoc = () => (
 	<ComponentDoc
 		tag="z-code-block"
 		category="Specialized"
-		description="A syntax-highlighted code block, filename header, copy button, optional line numbers."
+		description="Show source code that readers can copy. Use z-terminal for a sequence of commands and their output."
 	>
-		<DocExample demo="z-code-block/overview" title="Overview" description="" />
+		<DocExample demo="z-code-block/overview" title="Show source with line numbers" description="Set language for syntax highlighting and has-line-numbers to number each line." />
 		<DocExample
 			demo="z-code-block/files"
-			title="Multiple files"
-			description="files shows a tab per file in the header · each file can set its own language"
+			title="Switch between files"
+			description="Pass a files array to create tabs. Each file can specify its own language."
 		/>
 		<DocExample
 			demo="z-code-block/languages"
-			title="More languages"
-			description="import @tasteee/zest/languages once to add Python, Ruby, PHP, Rust, Go and more"
+			title="Load additional languages"
+			description="Import @tasteee/zest/languages for grammars including Python, Ruby, PHP, Rust and Go."
 		/>
 	</ComponentDoc>
 )

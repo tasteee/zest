@@ -5,7 +5,7 @@ export const ZColorPanelDoc = () => (
 	<ComponentDoc
 		tag="z-color-panel"
 		category="Forms"
-		description="The color picker without its trigger. Place it inline in inspectors and settings forms that always show color controls."
+		description="Keep color controls visible in an inspector while someone fine-tunes a value. Use z-color-picker to open them on demand."
 	>
 		<DocExample
 			demo="z-color-panel/inline-inspector"

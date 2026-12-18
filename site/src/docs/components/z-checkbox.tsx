@@ -5,7 +5,7 @@ export const ZCheckboxDoc = () => (
 	<ComponentDoc
 		tag="z-checkbox"
 		category="Forms"
-		description="A binary choice where people can independently select zero, one, or many options."
+		description="Collect an independent yes or no answer with a form. For a setting that takes effect immediately, use z-switch."
 	>
 		<DocExample
 			demo="z-checkbox/make-the-choice-self-contained"

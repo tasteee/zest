@@ -5,12 +5,12 @@ export const ZHoverCardDoc = () => (
 	<ComponentDoc
 		tag="z-hover-card"
 		category="Overlays"
-		description="A delayed, hoverable preview for a link or identity. It enriches a destination without blocking the ordinary click path."
+		description="Preview details about a person or link without leaving the page. Keep essential information available at the destination."
 	>
 		<DocExample
 			demo="z-hover-card/preview-a-profile"
 			title="Preview a profile"
-			description="Keep the trigger a working link and use the panel for optional identity context, not a second primary interaction."
+			description="Keep the trigger link usable so readers can open the profile directly."
 		/>
 		<DocExample
 			demo="z-hover-card/tune-for-intentional-hover"

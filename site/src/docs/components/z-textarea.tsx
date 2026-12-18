@@ -5,17 +5,17 @@ export const ZTextareaDoc = () => (
 	<ComponentDoc
 		tag="z-textarea"
 		category="Forms"
-		description="A multi-line text field for a meaningful amount of freeform content. Use z-input for short, single-line values."
+		description="Collect a response that may include line breaks. Use z-input when the answer fits on one line."
 	>
 		<DocExample
 			demo="z-textarea/collect-a-short-message"
-			title="Collect a short message"
-			description="Use z-field for the visible, accessible label and a useful initial height."
+			title="Set the initial height"
+			description="Choose rows for the expected answer length and supply a visible label with z-field."
 		/>
 		<DocExample
 			demo="z-textarea/explain-validation-next-to-the"
-			title="Explain validation next to the field"
-			description="Keep the error specific and actionable."
+			title="Explain how to fix an error"
+			description="Set custom-validity on the textarea. Clear it when the response satisfies the rule."
 		/>
 	</ComponentDoc>
 )

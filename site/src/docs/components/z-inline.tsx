@@ -5,22 +5,22 @@ export const ZInlineDoc = () => (
 	<ComponentDoc
 		tag="z-inline"
 		category="Foundations"
-		description="An inline style patch that inherits surrounding type scale, line height, and font family. Use it for a local emphasis without breaking the sentence rhythm."
+		description="Style a word or phrase inside a sentence without starting a new paragraph. Use z-text for the surrounding copy."
 	>
 		<DocExample
 			demo="z-inline/emphasize-within-a-sentence"
-			title="Emphasize within a sentence"
-			description="z-inline stays in the parent’s type scale."
+			title="Emphasize a phrase"
+			description="The phrase inherits the surrounding font size."
 		/>
 		<DocExample
 			demo="z-inline/add-a-quiet-aside"
-			title="Add a quiet aside"
-			description="Muted inline text is useful for qualifying detail without creating another paragraph."
+			title="Add a qualification"
+			description="Use the muted color to distinguish a qualification from the main statement."
 		/>
 		<DocExample
 			demo="z-inline/preserve-heading-rhythm"
-			title="Preserve heading rhythm"
-			description="Inline emphasis is preferable to nesting a text component in a heading."
+			title="Style part of a heading"
+			description="Place the phrase inside the heading so it remains part of the same heading."
 		/>
 	</ComponentDoc>
 )

@@ -5,8 +5,8 @@ export const ZEmptyStateDoc = () => (
 	<ComponentDoc
 		tag="z-empty-state"
 		category="Specialized"
-		description="The blank-slate placeholder, heading, description, optional icon and action slot."
+		description="Explain why a collection has no items and offer the next useful action. Use z-skeleton while results are still loading."
 	>
-		<DocExample demo="z-empty-state/overview" title="Overview" description="" />
+		<DocExample demo="z-empty-state/overview" title="Offer a next step" description="For a new workspace, give the reader a way to create the first project." />
 	</ComponentDoc>
 )

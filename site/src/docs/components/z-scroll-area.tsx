@@ -5,22 +5,22 @@ export const ZScrollAreaDoc = () => (
 	<ComponentDoc
 		tag="z-scroll-area"
 		category="Layout"
-		description="A deliberately bounded overflow region with Zest scroll treatment. Use it for a panel-sized collection, never as a substitute for deciding how a page should grow."
+		description="Keep a long collection within a bounded panel. Set a height or width limit so overflow has somewhere to scroll."
 	>
 		<DocExample
 			demo="z-scroll-area/constrain-a-vertical-collection"
-			title="Constrain a vertical collection"
-			description="Give the region a clear maximum height and preserve normal reading order inside it."
+			title="Limit list height"
+			description="Set max-height to keep the list compact while leaving short lists at their natural height."
 		/>
 		<DocExample
 			demo="z-scroll-area/use-horizontal-scrolling-sparingly"
-			title="Use horizontal scrolling sparingly"
-			description="A horizontal strip is appropriate for intentionally wide, peer content."
+			title="Scroll a wide strip"
+			description="Add is-wheel-horizontal to a horizontal strip to scroll it with a vertical mouse wheel. At the ends, the page scrolls again."
 		/>
 		<DocExample
 			demo="z-scroll-area/keep-the-boundary-visible-in"
-			title="Keep the boundary visible in context"
-			description="The surrounding panel or region, not extra borders, should make the scroll area understandable."
+			title="Keep a heading visible"
+			description="Put the heading outside the scroll area so it stays visible as the list moves."
 		/>
 	</ComponentDoc>
 )

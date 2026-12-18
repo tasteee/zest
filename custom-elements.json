@@ -268,6 +268,14 @@
             },
             {
               "kind": "field",
+              "name": "isStatic",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ignore backdrop clicks and Escape. The Cancel and Confirm buttons still work."
+            },
+            {
+              "kind": "field",
               "name": "isLoading",
               "type": {
                 "text": "boolean"
@@ -333,6 +341,14 @@
               "description": "Whether the element is open. Reflected, so it can be set or read from markup or script."
             },
             {
+              "name": "is-static",
+              "fieldName": "isStatic",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ignore backdrop clicks and Escape. The Cancel and Confirm buttons still work."
+            },
+            {
               "name": "is-loading",
               "fieldName": "isLoading",
               "type": {
@@ -391,6 +407,22 @@
           ],
           "events": [
             {
+              "name": "open",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": "void",
+              "description": "Fired when the dialog opens."
+            },
+            {
+              "name": "close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": "void",
+              "description": "Fired when the dialog closes, however it was dismissed."
+            },
+            {
               "name": "confirm",
               "type": {
                 "text": "CustomEvent"
@@ -404,7 +436,7 @@
                 "text": "CustomEvent"
               },
               "detail": "void",
-              "description": "Fired when the dialog is cancelled, by the cancel button or Escape."
+              "description": "Fires on Cancel, Escape or a backdrop click. Setting isOpen to false directly only closes the dialog."
             }
           ],
           "slots": [
@@ -8686,7 +8718,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Stops the dialog from closing when the backdrop is clicked. Escape and the close button still work."
+              "description": "Ignore backdrop clicks and Escape. The close button still works."
             },
             {
               "kind": "field",
@@ -8752,7 +8784,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Stops the dialog from closing when the backdrop is clicked. Escape and the close button still work."
+              "description": "Ignore backdrop clicks and Escape. The close button still works."
             },
             {
               "name": "is-disabled",
@@ -17783,7 +17815,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use z-field header slot."
+              "description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use the end slot on z-field."
             },
             {
               "kind": "field",
@@ -17881,7 +17913,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use z-field header slot."
+              "description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use the end slot on z-field."
             },
             {
               "name": "value-prefix",
@@ -17934,6 +17966,12 @@
               "description": "Event detail is `{ value: [lower, upper] }`."
             }
           ],
+          "slots": [
+            {
+              "name": "value",
+              "description": "Replaces the lower and upper value labels with custom content. Providing this slot shows the readout even without does-show-value."
+            }
+          ],
           "cssProperties": [
             {
               "name": "--z-range-track-height",
@@ -17958,7 +17996,7 @@
             },
             {
               "name": "value",
-              "description": "Range value readout pill shown when `does-show-value` is set."
+              "description": "Range readout shown with does-show-value or custom value content."
             },
             {
               "name": "rail",
@@ -19033,6 +19071,14 @@
             },
             {
               "kind": "field",
+              "name": "isWheelHorizontal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With direction=\"horizontal\", use vertical wheel movement to scroll along the row. At either end, scrolling returns to the page."
+            },
+            {
+              "kind": "field",
               "name": "maxHeight",
               "type": {
                 "text": "string"
@@ -19112,6 +19158,14 @@
                 "text": "'vertical' | 'horizontal' | 'both'"
               },
               "description": "Axis that scrolls."
+            },
+            {
+              "name": "is-wheel-horizontal",
+              "fieldName": "isWheelHorizontal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With direction=\"horizontal\", use vertical wheel movement to scroll along the row. At either end, scrolling returns to the page."
             },
             {
               "name": "max-height",
@@ -19362,7 +19416,7 @@
           "customElement": true,
           "tagName": "z-select",
           "name": "ZSelect",
-          "description": "A custom dropdown for picking one option.",
+          "description": "A dropdown for choosing one option or multiple options with is-multiple.",
           "members": [
             {
               "kind": "field",
@@ -19859,7 +19913,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Stops the sheet from closing when the backdrop is clicked. Escape and the close button still work."
+              "description": "Ignore backdrop clicks and Escape. The close button still works."
             },
             {
               "kind": "field",
@@ -19925,7 +19979,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Stops the sheet from closing when the backdrop is clicked. Escape and the close button still work."
+              "description": "Ignore backdrop clicks and Escape. The close button still works."
             },
             {
               "name": "is-disabled",
@@ -20944,6 +20998,22 @@
             },
             {
               "kind": "field",
+              "name": "group",
+              "type": {
+                "text": "string"
+              },
+              "description": "Give lists in the same document or shadow root the same nonempty group name to allow moves between them. Omit it to keep reordering within this list."
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between items. Use a spacing step such as `2` or a CSS length such as `8px`."
+            },
+            {
+              "kind": "field",
               "name": "handle",
               "type": {
                 "text": "string"
@@ -20977,6 +21047,22 @@
               "description": "Deprecated: use `is-horizontal`. Still works."
             },
             {
+              "name": "group",
+              "fieldName": "group",
+              "type": {
+                "text": "string"
+              },
+              "description": "Give lists in the same document or shadow root the same nonempty group name to allow moves between them. Omit it to keep reordering within this list."
+            },
+            {
+              "name": "gap",
+              "fieldName": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Space between items. Use a spacing step such as `2` or a CSS length such as `8px`."
+            },
+            {
               "name": "handle",
               "fieldName": "handle",
               "type": {
@@ -21005,10 +21091,10 @@
             {
               "name": "sort",
               "type": {
-                "text": "CustomEvent<{ oldIndex: number; newIndex: number }>"
+                "text": "CustomEvent<{ oldIndex: number; newIndex: number; from?: HTMLElement; to?: HTMLElement }>"
               },
-              "detail": "{ oldIndex: number; newIndex: number }",
-              "description": "Fired when an item is dropped in a new position. Use it to sync your state."
+              "detail": "{ oldIndex: number; newIndex: number; from?: HTMLElement; to?: HTMLElement }",
+              "description": "Fires on the source list after a move. For a move between lists, from and to identify the source and destination elements."
             },
             {
               "name": "end",
@@ -21096,6 +21182,11 @@
             {
               "name": "--z-spacer-size",
               "description": "Width and height of the spacer when not growing (overridden by `size`).",
+              "default": "0"
+            },
+            {
+              "name": "--z-spacer-debug",
+              "description": "Set to 1 in development CSS to outline and hatch every spacer in scope without changing its dimensions.",
               "default": "0"
             }
           ],

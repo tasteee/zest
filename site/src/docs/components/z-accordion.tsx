@@ -5,17 +5,17 @@ export const ZAccordionDoc = () => (
 	<ComponentDoc
 		tag="z-accordion"
 		category="Navigation"
-		description="A bordered set of disclosures. Choose single-open for focused FAQs and multiple-open when comparing answers matters."
+		description="Group related questions when readers may need to compare answers. For a single expandable section, use z-collapsible."
 	>
 		<DocExample
 			demo="z-accordion/keep-one-answer-in-focus"
-			title="Keep one answer in focus"
-			description="Single is the default: opening one z-collapsible closes its siblings."
+			title="Single expansion"
+			description="Opening a section closes its siblings by default."
 		/>
 		<DocExample
 			demo="z-accordion/allow-comparison"
-			title="Allow comparison"
-			description="Use multiple when readers may need several specifications or answers open at the same time."
+			title="Compare answers"
+			description="Set type=&quot;multiple&quot; to keep several sections open."
 		/>
 	</ComponentDoc>
 )

@@ -15,6 +15,7 @@
  * wherever the transition currently is.
  */
 
+import { useEffect, useProp, useRef } from 'atomico'
 import { runExit, cancelExit } from './presence'
 import { getDeepActiveElement, getTabbables } from './focus'
 
@@ -69,4 +70,55 @@ export const trapModalTab = (e: KeyboardEvent, container: HTMLElement | null | u
 export const interceptCancel = (e: Event, requestClose: () => void, isStatic?: boolean): void => {
 	e.preventDefault()
 	if (!isStatic) requestClose()
+}
+
+const isOutsideDialog = (e: PointerEvent | MouseEvent, dialog: HTMLDialogElement): boolean => {
+	const r = dialog.getBoundingClientRect()
+	if (r.width === 0 && r.height === 0) return false
+	return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+}
+
+/** One dismissal contract for dialog, sheet and alert dialog. The owner
+ * decides what a dismissal means (e.g. cancelling a confirmation). */
+export const useModal = (props: { isStatic?: boolean; open: () => void; close: () => void }, onDismiss?: () => void) => {
+	const dialogRef = useRef<HTMLDialogElement>()
+	const pressedOutside = useRef(false)
+	const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
+	const close = () => setIsOpen(false)
+	const dismiss = onDismiss ?? close
+
+	useEffect(() => {
+		const dialog = dialogRef.current
+		if (!dialog) return
+		pressedOutside.current = false
+		const onClose = () => {
+			if (dialog.open) return
+			if (isOpen) close()
+			props.close()
+		}
+		dialog.addEventListener('close', onClose)
+		if (isOpen) {
+			if (openModal(dialog)) props.open()
+		} else {
+			closeModal(dialog)
+		}
+		return () => dialog.removeEventListener('close', onClose)
+	}, [isOpen])
+
+	// A selection drag from the panel to the backdrop must not dismiss it.
+	const onpointerdown = (e: PointerEvent) => {
+		const dialog = dialogRef.current
+		pressedOutside.current = !!dialog && !props.isStatic && e.target === dialog && isOutsideDialog(e, dialog)
+	}
+	const onclick = (e: MouseEvent) => {
+		const dialog = dialogRef.current
+		const startedOutside = pressedOutside.current
+		pressedOutside.current = false
+		if (!dialog || props.isStatic || e.target !== dialog || !isOpen) return
+		const synthetic = e.detail === 0 && e.clientX === 0 && e.clientY === 0
+		if (synthetic || (startedOutside && isOutsideDialog(e, dialog))) dismiss()
+	}
+	const oncancel = (e: Event) => interceptCancel(e, dismiss, props.isStatic || !isOpen)
+	const onkeydown = (e: KeyboardEvent) => trapModalTab(e, dialogRef.current)
+	return { dialogRef, setIsOpen, close, handlers: { onpointerdown, onclick, oncancel, onkeydown } }
 }

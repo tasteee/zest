@@ -5,17 +5,17 @@ export const ZAlertDialogDoc = () => (
 	<ComponentDoc
 		tag="z-alert-dialog"
 		category="Overlays"
-		description="A focused confirm-or-cancel decision for irreversible or consequential actions. Use it sparingly; routine actions should not require confirmation."
+		description="Ask for a decision before an irreversible action. Run the action only after the confirm event."
 	>
 		<DocExample
 			demo="z-alert-dialog/confirm-a-destructive-action"
-			title="Confirm a destructive action"
-			description="Name the object and irreversible outcome. Give the affirmative action a precise verb, and use the danger tone only for genuine destructive work."
+			title="Confirm deletion"
+			description="Clicking the backdrop or pressing Escape cancels the action. Add is-static to require a button choice."
 		/>
 		<DocExample
 			demo="z-alert-dialog/perform-the-action-only-after"
-			title="Perform the action only after confirm"
-			description="confirm and cancel are distinct events. Keep the operation outside the dialog so application state and error handling stay explicit."
+			title="Handle the decision"
+			description="Run the delete request on confirm. Use cancel to handle a declined action and close for cleanup after either choice."
 		/>
 	</ComponentDoc>
 )

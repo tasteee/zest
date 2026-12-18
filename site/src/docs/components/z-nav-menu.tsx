@@ -6,7 +6,7 @@ export const ZNavMenuDoc = () => (
 		tag="z-nav-menu"
 		partTags={['z-nav-item']}
 		category="Navigation"
-		description="A horizontal site navigation with declarative <z-nav-item> links and concise product menus. Keep it shallow and reserve nested menus for closely related destinations."
+		description="Group site destinations in a navigation bar. Use z-menubar for commands that act on the current document."
 	>
 		<DocExample demo="z-nav-menu/declarative" title="HTML navigation" description="Declare items with data-nav-item. Nest items for a dropdown; use label, value, href, and description attributes." />
 		<DocExample
