@@ -1,9 +1,9 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
 import { useAccessibleName } from '../shared/accessible'
-import { c, css, event, useHost, useRef, useProp, useState, useEffect } from 'atomico'
+import { c, css, event, useHost, useRef, useState, useEffect } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
+import { useModal } from '../shared/modal'
 import { useLocale } from '../shared/locale'
 import { oneOf } from '../shared/prop-types'
 import { useCompactBreakpoint } from '../shared/responsive'
@@ -126,82 +126,26 @@ const styles = css`
 	}
 `
 
-const isOutsideDialog = (e: PointerEvent | MouseEvent, dialog: HTMLDialogElement): boolean => {
-	const r = dialog.getBoundingClientRect()
-	if (r.width === 0 && r.height === 0) return false
-	return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
-}
-
 export const ZDialog = c(
 	(props) => {
 		const t = useLocale()
 		const host = useHost()
-		const dialogRef = useRef<HTMLDialogElement>()
+		const { dialogRef, setIsOpen, close, handlers } = useModal(props)
 		const dragStart = useRef<number | null>(null)
 		const dragDelta = useRef(0)
-		const pressedOutside = useRef(false)
-		const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
 		const [hasFooter, setHasFooter] = useState(false)
 		const isDrawer = useCompactBreakpoint(host, props.drawerBelow, 'viewport')
 
 		useEffect(() => {
-			const dialog = dialogRef.current
-			if (!dialog) return
-			if (isOpen) {
-				dialog.style.translate = ''
-				if (openModal(dialog)) props.open()
-			} else {
-				closeModal(dialog)
-			}
-		}, [isOpen])
-
-		useEffect(() => {
-			const dialog = dialogRef.current
-			if (!dialog) return
-			const onClose = () => {
-				if (isOpen) setIsOpen(false)
-				props.close()
-			}
-			dialog.addEventListener('close', onClose)
-			return () => dialog.removeEventListener('close', onClose)
-		}, [isOpen])
-
-		useEffect(() => {
-			if (!isDrawer && dialogRef.current) {
+			if ((!isDrawer || !props.isOpen) && dialogRef.current) {
 				dialogRef.current.style.translate = ''
 				dialogRef.current.classList.remove('is-dragging')
 				dragStart.current = null
 				dragDelta.current = 0
 			}
-		}, [isDrawer])
-
-		const close = () => setIsOpen(false)
+		}, [isDrawer, props.isOpen])
 
 		const accessibleName = useAccessibleName()
-
-		// Require both press and release outside the panel so a text-selection drag
-		// that ends on the backdrop does not dismiss the dialog. Keep synthetic
-		// dialog.click() (detail === 0, clientX/Y === 0) working when e.target === dialog.
-		const onDialogPointerDown = (e: PointerEvent) => {
-			const dialog = dialogRef.current
-			if (!dialog || props.isStatic) {
-				pressedOutside.current = false
-				return
-			}
-			pressedOutside.current = e.target === dialog && isOutsideDialog(e, dialog)
-		}
-
-		const onDialogClick = (e: MouseEvent) => {
-			const dialog = dialogRef.current
-			if (!dialog || props.isStatic || e.target !== dialog) {
-				pressedOutside.current = false
-				return
-			}
-			const isSyntheticClick = e.detail === 0 && e.clientX === 0 && e.clientY === 0
-			const shouldClose = isSyntheticClick || (pressedOutside.current && isOutsideDialog(e, dialog))
-			pressedOutside.current = false
-			if (shouldClose) close()
-		}
 
 		const onHandlePointerDown = (e: PointerEvent) => {
 			if (!isDrawer) return
@@ -243,10 +187,7 @@ export const ZDialog = c(
 					part="base panel"
 					data-layout={isDrawer ? 'drawer' : 'dialog'}
 					ref={dialogRef}
-					onpointerdown={onDialogPointerDown}
-					onclick={onDialogClick}
-					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
-					oncancel={(cancelEvent: Event) => interceptCancel(cancelEvent, close, props.isStatic)}
+					{...handlers}
 					aria-labelledby={props.heading ? 'dialog-title' : undefined}
 					aria-label={props.heading ? undefined : accessibleName}
 					aria-describedby={props.description ? 'dialog-description' : undefined}

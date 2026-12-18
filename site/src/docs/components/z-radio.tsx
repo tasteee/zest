@@ -5,7 +5,7 @@ export const ZRadioDoc = () => (
 	<ComponentDoc
 		tag="z-radio"
 		category="Forms"
-		description="One exclusive option. Pair radios with z-radio-group whenever a choice is drawn from a visible, mutually exclusive set."
+		description="Represent one option inside z-radio-group. Give each option a distinct value and a visible label."
 	>
 		<DocExample
 			demo="z-radio/use-inside-a-named-group"

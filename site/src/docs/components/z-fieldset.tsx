@@ -5,7 +5,7 @@ export const ZFieldsetDoc = () => (
 	<ComponentDoc
 		tag="z-fieldset"
 		category="Forms"
-		description="A titled group of related controls. One legend, one description, one error, and one switch that disables everything inside."
+		description="Give related controls a shared legend, such as “Shipping address”. Keep a separate z-field for each text input."
 	>
 		<DocExample
 			demo="z-fieldset/group-related-controls"

@@ -3,7 +3,7 @@
 
   let log = $state('Waiting for a decision…')
 
-  // act only on confirm; cancel (button, Esc) changes nothing
+  // Cancel, Escape and backdrop clicks all leave the project intact.
   const handleConfirm = () => (log = 'confirm → project deleted')
   const handleCancel = () => (log = 'cancel → nothing changed')
 </script>

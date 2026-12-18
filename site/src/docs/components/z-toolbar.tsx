@@ -6,41 +6,41 @@ export const ZToolbarDoc = () => (
 		tag="z-toolbar"
 		partTags={['z-toolbar-group']}
 		category="Actions"
-		description="An action strip with toolbar semantics and roving tabindex. Tab enters the bar once; arrow keys move among its enabled controls."
+		description="Make related controls a single stop in the tab order. Use z-row for actions that should each remain separate tab stops."
 	>
 		<DocExample
 			demo="z-toolbar/build-a-compact-editor-toolbar"
 			title="Build a compact editor toolbar"
-			description="Use ghost controls and small gaps so the toolbar reads as one operable surface."
+			description="Press Tab to enter the toolbar, then use the arrow keys to move between controls."
 		/>
 		<DocExample
 			demo="z-toolbar/collapse-overflow-into-a-menu"
 			title="Collapse overflow into a menu"
-			description="Set overflow='menu' to automatically move controls that do not fit into a trailing accessible menu popover."
+			description="Set overflow='menu' to move controls into a menu when space runs out."
 		/>
 		<DocExample
 			demo="z-toolbar/use-groups-to-name-relationships"
-			title="Use groups to name relationships"
-			description="Place z-toolbar-group around related controls so assistive technology has useful context."
+			title="Name each group"
+			description="Wrap each set of controls in a z-toolbar-group and name it with aria-label."
 		/>
 		<DocExample
 			demo="z-toolbar/choose-the-right-orientation"
-			title="Choose the right orientation"
-			description="Use vertical only when the toolbar lives in a narrow, persistent rail."
+			title="Stack tools vertically"
+			description="Add is-vertical to stack tools in a side rail."
 		/>
 		<ComponentPart
 			tag="z-toolbar-group"
-			description="A labeled, tightly spaced cluster inside the toolbar. It keeps related controls together and provides an accessible group name."
+			description="Group controls that act on the same part of a document."
 		>
 			<DocExample
 				demo="z-toolbar-group/group-related-formatting-controls"
-				title="Group related formatting controls"
-				description="The label is programmatic context, so it can remain visually quiet."
+				title="Name the formatting controls"
+				description="Use aria-label to name the group for screen readers without adding a visible heading."
 			/>
 			<DocExample
 				demo="z-toolbar-group/separate-groups-not-every-control"
-				title="Separate groups, not every control"
-				description="Use a z-line between meaningful clusters; the group itself supplies the tight spacing."
+				title="Separate groups with a line"
+				description="Place a vertical z-line between the History and Insert groups."
 			/>
 		</ComponentPart>
 	</ComponentDoc>

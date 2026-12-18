@@ -5,10 +5,8 @@ export const ZDropzoneDoc = () => (
 	<ComponentDoc
 		tag="z-dropzone"
 		category="Specialized"
-		description={
-			'A file drop well with click-to-browse and validation (accept / max-size / max-files / multiple). Uses native HTML5 drag events on purpose (the only way to receive files dragged in from the OS) and fires drop {files} or reject {files,reason}.'
-		}
+		description="Accept local files by drop or browse. Handle the upload in your app after the files pass validation."
 	>
-		<DocExample demo="z-dropzone/overview" title="Overview" description="" />
+		<DocExample demo="z-dropzone/overview" title="Validate several files" description="This example accepts images and PDFs. Handle drop for accepted files and reject to explain failures." />
 	</ComponentDoc>
 )

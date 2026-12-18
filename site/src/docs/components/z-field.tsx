@@ -5,37 +5,37 @@ export const ZFieldDoc = () => (
 	<ComponentDoc
 		tag="z-field"
 		category="Forms"
-		description="The standard label, guidance, and error wrapper for one Zest form control. It supplies visible context and forwards its label to the slotted Zest control as its accessible name."
+		description="Give one control a visible label, instructions and a place for validation errors. Group several fields with z-fieldset."
 	>
 		<DocExample
 			demo="z-field/use-z-field-for-ordinary"
-			title="Use z-field for ordinary form controls"
-			description="A form control needs a stable name. z-field keeps that name visible and passes it to the control inside its shadow DOM."
+			title="Connect a label to an input"
+			description="Click the label to focus the input. The input receives its accessible name from the field."
 		/>
 		<DocExample
 			demo="z-field/use-the-same-pattern-for"
-			title="Use the same pattern for choices and longer answers"
-			description="The wrapper works with select, combobox, textarea, and other Zest form controls, not just text inputs."
+			title="Label different control types"
+			description="Give each select, combobox or textarea its own field."
 		/>
 		<DocExample
 			demo="z-field/make-required-state-and-errors"
-			title="Make required state and errors clear"
-			description="Declare is-required and custom-validity on the control; z-field reflects the marker and shows the control’s validationMessage, with an optional error-action slot for follow-up links."
+			title="Show a validation error"
+			description="Set is-required and custom-validity on the control. The error-action slot appears alongside the validation message."
 		/>
 		<DocExample
 			demo="z-field/hide-a-label-only-when"
-			title="Hide a label only when context is already visible"
-			description="Compact or repeated controls can omit visible text, but must still have an accessible name. is-label-hidden keeps the wrapper label available to assistive technology."
+			title="Hide only the label text"
+			description="Use is-label-hidden when nearby text already identifies the field. Screen readers still receive the label."
 		/>
 		<DocExample
 			demo="z-field/put-the-label-beside-the-control"
 			title="Put the label beside the control"
-			description="is-horizontal moves the label to the left of the control. Guidance and errors stay under the control."
+			description="Set is-horizontal to move the label alongside the control. Help and errors stay underneath."
 		/>
 		<DocExample
 			demo="z-field/use-label-directly-for-compact"
-			title="Use aria-label directly for compact contextual controls"
-			description="When surrounding UI already makes the purpose obvious, skip z-field and give the control its accessible name with aria-label. A placeholder is never its label."
+			title="Name a standalone control"
+			description="For a compact control without a visible label, set aria-label directly on the control."
 		/>
 	</ComponentDoc>
 )

@@ -5,22 +5,22 @@ export const ZSeparatorDoc = () => (
 	<ComponentDoc
 		tag="z-separator"
 		category="Foundations"
-		description="A hairline divider with optional text at its center. It gives an explicit transition a little more voice than z-line."
+		description="Label the break between alternatives, such as password and single sign-on. Use z-line for a plain divider."
 	>
 		<DocExample
 			demo="z-separator/separate-alternative-actions"
 			title="Separate alternative actions"
-			description="A label makes the relationship between two action paths clear."
+			description="Place “or” between sign-in methods so people know they can choose either one."
 		/>
 		<DocExample
 			demo="z-separator/create-a-labeled-document-break"
 			title="Create a labeled document break"
-			description="Keep labels short and structural, not explanatory."
+			description="Use a short label such as “Earlier” to mark the start of older activity."
 		/>
 		<DocExample
 			demo="z-separator/use-an-unlabeled-separator-sparingly"
-			title="Use an unlabeled separator sparingly"
-			description="When no label is needed, z-line is usually the quieter choice."
+			title="Leave out the label"
+			description="Omit label to draw a line across the available width."
 		/>
 	</ComponentDoc>
 )

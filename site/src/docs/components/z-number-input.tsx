@@ -5,22 +5,22 @@ export const ZNumberInputDoc = () => (
 	<ComponentDoc
 		tag="z-number-input"
 		category="Forms"
-		description="A numeric field with live validation, blur-time clamping, and optional ghost stepper buttons. It aligns with Zest controls at every size."
+		description="Collect an exact quantity with limits or a step. Keep identifiers such as postal codes in z-input to preserve leading zeros."
 	>
 		<DocExample
 			demo="z-number-input/use-bounds-and-a-decimal"
-			title="Use bounds and a decimal step"
-			description="step, min, and max are numeric attributes. Decimal steps work naturally; typed values stay editable and clamp only when the field loses focus."
+			title="Set limits and precision"
+			description="Set step for decimal increments. Typed values are clamped to min and max on blur."
 		/>
 		<DocExample
 			demo="z-number-input/use-the-compact-size-beside"
-			title="Use the compact size beside small buttons"
-			description="Small number inputs and small buttons are both 32px tall. The optional controls are ghost buttons within one outlined field."
+			title="Match a button’s height"
+			description="Give the input and adjacent button the same size to keep them aligned across density settings."
 		/>
 		<DocExample
 			demo="z-number-input/show-a-unit-beside-the-value"
-			title="Show a unit beside the value"
-			description="The start and end slots hold an adornment that stays visible while editing and is styled apart from the number, such as a tempo field with no box. They are never part of the value or the accessible name, so name the field with its unit, for example aria-label set to “Tempo in BPM”."
+			title="Keep units visible"
+			description="Put a unit in the start or end slot to keep it visible during editing. Include the unit in the field label too."
 		/>
 		<DocExample
 			demo="z-number-input/read-live-validity-commit-corrected"

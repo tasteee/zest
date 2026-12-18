@@ -6,36 +6,36 @@ export const ZToggleButtonGroupDoc = () => (
 		tag="z-toggle-button-group"
 		partTags={['z-toggle-button-group-item']}
 		category="Actions"
-		description="Coordinates pressed state across z-toggle-button-group-item children. Use it for modes, filters, and formatting choices with one or many active values."
+		description="Let people choose between modes or combine formatting options. Use z-button-group for independent commands."
 	>
 		<DocExample
 			demo="z-toggle-button-group/choose-one-mode"
 			title="Choose one mode"
-			description="Single selection makes the current mode obvious and ensures only one item remains pressed."
+			description="Selecting a mode releases the previously pressed item."
 		/>
 		<DocExample
 			demo="z-toggle-button-group/select-several-formatting-options"
 			title="Select several formatting options"
-			description="Multiple selection leaves every item independent while reporting the full selected-value array."
+			description="Add is-multiple to let people combine bold, italic and underline."
 		/>
 		<DocExample
 			demo="z-toggle-button-group/persist-the-group-selection"
-			title="Persist the group selection"
-			description="Listen at the group, rather than attaching separate state handlers to every item."
+			title="Read the group selection"
+			description="Read event.detail.value on change. With is-multiple, it contains an array of selected values. In single mode it holds the selected value or undefined."
 		/>
 		<ComponentPart
 			tag="z-toggle-button-group-item"
-			description="One value inside the group. It is never standalone: the group provides the selection model and emits the change event."
+			description="Give each item a unique value. The parent group tracks the selection and emits change."
 		>
 			<DocExample
 				demo="z-toggle-button-group-item/give-every-item-a-stable"
 				title="Give every item a stable value"
-				description="Use values your application can store; labels can change without breaking persisted state."
+				description="Keep values stable so you can rename labels without breaking saved selections."
 			/>
 			<DocExample
 				demo="z-toggle-button-group-item/set-initial-state-declaratively"
 				title="Set initial state declaratively"
-				description="Set value on the group to choose initial pressed items; each item exposes read-only pressed state."
+				description="Set value on the group to an array of initially selected values, even in single mode."
 			/>
 		</ComponentPart>
 	</ComponentDoc>

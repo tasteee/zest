@@ -5,7 +5,7 @@ export const ZColorSwatchDoc = () => (
 	<ComponentDoc
 		tag="z-color-swatch"
 		category="Data Display"
-		description="A read-only color chip with its value. Use it to show a color, not to choose one."
+		description="Preview a known color beside its name or token. Use z-color-picker when someone needs to edit the color."
 	>
 		<DocExample
 			demo="z-color-swatch/list-design-tokens"

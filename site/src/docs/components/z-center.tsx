@@ -5,22 +5,22 @@ export const ZCenterDoc = () => (
 	<ComponentDoc
 		tag="z-center"
 		category="Layout"
-		description="Centers focused content horizontally and vertically. It is ideal for empty, loading, confirmation, and hero states where the lack of surrounding content is intentional."
+		description="Center a single block such as an empty state within the available space. Use z-container to limit page width."
 	>
 		<DocExample
 			demo="z-center/center-an-empty-state"
 			title="Center an empty state"
-			description="Give the state a meaningful minimum height so the centering communicates its scope."
+			description="Give the parent a minimum height so the content has room to center vertically."
 		/>
 		<DocExample
 			demo="z-center/constrain-the-inner-measure"
-			title="Constrain the inner measure"
-			description="max-width prevents centered prose from growing into a wide, hard-to-read block."
+			title="Limit line length"
+			description="Use max-width to keep a centered paragraph readable on wide screens."
 		/>
 		<DocExample
 			demo="z-center/do-not-center-routine-page"
-			title="Do not center routine page content"
-			description="Centering is a state and emphasis tool; normal reading flow should use z-column."
+			title="Align a reading column"
+			description="Use a column to keep the label and instructions aligned at the start."
 		/>
 	</ComponentDoc>
 )

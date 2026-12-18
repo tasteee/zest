@@ -6,7 +6,7 @@ export const ZResizablePanelsDoc = () => (
 		tag="z-resizable-panels"
 		partTags={['z-panel', 'z-panel-handle']}
 		category="Layout"
-		description="Production-grade resizable split-pane layout coordinating z-panel panes and z-panel-handle separators, with multi-panel push/pull redistribution, % and px constraints, collapsible panes, arbitrary nesting, WAI-ARIA keyboard resizing, and auto-save persistence."
+		description="Let people divide space between panes, such as a file browser and editor. Use z-grid for a fixed layout."
 	>
 		<DocExample
 			demo="z-resizable-panels/overview"

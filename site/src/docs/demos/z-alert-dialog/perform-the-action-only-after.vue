@@ -4,7 +4,7 @@ import { ref } from 'vue'
 
 const log = ref('Waiting for a decision…')
 
-// act only on confirm; cancel (button, Esc) changes nothing
+// Cancel, Escape and backdrop clicks all leave the project intact.
 const handleConfirm = () => (log.value = 'confirm → project deleted')
 const handleCancel = () => (log.value = 'cancel → nothing changed')
 </script>

@@ -5,17 +5,17 @@ export const ZEyebrowDoc = () => (
 	<ComponentDoc
 		tag="z-eyebrow"
 		category="Foundations"
-		description="An uppercase, letter-spaced kicker for introducing a page or section. It can take its label from content or from a label attribute, with an optional trailing rule."
+		description="Place a short category above a title, optionally with a rule. Use z-heading for the title itself."
 	>
 		<DocExample
 			demo="z-eyebrow/introduce-a-section"
-			title="Introduce a section"
-			description="Place it directly before a heading. Spacing belongs to the surrounding layout primitive, not the eyebrow itself."
+			title="Label a section"
+			description="Set the gap between the category and title on the surrounding column."
 		/>
 		<DocExample
 			demo="z-eyebrow/stretch-the-rule-across-a"
-			title="Stretch the rule across a container"
-			description="is-full-width lets the rule consume the remaining inline space; label is useful when the text comes from application state."
+			title="Extend the rule"
+			description="Use is-full-width to let the rule fill the space after the text."
 		/>
 	</ComponentDoc>
 )

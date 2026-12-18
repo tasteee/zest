@@ -5,7 +5,7 @@ export const ZThemeSwitcherDoc = () => (
 	<ComponentDoc
 		tag="z-theme-switcher"
 		category="Actions"
-		description="The control that switches the page between zest's dark and light themes. Every switcher on a page shares one saved preference, so they stay in step without being wired together."
+		description="Let people choose a color theme and remember it across visits. Set data-theme directly for a fixed theme."
 	>
 		<DocExample
 			demo="z-theme-switcher/segmented"
@@ -17,7 +17,7 @@ export const ZThemeSwitcherDoc = () => (
 			title="Icon toggle"
 			description='Use kind="icon" for a crowded header. It flips between light and dark and has no system state.'
 		/>
-		<DocExample demo="z-theme-switcher/sizes" title="Sizes" description="" />
+		<DocExample demo="z-theme-switcher/sizes" title="Sizes" description="Match the switcher size to adjacent controls in the header." />
 		<DocExample
 			demo="z-theme-switcher/read-the-theme"
 			title="Read the theme"

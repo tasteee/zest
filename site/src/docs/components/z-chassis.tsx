@@ -4,17 +4,17 @@ import { DocExample } from '@app/docs/DocExample'
 export const ZChassisDoc = () => (
 	<ComponentDoc
 		tag="z-chassis"
-		description="A device-like application chassis: a lighter body and rail wrapping a darker, inset screen for the main content."
+		description="Frame an application preview with a rail and an inset screen. Use z-surface for a plain panel."
 	>
 		<DocExample
 			demo="z-chassis/device"
-			title="Body, rail, and screen"
-			description="slot=sidebar and slot=sidebar-footer fill the rail; everything else is the screen."
+			title="Place navigation in the rail"
+			description="Use the sidebar and sidebar-footer slots for navigation. The default slot fills the screen."
 		/>
 		<DocExample
 			demo="z-chassis/expand-on-hover"
-			title="Expand on hover"
-			description="Hover the rail. Labels fade with --chassis-label-opacity while it’s collapsed. Retheme with --chassis-body, --chassis-screen, and --chassis-border."
+			title="Expand the rail on hover"
+			description="Use rail-width and rail-collapsed-width to set the two widths."
 		/>
 	</ComponentDoc>
 )

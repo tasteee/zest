@@ -5,7 +5,7 @@ export const ZCheckboxGroupDoc = () => (
 	<ComponentDoc
 		tag="z-checkbox-group"
 		category="Forms"
-		description="Pick any number of options. The group owns one string[] value, validates it, and submits it."
+		description="Let someone select several related options and enforce a limit across the set. Use z-radio-group for a single answer."
 	>
 		<DocExample
 			demo="z-checkbox-group/pick-several"

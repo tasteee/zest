@@ -5,8 +5,8 @@ export const ZStatDoc = () => (
 	<ComponentDoc
 		tag="z-stat"
 		category="Data Display"
-		description="A labeled numeric statistic, value/label pair with independent sizing and color."
+		description="Highlight a single metric and its change. Use z-chart when the trend over time matters more than the latest value."
 	>
-		<DocExample demo="z-stat/overview" title="Overview" description="" />
+		<DocExample demo="z-stat/overview" title="Label a metric" description="Pass the formatted number as value and give it a short label that identifies what was counted." />
 	</ComponentDoc>
 )

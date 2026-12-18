@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { resetAllThemeCustomizations } from '@app/docs/theme-studio-storage'
+import { isStudioCustomized, readStoredStudio, resetAllThemeCustomizations } from '@app/docs/theme-studio-storage'
 
 const PALETTE_ATTRIBUTE_PREFIX = 'data-palette-'
 
@@ -9,7 +9,7 @@ const getCustomSummary = (): string[] => {
 		.getAttributeNames()
 		.filter((name) => name.startsWith(PALETTE_ATTRIBUTE_PREFIX))
 		.map((name) => name.slice(PALETTE_ATTRIBUTE_PREFIX.length))
-	if (root.hasAttribute('data-studio-custom')) parts.push('Theme Studio dials')
+	if (isStudioCustomized({ ...readStoredStudio(), density: 'default' })) parts.push('Theme Studio settings')
 	return parts
 }
 
@@ -36,8 +36,7 @@ export const PaletteNotice = () => {
 	return (
 		<div className="PaletteNoticeBar">
 			<z-callout tone="warning" heading="Showing your custom theme">
-				The visuals on this page are customized. You changed <strong>{itemList}</strong> in Theme Studio, and every live example here
-				follows those choices.{' '}
+				Live examples use your <strong>{itemList}</strong>.{' '}
 				<button type="button" className="PaletteNoticeReset" onClick={handleReset}>
 					Reset to defaults
 				</button>

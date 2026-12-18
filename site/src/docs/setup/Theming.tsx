@@ -2,64 +2,35 @@ import { Link } from 'wouter'
 import { Article, Code } from '@app/docs/Prose'
 import { DocExample } from '@app/docs/DocExample'
 import { MarkupCode } from '@app/docs/frameworks/MarkupCode'
-import { ThemePresetsGallery } from '@app/docs/setup/ThemePresetsGallery'
+import { TokenReference } from '@app/docs/setup/TokenReference'
 
 export const Theming = () => (
 	<Article
 		eyebrow="Configuration"
 		title="Theming"
-		lede="Every element reads its look from CSS custom properties defined in ink.css. Override them on :root to retheme the whole system, or on any container to retheme just that subtree."
+		lede="A theme can apply to the entire app, a section of a page, or a single element."
 	>
-		<h2>The base dials</h2>
-		<p>A handful of base tokens drive the scales and the neutral ramp. Change one and every surface, border and size follows.</p>
-		<Code
-			language="css"
-			code={`
-:root {
-  --base-neutral-hue: 146;                     /* tint of the neutral ramp */
-  --base-neutral-chroma: 0.014;
-  --base-radius: 0.625rem;
+		<z-callout>
+			Preview changes in <Link href="~/studio">Theme Studio</Link> and export your settings as CSS or a Tailwind theme.
+		</z-callout>
+
+		<h2>Set the defaults</h2>
+		<p>Load your overrides after <code>ink.css</code>. Set base values on <code>:root</code> to adjust the scales that depend on them.</p>
+		<Code language="css" filename="theme.css" code={`:root {
+  --base-neutral-hue: 245;
+  --base-neutral-chroma: 0.02;
+  --base-radius: 0.5rem;
   --base-spacing: 0.25rem;
-  --base-font-size: 16px;                      /* scales the whole type ramp */
-}
-`}
-		/>
+  --base-font-size: 16px;
+}`} />
+		<TokenReference />
 
 		<h2>Accent colors</h2>
-		<p>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color. Check contrast in both themes.</p>
+		<p>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color.</p>
 		<Code language="css" code={`:root { --accent-primary: #2563eb; }`} />
 
-		<h2>Interactive Theme Studio</h2>
-		<p>
-			Want to dial in neutral hue, chroma, brand accents, surface material, corner radius, font stack, and compact density
-			against live mini-apps? Open the <Link href="/guide/theme-studio">Theme Studio</Link> (or click the gear icon in the
-			top bar on any page) and export your finished <code>theme.css</code> or Tailwind CSS v4 <code>@theme</code> snippet
-			in one click.
-		</p>
-
-		<h2>Theme presets</h2>
-		<p>
-			Zest ships six standalone, zero-JS CSS theme presets alongside the default <strong>Ink</strong> look — proving how
-			far the same components stretch across completely different brand identities without touching markup. Import a
-			single preset sheet after <code>ink.css</code>, or import <code>presets.css</code> and set{' '}
-			<code>data-zest-preset</code> on <code>&lt;html&gt;</code> or any scoped container. Every preset includes tuned
-			dark and light palettes.
-		</p>
-		<Code
-			language="css"
-			code={`
-@import "@tasteee/zest/ink.css";
-@import "@tasteee/zest/themes/haze.css"; /* or editorial, soft-elevated, studio, brutalist, high-contrast */
-`}
-		/>
-		<ThemePresetsGallery />
-
-		<h2>Structural visual-identity dials</h2>
-		<p>
-			Zest is flat and hairline-bordered by default. Override these structural tokens on <code>:root</code> (or a theme
-			boundary) to shift the material feel of the entire system — filled inputs, elevated cards, thicker borders, offset
-			focus rings, or lighter icon strokes — without rewriting components.
-		</p>
+		<h2>Control borders and card shadows</h2>
+		<p>Change these defaults to fill inputs, raise cards or move the keyboard focus ring away from the border.</p>
 		<Code
 			language="css"
 			code={`
@@ -73,23 +44,10 @@ export const Theming = () => (
 }
 `}
 		/>
+		<h2>Style a single element</h2>
 		<p>
-			Individual form controls (<code>z-input</code>, <code>z-textarea</code>, <code>z-select</code>,{' '}
-			<code>z-combobox</code>, <code>z-number-input</code>, <code>z-number-range-input</code>,{' '}
-			<code>z-date-input</code>, <code>z-tag-input</code>) also accept <code>kind="filled"</code> and{' '}
-			<code>kind="subtle"</code> alongside <code>outline</code> and <code>ghost</code>. <code>z-card</code> accepts{' '}
-			<code>kind="outline | filled | subtle | elevated"</code>.
-		</p>
-
-		<h2>Styling components</h2>
-		<p>
-			CSS custom properties inherit into shadow roots. Every public element exposes a documented{' '}
-			<code>::part()</code> anatomy (always including <code>::part(base)</code> plus canonical regions such as{' '}
-			<code>control</code>, <code>trigger</code>, <code>panel</code>, <code>header</code>, <code>title</code>,{' '}
-			<code>body</code>, <code>footer</code>, <code>label</code>, <code>icon</code>, <code>option</code>,{' '}
-			<code>row</code>, <code>cell</code>, and <code>close</code>) and component-scoped{' '}
-			<code>--z-&lt;component&gt;-*</code> tokens. Stacking z-index layers use <code>--layer-toolbar</code>,{' '}
-			<code>--layer-menu</code>, <code>--layer-overlay</code>, and <code>--layer-toast</code>.
+			For one raised card, use <code>kind="elevated"</code>. For finer control, check the element’s API
+			for its CSS properties and exposed parts. This example rounds the input and tightens the spacing of the card title.
 		</p>
 		<Code
 			language="css"
@@ -122,7 +80,7 @@ z-input {
 		<MarkupCode
 			html={`
 <section data-zest-scope style="--base-radius: 0; --base-font-size: 14px">
-  <z-card>Square, compact cards in here only.</z-card>
+  <z-card>Only this section uses a 14px type scale.</z-card>
 </section>
 `}
 		/>
@@ -141,35 +99,21 @@ z-input {
 		<DocExample
 			demo="theming/compact-editor-toolbar"
 			title="Compact editor toolbar"
-			description="Play, Loop, tempo, and two settings triggers share one density. Open Grid or Output to see the expanded treatment."
+			description="Open Grid or Output to compare the panel with the compact toolbar."
 		/>
 
-		<h2>Tinting a color</h2>
-		<p>
-			Mix a tint against <code>transparent</code> in oklch, or against an opaque neutral (a surface, border or text role) in
-			oklab. Mixing in oklch against a neutral interpolates the hue too, so a violet mixed into the tinted neutrals comes out
-			grey-green.
-		</p>
-		<Code
-			language="css"
-			code={`
-/* good */
-background: color-mix(in oklch, var(--accent-secondary) 12%, transparent);
-background: color-mix(in oklab, var(--accent-secondary) 12%, var(--surface-default));
+		<h2>Tint a background</h2>
+		<p>Mix with transparency in OKLCH. For an opaque surface, use OKLab to avoid shifting the accent hue toward the neutral hue.</p>
+		<Code language="css" code={`.highlight {
+  background: color-mix(in oklch, var(--accent-secondary) 12%, transparent);
+}
 
-/* hue drifts toward the neutral */
-background: color-mix(in oklch, var(--accent-secondary) 12%, var(--surface-default));
-`}
-		/>
+.panel {
+  background: color-mix(in oklab, var(--accent-secondary) 12%, var(--surface-default));
+}`} />
 
 		<h2>Tailwind CSS v4</h2>
-		<p>
-			Using Tailwind CSS v4? Import <code>@tasteee/zest/tailwind.css</code> right after <code>ink.css</code> to bind
-			Zest’s semantic surface, text, border, accent, status, radius, spacing, typography, and shadow tokens via{' '}
-			<code>@theme inline</code>. Utilities like <code>bg-surface-default</code>, <code>text-text-primary</code>,{' '}
-			<code>border-border-default</code>, <code>bg-accent-secondary</code>, and <code>rounded-md</code> automatically
-			follow light/dark mode, presets, and scoped themes at runtime.
-		</p>
+		<p>Load the bridge after <code>ink.css</code> to use utilities such as <code>bg-surface-default</code> and <code>rounded-md</code> with your theme.</p>
 		<Code
 			language="css"
 			code={`
@@ -179,18 +123,6 @@ background: color-mix(in oklch, var(--accent-secondary) 12%, var(--surface-defau
 `}
 		/>
 
-		<h2>Tokens only</h2>
-		<p>
-			<code>ink.css</code> is two files. <code>tokens.css</code> holds custom properties and never touches your page;{' '}
-			<code>document.css</code> styles <code>html</code> and <code>body</code>, scrollbars, text selection and the theme
-			fade. Import <code>@tasteee/zest/tokens.css</code> on its own when your application owns those.
-		</p>
-
-		<h2>Motion</h2>
-		<p>
-			Durations and curves are tokens too. See <Link href="/foundations/motion">Motion</Link> for the full scale. Reduced-motion
-			users get no travel or scale, and the theme changes without a fade. Set{' '}
-			<code>--theme-fade-out-duration</code> and <code>--theme-fade-in-duration</code> to bring the fade back.
-		</p>
+		<p>For transitions, see the <Link href="/foundations/motion">motion tokens</Link>.</p>
 	</Article>
 )

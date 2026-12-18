@@ -5,7 +5,7 @@ export const ZCalendarDoc = () => (
 	<ComponentDoc
 		tag="z-calendar"
 		category="Forms"
-		description="A month grid for picking one day, or with is-range, a range of days. Month and year each have their own arrows, and days from neighbouring months stay visible but quiet."
+		description="Keep dates visible while someone compares available days. Use z-date-input when they already know the date and want to type it."
 	>
 		<DocExample
 			demo="z-calendar/pick-a-single-day"
@@ -20,7 +20,7 @@ export const ZCalendarDoc = () => (
 		<DocExample
 			demo="z-calendar/limit-the-selectable-days"
 			title="Limit the selectable days"
-			description="min and max dim the days that cannot be picked, and disable arrows that would leave the allowed range. first-day-of-week starts each row on Monday."
+			description="Use min and max to limit the selectable dates. Set first-day-of-week='1' to start each row on Monday."
 		/>
 		<DocExample
 			demo="z-calendar/read-the-selected-range"

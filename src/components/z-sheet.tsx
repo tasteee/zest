@@ -1,8 +1,8 @@
 import { interactionStyles } from '../shared/interaction-styles'
 import { defineElement } from '../shared/define-element'
-import { c, css, event, useRef, useProp, useState, useEffect } from 'atomico'
+import { c, css, event, useState } from 'atomico'
 import { dialogSurfaceStyles } from '../shared/overlay-styles'
-import { openModal, closeModal, interceptCancel, trapModalTab } from '../shared/modal'
+import { useModal } from '../shared/modal'
 import { oneOf } from '../shared/prop-types'
 import { useLocale } from '../shared/locale'
 
@@ -106,37 +106,8 @@ const styles = css`
 export const ZSheet = c(
 	(props) => {
 		const t = useLocale()
-		const dialogRef = useRef<HTMLDialogElement>()
-		const [isOpen, setIsOpen] = useProp<boolean>('isOpen')
+		const { dialogRef, setIsOpen, close, handlers } = useModal(props)
 		const [hasFooter, setHasFooter] = useState(false)
-
-		useEffect(() => {
-			const dialog = dialogRef.current
-			if (!dialog) return
-			if (isOpen) {
-				if (openModal(dialog)) props.open()
-			} else {
-				closeModal(dialog)
-			}
-		}, [isOpen])
-
-		useEffect(() => {
-			const dialog = dialogRef.current
-			if (!dialog) return
-			const onClose = () => {
-				if (isOpen) setIsOpen(false)
-				props.close()
-			}
-			dialog.addEventListener('close', onClose)
-			return () => dialog.removeEventListener('close', onClose)
-		}, [isOpen])
-
-		const close = () => setIsOpen(false)
-
-		const onDialogClick = (e: MouseEvent) => {
-			if (props.isStatic) return
-			if (e.target === dialogRef.current) close()
-		}
 
 		return (
 			<host shadowDom>
@@ -150,9 +121,7 @@ export const ZSheet = c(
 					ref={dialogRef}
 					aria-labelledby={props.heading ? 'sheet-title' : undefined}
 					aria-describedby={props.description ? 'sheet-description' : undefined}
-					onclick={onDialogClick}
-					onkeydown={(e: KeyboardEvent) => trapModalTab(e, dialogRef.current)}
-					oncancel={(e: Event) => interceptCancel(e, close, props.isStatic)}
+					{...handlers}
 				>
 					<div class="body" part="body">
 						{(props.heading || !props.isCloseHidden) && (

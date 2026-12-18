@@ -5,7 +5,7 @@ export const ZDatetimeInputDoc = () => (
 	<ComponentDoc
 		tag="z-datetime-input"
 		category="Forms"
-		description="A form-associated date and time picker combining a calendar grid and time controls with min, max, step, and 12h/24h formatting."
+		description="Schedule an event that needs both a date and a time. Use z-time-input for a recurring time of day."
 	>
 		<DocExample
 			demo="z-datetime-input/overview"

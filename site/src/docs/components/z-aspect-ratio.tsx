@@ -5,7 +5,7 @@ export const ZAspectRatioDoc = () => (
 	<ComponentDoc
 		tag="z-aspect-ratio"
 		category="Layout"
-		description="A media frame primitive that constrains its child to a fixed aspect ratio (16/9, 4/3, 1, 21/9) with configurable object-fit and corner radius."
+		description="Reserve a consistent frame for images or video before the media loads, especially in a grid."
 	>
 		<DocExample
 			demo="z-aspect-ratio/overview"

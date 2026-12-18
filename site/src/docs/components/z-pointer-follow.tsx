@@ -5,17 +5,17 @@ export const ZPointerFollowDoc = () => (
 	<ComponentDoc
 		tag="z-pointer-follow"
 		category="Specialized"
-		description="A custom cursor that trails the pointer, scoped to a wrapped region, or a page-level singleton via `fixed`."
+		description="Add a pointer effect to a specific region. Keep actions usable without a mouse."
 	>
 		<DocExample
 			demo="z-pointer-follow/scoped-default"
-			title="Scoped (default)"
-			description="wraps content, tracks the pointer within its own bounds"
+			title="Track a region"
+			description="Wrap the region to keep the effect within its bounds."
 		/>
 		<DocExample
 			demo="z-pointer-follow/fixed-page-level"
-			title="Fixed (page-level)"
-			description="not demoed inline, it would take over this docs page's cursor"
+			title="Track the page"
+			description="The fixed option replaces the page cursor. This example shows the markup only."
 		/>
 	</ComponentDoc>
 )

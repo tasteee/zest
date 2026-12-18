@@ -5,22 +5,22 @@ export const ZSectionDoc = () => (
 	<ComponentDoc
 		tag="z-section"
 		category="Layout"
-		description="A semantic page band with deliberate vertical rhythm. It can wrap a container directly, keeping section spacing and horizontal constraints in one dependable primitive."
+		description="Separate page regions with vertical spacing and an optional content boundary. Use z-column for spacing within a group."
 	>
 		<DocExample
 			demo="z-section/create-a-page-band"
-			title="Create a page band"
-			description="space controls breathing room above and below a related area."
+			title="Set vertical spacing"
+			description="Use space for equal spacing above and below a section."
 		/>
 		<DocExample
 			demo="z-section/use-the-built-in-content"
-			title="Use the built-in content boundary"
-			description="container and gutter remove the need for an extra wrapper in common page sections."
+			title="Align content within a section"
+			description="Set container and gutter to limit width and add horizontal space inside the section."
 		/>
 		<DocExample
 			demo="z-section/reserve-stronger-spacing-for-a"
-			title="Reserve stronger spacing for a new thought"
-			description="Use larger space between major narrative or application regions, not between every child."
+			title="Separate major sections"
+			description="Increasing space adds room above and below the section without changing gaps inside it."
 		/>
 	</ComponentDoc>
 )

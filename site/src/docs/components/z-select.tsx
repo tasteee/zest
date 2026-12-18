@@ -6,27 +6,27 @@ export const ZSelectDoc = () => (
 		tag="z-select"
 		partTags={['z-option', 'z-option-group']}
 		category="Forms"
-		description="A compact dropdown supporting declarative <z-option>/<z-option-group> children or an options array, single or multi-select, and cascading submenus."
+		description="Choose from a fixed list while conserving space. Use z-combobox for typing to filter or z-radio-group to show every option."
 	>
 		<DocExample
 			demo="z-select/supply-options-as-a-property"
 			title="Supply options from JavaScript"
-			description="Array-valued props are passed from JavaScript or React, not written as an HTML attribute. Wrap standalone selects in z-field for their visible and accessible name."
+			description="Assign the array to the options property. For static HTML, use z-option children."
 		/>
 		<DocExample
 			demo="z-select/handle-a-committed-choice"
-			title="Handle a committed choice"
-			description="The change event reports the selected value."
+			title="Read a single choice"
+			description="Read the committed value from event.detail.value on change."
 		/>
 		<DocExample
 			demo="z-select/nest-options-as-submenus"
-			title="Nest options as submenus"
-			description="Give an option children to make it a branch that opens a cascading submenu. Only leaves can be selected, value stays a single string, and change also reports the path of values from the root down to the leaf."
+			title="Nest options in submenus"
+			description="An option with children opens a submenu. Choosing a leaf reports its value and the path to it."
 		/>
 		<DocExample
 			demo="z-select/group-options-under-headings"
 			title="Group options under headings"
-			description="Add isGroup to an option with children to show them inline under a heading instead of in a submenu: one flat, scrollable list, every option one click away. A group is never selected and never part of the change path. Mix plain options and groups freely."
+			description="Set isGroup on a parent to show its children inline. The heading cannot be selected and stays out of the selection path."
 		/>
 		<DocExample
 			demo="z-select/compare-sizes-and-kinds"

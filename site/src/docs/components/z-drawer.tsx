@@ -5,7 +5,7 @@ export const ZDrawerDoc = () => (
 	<ComponentDoc
 		tag="z-drawer"
 		category="Overlays"
-		description="A bottom-sheet modal with a grab handle. Use it for focused mobile-friendly choices or quick actions that should stay close to the current screen."
+		description="Offer a short set of actions in a bottom panel on small screens. Use z-sheet to choose another edge."
 	>
 		<DocExample
 			demo="z-drawer/offer-a-compact-action-set"

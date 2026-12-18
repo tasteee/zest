@@ -5,22 +5,22 @@ export const ZLabelDoc = () => (
 	<ComponentDoc
 		tag="z-label"
 		category="Foundations"
-		description="A compact UI label with the shared text API. Use a label tag to give form controls an accessible, visible name."
+		description="Style a short caption such as “Last updated”. Use z-field for a form label or wrap the caption in a native label linked to the control."
 	>
 		<DocExample
 			demo="z-label/name-a-field"
-			title="Name a field"
-			description="Reference the visible label with aria-labelledby; this works across the component shadow boundary."
+			title="Focus an input on click"
+			description="Match the native label’s for attribute to the input’s id. Using aria-labelledby alone supplies a name without click behavior."
 		/>
 		<DocExample
 			demo="z-label/clarify-optionality"
-			title="Clarify optionality"
-			description="Put support beside or below the label; never use a placeholder as the only label."
+			title="Keep optional text separate"
+			description="Place “Optional” beside the label to keep it out of the input’s accessible name."
 		/>
 		<DocExample
 			demo="z-label/use-labels-for-compact-metadata"
-			title="Use labels for compact metadata"
-			description="They also work for small field names in a static interface."
+			title="Name a static value"
+			description="For read-only metadata, use the caption on its own."
 		/>
 	</ComponentDoc>
 )

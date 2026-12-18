@@ -5,7 +5,7 @@ export const ZContextMenuDoc = () => (
 	<ComponentDoc
 		tag="z-context-menu"
 		category="Overlays"
-		description="A cursor-anchored menu for secondary actions on the object under the pointer. Always provide a discoverable non-context-menu path to essential actions."
+		description="Offer shortcuts for the item under the pointer. Keep the same actions available from a visible button or menu."
 	>
 		<DocExample
 			demo="z-context-menu/attach-actions-to-an-object"

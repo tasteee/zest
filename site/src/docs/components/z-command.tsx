@@ -5,27 +5,27 @@ export const ZCommandDoc = () => (
 	<ComponentDoc
 		tag="z-command"
 		partTags={['z-command-item']}
-		description="A command palette on the native dialog: type to filter, arrows to move, Enter to run. Rows are declarative children or an items array."
+		description="Help keyboard users find an action by typing its name. Use z-menu for a short list tied to one object."
 	>
 		<DocExample
 			demo="z-command/group-commands-for-scanning"
-			title="Group commands for scanning"
-			description="Rows filter by label and keywords and stay grouped. Give every row a stable value so your code can run the chosen command."
+			title="Search commands"
+			description="Set a stable value for each action. The search matches labels and keywords."
 		/>
 		<DocExample
 			demo="z-command/compose-rows"
-			title="Compose rows, empty state, and footer"
-			description="A z-command-item’s content becomes its row (filtering uses its label attribute, or its text). slot=empty replaces the no-results message; slot=footer adds a hint strip."
+			title="Customize the results"
+			description="Put markup in each item. Use the empty slot for no matches and footer for keyboard hints."
 		/>
 		<DocExample
 			demo="z-command/open-from-an-application-shortcut"
-			title="Open it from the application"
-			description="is-open is two-way, so a button or a global shortcut can open the palette without a slotted trigger."
+			title="Open from a shortcut"
+			description="Set isOpen in your keyboard handler to open the palette without a visible trigger."
 		/>
 		<DocExample
 			demo="z-command/dispatch-the-selected-action"
-			title="Dispatch the selected action"
-			description="The palette closes as it fires select. Route, mutate, or open a more fitting surface from there."
+			title="Run a command"
+			description="Read the selected command from the select event and dispatch it in your app."
 		/>
 	</ComponentDoc>
 )

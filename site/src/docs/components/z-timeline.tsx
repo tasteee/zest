@@ -5,7 +5,7 @@ export const ZTimelineDoc = () => (
 	<ComponentDoc
 		tag="z-timeline"
 		category="Data display"
-		description="Events in order down a rail: a delivery, an activity feed, a history."
+		description="Show a sequence of events such as an order history. Use z-stepper to guide someone through a task."
 		partTags={['z-timeline-item']}
 	>
 		<DocExample

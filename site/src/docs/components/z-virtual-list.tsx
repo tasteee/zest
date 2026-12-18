@@ -5,12 +5,12 @@ export const ZVirtualListDoc = () => (
 	<ComponentDoc
 		tag="z-virtual-list"
 		category="Data Display"
-		description="High-performance virtualized list and multi-column grid container supporting fixed or ResizeObserver-driven dynamic row sizing, scroll anchoring, keyed DOM reuse, horizontal scrolling, and infinite-scroll detection."
+		description="Render the visible portion of a long scrolling collection. Use z-list when all items can fit comfortably in the DOM."
 	>
 		<DocExample
 			demo="z-virtual-list/overview"
-			title="10,000-row virtualized list"
-			description="Only the visible rows plus overscan are mounted in the DOM at any moment, keeping scroll smooth even on huge datasets."
+			title="Scroll through 10,000 rows"
+			description="Match item-height to the rendered row height so the list can calculate which rows to mount."
 		/>
 	</ComponentDoc>
 )

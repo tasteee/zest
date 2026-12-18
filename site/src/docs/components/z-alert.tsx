@@ -5,22 +5,22 @@ export const ZAlertDoc = () => (
 	<ComponentDoc
 		tag="z-alert"
 		category="Feedback"
-		description="An inline status banner that remains in context. Compact single-row by default, expanding when both heading and body are present. Use a toast for transient global feedback and a callout for static documentation notes."
+		description="Show a change that needs attention where it happened, such as a failed upload. For a note that was already on the page, use z-callout."
 	>
 		<DocExample
 			demo="z-alert/match-tone-to-consequence"
-			title="Match tone to consequence"
-			description="Tone communicates urgency before a reader parses every word. Keep the heading useful and the body actionable."
+			title="Choose the announcement priority"
+			description="Warning and danger use the alert role. Other tones use status for a less urgent announcement."
 		/>
 		<DocExample
 			demo="z-alert/compose-the-heading-and-actions"
-			title="Compose the heading and actions"
-			description="heading is shorthand for plain text. For rich content (an inline link, a badge) use slot=heading instead; slot=actions adds a row of buttons, and slot=icon replaces the status icon."
+			title="Add a heading and actions"
+			description="Use the heading attribute for text or the heading slot for markup. Put buttons in the actions slot."
 		/>
 		<DocExample
 			demo="z-alert/dismiss-only-nonessential-notices"
-			title="Dismiss only nonessential notices"
-			description="Dismissal hides the alert and emits dismiss. Do not make errors or blocking requirements dismissible unless they are also recoverable elsewhere."
+			title="Allow dismissal"
+			description="With is-dismissable, closing the alert hides it and fires dismiss."
 		/>
 	</ComponentDoc>
 )

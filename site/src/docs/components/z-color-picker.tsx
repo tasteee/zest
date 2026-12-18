@@ -5,7 +5,7 @@ export const ZColorPickerDoc = () => (
 	<ComponentDoc
 		tag="z-color-picker"
 		category="Forms"
-		description="A swatch trigger that opens a full color panel. Use it where people meaningfully choose a color, not as decorative page chrome."
+		description="Let someone choose a color from a form or toolbar without keeping the editor open. For a persistent inspector, use z-color-panel."
 	>
 		<DocExample
 			demo="z-color-picker/choose-a-brand-color"

@@ -5,7 +5,7 @@ export const ZChipGroupDoc = () => (
 	<ComponentDoc
 		tag="z-chip-group"
 		category="Forms"
-		description="A wrapping row of chips with one value. Single choice by default, many with is-multiple."
+		description="Present a set of short selectable filters. Use z-select when the choices would take up too much space."
 	>
 		<DocExample
 			demo="z-chip-group/filter-a-list"

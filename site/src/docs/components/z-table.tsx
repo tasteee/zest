@@ -6,7 +6,7 @@ export const ZTableDoc = () => (
 		tag="z-table"
 		partTags={['z-table-head', 'z-table-row', 'z-table-cell']}
 		category="Data Display"
-		description="Composable data table supporting declarative <z-table-head>/<z-table-row>/<z-table-cell> slots as well as columns/rows arrays, with sorting, selection, sticky headers, skeleton loading, expandable rows, and column visibility."
+		description="Compare records by column, sort rows or inspect row details. Use z-list when each item reads independently."
 	>
 		<DocExample
 			demo="z-table/composable"

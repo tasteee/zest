@@ -5,12 +5,12 @@ export const ZFilterDoc = () => (
 	<ComponentDoc
 		tag="z-filter"
 		category="Forms"
-		description="A pill-based single-value facet with an optional drill-down tree. It is for filtering a visible result set, not choosing a persistent form field."
+		description="Narrow a visible result set by a single category. Use z-select to collect a form value."
 	>
 		<DocExample
 			demo="z-filter/filter-a-result-set"
-			title="Filter a result set"
-			description="After a value is selected, the control collapses to the active pill and a reset affordance."
+			title="Filter results"
+			description="Choose an option to collapse the filter into a pill. Clear it to restore the full result set."
 		/>
 		<DocExample
 			demo="z-filter/drill-into-a-hierarchy"

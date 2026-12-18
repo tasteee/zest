@@ -5,7 +5,7 @@ export const ZBannerDoc = () => (
 	<ComponentDoc
 		tag="z-banner"
 		category="Feedback"
-		description="A full-bleed page-level announcement, status, or cookie strip. Use z-alert for in-flow section status and z-toaster for transient confirmations."
+		description="Show a notice that affects the entire page, such as a service interruption. Use z-alert when only one section is affected."
 	>
 		<DocExample
 			demo="z-banner/overview"

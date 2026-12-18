@@ -5,22 +5,22 @@ export const ZSubheadingDoc = () => (
 	<ComponentDoc
 		tag="z-subheading"
 		category="Foundations"
-		description="A small, letter-spaced text treatment for section eyebrows and compact categories. It gives context before a heading without competing with it."
+		description="Name a group of items with a compact caption. Use z-heading for a section that belongs in the document outline."
 	>
 		<DocExample
 			demo="z-subheading/introduce-a-section"
 			title="Introduce a section"
-			description="The eyebrow contextualizes; the heading carries the actual message."
+			description="Place the category above the heading that names the section."
 		/>
 		<DocExample
 			demo="z-subheading/label-an-item-group"
-			title="Label an item group"
-			description="A subheading works well when a list has a compact, stable category."
+			title="Group related items"
+			description="Use a short category to distinguish adjacent groups."
 		/>
 		<DocExample
 			demo="z-subheading/avoid-using-it-as-body"
-			title="Avoid using it as body copy"
-			description="Its visual treatment is for short labels, not sentences or descriptions."
+			title="Pair a caption with a description"
+			description="Use z-text for longer instructions below the caption."
 		/>
 	</ComponentDoc>
 )

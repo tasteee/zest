@@ -5,7 +5,7 @@ import { Introduction } from '@app/docs/setup/Introduction'
 import { Installation } from '@app/docs/setup/Installation'
 import { UsageHtml, UsageReact, UsageSolid, UsageSvelte, UsageVue } from '@app/docs/setup/Usage'
 import { Theming } from '@app/docs/setup/Theming'
-import { ThemeStudio } from '@app/docs/setup/ThemeStudio'
+import { ServerRendering } from '@app/docs/setup/ServerRendering'
 import { TypeScriptSetup } from '@app/docs/setup/TypeScriptSetup'
 import { Rules } from '@app/docs/design-system/Rules'
 import { Color } from '@app/docs/design-system/Color'
@@ -45,6 +45,11 @@ export const isGroup = (entry: DocPageT | DocGroupT): entry is DocGroupT => 'ite
 
 // Child elements are documented on their parent's page, not their own.
 export const ELEMENT_PART_PARENTS: Record<string, string> = {
+	'z-command-item': 'z-command',
+	'z-menu-item': 'z-menu',
+	'z-menu-label': 'z-menu',
+	'z-menu-separator': 'z-menu',
+	'z-tab': 'z-tabs',
 	'z-toggle-button-group-item': 'z-toggle-button-group',
 	'z-bento-item': 'z-bento-grid',
 	'z-dock-item': 'z-dock',
@@ -81,7 +86,7 @@ const elements = (...slugs: string[]) => slugs.map(element)
 const GUIDE: SectionT = {
 	id: 'guide',
 	label: 'Guide',
-	blurb: 'Install Zest, wire it into your stack, and make it yours.',
+	blurb: 'Installation, framework setup and theming.',
 	nav: [
 		{
 			label: 'Getting started',
@@ -104,7 +109,7 @@ const GUIDE: SectionT = {
 			label: 'Configuration',
 			items: [
 				{ slug: 'theming', label: 'Theming', Component: Theming, keywords: 'tokens css variables accent tailwind presets' },
-				{ slug: 'theme-studio', label: 'Theme Studio', Component: ThemeStudio, keywords: 'studio customize palette density tailwind export theme.css' },
+				{ slug: 'ssr', label: 'Server rendering', Component: ServerRendering, keywords: 'ssr declarative shadow dom hydration' },
 				{ slug: 'typescript', label: 'TypeScript', Component: TypeScriptSetup, keywords: 'types jsx intrinsic elements' }
 			]
 		}
@@ -114,7 +119,7 @@ const GUIDE: SectionT = {
 const FOUNDATIONS: SectionT = {
 	id: 'foundations',
 	label: 'Foundations',
-	blurb: 'Tokens, rules, and motion: the design language every element shares.',
+	blurb: 'Design tokens and interaction patterns.',
 	nav: [
 		{
 			label: 'Design language',

@@ -5,7 +5,7 @@ export const ZLinkDoc = () => (
 	<ComponentDoc
 		tag="z-link"
 		category="Actions"
-		description="A semantic anchor with deliberate tone and underline behavior. Use it for navigation; use z-button when the action changes application state."
+		description="Navigate to a URL, download or page section. Use z-button to change data or open a dialog."
 	>
 		<DocExample
 			demo="z-link/link-to-another-place"

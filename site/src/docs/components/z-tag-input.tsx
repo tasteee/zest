@@ -5,7 +5,7 @@ export const ZTagInputDoc = () => (
 	<ComponentDoc
 		tag="z-tag-input"
 		category="Forms"
-		description="A text field that turns entries into chips. Type, press Enter or a comma, paste a list."
+		description="Collect several short values such as tags or recipients. Use z-chip-group when the choices are predefined."
 	>
 		<DocExample
 			demo="z-tag-input/add-tags-as-you-type"

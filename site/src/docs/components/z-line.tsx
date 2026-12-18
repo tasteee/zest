@@ -5,7 +5,7 @@ export const ZLineDoc = () => (
 	<ComponentDoc
 		tag="z-line"
 		category="Foundations"
-		description="A minimal hairline divider. Use it to make an existing relationship easier to scan, not to box every part of the interface."
+		description="Separate adjacent groups with a visual divider. Use z-separator when the break needs a label such as “or”."
 	>
 		<DocExample
 			demo="z-line/divide-stacked-sections"

@@ -4,7 +4,7 @@ import '@tasteee/zest'
 export const Example = () => {
   const [log, setLog] = useState('Waiting for a decision…')
 
-  // act only on confirm; cancel (button, Esc) changes nothing
+  // Cancel, Escape and backdrop clicks all leave the project intact.
   const handleConfirm = () => setLog('confirm → project deleted')
   const handleCancel = () => setLog('cancel → nothing changed')
 

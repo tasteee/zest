@@ -5,7 +5,7 @@ export const ZDateInputDoc = () => (
 	<ComponentDoc
 		tag="z-date-input"
 		category="Forms"
-		description="A text field for one date or a range of dates. Type it in your format, or add a calendar for picking. The value is always an ISO date."
+		description="Collect a date or date range by typing or opening a calendar. Use z-datetime-input if the time matters too."
 	>
 		<DocExample
 			demo="z-date-input/type-a-date-in-your-format"

@@ -5,7 +5,7 @@ export const ZImageCropperDoc = () => (
 	<ComponentDoc
 		tag="z-image-cropper"
 		category="Forms"
-		description="Frame part of an image: drag, zoom or use the keys, then export the crop."
+		description="Let someone frame a photo before saving it. Use z-image when the app only needs to display the result."
 	>
 		<DocExample
 			demo="z-image-cropper/crop-an-avatar"

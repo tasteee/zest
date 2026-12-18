@@ -5,8 +5,8 @@ export const ZAvatarStackDoc = () => (
 	<ComponentDoc
 		tag="z-avatar-stack"
 		category="Data Display"
-		description="Overlapping z-avatar cluster with a max cap and a '+N' overflow badge."
+		description="Show who shares a project when there is room for only a few faces. Offer a member list if readers need every name."
 	>
-		<DocExample demo="z-avatar-stack/overview" title="Overview" description="" />
+		<DocExample demo="z-avatar-stack/overview" title="Limit visible avatars" description="Set max to limit visible faces and total to include members whose photos you haven’t loaded." />
 	</ComponentDoc>
 )

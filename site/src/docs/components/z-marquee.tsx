@@ -5,14 +5,14 @@ export const ZMarqueeDoc = () => (
 	<ComponentDoc
 		tag="z-marquee"
 		category="Specialized"
-		description="Infinite auto-scrolling row over slotted content, pause on hover, reverse, vertical, edge fade."
+		description="Scroll a repeating strip of nonessential content such as partner logos. Keep information people must read stationary."
 	>
-		<DocExample demo="z-marquee/default" title="Default" description="" />
-		<DocExample demo="z-marquee/reverse-faster" title="Reverse, faster" description="" />
+		<DocExample demo="z-marquee/default" title="Pause on hover" description="Set does-pause-on-hover to stop the strip while the pointer is over it." />
+		<DocExample demo="z-marquee/reverse-faster" title="Reverse direction" description="Set is-reversed to change direction. A shorter duration speeds up the animation." />
 		<DocExample
 			demo="z-marquee/vertical"
-			title="Vertical"
-			description="height-constrained container, scrolling on the Y axis"
+			title="Scroll vertically"
+			description="Constrain the parent’s height and set is-vertical."
 		/>
 	</ComponentDoc>
 )

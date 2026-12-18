@@ -195,6 +195,10 @@
 			"is-loading": {
 				"description": "Puts the confirm button into a loading state and prevents dismissal while an async action is in flight.",
 				"default": "false"
+			},
+			"is-static": {
+				"description": "Ignore backdrop clicks and Escape. The Cancel and Confirm buttons still work.",
+				"default": "false"
 			}
 		},
 		"events": {
@@ -202,7 +206,13 @@
 				"description": "Fired when the confirm button is pressed."
 			},
 			"cancel": {
-				"description": "Fired when the dialog is cancelled, by the cancel button or Escape."
+				"description": "Fires on Cancel, Escape or a backdrop click. Setting isOpen to false directly only closes the dialog."
+			},
+			"open": {
+				"description": "Fired when the dialog opens."
+			},
+			"close": {
+				"description": "Fired when the dialog closes, however it was dismissed."
 			}
 		},
 		"slots": {
@@ -220,7 +230,7 @@
 			},
 			{
 				"keys": "Esc",
-				"action": "Cancels, closes it, and returns focus to the trigger."
+				"action": "Cancels unless is-static or is-loading is set."
 			}
 		],
 		"accessibility": "role=\"alertdialog\", labelled by its heading and described by its description. Focus moves inside when it opens and returns to the trigger when it closes.",
@@ -3702,7 +3712,7 @@
 				"description": "Hide the × close button."
 			},
 			"is-static": {
-				"description": "Stops the dialog from closing when the backdrop is clicked. Escape and the close button still work.",
+				"description": "Ignore backdrop clicks and Escape. The close button still works.",
 				"default": "false"
 			},
 			"is-disabled": {
@@ -3772,7 +3782,7 @@
 			},
 			{
 				"keys": "Esc",
-				"action": "Closes and returns focus to what opened it."
+				"action": "Closes and returns focus to the trigger unless is-static is set."
 			}
 		],
 		"accessibility": "A native dialog, so focus is trapped, the page behind is inert, and Escape closes it. Labelled by its heading, or by label when there is none. Focus returns to the trigger.",
@@ -5772,11 +5782,11 @@
 			"default": "The text."
 		},
 		"keyboard": [],
-		"accessibility": "Text styling only. It is not a form label. To label a control, use the control's own label prop or z-field.",
+		"accessibility": "Use z-field to label a form control. For a custom layout, wrap z-label in a native label whose for attribute matches the control’s id.",
 		"guidance": [
 			{
 				"title": "Accessibility",
-				"text": "Every input needs a programmatic label. Use an id on z-label and aria-labelledby on the control."
+				"text": "aria-labelledby gives the input a name. A native label association also focuses the input when clicked."
 			}
 		],
 		"cssParts": {
@@ -7592,7 +7602,7 @@
 				"description": "Domain and quantization for all handles."
 			},
 			"does-show-value": {
-				"description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use z-field header slot."
+				"description": "Shows the live lower and upper values as a pill above the track. For custom placement beside a label, use the end slot on z-field."
 			},
 			"is-disabled": {
 				"description": "Blocks interaction, dims the element, and removes it from the keyboard focus order.",
@@ -7652,7 +7662,7 @@
 		],
 		"cssParts": {
 			"base": "Outer dual-handle range slider container.",
-			"value": "Range value readout pill shown when `does-show-value` is set.",
+			"value": "Range readout shown with does-show-value or custom value content.",
 			"rail": "Interactive rail holding track layers and range inputs.",
 			"track": "Unselected reachable track bar.",
 			"bar": "Active filled bar between the lower and upper handles.",
@@ -7671,6 +7681,9 @@
 				"description": "Color of the unselected track.",
 				"default": "var(--border-default)"
 			}
+		},
+		"slots": {
+			"value": "Replaces the lower and upper value labels with custom content. Providing this slot shows the readout even without does-show-value."
 		}
 	},
 	"z-rating": {
@@ -8079,6 +8092,10 @@
 			},
 			"padding-y": {
 				"description": "Block-axis padding on the numeric spacing scale or any CSS length."
+			},
+			"is-wheel-horizontal": {
+				"description": "With direction=\"horizontal\", use vertical wheel movement to scroll along the row. At either end, scrolling returns to the page.",
+				"default": "false"
 			}
 		},
 		"slots": {
@@ -8174,7 +8191,7 @@
 		}
 	},
 	"z-select": {
-		"summary": "A custom dropdown for picking one option.",
+		"summary": "A dropdown for choosing one option or multiple options with is-multiple.",
 		"props": {
 			"value": {
 				"description": "Value of the selected option. Reflected.",
@@ -8405,7 +8422,7 @@
 				"description": "Hide the × button."
 			},
 			"is-static": {
-				"description": "Stops the sheet from closing when the backdrop is clicked. Escape and the close button still work.",
+				"description": "Ignore backdrop clicks and Escape. The close button still works.",
 				"default": "false"
 			},
 			"is-disabled": {
@@ -8462,7 +8479,7 @@
 			},
 			{
 				"keys": "Esc",
-				"action": "Closes and returns focus to the trigger."
+				"action": "Closes and returns focus to the trigger unless is-static is set."
 			}
 		],
 		"accessibility": "A native dialog from an edge. Focus is trapped while open, Escape closes it, and focus returns to the trigger. Labelled by its heading, with a localised close button.",
@@ -8863,6 +8880,12 @@
 				],
 				"default": "y"
 			},
+			"group": {
+				"description": "Give lists in the same document or shadow root the same nonempty group name to allow moves between them. Omit it to keep reordering within this list."
+			},
+			"gap": {
+				"description": "Space between items. Use a spacing step such as `2` or a CSS length such as `8px`."
+			},
 			"handle": {
 				"description": "CSS selector of the part that starts a drag. Omit it to drag from anywhere on an item.",
 				"default": "none",
@@ -8875,8 +8898,8 @@
 				"detail": "{ index: number }"
 			},
 			"sort": {
-				"description": "Fired when an item is dropped in a new position. Use it to sync your state.",
-				"detail": "{ oldIndex: number; newIndex: number }"
+				"description": "Fires on the source list after a move. For a move between lists, from and to identify the source and destination elements.",
+				"detail": "{ oldIndex: number; newIndex: number; from?: HTMLElement; to?: HTMLElement }"
 			},
 			"end": {
 				"description": "Fired when the drag ends."
@@ -8929,6 +8952,10 @@
 		"cssProperties": {
 			"--z-spacer-size": {
 				"description": "Width and height of the spacer when not growing (overridden by `size`).",
+				"default": "0"
+			},
+			"--z-spacer-debug": {
+				"description": "Set to 1 in development CSS to outline and hatch every spacer in scope without changing its dimensions.",
 				"default": "0"
 			}
 		}

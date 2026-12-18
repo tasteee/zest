@@ -5,22 +5,22 @@ export const ZSurfaceDoc = () => (
 	<ComponentDoc
 		tag="z-surface"
 		category="Layout"
-		description="A restrained visual surface for content that needs separation or emphasis. Use neutral elevation for normal structure; use tone and kind only when color carries meaning."
+		description="Give a region a background or border while keeping its layout independent. Use z-card for a distinct item with a title."
 	>
 		<DocExample
 			demo="z-surface/choose-quiet-elevation"
-			title="Choose quiet elevation"
-			description="Neutral levels separate layers without turning each group into a bordered card."
+			title="Set the background level"
+			description="Set level to 1 to distinguish the project details from the page background."
 		/>
 		<DocExample
 			demo="z-surface/use-tone-for-a-meaningful"
-			title="Use tone for a meaningful state"
-			description="Soft tone is appropriate for supporting emphasis, not ordinary grouping."
+			title="Tint a status message"
+			description="Combine kind='soft' with tone='secondary' for a tinted background."
 		/>
 		<DocExample
 			demo="z-surface/keep-the-content-layout-independent"
-			title="Keep the content layout independent"
-			description="Surface provides treatment; use a layout primitive inside for structure."
+			title="Space the contents"
+			description="Set padding on the surface and use a z-column inside it to space the heading and text."
 		/>
 	</ComponentDoc>
 )

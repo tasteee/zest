@@ -1,42 +1,39 @@
 # Zest (@tasteee/zest)
 
-> Zest v1.2.0 is a framework-agnostic web component library and design system (143 public custom elements, zero runtime dependencies). Works in plain HTML, React 18/19 (with auto-generated wrappers), Vue 3 (Volar), Svelte 5, Solid, and SSR/Declarative Shadow DOM.
+> Zest v2.0.0 is a design system of 143 framework-agnostic web components.
 
 - **Full single-file reference:** [llms-full.txt](llms-full.txt) — Complete guide, architecture rules, design tokens, all 143 element APIs with examples, and all 60 block recipes.
 - **Install:** `pnpm add @tasteee/zest` · `import '@tasteee/zest/ink.css'` · `import '@tasteee/zest'` (or tree-shaken `@tasteee/zest/z-button` / `@tasteee/zest/react`).
 
-## Essential Rules for AI Code Generation
+## Using elements
 
-- **Boolean attributes always use a question prefix** (`is-disabled`, `is-required`, `is-loading`, `is-open`, `is-checked`, `is-full-width`, `can-clear`, `does-wrap`) and default to `false`. Never use bare `disabled`, `required`, `loading`, or `open`.
-- **Wrap form controls in `<z-field label="...">`:** `z-field` owns visible label, description, and error display; the control owns value, `name`, `size`, `is-required`, `is-disabled`, `is-readonly`, and `custom-validity`. Never put `label` on `z-input`/`z-select`/`z-textarea`/`z-slider`, and never use `is-invalid` or field `error`.
-- **One slot vocabulary:** Row-edge & field-region slots are ONLY `start`, `end`, `center`, `below`, and `value` (never `prefix`/`suffix`/`leading`/`trailing`). All overlays use `slot="trigger"` for their opener.
-- **Numeric spacing only:** Layout props (`gap`, `padding`, `padding-x`, `padding-y`) take numeric `--space-N` steps (`gap="2"`, `padding="4"`) or CSS lengths — never `xs..xl` keywords and never `inset*`.
-- **Distinct roles:** `z-badge` is read-only; `z-chip` is interactive/toggle/removable; `z-alert` is compact live status; `z-callout` is static prose (`role="note"`). Color emphasis uses `tone="primary | secondary | tertiary | success | warning | danger"` (never `accent`).
-- **Styling shadow DOM:** Use `::part(base)` and canonical semantic parts, `--z-<component>-*` component tokens, and `--layer-*` z-index tokens.
+- Use HTML attributes such as `is-loading` and camelCase properties such as `isLoading`. Check the element API for defaults.
+- Put the visible label on `z-field`. Put `name`, `size`, `is-required` and `custom-validity` on its control.
+- Use numeric spacing steps or CSS lengths for gap and padding. Check the element’s slots and parts before customizing it.
 
 ## Guide
 
-- [Introduction](llms/guide/introduction.txt): What Zest is: framework-agnostic web components, token-driven styling, zero runtime dependencies, and core principles.
-- [Installation](llms/guide/installation.txt): Install @tasteee/zest, tree-shaken subpath imports, all-in-one setup, bundle budgets, SSR/DSD, and CDN usage.
-- [Plain HTML](llms/guide/html.txt): Using Zest in plain HTML and JavaScript: kebab-case attributes, slots, declarative children, properties, and DOM events.
-- [React](llms/guide/react.txt): Using Zest in React 18 & 19 with auto-generated @tasteee/zest/react wrappers or raw custom elements.
-- [Svelte](llms/guide/svelte.txt): Using Zest in Svelte 5: static kebab-case attributes, dynamic camelCase props, events, and svelte-check typings.
-- [Vue](llms/guide/vue.txt): Using Zest in Vue 3: Vite isCustomElement config, dynamic camelCase bindings, @events, and Volar typings.
-- [Solid](llms/guide/solid.txt): Using Zest in Solid 1 and Solid 2: kebab-case static attributes, prop: dynamic bindings, and camelCase event handlers.
-- [Theming](llms/guide/theming.txt): Retheming Zest: base dials, accent colors, 6 theme presets, structural identity dials, ::part(), --z-* tokens, scoped themes, compact density, and Tailwind CSS v4.
-- [Theme Studio](llms/guide/theme-studio.txt): Interactive Theme & Density Studio for tuning neutral hue/chroma, accents, surface material, radius, font stack, and exporting theme.css or Tailwind @theme.
-- [TypeScript](llms/guide/typescript.txt): Self-contained TypeScript declarations for React, Vue (Volar), Svelte (svelte-check), and Solid.
+- [Introduction](llms/guide/introduction.txt): Label a control and submit its value.
+- [Installation](llms/guide/installation.txt): Install the package and register the elements in the browser.
+- [Plain HTML](llms/guide/html.txt): Set attributes and listen for DOM events.
+- [React](llms/guide/react.txt): Choose wrappers or raw JSX tags.
+- [Svelte](llms/guide/svelte.txt): Bind Svelte 5 state to custom elements.
+- [Vue](llms/guide/vue.txt): Configure Vue 3 and bind properties.
+- [Solid](llms/guide/solid.txt): Pass signals and arrays to custom elements.
+- [Theming](llms/guide/theming.txt): Override global, scoped and component tokens.
+- [Server rendering](llms/guide/ssr.txt): Reserve space and render shadow templates before registration.
+- [TypeScript](llms/guide/typescript.txt): Enable template and JSX checks.
 
 ## Foundations
 
-- [Principles](llms/foundations/principles.txt): Core design and architectural principles: flat border-first surfaces, OKLCH dark/light, one typeface, deliberate accents, and single source of truth.
+- [Principles](llms/foundations/principles.txt): Choose surface depth, action priority, color roles and heading levels.
 - [Color](llms/foundations/color.txt): OKLCH color system: surface, text, border, accent, status, chart, and syntax role tokens plus contextual --tone.
 - [Typography](llms/foundations/typography.txt): Font families, type scale (--font-size-2xs..7xl), weights, line heights, and typography elements.
 - [Spacing](llms/foundations/spacing.txt): Numeric spacing scale (--space-N = N × 4px), control height scale (--control-height-xs..lg), and border radii.
 - [Layout](llms/foundations/layout.txt): Layout primitives (z-box, z-row, z-column, z-grid, z-center, z-spacer, z-container, z-section, z-surface, z-card, z-chassis, z-resizable-panels).
 - [Motion](llms/foundations/motion.txt): Motion durations, easing curves, travel distances, and automatic prefers-reduced-motion behavior.
-- [Accessibility](llms/foundations/accessibility.txt): Accessibility guarantees: ARIA semantics, keyboard navigation, roving tabindex, focus trapping, coarse-pointer touch targets, and field-link contracts.
-- [Patterns](llms/foundations/patterns.txt): Standard Zest composition patterns: trigger slot, labeled field, card grid, toolbar with trailing actions, and destructive confirmation.
+- [Accessibility](llms/foundations/accessibility.txt): Check accessible names, focus order, validation and reduced motion.
+- [Patterns](llms/foundations/patterns.txt): Handle server errors and confirm destructive actions.
 
 ## Elements (143)
 
@@ -108,7 +105,7 @@
 - [z-chip](llms/elements/z-chip.txt): A compact toggle chip. Clicking flips `is-selected`; `is-removable` adds an ×. Group them with z-chip-group.
 - [z-chip-group](llms/elements/z-chip-group.txt): A wrapping row of z-chip toggles with one string[] value: single choice by default, several with `is-multiple`.
 - [z-rating](llms/elements/z-rating.txt): A row of stars, hearts or dots that picks a score, with half steps, hover preview and a read-only display mode.
-- [z-select](llms/elements/z-select.txt): A custom dropdown for picking one option. (includes z-option, z-option-group)
+- [z-select](llms/elements/z-select.txt): A dropdown for choosing one option or multiple options with is-multiple. (includes z-option, z-option-group)
 - [z-combobox](llms/elements/z-combobox.txt): A select you can type into to filter the options.
 - [z-filter](llms/elements/z-filter.txt): A pill-based control for picking from a set of options.
 - [z-slider](llms/elements/z-slider.txt): A single-value slider built on a native range input.
@@ -273,7 +270,7 @@
 
 ### Productivity
 
-- [Kanban](llms/blocks/kanban.txt): Three columns of cards you can reorder by dragging.
+- [Kanban](llms/blocks/kanban.txt): Three columns of cards you can reorder or drag between columns.
 - [Inbox](llms/blocks/inbox.txt): A message list beside a reading pane that follows the selection.
 - [Todo list](llms/blocks/todo-list.txt): Checkboxes with a live count of what’s left.
 - [Issue list](llms/blocks/issue-list.txt): Rows with a status dot, a title, a line of context, and a label.

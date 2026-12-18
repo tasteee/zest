@@ -5,17 +5,17 @@ export const ZDisplayDoc = () => (
 	<ComponentDoc
 		tag="z-display"
 		category="Foundations"
-		description="Fluid, oversized display type for page heroes. It scales with the viewport while retaining the shared Zest color and weight vocabulary."
+		description="Give a landing page title or headline extra prominence. For section headings in an app, use z-heading."
 	>
 		<DocExample
 			demo="z-display/establish-a-page-hero"
-			title="Establish a page hero"
-			description="Use z-display for the page’s single visual headline; pair it with z-eyebrow and ordinary z-text for supporting copy."
+			title="Pair a headline with supporting text"
+			description="Place a short category above the headline and a description below it."
 		/>
 		<DocExample
 			demo="z-display/choose-the-semantic-heading"
-			title="Choose the semantic heading"
-			description="It renders an h1 by default. Use tag when this is a section heading or decorative treatment within a page that already has an h1."
+			title="Set the heading level"
+			description="The default is h1. Set tag to match the section’s level in the page outline."
 		/>
 	</ComponentDoc>
 )
