@@ -8,7 +8,7 @@ export const Example = () => {
   const statusText = `Painting ${theme}`
 
   return (
-    <z-row gap="4" alignsY="center" style={{ alignItems: 'center' }}>
+    <z-row gap="4" alignsY="center">
       <z-theme-switcher onchange={handleChange} />
       <z-text color="muted">{statusText}</z-text>
     </z-row>
