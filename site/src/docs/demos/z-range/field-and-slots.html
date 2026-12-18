@@ -1,0 +1,15 @@
+<z-column gap="5" width="min(24rem, 100%)">
+  <z-field label="Temperature" description="Comfortable operating band">
+    <z-badge slot="center" size="sm">HVAC</z-badge>
+    <z-text slot="end" size="xs" color="muted">°C</z-text>
+    <z-range min="10" max="32" step="1" value="[18, 24]" does-show-value value-suffix="°C"></z-range>
+  </z-field>
+  <z-field label="Working hours">
+    <z-range min="0" max="24" step="1" value="[9, 17]">
+      <span slot="value">9 AM – 5 PM</span>
+    </z-range>
+  </z-field>
+  <z-field label="Locked interval">
+    <z-range min="0" max="100" value="[25, 75]" does-show-value value-suffix="%" is-disabled></z-range>
+  </z-field>
+</z-column>

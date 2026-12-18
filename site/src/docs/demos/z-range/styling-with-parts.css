@@ -1,0 +1,14 @@
+.studio-range {
+  --z-range-track-height: 8px;
+  --z-range-thumb-size: 1.25rem;
+  --z-range-track-bg: color-mix(in oklch, var(--accent-secondary) 18%, transparent);
+}
+
+.studio-range::part(bar) {
+  background: var(--accent-secondary);
+}
+
+.studio-range::part(value) {
+  background: color-mix(in oklch, var(--accent-secondary) 14%, transparent);
+  color: var(--accent-secondary);
+}

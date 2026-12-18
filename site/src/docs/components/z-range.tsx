@@ -17,5 +17,15 @@ export const ZRangeDoc = () => (
 			title="Constrain an individual handle"
 			description="A handles entry's min/max limits that handle's travel while the range still prevents crossing."
 		/>
+<DocExample
+demo="z-range/field-and-slots"
+title="Field slots, custom value, and disabled state"
+description="Pair with z-field header slots (center, end) and description, supply custom readout markup in the value slot, or disable interaction with is-disabled."
+/>
+<DocExample
+demo="z-range/styling-with-parts"
+title="Styling with parts and tokens"
+description="Customize track geometry and colors with --z-range-* tokens and ::part(bar), ::part(track), and ::part(value)."
+/>
 	</ComponentDoc>
 )
