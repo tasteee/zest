@@ -1,0 +1,84 @@
+/*
+ * Zest Theme Preset: Editorial
+ *
+ * Broadsheet print and literary publishing. Warm archival stone paper,
+ * razor-sharp 0px corners, DM Serif Display headings, fine 1.5px icon
+ * strokes, vermilion editorial ink, and flat hairline-ruled surfaces.
+ *
+ * Usage:
+ *   @import "@tasteee/zest/ink.css";
+ *   @import "@tasteee/zest/themes/editorial.css";
+ */
+
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Manrope";
+	--base-serif-font-family: "DM Serif Display";
+	--base-mono-font-family: "IBM Plex Mono";
+	--font-heading: var(--font-serif);
+	--font-heading-weight: 400;
+	--font-heading-tracking-scale: 0.2;
+
+	--base-radius: 0px;
+	--base-neutral-hue: 78;
+	--base-neutral-chroma: 0.014;
+
+	--control-surface: transparent;
+	--control-border-width: 1px;
+	--card-surface: transparent;
+	--card-shadow: none;
+	--focus-ring-offset: 2px;
+	--icon-stroke-width: 1.5;
+}
+
+/* Dark archival ink palette */
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: oklch(0.155 0.012 72);
+	--color-neutral-1: oklch(0.195 0.013 72);
+	--color-neutral-2: oklch(0.24 0.014 72);
+	--color-neutral-3: oklch(0.315 0.015 72);
+	--color-neutral-4: oklch(0.42 0.016 72);
+	--color-neutral-5: oklch(0.57 0.015 72);
+	--color-neutral-6: oklch(0.7 0.014 72);
+	--color-neutral-7: oklch(0.82 0.012 74);
+	--color-neutral-8: oklch(0.925 0.012 78);
+	--color-neutral-9: oklch(0.985 0.008 82);
+
+	--accent-primary: oklch(0.925 0.012 78);
+	--accent-secondary: oklch(0.68 0.18 28);
+	--accent-tertiary: oklch(0.74 0.12 195);
+	--status-success: oklch(0.72 0.12 148);
+	--status-warning: oklch(0.79 0.14 76);
+	--status-danger: oklch(0.66 0.19 25);
+
+	--on-accent: oklch(0.155 0.012 72);
+	--surface-selection: oklch(0.38 0.07 28);
+	--text-selection: oklch(0.96 0.01 80);
+}
+
+/* Light warm broadsheet paper palette */
+[data-theme="light"] {
+	--color-neutral-0: oklch(0.968 0.012 84);
+	--color-neutral-1: oklch(0.988 0.008 84);
+	--color-neutral-2: oklch(0.938 0.015 82);
+	--color-neutral-3: oklch(0.84 0.016 78);
+	--color-neutral-4: oklch(0.74 0.018 76);
+	--color-neutral-5: oklch(0.58 0.016 74);
+	--color-neutral-6: oklch(0.46 0.016 72);
+	--color-neutral-7: oklch(0.34 0.015 70);
+	--color-neutral-8: oklch(0.22 0.014 68);
+	--color-neutral-9: oklch(0.13 0.012 65);
+
+	--accent-primary: oklch(0.22 0.014 68);
+	--accent-secondary: oklch(0.52 0.19 25);
+	--accent-tertiary: oklch(0.44 0.1 215);
+	--status-success: oklch(0.48 0.12 148);
+	--status-warning: oklch(0.53 0.13 68);
+	--status-danger: oklch(0.52 0.2 24);
+
+	--on-accent: oklch(0.985 0.008 84);
+	--surface-selection: oklch(0.89 0.065 65);
+	--text-selection: oklch(0.18 0.015 68);
+}

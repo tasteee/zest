@@ -1,0 +1,92 @@
+/*
+ * Zest Theme Preset: High Contrast
+ *
+ * WCAG AAA-focused maximum legibility for enterprise, public-sector, and
+ * low-vision workflows. Pure achromatic black/white surfaces, crisp 2px
+ * borders, unmistakable 2px offset focus rings, zero decorative shadows,
+ * and bold 2.25px icon strokes.
+ *
+ * Usage:
+ *   @import "@tasteee/zest/ink.css";
+ *   @import "@tasteee/zest/themes/high-contrast.css";
+ */
+
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Google Sans";
+	--base-mono-font-family: "IBM Plex Mono";
+	--font-heading: var(--font-sans);
+	--font-heading-weight: 700;
+	--font-heading-tracking-scale: 0.8;
+
+	--base-radius: 0.375rem;
+	--base-neutral-hue: 0;
+	--base-neutral-chroma: 0;
+
+	--control-surface: var(--surface-page);
+	--control-border-width: 2px;
+	--card-surface: var(--surface-default);
+	--card-shadow: none;
+	--focus-ring-offset: 2px;
+	--icon-stroke-width: 2.25;
+}
+
+/* Dark pure-black AAA high-contrast palette */
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #000000;
+	--color-neutral-1: #0a0a0a;
+	--color-neutral-2: #171717;
+	--color-neutral-3: #b3b3b3;
+	--color-neutral-4: #ffffff;
+	--color-neutral-5: #b8b8b8;
+	--color-neutral-6: #d9d9d9;
+	--color-neutral-7: #f0f0f0;
+	--color-neutral-8: #ffffff;
+	--color-neutral-9: #ffffff;
+
+	--accent-primary: #ffffff;
+	--accent-secondary: #7cc4ff;
+	--accent-tertiary: #ff9ee6;
+	--status-success: #5ef28c;
+	--status-warning: #ffd447;
+	--status-danger: #ff7a7a;
+
+	--on-accent: #000000;
+	--surface-selection: #ffd447;
+	--text-selection: #000000;
+
+	--shadow-card: none;
+	--shadow-overlay: 0 0 0 2px #ffffff;
+	--shadow-modal: 0 0 0 2px #ffffff;
+}
+
+/* Light pure-white AAA high-contrast palette */
+[data-theme="light"] {
+	--color-neutral-0: #ffffff;
+	--color-neutral-1: #ffffff;
+	--color-neutral-2: #f0f0f0;
+	--color-neutral-3: #2e2e2e;
+	--color-neutral-4: #000000;
+	--color-neutral-5: #404040;
+	--color-neutral-6: #262626;
+	--color-neutral-7: #121212;
+	--color-neutral-8: #000000;
+	--color-neutral-9: #000000;
+
+	--accent-primary: #000000;
+	--accent-secondary: #003cb3;
+	--accent-tertiary: #8a006e;
+	--status-success: #005c29;
+	--status-warning: #6e4500;
+	--status-danger: #a60000;
+
+	--on-accent: #ffffff;
+	--surface-selection: #003cb3;
+	--text-selection: #ffffff;
+
+	--shadow-card: none;
+	--shadow-overlay: 0 0 0 2px #000000;
+	--shadow-modal: 0 0 0 2px #000000;
+}
