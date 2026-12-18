@@ -483,8 +483,8 @@ export const BLOCKS: BlockGroupT[] = [
 			block(
 				'kanban',
 				'Kanban',
-				'Three columns of cards you can reorder by dragging.',
-				[{ demo: 'blocks/kanban', title: 'Reorder within a column', description: 'Each column is its own vertical z-sortable.' }],
+				'Three columns of cards you can reorder or drag between columns.',
+				[{ demo: 'blocks/kanban', title: 'Drag within and across columns', description: 'Each column is a vertical z-sortable sharing the same group.' }],
 				'board columns drag sortable tasks'
 			),
 			block(
