@@ -33,6 +33,7 @@ export type VirtualListScrollOptionsT = {
 const styles = css`
 	:host {
 		display: block;
+		width: 100%;
 		overflow: auto;
 		position: relative;
 		contain: strict;
