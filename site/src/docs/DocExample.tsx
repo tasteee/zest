@@ -126,7 +126,7 @@ export const DocExample = ({ demo: id, title, description, isContained, isStart 
 						</button>
 					</z-row>
 
-					{isCodeView && <FrameworkSelect size="sm" className="Example-framework" />}
+					{isCodeView && <FrameworkSelect size="xs" className="Example-framework" />}
 
 					<z-row className="Example-actions">
 						{view === 'code' ? (
