@@ -18,11 +18,11 @@ export const ZSpacerDoc = () => (
 			title="Push an action to the end"
 			description="Set can-grow to absorb the remaining room. The hatched area is the spacer."
 		/>
-		<h2>Show every spacer during development</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Show every spacer during development</z-heading>
+		<z-text>
 			Put this rule in a stylesheet that your app loads only in development.
 			The outline has no effect on layout. Set the variable to 0 on a container to hide its outlines.
-		</p>
+		</z-text>
 		<Code language="css" code={':root { --z-spacer-debug: 1; }'} />
 		<DocExample
 			demo="z-spacer/create-a-deliberate-fixed-gap"

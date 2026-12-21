@@ -39,11 +39,11 @@ export const ReportIssue = ({ section, slug }: { section: SectionT; slug: string
 	})
 
 	return (
-		<div className="DocsReportIssue">
+		<z-row className="DocsReportIssue">
 			<span>Something wrong on this page?</span>
 			<a href={`${GITHUB_ISSUES_URL}?${params}`} target="_blank" rel="noreferrer">
 				Report an issue
 			</a>
-		</div>
+		</z-row>
 	)
 }

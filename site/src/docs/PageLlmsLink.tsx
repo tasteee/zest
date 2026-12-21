@@ -91,7 +91,7 @@ export const PageLlmsLink = ({ section, slug }: { section: SectionT; slug: strin
 	}
 
 	return (
-		<div className="DocsLlmsBar" role="region" aria-label="LLM documentation">
+		<z-row className="DocsLlmsBar" role="region" aria-label="LLM documentation">
 			<a className="DocsLlmsAction" href={pageHref} target="_blank" rel="noreferrer" title={`Open ${pagePath}`}>
 				<SparkleDocIcon />
 				<span>Page llms.txt</span>
@@ -104,6 +104,6 @@ export const PageLlmsLink = ({ section, slug }: { section: SectionT; slug: strin
 			<a className="DocsLlmsIndexLink" href={indexHref} target="_blank" rel="noreferrer" title="Open full llms.txt index">
 				llms.txt
 			</a>
-		</div>
+		</z-row>
 	)
 }

@@ -53,11 +53,11 @@ const LegacyRedirect = () => {
 }
 
 const NotFound = () => (
-	<div className="DocsArticle">
+	<z-box className="DocsArticle">
 		<z-eyebrow hasRule>404</z-eyebrow>
-		<h1>Page not found</h1>
-		<p>That page doesn’t exist. Try ⌘K to search the docs.</p>
-	</div>
+		<z-heading className="DocsHeading1" tag="h1" size="md">Page not found</z-heading>
+		<z-text>That page doesn’t exist. Try ⌘K to search the docs.</z-text>
+	</z-box>
 )
 
 export const Docs = () => (

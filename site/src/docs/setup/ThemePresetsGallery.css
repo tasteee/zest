@@ -1,8 +1,10 @@
 .PresetGallery {
-	display: grid;
+	display: block;
+	margin: var(--space-6) 0;
+}
+.PresetGallery::part(base) {
 	grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
 	gap: var(--space-5);
-	margin: var(--space-6) 0;
 }
 
 .PresetCard {
@@ -23,17 +25,21 @@
 }
 
 .PresetCardHeader {
-	display: flex;
+	display: block;
+}
+.PresetCardHeader::part(base) {
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: var(--space-3);
 }
 
 .PresetCardMeta {
-	display: flex;
+	display: block;
+	min-width: 0;
+}
+.PresetCardMeta::part(base) {
 	flex-direction: column;
 	gap: var(--space-1);
-	min-width: 0;
 }
 
 .PresetCardMeta p {
@@ -50,13 +56,17 @@
 }
 
 .PresetSpecimen {
-	display: flex;
+	display: block;
+}
+.PresetSpecimen::part(base) {
 	flex-direction: column;
 	gap: var(--space-3);
 }
 
 .PresetSpecimenRow {
-	display: flex;
+	display: block;
+}
+.PresetSpecimenRow::part(base) {
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-2);

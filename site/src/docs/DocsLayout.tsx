@@ -215,10 +215,10 @@ const SortOption = (props: SortOptionPropsT) => {
 // A quiet text toggle in the sidebar's header slot: it stays put
 // while the list scrolls, without competing with the nav itself.
 const SortToggle = (props: SortToggleT) => (
-	<div slot="header" className="DocsSidebarSort" role="group" aria-label="Sort pages">
+	<z-row slot="header" className="DocsSidebarSort" role="group" aria-label="Sort pages">
 		<SortOption mode="grouped" label="Groups" activeMode={props.sortMode} onSortChange={props.onSortChange} />
 		<SortOption mode="alphabetical" label="A–Z" activeMode={props.sortMode} onSortChange={props.onSortChange} />
-	</div>
+	</z-row>
 )
 
 const SectionSidebar = ({
@@ -252,9 +252,9 @@ const SectionSidebar = ({
 }
 
 const Socials = () => (
-	<div className="DocsSocial">
+	<z-row className="DocsSocial" alignsX="between" alignsY="center" gap="0.5rem">
 		<span className="DocsVersion">zest v{zestPackage.version}</span>
-		<div className="DocsSocialLinks">
+		<z-row className="DocsSocialLinks" alignsY="center" gap="0.125rem">
 			<a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub">
 				<GithubIcon />
 			</a>
@@ -264,8 +264,8 @@ const Socials = () => (
 			<Link href={X_URL} aria-label="X" onClick={primeRoll}>
 				<XIcon />
 			</Link>
-		</div>
-	</div>
+		</z-row>
+	</z-row>
 )
 
 // ⌘K / Ctrl+K palette over every docs page, built from the same nav data.
@@ -382,8 +382,8 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 	}, [location])
 
 	return (
-		<div className="Docs">
-			<div className="DocsTopbarBand">
+		<z-box className="Docs">
+			<z-box className="DocsTopbarBand">
 				<header className="DocsTopbar">
 					<button
 						type="button"
@@ -399,7 +399,7 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 					</Link>
 					{section && <span className="DocsTopbarCrumb">{section.label}</span>}
 					<SectionNav active={section} />
-					<div className="DocsTopbarEnd">
+					<z-row className="DocsTopbarEnd">
 						<button type="button" className="DocsSearch" onClick={() => setIsSearchOpen(true)}>
 							<SearchIcon />
 							<span className="DocsSearchText">Search</span>
@@ -409,11 +409,11 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 						<a className="DocsIconButton" href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub">
 							<GithubIcon />
 						</a>
-					</div>
+					</z-row>
 				</header>
-			</div>
+			</z-box>
 
-			<div className="DocsBody">
+			<z-grid className="DocsBody" columns="var(--docs-aside-w) minmax(0, 1fr)" gap="clamp(2rem, 5vw, 4.5rem)">
 				<aside className="DocsAside">
 					{section && <SectionSidebar section={section} value={activeValue} sortMode={sortMode} onNavigate={go} onSortChange={changeSortMode} />}
 					<Socials />
@@ -426,10 +426,10 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 					{section && slug && !(section.id === 'guide' && slug === 'introduction') && <Pager section={section} slug={slug} />}
 					{section && <ReportIssue section={section} slug={slug} />}
 				</main>
-			</div>
+			</z-grid>
 
 			<z-sheet ref={sheetRef as never} side="left" isOpen={isMenuOpen} heading="zest docs" className="DocsMobileSheet">
-				<div className="DocsMobileNav">
+				<z-column className="DocsMobileNav">
 					<MobileSectionNav active={section} onNavigate={() => setIsMenuOpen(false)} />
 					{section && (
 						<SectionSidebar
@@ -442,10 +442,10 @@ export const DocsLayout = ({ children }: { children: ReactNode }) => {
 						/>
 					)}
 					<Socials />
-				</div>
+				</z-column>
 			</z-sheet>
 
 			<Search isOpen={isSearchOpen} setIsOpen={setIsSearchOpen} onNavigate={go} />
-		</div>
+		</z-box>
 	)
 }

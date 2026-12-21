@@ -14,8 +14,8 @@ export const Theming = () => (
 			Preview changes in <Link href="~/studio">Theme Studio</Link> and export your settings as CSS or a Tailwind theme.
 		</z-callout>
 
-		<h2>Set the defaults</h2>
-		<p>Load your overrides after <code>ink.css</code>. Set base values on <code>:root</code> to adjust the scales that depend on them.</p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Set the defaults</z-heading>
+		<z-text>Load your overrides after <code>ink.css</code>. Set base values on <code>:root</code> to adjust the scales that depend on them.</z-text>
 		<Code language="css" filename="theme.css" code={`:root {
   --base-neutral-hue: 245;
   --base-neutral-chroma: 0.02;
@@ -25,12 +25,12 @@ export const Theming = () => (
 }`} />
 		<TokenReference />
 
-		<h2>Accent colors</h2>
-		<p>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color.</p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Accent colors</z-heading>
+		<z-text>Override <code>--accent-primary</code>, <code>--accent-secondary</code>, and <code>--accent-tertiary</code> to choose your own colors. Primary is neutral by default, but can be any color.</z-text>
 		<Code language="css" code={`:root { --accent-primary: #2563eb; }`} />
 
-		<h2>Control borders and card shadows</h2>
-		<p>Change these defaults to fill inputs, raise cards or move the keyboard focus ring away from the border.</p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Control borders and card shadows</z-heading>
+		<z-text>Change these defaults to fill inputs, raise cards or move the keyboard focus ring away from the border.</z-text>
 		<Code
 			language="css"
 			code={`
@@ -44,11 +44,11 @@ export const Theming = () => (
 }
 `}
 		/>
-		<h2>Style a single element</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Style a single element</z-heading>
+		<z-text>
 			For one raised card, use <code>kind="elevated"</code>. For finer control, check the element’s API
 			for its CSS properties and exposed parts. This example rounds the input and tightens the spacing of the card title.
-		</p>
+		</z-text>
 		<Code
 			language="css"
 			code={`
@@ -62,21 +62,21 @@ z-input {
 `}
 		/>
 
-		<h2>Light and dark</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Light and dark</z-heading>
+		<z-text>
 			Dark is the default. Set <code>data-theme="light"</code> on the root element to switch, or drop in a{' '}
 			<Link href="/elements/z-theme-switcher">z-theme-switcher</Link>, which also follows the system preference and
 			remembers the choice.
-		</p>
+		</z-text>
 		<Code language="html" code={`<html data-theme="light">`} />
 
-		<h2>Scoped themes</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Scoped themes</z-heading>
+		<z-text>
 			Derived tokens (the radius, spacing and type scales, and every role token) are computed where they are declared, so
 			a container that only changes <code>--base-radius</code> would still inherit the radius computed on the root. Add{' '}
 			<code>data-zest-scope</code> to re-derive them for that subtree. A <code>data-theme</code> element does the same,
 			and also swaps the palette. Both keep the scale values you set on <code>:root</code>.
-		</p>
+		</z-text>
 		<MarkupCode
 			html={`
 <section data-zest-scope style="--base-radius: 0; --base-font-size: 14px">
@@ -85,25 +85,25 @@ z-input {
 `}
 		/>
 
-		<h2>Dense regions</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Dense regions</z-heading>
+		<z-text>
 			Set <code>data-density="compact"</code> on an editor region. It applies a 14px base type scale, 24/28/30/40px control
 			heights at the default browser font size, 16px small button glyphs, and short vertical toolbar dividers.
 			The surrounding page keeps its default density. To tune the scale further, override the control heights or base type
 			size on the compact region.
-		</p>
-		<p>
+		</z-text>
+		<z-text>
 			Use <code>size="xs"</code> on buttons and single-line form controls in the same row to give
 			all of them the same height within the region. A tag input can grow when its tags wrap.
-		</p>
+		</z-text>
 		<DocExample
 			demo="theming/compact-editor-toolbar"
 			title="Compact editor toolbar"
 			description="Open Grid or Output to compare the panel with the compact toolbar."
 		/>
 
-		<h2>Tint a background</h2>
-		<p>Mix with transparency in OKLCH. For an opaque surface, use OKLab to avoid shifting the accent hue toward the neutral hue.</p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Tint a background</z-heading>
+		<z-text>Mix with transparency in OKLCH. For an opaque surface, use OKLab to avoid shifting the accent hue toward the neutral hue.</z-text>
 		<Code language="css" code={`.highlight {
   background: color-mix(in oklch, var(--accent-secondary) 12%, transparent);
 }
@@ -112,8 +112,8 @@ z-input {
   background: color-mix(in oklab, var(--accent-secondary) 12%, var(--surface-default));
 }`} />
 
-		<h2>Tailwind CSS v4</h2>
-		<p>Load the bridge after <code>ink.css</code> to use utilities such as <code>bg-surface-default</code> and <code>rounded-md</code> with your theme.</p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Tailwind CSS v4</z-heading>
+		<z-text>Load the bridge after <code>ink.css</code> to use utilities such as <code>bg-surface-default</code> and <code>rounded-md</code> with your theme.</z-text>
 		<Code
 			language="css"
 			code={`
@@ -123,6 +123,6 @@ z-input {
 `}
 		/>
 
-		<p>For transitions, see the <Link href="/foundations/motion">motion tokens</Link>.</p>
+		<z-text>For transitions, see the <Link href="/foundations/motion">motion tokens</Link>.</z-text>
 	</Article>
 )

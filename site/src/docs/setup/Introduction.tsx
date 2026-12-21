@@ -9,27 +9,27 @@ export const Introduction = () => (
 		title="Introduction"
 		lede="Zest is a design system shipped as framework-agnostic web components with zero runtime dependencies."
 	>
-		<div className="DocsFrameworkChoice">
+		<z-grid className="DocsFrameworkChoice">
 			<strong>Framework for code examples</strong>
 			<FrameworkSegments />
 			<FrameworkSelect className="DocsFrameworkMobile" />
 			<small>Change this in Settings or in an example’s Code tab.</small>
-		</div>
+		</z-grid>
 		<MarkupCode html={`<z-field label="Work email">
   <z-input type="email" name="email" is-required></z-input>
 </z-field>`} />
-		<p>
+		<z-text>
 			Click the label to focus the input. The field displays the label and any validation message.
 			The input supplies the value and checks the email address.
-		</p>
+		</z-text>
 		<z-field label="Work email">
 			<z-input type="email" name="email" isRequired />
 		</z-field>
-		<h2>Next steps</h2>
-		<div className="DocsIndexGrid">
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Next steps</z-heading>
+		<z-grid className="DocsIndexGrid">
 			<Link href="/guide/installation" className="DocsBlockCard">Install Zest →</Link>
 			<Link href="/elements" className="DocsBlockCard">Browse elements →</Link>
 			<Link href="/blocks" className="DocsBlockCard">Copy a block →</Link>
-		</div>
+		</z-grid>
 	</Article>
 )

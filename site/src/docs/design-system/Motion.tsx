@@ -27,20 +27,20 @@ export const Motion = () => (
 		lede="Short transitions suit small changes like a hover. A drawer crossing the screen needs more time."
 	>
 		<DocExample demo="system/motion-exits" title="Compare opening and closing speeds" />
-		<h2>Durations</h2>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Durations</z-heading>
 		<RefTable head={['Token', 'Value', 'Use for']} rows={DURATIONS} />
 
-		<h2>Exits</h2>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Exits</z-heading>
 		<RefTable head={['Token', 'Value', 'Use for']} rows={EXITS} />
 
-		<h2>Curves</h2>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Curves</z-heading>
 		<RefTable head={['Token', 'Value', 'Character']} rows={CURVES} />
 
-		<h2>Reduced motion</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">Reduced motion</z-heading>
+		<z-text>
 			Multiply travel distance by <code>--motion-travel</code>. With reduced motion enabled the multiplier becomes 0
 			and <code>--motion-scale-from</code> becomes 1. The panel below fades without sliding.
-		</p>
+		</z-text>
 		<Code
 			language="css"
 			code={`

@@ -1,7 +1,7 @@
 import { DocsHero, DocsSectionHead } from '@app/docs/DocsChrome'
 
 export const Typography = () => (
-	<div className="DocsPage">
+	<z-box className="DocsPage">
 		<DocsHero
 			eyebrow="Foundations"
 			title="Typography"
@@ -17,119 +17,119 @@ export const Typography = () => (
 		{/* ── TOKENS ── */}
 		<section className="section" id="tokens">
 			<DocsSectionHead tone="primary">Size Tokens</DocsSectionHead>
-			<p className="section-sub">Change <code className="inline">--base-font-size</code> to resize the type scale.</p>
+			<z-text className="section-sub">Change <code className="inline">--base-font-size</code> to resize the type scale.</z-text>
 			{['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl'].map((step) => (
-				<div className="scale-row" key={step}>
-					<div className="scale-meta">
+				<z-grid className="scale-row" key={step}>
+					<z-box className="scale-meta">
 						<span className="token">--font-size-{step}</span>
-					</div>
-					<div className="scale-sample">
+					</z-box>
+					<z-box className="scale-sample">
 						<span style={{ fontSize: 'var(--font-size-' + step + ')', lineHeight: 1.2 }}>Project files</span>
-					</div>
-				</div>
+					</z-box>
+				</z-grid>
 			))}
 		</section>
 
 		{/* ── THE SCALE ── */}
 		<section className="section" id="scale">
 			<DocsSectionHead tone="secondary">Headings</DocsSectionHead>
-			<p className="section-sub">By default, size determines the heading level. Set <code className="inline">tag</code> to keep the correct level when you change size.</p>
+			<z-text className="section-sub">By default, size determines the heading level. Set <code className="inline">tag</code> to keep the correct level when you change size.</z-text>
 
 			{HEADINGS.map((h) => (
-				<div className="scale-row" key={h.token}>
-					<div className="scale-meta">
+				<z-grid className="scale-row" key={h.token}>
+					<z-box className="scale-meta">
 						<span className="token">size="{h.token}"</span>
 						{h.meta}
-					</div>
-					<div className="scale-sample">
+					</z-box>
+					<z-box className="scale-sample">
 						<z-heading size={h.token}>{h.sample}</z-heading>
-					</div>
-				</div>
+					</z-box>
+				</z-grid>
 			))}
 		</section>
 
 		{/* ── BODY, LABELS, EYEBROWS ── */}
 		<section className="section" id="text">
 			<DocsSectionHead tone="tertiary">Body and labels</DocsSectionHead>
-			<p className="section-sub">Use <code className="inline">z-text</code> for paragraphs and <code className="inline">z-inline</code> for a phrase within a paragraph.</p>
+			<z-text className="section-sub">Use <code className="inline">z-text</code> for paragraphs and <code className="inline">z-inline</code> for a phrase within a paragraph.</z-text>
 
-			<div className="micro">Body, z-text</div>
+			<z-box className="micro">Body, z-text</z-box>
 			{BODY.map((b) => (
-				<div className="scale-row" key={b.token}>
-					<div className="scale-meta">
+				<z-grid className="scale-row" key={b.token}>
+					<z-box className="scale-meta">
 						<span className="token">size="{b.token}"</span>
 						{b.meta}
-					</div>
-					<div className="scale-sample">
+					</z-box>
+					<z-box className="scale-sample">
 						<z-text size={b.token} color={b.muted ? 'muted' : undefined}>
 							{b.sample}
 						</z-text>
-					</div>
-				</div>
+					</z-box>
+				</z-grid>
 			))}
 
-			<div className="micro" style={{ marginTop: '3.5rem' }}>Labels</div>
-			<div className="scale-row">
+			<z-box className="micro" style={{ marginTop: '3.5rem' }}>Labels</z-box>
+			<z-grid className="scale-row">
 				<span className="token">z-label</span>
 				<z-label>Last updated</z-label>
-			</div>
-			<div className="scale-row">
+			</z-grid>
+			<z-grid className="scale-row">
 				<span className="token">z-subheading</span>
 				<z-subheading size="sm">Project settings</z-subheading>
-			</div>
-			<div className="micro" style={{ marginTop: '3.5rem' }}>
+			</z-grid>
+			<z-box className="micro" style={{ marginTop: '3.5rem' }}>
 				Weight
-			</div>
+			</z-box>
 			{WEIGHTS.map((w) => (
-				<div className="scale-row" key={w.weight}>
-					<div className="scale-meta">
+				<z-grid className="scale-row" key={w.weight}>
+					<z-box className="scale-meta">
 						<span className="token">weight="{w.weight}"</span>
 						{w.meta}
-					</div>
-					<div className="scale-sample">
+					</z-box>
+					<z-box className="scale-sample">
 						<z-text size="lg" weight={w.weight}>
 							{w.sample}
 						</z-text>
-					</div>
-				</div>
+					</z-box>
+				</z-grid>
 			))}
 
-			<div className="micro" style={{ marginTop: '3.5rem' }}>
+			<z-box className="micro" style={{ marginTop: '3.5rem' }}>
 				Style
-			</div>
-			<div className="scale-row">
-				<div className="scale-meta">
+			</z-box>
+			<z-grid className="scale-row">
+				<z-box className="scale-meta">
 					<span className="token">is-italic</span>
-				</div>
-				<div className="scale-sample">
+				</z-box>
+				<z-box className="scale-sample">
 					<z-text size="lg" isItalic>
 						Italic for emphasis and terms
 					</z-text>
-				</div>
-			</div>
-			<div className="scale-row">
-				<div className="scale-meta">
+				</z-box>
+			</z-grid>
+			<z-grid className="scale-row">
+				<z-box className="scale-meta">
 					<span className="token">is-underlined</span>
-				</div>
-				<div className="scale-sample">
+				</z-box>
+				<z-box className="scale-sample">
 					<z-text size="lg" isUnderlined>
 						Underlined
 					</z-text>
-				</div>
-			</div>
-			<div className="scale-row">
-				<div className="scale-meta">
+				</z-box>
+			</z-grid>
+			<z-grid className="scale-row">
+				<z-box className="scale-meta">
 					<span className="token">is-strikethrough</span>
-				</div>
-				<div className="scale-sample">
+				</z-box>
+				<z-box className="scale-sample">
 					<z-text size="lg" isStrikethrough color="muted">
 						Struck through
 					</z-text>
-				</div>
-			</div>
+				</z-box>
+			</z-grid>
 		</section>
 
-	</div>
+	</z-box>
 )
 
 const HEADINGS = [

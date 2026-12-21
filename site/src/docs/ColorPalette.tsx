@@ -57,11 +57,11 @@ export const ColorPalette = () => {
 				<summary className="DocsIconButton" aria-label="Settings" title="Settings">
 					<SettingsIcon />
 				</summary>
-				<div className="colorPalettePanel">
-					<div className="colorPaletteRow">
+				<z-grid className="colorPalettePanel">
+					<z-grid className="colorPaletteRow">
 						<span>Theme</span>
 						<z-theme-switcher size="sm" />
-					</div>
+					</z-grid>
 					<label className="colorPaletteRow">
 						<span>Preset</span>
 						<select aria-label="Theme preset" value={preset}
@@ -78,15 +78,15 @@ export const ColorPalette = () => {
 							<option value="compact">Compact</option>
 						</select>
 					</label>
-					<div className="colorPaletteRow">
+					<z-grid className="colorPaletteRow">
 						<span>Scale</span>
 						<ScaleControl isInline />
-					</div>
-					<div className="colorPaletteRow">
+					</z-grid>
+					<z-grid className="colorPaletteRow">
 						<span>Code examples</span>
 						<FrameworkSelect size="sm" />
-					</div>
-				</div>
+					</z-grid>
+				</z-grid>
 			</details>
 		</>
 	)

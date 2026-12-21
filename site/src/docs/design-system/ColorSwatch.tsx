@@ -78,10 +78,10 @@ export const Swatch = ({ token, label, hint }: { token: string; label: string; h
 				<span className="swatch-label">{label}</span>
 				<span className="swatch-token">{token}</span>
 			</button>
-			<div className="DocsColorOptions">
-				{hint && <p>{hint}</p>}
+			<z-box className="DocsColorOptions">
+				{hint && <z-text>{hint}</z-text>}
 				<code>{values[active]}</code>
-				<div className="DocsColorFormats">
+				<z-grid className="DocsColorFormats">
 					{Object.entries(values).map(([format, value]) => (
 						<button key={format} type="button" aria-label={`Copy ${format}`}
 							onFocus={() => setActive(format)} onMouseEnter={() => setActive(format)}
@@ -89,9 +89,9 @@ export const Swatch = ({ token, label, hint }: { token: string; label: string; h
 							{format}
 						</button>
 					))}
-				</div>
+				</z-grid>
 				<small role="status">{message || 'Choose a format to copy'}</small>
-			</div>
+			</z-box>
 		</z-popover>
 	)
 }

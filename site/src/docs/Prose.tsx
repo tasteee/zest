@@ -1,3 +1,4 @@
+import { DocsLede } from '@app/docs/DocsChrome'
 import type { ReactNode } from 'react'
 
 /* Long-form docs pages (Setup, parts of System): a measured column of prose
@@ -16,21 +17,21 @@ export const Article = ({
 }) => (
 	<article className="DocsArticle">
 		<z-eyebrow hasRule>{eyebrow}</z-eyebrow>
-		<h1>{title}</h1>
-		{lede && <p className="DocsLede">{lede}</p>}
+		<z-heading className="DocsHeading1" tag="h1" size="md">{title}</z-heading>
+		{lede && <DocsLede>{lede}</DocsLede>}
 		{children}
 	</article>
 )
 
 export const Code = ({ code, language = 'html', filename }: { code: string; language?: string; filename?: string }) => (
-	<div className="DocsCode">
+	<z-box className="DocsCode">
 		<z-code-block code={code.trim() + '\n'} language={language} filename={filename} />
-	</div>
+	</z-box>
 )
 
 /** A plain reference table: first column rendered as code. */
 export const RefTable = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
-	<div className="DocsTable">
+	<z-box className="DocsTable">
 		<table>
 			<thead>
 				<tr>
@@ -49,5 +50,5 @@ export const RefTable = ({ head, rows }: { head: string[]; rows: ReactNode[][] }
 				))}
 			</tbody>
 		</table>
-	</div>
+	</z-box>
 )

@@ -150,12 +150,12 @@ const SpecValue = (props: { values: string[] }) => {
 
 const SpecGrid = (props: { spec: SpecRowT[] }) => {
 	const rows = props.spec.map((row: SpecRowT) => (
-		<div className="apiSpecRow" key={row.label}>
+		<z-grid className="apiSpecRow" key={row.label}>
 			<dt>{row.label}</dt>
 			<dd>
 				<SpecValue values={row.values} />
 			</dd>
-		</div>
+		</z-grid>
 	))
 
 	return <dl className="apiSpec">{rows}</dl>
@@ -165,7 +165,7 @@ const Description = (props: { text?: string }) => {
 	const hasText = Boolean(props.text)
 	const className = hasText ? 'apiDescription' : 'apiDescription isMissing'
 	const content = hasText ? renderInlineCode(props.text ?? '') : MISSING_DESCRIPTION
-	return <p className={className}>{content}</p>
+	return <z-text className={className}>{content}</z-text>
 }
 
 type ExamplePropsT = { code?: string; language?: string; framework: FrameworkT }
@@ -185,7 +185,7 @@ const ScriptExample = (props: { code: string; language: string; framework: Frame
 
 	return (
 		<>
-			{!isPlainHtml && <p className="apiDescription">{noteText}</p>}
+			{!isPlainHtml && <z-text className="apiDescription">{noteText}</z-text>}
 			<z-code-block language={props.language} code={props.code} />
 		</>
 	)
@@ -226,13 +226,13 @@ const ProseItem = (props: ProseItemPropsT) => (
 )
 
 const ApiGroup = (props: { title: string; count: number; children: ReactNode }) => (
-	<div className="apiGroup">
-		<h3 className="apiGroupTitle">
+	<z-box className="apiGroup">
+		<z-heading tag="h3" size="xs" className="apiGroupTitle">
 			{props.title}
 			<span className="apiGroupCount">{props.count}</span>
-		</h3>
-		<div className="apiPanel">{props.children}</div>
-	</div>
+		</z-heading>
+		<z-box className="apiPanel">{props.children}</z-box>
+	</z-box>
 )
 
 // ── groups ────────────────────────────────────────────────────
@@ -392,7 +392,7 @@ export const ApiReference = (props: { tag: string; heading?: string }) => {
 
 	return (
 		<section className="apiReference" aria-label={`${props.tag} API reference`}>
-			<z-heading size="xs" tag="h2">
+			<z-heading className="DocsHeading2" size="xs" tag="h2">
 				{headingText}
 			</z-heading>
 			{hasAttributes && (
