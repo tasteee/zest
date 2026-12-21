@@ -28,11 +28,11 @@ export const ZBoxDoc = () => (
 			description="Set columns on the grid and padding on the individual boxes."
 		/>
 
-		<h2>How numbers are interpreted</h2>
-		<p>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">How numbers are interpreted</z-heading>
+		<z-text>
 			Padding and margin use spacing tokens. For example, <code>padding="1-5"</code> uses <code>var(--space-1-5)</code>.
 			Width and height use pixels, so <code>width="40"</code> means <code>40px</code>. Both accept explicit CSS
 			lengths such as <code>2rem</code>.
-		</p>
+		</z-text>
 	</ComponentDoc>
 )

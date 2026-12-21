@@ -65,7 +65,7 @@ type ScaleControlPropsT = {
 export const ScaleControl = (props: ScaleControlPropsT) => {
 	const [scale, setScale] = useState<ScaleOptionT>(readStoredScale)
 	const [isOpen, setIsOpen] = useState(false)
-	const containerRef = useRef<HTMLDivElement>(null)
+	const containerRef = useRef<HTMLElement>(null)
 
 	useLayoutEffect(() => {
 		applyScale(scale)
@@ -122,8 +122,8 @@ export const ScaleControl = (props: ScaleControlPropsT) => {
 	const rootClassName = props.isInline ? 'ScaleControlRoot isInline' : 'ScaleControlRoot'
 
 	return (
-		<div className={rootClassName} ref={containerRef}>
-		<div className="ScaleControl">
+		<z-box className={rootClassName} ref={containerRef as never} isInline={!props.isInline}>
+		<z-row isInline className="ScaleControl">
 			<button
 				type="button"
 				className="ScaleControlStep"
@@ -172,18 +172,18 @@ export const ScaleControl = (props: ScaleControlPropsT) => {
 					<line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
 				</svg>
 			</button>
-		</div>
+		</z-row>
 
 			{isOpen && (
-				<div className="ScaleControlMenu" role="menu" aria-label="Scale options">
-					<div className="ScaleControlHeader">
+				<z-column className="ScaleControlMenu" role="menu" aria-label="Scale options">
+					<z-row className="ScaleControlHeader">
 						<span>Scale</span>
 						{scale !== '100%' && (
 							<button type="button" className="ScaleControlReset" onClick={() => handleSetScale('100%')}>
 								Reset
 							</button>
 						)}
-					</div>
+					</z-row>
 					{SCALE_OPTIONS.map((option) => {
 						const isSelected = option === scale
 						return (
@@ -212,8 +212,8 @@ export const ScaleControl = (props: ScaleControlPropsT) => {
 							</button>
 						)
 					})}
-				</div>
+				</z-column>
 			)}
-		</div>
+		</z-box>
 	)
 }

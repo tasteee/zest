@@ -9,7 +9,7 @@ export const ZSortableDoc = () => (
 		description="Let people reorder a list by dragging. Save the updated order in your application and offer a keyboard alternative."
 	>
 		<DocExample demo="z-sortable/overview" title="Save the new order" description="On sort, move the item from oldIndex to newIndex in your application data." />
-		<p>To move cards across columns, give the lists the same group name. The sort event then includes from and to.
-			See the <Link href="/blocks/kanban">Kanban board</Link>.</p>
+		<z-text>To move cards across columns, give the lists the same group name. The sort event then includes from and to.
+			See the <Link href="/blocks/kanban">Kanban board</Link>.</z-text>
 	</ComponentDoc>
 )

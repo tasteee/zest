@@ -3,11 +3,11 @@ import { DocsHero, DocsSection } from '@app/docs/DocsChrome'
 import { MarkupCode } from '@app/docs/frameworks/MarkupCode'
 
 const SpaceRow = ({ token, rem }: { token: string; rem: string }) => (
-	<div className="space-row">
+	<z-row className="space-row">
 		<span className="space-token">{token}</span>
-		<div className="space-bar" style={{ width: `var(${token})` }} />
+		<z-box className="space-bar" style={{ width: `var(${token})` }} />
 		<span className="space-value">{rem}</span>
-	</div>
+	</z-row>
 )
 
 const STEPS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40]
@@ -22,22 +22,22 @@ const RADIUS_SCALE = [
 ]
 
 export const Spacing = () => (
-	<div className="DocsPage">
+	<z-box className="DocsPage">
 		<DocsHero
 			eyebrow="Foundations"
 			title="Spacing"
 		/>
 		<DocsSection id="gap-scale" tone="secondary" title="Set spacing on a layout">
-			<p>
+			<z-text>
 				A number selects a step on the spacing scale. With the default <code>--base-spacing</code> of 0.25rem,
 				<code> gap="3"</code> leaves 0.75rem between children. Use <code>1-5</code> for a half step
 				or a CSS length such as <code>6px</code> for a fixed distance.
-			</p>
+			</z-text>
 			<MarkupCode html={`<z-row gap="3" padding-x="4" padding-y="1-5">
   <z-button>Save</z-button>
   <z-button kind="plain">Cancel</z-button>
 </z-row>`} />
-			<p>To see where spacers take up room, enable <Link href="/elements/z-spacer">spacer outlines</Link> in development.</p>
+			<z-text>To see where spacers take up room, enable <Link href="/elements/z-spacer">spacer outlines</Link> in development.</z-text>
 		</DocsSection>
 		<DocsSection id="raw-scale" tone="tertiary" title="Spacing tokens" tag="Default values">
 			<z-column gap="0">
@@ -58,10 +58,10 @@ export const Spacing = () => (
 				</>
 			}
 		>
-			<div className="swatch-row">
+			<z-grid className="swatch-row">
 				{RADIUS_SCALE.map((r) => (
-					<div className="swatch" key={r.key}>
-						<div
+					<z-column className="swatch" key={r.key}>
+						<z-grid
 							className="swatch-fill"
 							style={{ borderRadius: `var(${r.token})`, background: 'var(--surface-subtle)' }}
 						/>
@@ -69,9 +69,9 @@ export const Spacing = () => (
 						<span className="swatch-token">
 							{r.token} · {r.px}
 						</span>
-					</div>
+					</z-column>
 				))}
-			</div>
+			</z-grid>
 		</DocsSection>
-	</div>
+	</z-box>
 )

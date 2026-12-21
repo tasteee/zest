@@ -21,10 +21,10 @@ const ColorScale = (props: ScaleT) => {
 	))
 
 	return (
-		<div>
-			<h3>{props.name}</h3>
-			<div className="swatch-row">{swatches}</div>
-		</div>
+		<z-box>
+			<z-heading tag="h3" size="xs">{props.name}</z-heading>
+			<z-grid className="swatch-row">{swatches}</z-grid>
+		</z-box>
 	)
 }
 
@@ -65,15 +65,15 @@ const STATUS: RoleT[] = [
 ]
 
 const RoleRow = ({ roles }: { roles: RoleT[] }) => (
-	<div className="swatch-row">
+	<z-grid className="swatch-row">
 		{roles.map((role) => (
 			<Swatch key={role.token} token={role.token} label={role.label} hint={role.hint} />
 		))}
-	</div>
+	</z-grid>
 )
 
 export const Color = () => (
-	<div className="DocsPage">
+	<z-box className="DocsPage">
 		<DocsHero
 			eyebrow="Foundations"
 			title="Color"
@@ -144,11 +144,11 @@ export const Color = () => (
 			tag="--neutral-0…9"
 			sub="Choose a role token for UI colors. The same neutral step can serve different roles in light and dark themes."
 		>
-			<div className="swatch-row">
+			<z-grid className="swatch-row">
 				{RAMP_STEPS.map((step) => (
 					<Swatch key={step} token={`--neutral-${step}`} label={step} />
 				))}
-			</div>
+			</z-grid>
 		</DocsSection>
-	</div>
+	</z-box>
 )

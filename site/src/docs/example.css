@@ -48,27 +48,31 @@
 
 /* toolbar */
 .Example-toolbar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.25rem 0.75rem;
-
-	/* one line on wide cards; on narrow ones the file tabs and copy
+	display: block;
+	/* one line on wide cards;
+	on narrow ones the file tabs and copy
 	   button wrap to a second line instead of running off the edge */
 	min-height: 2.75rem;
 	padding: 0.25rem 0.5rem 0.25rem 0.375rem;
 	border-bottom: 1px solid var(--example-line);
 	background: color-mix(in oklch, var(--surface-default) 70%, var(--surface-page));
 }
+.Example-toolbar::part(base) {
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.25rem 0.75rem;
+}
 
 .Example-switch,
 .Example-files {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.125rem;
+	display: inline-block;
 	padding: 0.1875rem;
 	border-radius: calc(var(--radius-md) + 0.1875rem);
+}
+.Example-switch::part(base), .Example-files::part(base) {
+	align-items: center;
+	gap: 0.125rem;
 }
 
 .Example-switch button,
@@ -119,12 +123,14 @@
 }
 
 .Example-actions {
-	display: flex;
-	align-items: center;
-	gap: 0.25rem;
+	display: block;
 	min-width: 0;
 	max-width: 100%;
 	margin-left: auto;
+}
+.Example-actions::part(base) {
+	align-items: center;
+	gap: 0.25rem;
 }
 
 /* many files on a narrow card scroll sideways rather than overflow */
@@ -186,8 +192,6 @@
 /* canvas: dot grid, faded at the edges so the demo itself stays the focus */
 .Example-canvas {
 	position: relative;
-	display: grid;
-	place-items: center;
 	min-height: 13rem;
 	padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
 	isolation: isolate;
@@ -213,20 +217,13 @@
 	mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 30%, transparent 100%);
 }
 
-.Example-canvas.is-start {
-	place-items: start;
-}
-
 .Example-stage {
 	width: 100%;
 	min-width: 0;
-	display: flex;
-	justify-content: center;
 }
 
-.Example-canvas.is-start .Example-stage {
-	justify-content: flex-start;
-}
+.Example-stage::part(base) { justify-content: center; }
+.Example-canvas.is-start .Example-stage::part(base) { justify-content: flex-start; }
 
 .Example-stage > * {
 	max-width: 100%;

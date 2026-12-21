@@ -30,7 +30,7 @@ const withMediaBase = (html: string): string => html.replace(MEDIA_PATTERN, (_ma
 // Renders the demo's own files into the preview and runs its script against
 // it. Re-runs whenever `runKey` changes (the replay button).
 const DemoCanvas = ({ demo, runKey }: { demo: DemoT; runKey: number }) => {
-	const stageRef = useRef<HTMLDivElement>(null)
+	const stageRef = useRef<HTMLElement>(null)
 
 	useLayoutEffect(() => {
 		const stage = stageRef.current
@@ -42,7 +42,7 @@ const DemoCanvas = ({ demo, runKey }: { demo: DemoT; runKey: number }) => {
 		}
 	}, [demo, runKey])
 
-	return <div ref={stageRef} className="Example-stage" />
+	return <z-row ref={stageRef as never} className="Example-stage" isFullWidth />
 }
 
 const CopyIcon = ({ isDone }: { isDone: boolean }) =>
@@ -111,28 +111,28 @@ export const DocExample = ({ demo: id, title, description, isContained, isStart 
 	return (
 		<section className="Example" id={id.split('/').pop()}>
 			<header className="Example-head">
-				<h3 className="Example-title">{title}</h3>
-				{description && <p className="Example-description">{description}</p>}
+				<z-heading tag="h3" size="xs" className="Example-title">{title}</z-heading>
+				{description && <z-text className="Example-description">{description}</z-text>}
 			</header>
 
-			<div className="Example-card">
-				<div className="Example-toolbar">
-					<div className="Example-switch" role="tablist" aria-label={`${title} view`}>
+			<z-box className="Example-card">
+				<z-row className="Example-toolbar">
+					<z-row isInline className="Example-switch" role="tablist" aria-label={`${title} view`}>
 						<button type="button" role="tab" aria-selected={view === 'preview'} onClick={() => setView('preview')}>
 							Preview
 						</button>
 						<button type="button" role="tab" aria-selected={view === 'code'} onClick={() => setView('code')}>
 							Code
 						</button>
-					</div>
+					</z-row>
 
 					{isCodeView && <FrameworkSelect size="sm" className="Example-framework" />}
 
-					<div className="Example-actions">
+					<z-row className="Example-actions">
 						{view === 'code' ? (
 							<>
 								{files.length > 1 && (
-									<div className="Example-files" role="tablist" aria-label="Files">
+									<z-row isInline className="Example-files" role="tablist" aria-label="Files">
 										{files.map((f, index) => (
 											<button
 												key={f.name}
@@ -144,7 +144,7 @@ export const DocExample = ({ demo: id, title, description, isContained, isStart 
 												{f.name}
 											</button>
 										))}
-									</div>
+									</z-row>
 								)}
 								{files.length === 1 && <span className="Example-filename">{file.name}</span>}
 								<button
@@ -166,24 +166,24 @@ export const DocExample = ({ demo: id, title, description, isContained, isStart 
 								<ReplayIcon />
 							</button>
 						)}
-					</div>
-				</div>
+					</z-row>
+				</z-row>
 
 				{/* the preview stays mounted under the code view so its state survives a peek at the code */}
-				<div className={canvasClass} hidden={view !== 'preview'}>
+				<z-grid className={canvasClass} alignsX={isStart ? 'start' : 'center'} alignsY={isStart ? 'start' : 'center'} hidden={view !== 'preview'}>
 					<DemoCanvas demo={demo} runKey={runKey} />
-				</div>
+				</z-grid>
 				{isFallbackShown && (
-					<p className="Example-note">
+					<z-text className="Example-note">
 						No {frameworkLabel} version of this example yet, so this is the plain HTML and JavaScript.
-					</p>
+					</z-text>
 				)}
 				{view === 'code' && (
-					<div className="Example-code">
+					<z-box className="Example-code">
 						<z-code-block code={file.code} language={file.language} hasLineNumbers isHeaderHidden isFlush />
-					</div>
+					</z-box>
 				)}
-			</div>
+			</z-box>
 		</section>
 	)
 }

@@ -64,8 +64,8 @@ export const FrameworkSegments = () => {
 	))
 
 	return (
-		<div className="Example-switch FrameworkSegments" role="group" aria-label="Framework for code examples">
+		<z-row isInline className="Example-switch FrameworkSegments" role="group" aria-label="Framework for code examples">
 			{choices}
-		</div>
+		</z-row>
 	)
 }

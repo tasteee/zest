@@ -27,12 +27,12 @@ const TokenSearch = () => {
 	})
 	const matches = lines.filter((line) => line.split(':')[0].includes(query.trim().toLowerCase()))
 	return (
-		<div className="DocsTokenSearch">
+		<z-grid className="DocsTokenSearch">
 			<input type="search" aria-label="Filter tokens by name" placeholder="Filter by name, e.g. radius"
 				value={query} onChange={(event) => setQuery(event.target.value)} />
 			<small role="status">{matches.length} declarations</small>
 			{matches.length > 0 && <pre tabIndex={0}><code>{matches.join('\n')}</code></pre>}
-		</div>
+		</z-grid>
 	)
 }
 

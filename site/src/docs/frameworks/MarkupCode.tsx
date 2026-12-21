@@ -20,5 +20,5 @@ export const MarkupCode = (props: MarkupCodePropsT) => {
 	const code = `${example.code.trim()}\n`
 	const codeBlock = <z-code-block code={code} language={example.language} filename={props.filename} />
 	if (props.isBare) return codeBlock
-	return <div className="DocsCode">{codeBlock}</div>
+	return <z-box className="DocsCode">{codeBlock}</z-box>
 }

@@ -34,13 +34,13 @@ export const PaletteNotice = () => {
 	const itemList = customizedItems.join(', ')
 
 	return (
-		<div className="PaletteNoticeBar">
+		<z-box className="PaletteNoticeBar">
 			<z-callout tone="warning" heading="Showing your custom theme">
 				Live examples use your <strong>{itemList}</strong>.{' '}
 				<button type="button" className="PaletteNoticeReset" onClick={handleReset}>
 					Reset to defaults
 				</button>
 			</z-callout>
-		</div>
+		</z-box>
 	)
 }

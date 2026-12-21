@@ -10,14 +10,18 @@ import type { ReactNode } from 'react'
 
 type Tone = 'primary' | 'secondary' | 'tertiary'
 
+export const DocsLede = ({ children }: { children: ReactNode }) => (
+	<z-text size="lg" color="muted" className="DocsLede">{children}</z-text>
+)
+
 // Hero: the same header every docs page uses (eyebrow with rule, h1, lede),
 // so System pages match Setup, Elements, and Blocks.
 // `children` slots extra content under the lede (e.g. a section subnav).
 export const DocsHero = (props: { eyebrow: string; title: string; lede?: ReactNode; children?: ReactNode }) => (
 	<header className="DocsArticle DocsHero">
 		<z-eyebrow hasRule>{props.eyebrow}</z-eyebrow>
-		<h1>{props.title}</h1>
-		{props.lede && <p className="DocsLede">{props.lede}</p>}
+		<z-heading className="DocsHeading1" tag="h1" size="md">{props.title}</z-heading>
+		{props.lede && <DocsLede>{props.lede}</DocsLede>}
 		{props.children}
 	</header>
 )
@@ -27,7 +31,7 @@ export const DocsHero = (props: { eyebrow: string; title: string; lede?: ReactNo
 export const DocsSectionHead = (props: { tone: Tone; children: ReactNode; tag?: string }) => (
 	<z-row alignsY="center" gap="2" isFullWidth>
 		<z-badge isDot tone={props.tone} />
-		<z-heading size="xs" tag="h2">
+		<z-heading className="DocsHeading2" size="xs" tag="h2">
 			{props.children}
 		</z-heading>
 		{props.tag && (

@@ -18,7 +18,7 @@ export const ThemePresetsGallery = () => {
 	}, [])
 
 	return (
-		<div className="PresetGallery">
+		<z-grid className="PresetGallery">
 			{THEME_PRESETS.map((preset) => {
 				const isActive = activePreset === preset.id
 				return (
@@ -28,14 +28,14 @@ export const ThemePresetsGallery = () => {
 						className={isActive ? 'PresetCard isActive' : 'PresetCard'}
 						aria-label={`${preset.name} theme preset preview`}
 					>
-						<div className="PresetCardHeader">
-							<div className="PresetCardMeta">
+						<z-row className="PresetCardHeader">
+							<z-column className="PresetCardMeta">
 								<z-heading tag="h3" size="xs">
 									{preset.name}
 								</z-heading>
-								<p>{preset.tagline}</p>
+								<z-text>{preset.tagline}</z-text>
 								<span className="PresetCardDials">{preset.dials}</span>
-							</div>
+							</z-column>
 							<z-button
 								size="xs"
 								kind={isActive ? 'solid' : 'outline'}
@@ -44,11 +44,11 @@ export const ThemePresetsGallery = () => {
 							>
 								{isActive ? 'Active' : 'Try on site'}
 							</z-button>
-						</div>
+						</z-row>
 
 						<z-card gap="3" style={{ padding: 'var(--space-4)' }}>
-							<div className="PresetSpecimen">
-								<div className="PresetSpecimenRow">
+							<z-column className="PresetSpecimen">
+								<z-row className="PresetSpecimenRow">
 									<z-badge tone="primary" size="sm">
 										Primary
 									</z-badge>
@@ -56,10 +56,10 @@ export const ThemePresetsGallery = () => {
 										Secondary
 									</z-badge>
 									<z-switch size="sm" is-checked label="Sync" />
-								</div>
+								</z-row>
 								<z-input size="sm" aria-label={`${preset.name} sample input`} placeholder="Search workspace…" />
 								<z-progress value={68} size="sm" aria-label={`${preset.name} sample progress`} />
-								<div className="PresetSpecimenRow">
+								<z-row className="PresetSpecimenRow">
 									<z-button size="sm" kind="solid" tone="primary">
 										Continue
 									</z-button>
@@ -69,8 +69,8 @@ export const ThemePresetsGallery = () => {
 									<z-button size="sm" kind="ghost">
 										Cancel
 									</z-button>
-								</div>
-							</div>
+								</z-row>
+							</z-column>
 						</z-card>
 
 						<pre className="PresetImport">
@@ -79,6 +79,6 @@ export const ThemePresetsGallery = () => {
 					</section>
 				)
 			})}
-		</div>
+		</z-grid>
 	)
 }

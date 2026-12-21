@@ -1,3 +1,4 @@
+import { DocsLede } from '@app/docs/DocsChrome'
 import type { ComponentType } from 'react'
 import { DocExample } from '@app/docs/DocExample'
 
@@ -24,14 +25,14 @@ const block = (slug: string, title: string, summary: string, demos: BlockDemoT[]
 	keywords,
 	demos,
 	Component: () => (
-		<div className="DocsArticle">
+		<z-box className="DocsArticle">
 			<z-eyebrow hasRule>Block</z-eyebrow>
-			<h1>{title}</h1>
-			<p className="DocsLede">{summary}</p>
+			<z-heading className="DocsHeading1" tag="h1" size="md">{title}</z-heading>
+			<DocsLede>{summary}</DocsLede>
 			{demos.map((d) => (
 				<DocExample key={d.demo} {...d} />
 			))}
-		</div>
+		</z-box>
 	)
 })
 
