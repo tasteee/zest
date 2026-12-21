@@ -11,7 +11,7 @@ export const Theming = () => (
 		lede="A theme can apply to the entire app, a section of a page, or a single element."
 	>
 		<z-callout>
-			Preview changes in <Link href="~/studio">Theme Studio</Link> and export your settings as CSS or a Tailwind theme.
+			Preview changes in <Link href={`~${import.meta.env.BASE_URL}studio`}>Theme Studio</Link> and export your settings as CSS or a Tailwind theme.
 		</z-callout>
 
 		<z-heading className="DocsHeading2" tag="h2" size="xs">Set the defaults</z-heading>
