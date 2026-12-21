@@ -19,7 +19,7 @@ import { trapModalTab } from '../shared/modal'
  *   </z-chassis>
  *
  * Slots: `sidebar-header` (rail, pinned top) · `sidebar` (rail, scrolls) ·
- * `sidebar-footer` (rail, pinned bottom) · default (the screen). Only the
+ * `sidebar-footer` (rail, pinned bottom) · default (the screen) · `top-bar` (above screen) · `right-bar` (beside screen) · `bottom-bar` (below screen). Only the
  * middle region scrolls, so a logo above and an account row below stay put.
  * `rail-side="right"` flips the rail to the right.
  *
@@ -245,6 +245,29 @@ const styles = css`
 		overflow: hidden;
 	}
 
+	.body {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+	}
+	.middle {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: row;
+		min-width: 0;
+		min-height: 0;
+	}
+	.top-bar,
+	.bottom-bar {
+		flex: 0 0 auto;
+	}
+	.right-bar {
+		flex: 0 0 auto;
+		min-height: 0;
+	}
+
 	/* the screen, the darker, inset display */
 	.screen {
 		flex: 1 1 auto;
@@ -394,8 +417,21 @@ export const ZChassis = c(
 							<slot name="sidebar-footer" />
 						</div>
 					</div>
-					<div class="screen" part="screen" ref={screenRef}>
-						<slot />
+					<div class="body">
+						<div class="top-bar" part="top-bar">
+							<slot name="top-bar" />
+						</div>
+						<div class="middle">
+							<div class="screen" part="screen" ref={screenRef}>
+								<slot />
+							</div>
+							<div class="right-bar" part="right-bar">
+								<slot name="right-bar" />
+							</div>
+						</div>
+						<div class="bottom-bar" part="bottom-bar">
+							<slot name="bottom-bar" />
+						</div>
 					</div>
 				</div>
 			</host>
