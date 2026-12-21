@@ -27,5 +27,10 @@ export const ZTerminalDoc = () => (
 			title="Time individual lines"
 			description="Set delay, typeSpeed and fade on a line to control when it appears."
 		/>
+		<DocExample
+			demo="z-terminal/height"
+			title="Pin the height and auto-scroll"
+			description="Set height to keep the terminal a fixed box so animated output scrolls to follow the newest line."
+		/>
 	</ComponentDoc>
 )
