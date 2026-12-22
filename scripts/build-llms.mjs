@@ -454,7 +454,7 @@ Browser entry point:
 ${allImports}
 \`\`\`
 
-Skip fonts.css if you supply your own fonts. Replace ink.css with tokens.css to keep your page styles.
+fonts.css loads only the default Ink theme's Google Fonts (Google Sans, DM Mono, DM Serif Display). Preset themes have matching sheets at @tasteee/zest/fonts/<preset>.css (or @tasteee/zest/fonts/presets.css for all presets). For offline, embedded, or privacy-sensitive apps, omit fonts.css and self-host WOFF2 files with @font-face rules, or override --base-sans-font-family, --base-mono-font-family, and --base-serif-font-family. Replace ink.css with tokens.css to keep your page styles.
 For individual imports see /docs/elements#imports. For server rendering see /docs/guide/ssr.
 
 Without a bundler, add these tags to the document head:

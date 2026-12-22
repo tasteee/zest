@@ -90,6 +90,14 @@ const styles = css`
 		height: 100%;
 		stroke-width: var(--z-icon-stroke-width, var(--icon-stroke-width, 2));
 	}
+
+	.base svg:not([fill]):not([stroke]),
+	.base ::slotted(svg:not([fill]):not([stroke])) {
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
 `
 
 export const ZIcon = c(

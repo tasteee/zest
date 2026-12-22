@@ -874,6 +874,10 @@
 			"is-full-height": {
 				"description": "Stretches the element to 100% height.",
 				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
+				"default": "false"
 			}
 		},
 		"slots": {
@@ -2847,6 +2851,10 @@
 			},
 			"is-full-height": {
 				"description": "Stretches the element to 100% height.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
 			"gap": {
@@ -4840,6 +4848,10 @@
 			},
 			"is-full-height": {
 				"description": "Stretches the element to 100% height.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
 			"columns": {
@@ -7974,6 +7986,10 @@
 			},
 			"is-full-height": {
 				"description": "Stretches the element to 100% height.",
+				"default": "false"
+			},
+			"is-hidden": {
+				"description": "Hides the element with display: none. It stays in the DOM and keeps its state.",
 				"default": "false"
 			},
 			"gap": {

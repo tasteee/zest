@@ -325,7 +325,7 @@
 	--font-size-7xl: calc(4rem * (var(--base-font-size) / 16px));
 
 
-	--font-sans: var(--base-sans-font-family), "Google Sans Fallback", system-ui, sans-serif;
+	--font-sans: var(--base-sans-font-family), system-ui, sans-serif;
 	--font-mono: var(--base-mono-font-family), "Geist Mono", "Fira Code", monospace;
 	--font-serif:
 		var(--base-serif-font-family), "Iowan Old Style", Georgia, "Times New Roman", serif;

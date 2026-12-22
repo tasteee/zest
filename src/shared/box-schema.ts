@@ -20,7 +20,8 @@ export const boxBooleanProps = {
 	isInline: { type: Boolean, reflect: true },
 	doesWrapText: { type: Boolean, reflect: true },
 	isFullWidth: { type: Boolean, reflect: true },
-	isFullHeight: { type: Boolean, reflect: true }
+	isFullHeight: { type: Boolean, reflect: true },
+	isHidden: { type: Boolean, reflect: true }
 } as const
 
 export const boxValueProps = {
@@ -73,6 +74,7 @@ export type BoxModelPropsT = {
 	doesWrapText?: boolean
 	isFullWidth?: boolean
 	isFullHeight?: boolean
+	isHidden?: boolean
 }
 
 export const boxModelVarNames = (prefix: string): string[] => [

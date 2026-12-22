@@ -11,6 +11,38 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const srcThemesDir = join(root, 'src', 'themes')
 const tokensPath = join(root, 'src', 'tokens.css')
 
+// Single registry of Google Fonts query fragments for the font families used by
+// Ink (src/tokens.css) and the preset sheets (src/themes/*.css). Per-theme font
+// stylesheets are generated from this table so apps load only the families
+// their chosen theme needs.
+const FONT_FAMILIES = {
+	'Google Sans': 'family=Google+Sans:wght@400;500;600;700',
+	'DM Mono': 'family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500',
+	'DM Serif Display': 'family=DM+Serif+Display',
+	'IBM Plex Mono': 'family=IBM+Plex+Mono:wght@300;400;500;600',
+	Outfit: 'family=Outfit:wght@100..900',
+	Manrope: 'family=Manrope:wght@200..800'
+}
+
+const extractThemeFontFamilies = (cssSource) => {
+	const stripped = cssSource.replace(/\/\*[\s\S]*?\*\//g, '')
+	const found = []
+	for (const match of stripped.matchAll(/--base-(?:sans|mono|serif)-font-family:\s*["']([^"']+)["']/g)) {
+		const family = match[1]
+		if (!found.includes(family)) found.push(family)
+	}
+	return found
+}
+
+const buildFontStylesheet = (label, families) => {
+	const queryParts = families.map((family) => {
+		const fragment = FONT_FAMILIES[family]
+		if (!fragment) throw new Error(`scripts/build-themes.mjs: unknown font family "${family}" in ${label}`)
+		return fragment
+	})
+	return `/* ${label}: ${families.join(', ')} */\n@import url("https://fonts.googleapis.com/css2?${queryParts.join('&')}&display=swap");\n`
+}
+
 /**
  * Rewrites a standalone preset sheet's top-level selector blocks so each block
  * is scoped under [data-zest-preset="<name>"], working both when the attribute
@@ -105,6 +137,33 @@ export const buildThemes = () => ({
 			type: 'asset',
 			fileName: 'themes/presets.css',
 			source: combinedSections.join('\n\n') + '\n'
+		})
+
+		const inkFamilies = extractThemeFontFamilies(readFileSync(tokensPath, 'utf8'))
+		this.emitFile({
+			type: 'asset',
+			fileName: 'fonts/ink.css',
+			source: buildFontStylesheet('Ink theme fonts', inkFamilies)
+		})
+
+		const allFamilies = [...inkFamilies]
+		for (const file of presetFiles) {
+			const presetName = file.slice(0, -4)
+			const presetFamilies = extractThemeFontFamilies(readFileSync(join(srcThemesDir, file), 'utf8'))
+			for (const family of presetFamilies) {
+				if (!allFamilies.includes(family)) allFamilies.push(family)
+			}
+			this.emitFile({
+				type: 'asset',
+				fileName: `fonts/${file}`,
+				source: buildFontStylesheet(`${presetName} theme fonts`, presetFamilies)
+			})
+		}
+
+		this.emitFile({
+			type: 'asset',
+			fileName: 'fonts/presets.css',
+			source: buildFontStylesheet('All Zest preset theme fonts', allFamilies)
 		})
 	}
 })

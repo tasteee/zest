@@ -37,6 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - run: pnpm build
+      - run: pnpm test:bundle
       # custom-elements.json is tracked, but the build rewrites it and the
       # tests and docs crawl read the fresh copy.
       - uses: actions/upload-artifact@v4

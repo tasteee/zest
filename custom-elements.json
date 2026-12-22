@@ -1738,6 +1738,14 @@
             },
             {
               "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
               "name": "margin",
               "type": {
                 "text": "string"
@@ -1929,6 +1937,14 @@
                 "text": "boolean"
               },
               "description": "Stretches the element to 100% height."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             },
             {
               "name": "margin",
@@ -6371,6 +6387,14 @@
             },
             {
               "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
               "name": "margin",
               "type": {
                 "text": "string"
@@ -6610,6 +6634,14 @@
                 "text": "boolean"
               },
               "description": "Stretches the element to 100% height."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             },
             {
               "name": "margin",
@@ -11187,6 +11219,14 @@
             },
             {
               "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
               "name": "margin",
               "type": {
                 "text": "string"
@@ -11474,6 +11514,14 @@
                 "text": "boolean"
               },
               "description": "Stretches the element to 100% height."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             },
             {
               "name": "margin",
@@ -18568,6 +18616,14 @@
             },
             {
               "kind": "field",
+              "name": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
               "name": "margin",
               "type": {
                 "text": "string"
@@ -18815,6 +18871,14 @@
                 "text": "boolean"
               },
               "description": "Stretches the element to 100% height."
+            },
+            {
+              "name": "is-hidden",
+              "fieldName": "isHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
             },
             {
               "name": "margin",

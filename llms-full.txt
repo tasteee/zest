@@ -37,7 +37,7 @@ import '@tasteee/zest/ink.css'
 import '@tasteee/zest/fonts.css'
 ```
 
-Skip fonts.css if you supply your own fonts. Replace ink.css with tokens.css to keep your page styles.
+fonts.css loads only the default Ink theme's Google Fonts (Google Sans, DM Mono, DM Serif Display). Preset themes have matching sheets at @tasteee/zest/fonts/<preset>.css (or @tasteee/zest/fonts/presets.css for all presets). For offline, embedded, or privacy-sensitive apps, omit fonts.css and self-host WOFF2 files with @font-face rules, or override --base-sans-font-family, --base-mono-font-family, and --base-serif-font-family. Replace ink.css with tokens.css to keep your page styles.
 For individual imports see /docs/elements#imports. For server rendering see /docs/guide/ssr.
 
 Without a bundler, add these tags to the document head:
@@ -392,7 +392,7 @@ Typography elements: `z-display`, `z-heading`, `z-subheading`, `z-eyebrow`, `z-t
 | `--font-size-5xl` | `calc(3rem * (var(--base-font-size) / 16px))` |
 | `--font-size-6xl` | `calc(3.5rem * (var(--base-font-size) / 16px))` |
 | `--font-size-7xl` | `calc(4rem * (var(--base-font-size) / 16px))` |
-| `--font-sans` | `var(--base-sans-font-family), "Google Sans Fallback", system-ui, sans-serif` |
+| `--font-sans` | `var(--base-sans-font-family), system-ui, sans-serif` |
 | `--font-mono` | `var(--base-mono-font-family), "Geist Mono", "Fira Code", monospace` |
 | `--font-heading` | `var(--font-sans)` |
 
@@ -1374,6 +1374,7 @@ Set columns on the grid and padding on the individual boxes.
 | `does-wrap-text` | `doesWrapText` | `boolean` | `false` | Allows text inside to wrap normally. |
 | `is-full-width` | `isFullWidth` | `boolean` | `false` | Stretches the element to 100% width. |
 | `is-full-height` | `isFullHeight` | `boolean` | `false` | Stretches the element to 100% height. |
+| `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 | `margin` | `margin` | `string` | `—` | Margin on all four sides on the numeric spacing scale (e.g. "4" -> --space-4) or any CSS length. |
 | `margin-top` | `marginTop` | `string` | `—` | Top margin on the numeric spacing scale or any CSS length. |
 | `margin-right` | `marginRight` | `string` | `—` | Inline-end margin on the numeric spacing scale or any CSS length. |
@@ -1492,6 +1493,7 @@ This row switches to a column below the large breakpoint. Resize the window to c
 | `does-wrap-text` | `doesWrapText` | `boolean` | `false` | Allows text inside to wrap normally. |
 | `is-full-width` | `isFullWidth` | `boolean` | `false` | Stretches the element to 100% width. |
 | `is-full-height` | `isFullHeight` | `boolean` | `false` | Stretches the element to 100% height. |
+| `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 | `margin` | `margin` | `string` | `—` | Margin on all four sides on the numeric spacing scale (e.g. "4" -> --space-4) or any CSS length. |
 | `margin-top` | `marginTop` | `string` | `—` | Top margin on the numeric spacing scale or any CSS length. |
 | `margin-right` | `marginRight` | `string` | `—` | Inline-end margin on the numeric spacing scale or any CSS length. |
@@ -1606,6 +1608,7 @@ Use aligns-x="center" to center children horizontally.
 | `does-wrap-text` | `doesWrapText` | `boolean` | `false` | Allows text inside to wrap normally. |
 | `is-full-width` | `isFullWidth` | `boolean` | `false` | Stretches the element to 100% width. |
 | `is-full-height` | `isFullHeight` | `boolean` | `false` | Stretches the element to 100% height. |
+| `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 | `margin` | `margin` | `string` | `—` | Margin on all four sides on the numeric spacing scale (e.g. "4" -> --space-4) or any CSS length. |
 | `margin-top` | `marginTop` | `string` | `—` | Top margin on the numeric spacing scale or any CSS length. |
 | `margin-right` | `marginRight` | `string` | `—` | Inline-end margin on the numeric spacing scale or any CSS length. |
@@ -1822,6 +1825,7 @@ Keep each record’s title and value in the same position across cells.
 | `does-wrap-text` | `doesWrapText` | `boolean` | `false` | Allows text inside to wrap normally. |
 | `is-full-width` | `isFullWidth` | `boolean` | `false` | Stretches the element to 100% width. |
 | `is-full-height` | `isFullHeight` | `boolean` | `false` | Stretches the element to 100% height. |
+| `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 | `margin` | `margin` | `string` | `—` | Margin on all four sides on the numeric spacing scale (e.g. "4" -> --space-4) or any CSS length. |
 | `margin-top` | `marginTop` | `string` | `—` | Top margin on the numeric spacing scale or any CSS length. |
 | `margin-right` | `marginRight` | `string` | `—` | Inline-end margin on the numeric spacing scale or any CSS length. |

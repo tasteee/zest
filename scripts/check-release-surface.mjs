@@ -303,6 +303,15 @@ if (!packageJson.peerDependencies?.react || !packageJson.peerDependenciesMeta?.r
 if (packageJson.dependencies?.['@tasteee/wired']) failures.push('@tasteee/wired is internalized; it must not be a dependency')
 if (packageJson.exports?.['./fonts.css'] !== './dist/fonts.css') failures.push('package fonts.css subpath is missing')
 if (!existsSync(join(root, 'dist', 'fonts.css'))) failures.push('dist/fonts.css is missing')
+if (packageJson.exports?.['./fonts/*.css'] !== './dist/fonts/*.css') failures.push('package fonts/*.css subpath is missing')
+if (!existsSync(join(root, 'dist', 'fonts', 'ink.css'))) failures.push('dist/fonts/ink.css is missing')
+if (!existsSync(join(root, 'dist', 'fonts', 'presets.css'))) failures.push('dist/fonts/presets.css is missing')
+const fontThemesDir = join(root, 'src', 'themes')
+if (existsSync(fontThemesDir)) {
+	for (const file of readdirSync(fontThemesDir).filter((name) => name.endsWith('.css'))) {
+		if (!existsSync(join(root, 'dist', 'fonts', file))) failures.push(`dist/fonts/${file} is missing`)
+	}
+}
 for (const name of ['tokens.css', 'document.css', 'tailwind.css', 'ssr.css']) {
 	if (packageJson.exports?.[`./${name}`] !== `./dist/${name}`) failures.push(`package ${name} subpath is missing`)
 	if (!existsSync(join(root, 'dist', name))) failures.push(`dist/${name} is missing`)

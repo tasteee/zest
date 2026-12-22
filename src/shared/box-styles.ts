@@ -34,4 +34,8 @@ export const boxModelStyles = (prefix: string) => css`
 	:host([is-full-height]) {
 		height: 100%;
 	}
+
+	:host([is-hidden]) {
+		display: none !important;
+	}
 `

@@ -10,8 +10,14 @@ export const Installation = () => (
 import '@tasteee/zest/ink.css'
 import '@tasteee/zest/fonts.css'`} />
 		<z-text>
-			Skip <code>fonts.css</code> if you supply your own fonts. Use <code>tokens.css</code> in place of
-			{' '}<code>ink.css</code> to keep your page and scrollbar styles.
+			<code>fonts.css</code> loads only the default Ink theme’s Google Fonts (Google Sans, DM Mono, and DM Serif Display).
+			Preset themes have matching sheets at <code>@tasteee/zest/fonts/&lt;preset&gt;.css</code> (or <code>@tasteee/zest/fonts/presets.css</code> for all presets).
+			Use <code>tokens.css</code> in place of <code>ink.css</code> to keep your page and scrollbar styles.
+		</z-text>
+		<z-text>
+			For offline, embedded, or privacy-sensitive apps, omit <code>fonts.css</code> and self-host WOFF2 files with your own
+			{' '}<code>@font-face</code> rules, or override <code>--base-sans-font-family</code>, <code>--base-mono-font-family</code>,
+			and <code>--base-serif-font-family</code>.
 		</z-text>
 		<z-text>
 			To limit the bundle to the elements you use, see <Link href="/elements#imports">individual imports</Link>.

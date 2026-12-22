@@ -7,6 +7,22 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ## [Unreleased]
 
+### Added
+
+- Per-theme font stylesheets at `@tasteee/zest/fonts/<preset>.css` (including `ink.css`) and `@tasteee/zest/fonts/presets.css` for all preset font families.
+- `is-hidden` on `z-box`, `z-row`, `z-column`, and `z-grid` (via shared `boxProps` and `boxModelStyles`), matching the rest of the component library while keeping native `hidden` support.
+- Packed-package bundle registration regression test (`pnpm test:bundle`), run in CI to verify every element registers through both its subpath import and the root import when bundled with esbuild.
+
+### Changed
+
+- `@tasteee/zest/fonts.css` now loads only the default Ink theme's three font families (`Google Sans`, `DM Mono`, `DM Serif Display`) instead of all six preset families, and installation docs explain per-theme font sheets and self-hosting WOFF2 files.
+- Removed the unused `"Google Sans Fallback"` entry from `--font-sans` in `tokens.css`.
+
+### Fixed
+
+- Added `./dist/chunks/*.js` to `package.json` `sideEffects` so bundlers no longer drop shared chunks that register `z-icon`, `z-calendar`, `z-color-panel`, and `z-theme-switcher`. All public elements now register reliably from both subpath imports and `@tasteee/zest`.
+- `z-icon` now applies outline defaults (`fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;`) to bare `<svg>` elements without explicit `fill` or `stroke` attributes (both slotted and mounted via `src`/icon library), so the documented example and bare outline SVGs follow `tone` and `--z-icon-stroke-width` without affecting explicit filled icons.
+
 ## [2.0.0]
 
 ### Added
