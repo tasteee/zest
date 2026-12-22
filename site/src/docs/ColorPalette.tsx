@@ -47,7 +47,7 @@ export const ColorPalette = () => {
 
 	return (
 		<>
-			<Link href="~/studio" className="DocsIconButton DocsStudio" aria-label="Theme Studio" title="Theme Studio">
+			<Link href={`~${import.meta.env.BASE_URL}studio`} className="DocsIconButton DocsStudio" aria-label="Theme Studio" title="Theme Studio">
 				<svg viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.7-3l-.6-1a2 2 0 0 1 1.7-3H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8Z" />
 					<path strokeWidth="3" d="M7 13h.01M9 9h.01M14 8h.01" />
