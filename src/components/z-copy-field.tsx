@@ -8,8 +8,8 @@ const styles = css`
 	:host { display: block; }
 	:host([is-hidden]) { display: none; }
 	.copyField { display: flex; align-items: stretch; background: var(--z-copy-field-bg, var(--control-surface)); border: var(--control-border-width) solid var(--z-copy-field-border-color, var(--border-default)); border-radius: var(--z-copy-field-radius, var(--radius-md)); overflow: hidden; }
-	.value { min-width: 0; flex: 1; border: 0; background: transparent; color: var(--text-primary); font: inherit; padding: var(--space-3); }
-	.copyButton { border: 0; border-inline-start: var(--control-border-width) solid var(--z-copy-field-border-color, var(--border-default)); background: var(--surface-default); color: var(--text-primary); font: inherit; padding-inline: var(--space-4); cursor: pointer; }
+	.value { min-width: 0; flex: 1; border: 0; border-start-start-radius: calc(var(--z-copy-field-radius, var(--radius-md)) - var(--control-border-width)); border-end-start-radius: calc(var(--z-copy-field-radius, var(--radius-md)) - var(--control-border-width)); background: transparent; color: var(--text-primary); font: inherit; padding: var(--space-3); }
+	.copyButton { border: 0; border-inline-start: var(--control-border-width) solid var(--z-copy-field-border-color, var(--border-default)); border-start-end-radius: calc(var(--z-copy-field-radius, var(--radius-md)) - var(--control-border-width)); border-end-end-radius: calc(var(--z-copy-field-radius, var(--radius-md)) - var(--control-border-width)); background: var(--surface-default); color: var(--text-primary); font: inherit; padding-inline: var(--space-4); cursor: pointer; }
 	.copyButton:hover { background: var(--surface-subtle); }
 	.copyButton:focus-visible, .value:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
 `
