@@ -268,6 +268,7 @@ export const ZInput = c(
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value ?? '')
 		const committedValue = useRef(value ?? '')
+const skipBlurCommit = useRef(false)
 		const [isFocused, setIsFocused] = useState(false)
 		const [isRevealed, setIsRevealed] = useState(false)
 		const [hasStart, setHasStart] = useState(false)
@@ -347,8 +348,19 @@ export const ZInput = c(
 						aria-describedby={describedBy(descriptionText, errorText)}
 						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onfocus={() => { committedValue.current = value ?? ''; setIsFocused(true) }}
+onkeydown={(e: KeyboardEvent) => {
+	if (!props.escapeBlurs || e.key !== 'Escape' || e.isComposing) return
+	e.preventDefault()
+	e.stopPropagation()
+	skipBlurCommit.current = true
+	const prev = committedValue.current
+	setValue(prev)
+	if (inputRef.current) inputRef.current.value = prev
+	inputRef.current?.blur()
+}}
 						onblur={(e: Event) => {
 							setIsFocused(false)
+if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 							// Read the control, not the render closure: a keystroke and a blur
 							// in the same task would otherwise compare against a stale value.
 							const next = (e.target as HTMLInputElement).value
@@ -440,6 +452,7 @@ export const ZInput = c(
 			isRequired: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
+escapeBlurs: { type: Boolean, reflect: true },
 			input: event<{ value: string }>({ bubbles: true, composed: true }),
 			change: event<{ value: string }>({ bubbles: true, composed: true })
 		},
