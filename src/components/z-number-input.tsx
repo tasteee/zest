@@ -48,7 +48,7 @@ const styles = css`
 	.field.is-invalid:not(.is-ghost) { border-color: var(--status-danger); --tone: var(--status-danger); }
 	.field.is-ghost.is-invalid { --tone: var(--status-danger); background: color-mix(in oklch, var(--tone) 18%, transparent); }
 	.field.is-disabled { opacity: var(--control-disabled-opacity); pointer-events: none; }
-	input { flex: 1 1 auto; min-width: 0; width: calc(5ch + var(--affix-length, 0) * 1ch); appearance: textfield; background: transparent; border: 0; outline: none; color: inherit; font: inherit; text-align: center; }
+	input { flex: 1 1 auto; min-width: 0; width: calc(5ch + var(--affix-length, 0) * 1ch); appearance: textfield; background: transparent; border: 0; outline: none; color: inherit; font: inherit; font-family: var(--font-mono); text-align: center; }
 	input::placeholder { color: var(--text-secondary); user-select: none; -webkit-user-select: none; }
 	input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
 	:host([is-borderless]) .field:not(.is-xs) { height: auto; }
