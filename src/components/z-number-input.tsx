@@ -101,6 +101,7 @@ export const ZNumberInput = c(
 		const inputRef = useRef<HTMLInputElement>()
 		const [value, setValue] = useProp<number>('value')
 		const defaultValue = useRef(value)
+const skipBlurCommit = useRef(false)
 		const [rawValue, setRawValue] = useState(value == null ? '' : String(value))
 		const [isFocused, setIsFocused] = useState(false)
 		const inherited = useGroupContext()
@@ -256,6 +257,7 @@ export const ZNumberInput = c(
 		}
 		const correctOnBlur = () => {
 			setIsFocused(false)
+if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 			if (parsed == null) {
 				if (value != null) setRawValue(String(value))
 				else if (min != null) commit(min)
@@ -327,7 +329,15 @@ export const ZNumberInput = c(
 				aria-invalid={isUserInvalid ? 'true' : undefined}
 				onfocus={(e: any) => { setIsFocused(true); e.target.select() }}
 				onblur={correctOnBlur}
-				onkeydown={(e: KeyboardEvent) => { if (e.key === 'ArrowUp') { e.preventDefault(); stepValue(1) } if (e.key === 'ArrowDown') { e.preventDefault(); stepValue(-1) } }}
+				onkeydown={(e: KeyboardEvent) => { if (e.key === 'ArrowUp') { e.preventDefault(); stepValue(1) } if (e.key === 'ArrowDown') { e.preventDefault(); stepValue(-1) } 
+	if (props.escapeBlurs && e.key === 'Escape' && !e.isComposing) {
+		e.preventDefault()
+		e.stopPropagation()
+		skipBlurCommit.current = true
+		setRawValue(value == null ? '' : String(value))
+		inputRef.current?.blur()
+	}
+}}
 				oninput={(e: any) => { e.stopPropagation(); const next = e.target.value; setRawValue(next); const numeric = isNumberText(next) ? Number(next) : null; if (numeric != null) setValue(numeric); const valid = numeric != null && (min == null || numeric >= min) && (max == null || numeric <= max); props.input({ value: numeric, rawValue: next, isValid: valid }) }}
 			/>
 			<span class="adornment is-end" hidden={!hasEnd} inert={isDisabled || undefined}><slot ref={endSlotRef} name="end" onslotchange={syncSlots} /></span>
@@ -357,6 +367,7 @@ export const ZNumberInput = c(
 			isInline: { type: Boolean, reflect: true },
 			isBorderless: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
+escapeBlurs: { type: Boolean, reflect: true },
 			input: event<{ value: number | null; rawValue: string; isValid: boolean }>({ bubbles: true, composed: true }),
 			change: event<{ value: number }>({ bubbles: true, composed: true })
 		},
