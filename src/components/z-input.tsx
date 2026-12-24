@@ -349,7 +349,7 @@ const skipBlurCommit = useRef(false)
 						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onfocus={() => { committedValue.current = value ?? ''; setIsFocused(true) }}
 onkeydown={(e: KeyboardEvent) => {
-	if (!props.escapeBlurs || e.key !== 'Escape' || e.isComposing) return
+	if (!props.shouldBlurOnEscape || e.key !== 'Escape' || e.isComposing) return
 	e.preventDefault()
 	e.stopPropagation()
 	skipBlurCommit.current = true
@@ -452,7 +452,7 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 			isRequired: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-escapeBlurs: { type: Boolean, reflect: true },
+shouldBlurOnEscape: { type: Boolean, reflect: true },
 			input: event<{ value: string }>({ bubbles: true, composed: true }),
 			change: event<{ value: string }>({ bubbles: true, composed: true })
 		},

@@ -7,11 +7,16 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ## [Unreleased]
 
+## [2.0.0-rc.2] - 2026-12-24
+
 ### Added
 
 - Per-theme font stylesheets at `@tasteee/zest/fonts/<preset>.css` (including `ink.css`) and `@tasteee/zest/fonts/presets.css` for all preset font families.
 - `is-hidden` on `z-box`, `z-row`, `z-column`, and `z-grid` (via shared `boxProps` and `boxModelStyles`), matching the rest of the component library while keeping native `hidden` support.
 - Packed-package bundle registration regression test (`pnpm test:bundle`), run in CI to verify every element registers through both its subpath import and the root import when bundled with esbuild.
+- `size="xs|sm|md|lg"` on `z-color-picker`, using the shared control height scale.
+- `should-blur-on-escape` on `z-input` and `z-number-input` to leave editing without a blur-commit event.
+- `top-bar`, `right-bar`, and `bottom-bar` slots on `z-chassis` and documentation.
 
 ### Changed
 
@@ -20,10 +25,11 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ### Fixed
 
+- Number input scrubbing now uses reliable pointer capture, cleanup and click-to-edit behavior, snaps committed values to the configured step, and uses the monospace font token.
 - Added `./dist/chunks/*.js` to `package.json` `sideEffects` so bundlers no longer drop shared chunks that register `z-icon`, `z-calendar`, `z-color-panel`, and `z-theme-switcher`. All public elements now register reliably from both subpath imports and `@tasteee/zest`.
 - `z-icon` now applies outline defaults (`fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;`) to bare `<svg>` elements without explicit `fill` or `stroke` attributes (both slotted and mounted via `src`/icon library), so the documented example and bare outline SVGs follow `tone` and `--z-icon-stroke-width` without affecting explicit filled icons.
 
-## [2.0.0]
+## [2.0.0-rc.1]
 
 ### Added
 

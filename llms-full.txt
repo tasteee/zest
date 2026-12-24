@@ -1,4 +1,4 @@
-# Zest (@tasteee/zest) v2.0.0 — Complete LLM Reference
+# Zest (@tasteee/zest) v2.0.0-rc.2 — Complete LLM Reference
 
 > Includes setup, design tokens, 143 element APIs, 60 recipes and the architecture specification.
 

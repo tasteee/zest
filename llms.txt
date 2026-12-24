@@ -1,6 +1,6 @@
 # Zest (@tasteee/zest)
 
-> Zest v2.0.0 is a design system of 143 framework-agnostic web components.
+> Zest v2.0.0-rc.2 is a design system of 143 framework-agnostic web components.
 
 - **Full single-file reference:** [llms-full.txt](llms-full.txt) — Complete guide, architecture rules, design tokens, all 143 element APIs with examples, and all 60 block recipes.
 - **Install:** `pnpm add @tasteee/zest` · `import '@tasteee/zest/ink.css'` · `import '@tasteee/zest'` (or tree-shaken `@tasteee/zest/z-button` / `@tasteee/zest/react`).

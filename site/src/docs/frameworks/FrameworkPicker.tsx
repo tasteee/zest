@@ -12,7 +12,7 @@ import {
 type SelectChangeEventT = CustomEvent<{ value: string; path: string[] }>
 
 type FrameworkSelectPropsT = {
-	size?: 'sm' | 'md'
+	size?: 'xs' | 'sm' | 'md' | 'lg'
 	className?: string
 }
 
