@@ -2642,6 +2642,16 @@
 			},
 			"custom-validity": {
 				"description": "Custom validation error message. Reflected to customValidity and synced with setCustomValidity(); a non-empty message activates :state(user-invalid) immediately (for async/SPA errors), and empty or absent clears the custom error."
+			},
+			"size": {
+				"default": "md",
+				"description": "Height and text size of the trigger, using the shared control size scale.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg"
+				]
 			}
 		},
 		"events": {
@@ -5561,6 +5571,10 @@
 			"does-show-count": {
 				"description": "Shows a live character counter (or length/maxlength when maxlength is set).",
 				"default": "false"
+			},
+			"should-blur-on-escape": {
+				"default": "false",
+				"description": "On Escape, restore the text from the start of editing and blur without emitting a change event."
 			}
 		},
 		"events": {
@@ -5581,6 +5595,10 @@
 			{
 				"keys": "Enter",
 				"action": "Submits the owning form."
+			},
+			{
+				"keys": "Esc",
+				"action": "When should-blur-on-escape is set, restore the text from the start of editing and blur."
 			}
 		],
 		"accessibility": "A native input with a visible label. Description and error text are linked with aria-describedby, and an error marks the field invalid. Use label, or wrap it in z-field.",
@@ -6741,6 +6759,10 @@
 			"can-scrub": {
 				"description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision).",
 				"default": "false"
+			},
+			"should-blur-on-escape": {
+				"default": "false",
+				"description": "On Escape, discard incomplete numeric text and blur without committing or snapping the value."
 			}
 		},
 		"events": {
@@ -6759,6 +6781,10 @@
 			{
 				"keys": "Enter",
 				"action": "Submits the owning form."
+			},
+			{
+				"keys": "Esc",
+				"action": "When should-blur-on-escape is set, blur without committing the edit."
 			}
 		],
 		"accessibility": "role=\"spinbutton\" on a native input, so arrow keys step the value. Description and error text are linked with aria-describedby.",

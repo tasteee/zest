@@ -330,7 +330,7 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 				onfocus={(e: any) => { setIsFocused(true); e.target.select() }}
 				onblur={correctOnBlur}
 				onkeydown={(e: KeyboardEvent) => { if (e.key === 'ArrowUp') { e.preventDefault(); stepValue(1) } if (e.key === 'ArrowDown') { e.preventDefault(); stepValue(-1) } 
-	if (props.escapeBlurs && e.key === 'Escape' && !e.isComposing) {
+	if (props.shouldBlurOnEscape && e.key === 'Escape' && !e.isComposing) {
 		e.preventDefault()
 		e.stopPropagation()
 		skipBlurCommit.current = true
@@ -367,7 +367,7 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 			isInline: { type: Boolean, reflect: true },
 			isBorderless: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-escapeBlurs: { type: Boolean, reflect: true },
+shouldBlurOnEscape: { type: Boolean, reflect: true },
 			input: event<{ value: number | null; rawValue: string; isValid: boolean }>({ bubbles: true, composed: true }),
 			change: event<{ value: number }>({ bubbles: true, composed: true })
 		},
