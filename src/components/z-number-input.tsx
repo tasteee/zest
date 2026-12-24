@@ -172,14 +172,45 @@ export const ZNumberInput = c(
 		// Optional studio/editor horizontal drag-to-scrub (Shift = 0.1x fine precision)
 		const onScrubPointerDown = (e: PointerEvent) => {
 			if (!props.canScrub || isDisabled || props.isReadOnly || e.button !== 0) return
+			const target = e.target as HTMLElement | null
+			if (target?.closest('.stepper')) return
+			const pointerTarget = e.currentTarget as HTMLElement
+			const pointerId = e.pointerId
 			const startX = e.clientX
 			const startVal = parsed ?? value ?? min ?? 0
 			let dragged = false
 			let lastVal = startVal
+			let active = true
+
+			// Suppress competing native focus/text-selection drag while gesture is pending.
+			if (target === inputRef.current) e.preventDefault()
+
+			const cleanup = () => {
+				if (!active) return
+				active = false
+				window.removeEventListener('pointermove', onMove)
+				window.removeEventListener('pointerup', onUp)
+				window.removeEventListener('pointercancel', onCancel)
+				window.removeEventListener('blur', onCancel)
+				pointerTarget.removeEventListener('lostpointercapture', onCancel)
+				if (pointerTarget.hasPointerCapture?.(pointerId)) {
+					try { pointerTarget.releasePointerCapture(pointerId) } catch { /* ignore */ }
+				}
+			}
+
 			const onMove = (me: PointerEvent) => {
+				if (!active || me.pointerId !== pointerId) return
+				if ((me.buttons & 1) === 0) {
+					cleanup()
+					if (dragged) commit(lastVal)
+					return
+				}
 				const dx = me.clientX - startX
-				if (!dragged && Math.abs(dx) < 4) return
-				dragged = true
+				if (!dragged) {
+					if (Math.abs(dx) < 4) return
+					dragged = true
+					try { pointerTarget.setPointerCapture?.(pointerId) } catch { /* ignore */ }
+				}
 				const deltaSteps = Math.trunc(dx / 4)
 				const multiplier = me.shiftKey ? 0.1 : 1
 				const rawNext = startVal + deltaSteps * step * multiplier
@@ -192,16 +223,28 @@ export const ZNumberInput = c(
 					props.input({ value: next, rawValue: String(next), isValid: true })
 				}
 			}
-			const onUp = () => {
-				window.removeEventListener('pointermove', onMove)
-				window.removeEventListener('pointerup', onUp)
-				if (dragged) {
+
+			const onUp = (ue: PointerEvent) => {
+				if (!active || ue.pointerId !== pointerId) return
+				const didDrag = dragged
+				cleanup()
+				if (didDrag) {
 					commit(lastVal)
-					inputRef.current?.blur()
+				} else if (target === inputRef.current) {
+					inputRef.current?.focus()
+					inputRef.current?.select()
 				}
 			}
+
+			const onCancel = () => {
+				cleanup()
+			}
+
 			window.addEventListener('pointermove', onMove)
 			window.addEventListener('pointerup', onUp)
+			window.addEventListener('pointercancel', onCancel)
+			window.addEventListener('blur', onCancel)
+			pointerTarget.addEventListener('lostpointercapture', onCancel)
 		}
 		const stepValue = (direction: 1 | -1) => {
 			if (isDisabled || props.isReadOnly) return
