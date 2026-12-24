@@ -1725,12 +1725,18 @@
 			"sidebar-header": "Content at the top of the rail.",
 			"sidebar": "The rail content.",
 			"sidebar-footer": "Content at the bottom of the rail.",
+			"top-bar": "Optional bar above the screen.",
+			"right-bar": "Optional bar beside the screen.",
+			"bottom-bar": "Optional bar below the screen.",
 			"default": "The main screen."
 		},
 		"cssParts": {
 			"base": "The primary inner layout container holding the rail and screen.",
 			"rail": "The sidebar navigation rail column.",
 			"screen": "The inset scrollable main content screen.",
+			"top-bar": "The wrapper around the optional `top-bar` slot above the screen.",
+			"right-bar": "The wrapper around the optional `right-bar` slot beside the screen.",
+			"bottom-bar": "The wrapper around the optional `bottom-bar` slot below the screen.",
 			"trigger": "The mobile menu toggle button shown when collapsed below `collapse-below`.",
 			"panel": "The off-canvas slide-over drawer panel wrapping the rail in compact mode.",
 			"close": "The close button inside the mobile navigation drawer."
