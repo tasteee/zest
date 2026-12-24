@@ -160,10 +160,13 @@ export const ZNumberInput = c(
 
 		const clamp = (next: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, next))
 		const commit = (next: number) => {
-			// Preserve authored precision and clamp after rounding so a fractional
-			// boundary can never be rounded back out of range.
-			const precision = Math.max(decimalPlaces(step), decimalPlaces(next))
-			const normalized = clamp(Number(next.toFixed(Math.min(12, precision))))
+			// Snap to the nearest legal step relative to the step base (min when
+			// provided, otherwise 0), then round and clamp so fractional steps
+			// and bounds never leave floating-point drift or out-of-range values.
+			const stepBase = min ?? 0
+			const snapped = stepBase + Math.round((next - stepBase) / step) * step
+			const precision = Math.max(decimalPlaces(step), decimalPlaces(stepBase))
+			const normalized = clamp(Number(snapped.toFixed(Math.min(12, precision))))
 			setValue(normalized)
 			setRawValue(String(normalized))
 			props.change({ value: normalized })
