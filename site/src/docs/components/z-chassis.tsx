@@ -9,7 +9,7 @@ export const ZChassisDoc = () => (
 		<DocExample
 			demo="z-chassis/device"
 			title="Place navigation in the rail"
-			description="Use the sidebar and sidebar-footer slots for navigation. The default slot fills the screen."
+			description="Use the sidebar and sidebar-footer slots for navigation, and optional top-bar, right-bar, and bottom-bar slots around the screen. The default slot fills the screen."
 		/>
 		<DocExample
 			demo="z-chassis/expand-on-hover"
