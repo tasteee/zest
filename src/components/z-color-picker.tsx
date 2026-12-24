@@ -1,8 +1,8 @@
 import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
 import { customValidityProp, defineFormElement, useFormControl } from '../shared/form-control'
 import { describedBy, renderDescriptions, srOnlyStyles } from '../shared/accessible'
-import { enableFieldLink, useFieldLink } from '../shared/field-link'
-import { resolveControlDisabled, useGroupContext } from '../shared/group-context'
+import { enableFieldLink, useFieldLink, type ControlSizeT } from '../shared/field-link'
+import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { interactionStyles } from '../shared/interaction-styles'
 import { useLocale } from '../shared/locale'
 import { listOf, oneOf } from '../shared/prop-types'
@@ -69,6 +69,37 @@ const styles = css`
 		--z-color-swatch-size: var(--z-color-picker-swatch-size, 1.25rem);
 	}
 
+	.color-picker-trigger.is-xs {
+		height: var(--control-height-xs);
+		padding-inline: var(--space-1-5) var(--space-2);
+		border-radius: var(--z-color-picker-radius, var(--radius-sm));
+		font-size: var(--font-size-xs);
+	}
+
+	.color-picker-trigger.is-xs z-color-swatch {
+		--z-color-swatch-size: var(--z-color-picker-swatch-size, 0.875rem);
+	}
+
+	.color-picker-trigger.is-sm {
+		height: var(--control-height-sm);
+		padding-inline: var(--space-2) var(--space-3);
+		font-size: var(--font-size-sm);
+	}
+
+	.color-picker-trigger.is-sm z-color-swatch {
+		--z-color-swatch-size: var(--z-color-picker-swatch-size, 1rem);
+	}
+
+	.color-picker-trigger.is-lg {
+		height: var(--control-height-lg);
+		padding-inline: var(--space-3) var(--space-4);
+		font-size: var(--font-size-md);
+	}
+
+	.color-picker-trigger.is-lg z-color-swatch {
+		--z-color-swatch-size: var(--z-color-picker-swatch-size, 1.5rem);
+	}
+
 	.color-picker-trigger:hover {
 		border-color: var(--border-strong);
 	}
@@ -123,6 +154,7 @@ export const ZColorPicker = c(
 		const displayValue = resolved.text
 
 		const inherited = useGroupContext()
+		const effectiveSize = resolveControlSize(props.size as ControlSizeT | undefined, inherited)
 		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: displayValue,
 			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
@@ -191,7 +223,7 @@ export const ZColorPicker = c(
 		// aria-label would hide it. Name what is colored, then
 		// say what it is now.
 		const triggerLabel = accessibleName ? `${accessibleName}, ${displayValue}` : undefined
-		const triggerClass = isOpen ? 'color-picker-trigger isOpen' : 'color-picker-trigger'
+		const triggerClass = ['color-picker-trigger', effectiveSize !== 'md' ? `is-${effectiveSize}` : '', isOpen ? 'isOpen' : ''].filter(Boolean).join(' ')
 		const placement = props.placement || 'bottom-start'
 
 		return (
@@ -260,6 +292,7 @@ export const ZColorPicker = c(
 			isCopyHidden: { type: Boolean, reflect: true },
 			isOpen: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			input: event<ColorDetailT>({ bubbles: true, composed: true }),
 			change: event<ColorDetailT>({ bubbles: true, composed: true }),
 			formatchange: event<{ value: string; format: ColorFormatT }>({ bubbles: true, composed: true }),
