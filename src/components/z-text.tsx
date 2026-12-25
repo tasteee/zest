@@ -56,37 +56,37 @@ const styles = css`
 	.text.is-heading.is-xxl {
 		font-size: var(--font-size-7xl);
 		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.015em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.055em * var(--font-heading-tracking-scale, 1));
 	}
 
 	.text.is-heading.is-xl {
 		font-size: var(--font-size-6xl);
 		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.01429em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.054em * var(--font-heading-tracking-scale, 1));
 	}
 
 	.text.is-heading.is-lg {
 		font-size: var(--font-size-5xl);
 		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.01333em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.048em * var(--font-heading-tracking-scale, 1));
 	}
 
 	.text.is-heading.is-md {
 		font-size: var(--font-size-4xl);
 		line-height: var(--line-height-snug);
-		letter-spacing: calc(-0.0135em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.04em * var(--font-heading-tracking-scale, 1));
 	}
 
 	.text.is-heading.is-sm {
 		font-size: var(--font-size-3xl);
 		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.015em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.03em * var(--font-heading-tracking-scale, 1));
 	}
 
 	.text.is-heading.is-xs {
 		font-size: var(--font-size-2xl);
 		line-height: var(--line-height-snug);
-		letter-spacing: calc(-0.00417em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.02em * var(--font-heading-tracking-scale, 1));
 	}
 
 	/* ---------------------------------------------

@@ -66,7 +66,7 @@ Zest uses a three-tier color architecture: **Palette** (`--color-neutral-0..9`),
 
 | Step | Token | Default Size | Typical Role |
 | :--- | :--- | :--- | :--- |
-| `7xl` | `--font-size-7xl` | `4rem` (64px) | Hero display headline (`z-display`, weight 700, tight tracking `-0.03em`) |
+| `7xl` | `--font-size-7xl` | `4rem` (64px) | Hero display headline (`z-display`, weight 700, tight tracking `-0.055em`) |
 | `5xl` | `--font-size-5xl` | `3rem` (48px) | Secondary hero / showcase display |
 | `3xl` | `--font-size-3xl` | `2rem` (32px) | Page title / section display (`line-height: 1.2`) |
 | `2xl` | `--font-size-2xl` | `1.5rem` (24px) | Major section heading (`z-heading`) |
