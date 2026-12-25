@@ -1,0 +1,91 @@
+/*
+ * Zest Theme Preset: Soft Elevated
+ *
+ * Modern consumer and productivity SaaS. Cool slate canvas, floating
+ * shadowed cards, softly filled inputs, plush rounded geometry, vivid
+ * cobalt primary accent, and airy 2px focus ring offsets.
+ *
+ * Usage:
+ *   @import "@tasteee/zest/ink.css";
+ *   @import "@tasteee/zest/themes/soft-elevated.css";
+ */
+
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Manrope";
+	--base-mono-font-family: "IBM Plex Mono";
+	--font-heading: var(--font-sans);
+	--font-heading-weight: 700;
+	--font-heading-tracking-scale: 1;
+
+	--base-radius: 0.875rem;
+	--base-neutral-hue: 255;
+	--base-neutral-chroma: 0.008;
+
+	--control-surface: var(--surface-subtle);
+	--control-border-width: 1px;
+	--card-surface: var(--surface-overlay);
+	--card-shadow: var(--shadow-card);
+	--focus-ring-offset: 2px;
+	--icon-stroke-width: 1.75;
+}
+
+/* Dark elevated slate palette */
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: oklch(0.145 0.012 255);
+	--color-neutral-1: oklch(0.195 0.013 255);
+	--color-neutral-2: oklch(0.24 0.014 255);
+	--color-neutral-3: oklch(0.305 0.015 255);
+	--color-neutral-4: oklch(0.4 0.016 255);
+	--color-neutral-5: oklch(0.56 0.016 255);
+	--color-neutral-6: oklch(0.7 0.014 255);
+	--color-neutral-7: oklch(0.83 0.012 255);
+	--color-neutral-8: oklch(0.93 0.008 255);
+	--color-neutral-9: #fff;
+
+	--accent-primary: oklch(0.68 0.18 258);
+	--accent-secondary: oklch(0.72 0.16 298);
+	--accent-tertiary: oklch(0.75 0.14 190);
+	--status-success: oklch(0.72 0.15 152);
+	--status-warning: oklch(0.8 0.15 78);
+	--status-danger: oklch(0.67 0.19 22);
+
+	--on-accent: #fff;
+	--surface-selection: oklch(0.36 0.1 258);
+	--text-selection: #fff;
+
+	--shadow-card: 0 6px 20px -6px oklch(0.05 0.02 255 / 0.55), 0 1px 2px oklch(0.05 0.02 255 / 0.4);
+	--shadow-overlay: 0 14px 36px -8px oklch(0.05 0.02 255 / 0.72);
+	--shadow-modal: 0 32px 72px -16px oklch(0.05 0.02 255 / 0.86);
+}
+
+/* Light lifted white-on-mist palette */
+[data-theme="light"] {
+	--color-neutral-0: oklch(0.962 0.006 255);
+	--color-neutral-1: #fff;
+	--color-neutral-2: oklch(0.942 0.009 255);
+	--color-neutral-3: oklch(0.885 0.011 255);
+	--color-neutral-4: oklch(0.81 0.013 255);
+	--color-neutral-5: oklch(0.61 0.016 255);
+	--color-neutral-6: oklch(0.49 0.018 255);
+	--color-neutral-7: oklch(0.37 0.018 255);
+	--color-neutral-8: oklch(0.24 0.018 255);
+	--color-neutral-9: oklch(0.15 0.016 255);
+
+	--accent-primary: oklch(0.55 0.21 262);
+	--accent-secondary: oklch(0.56 0.19 300);
+	--accent-tertiary: oklch(0.54 0.14 195);
+	--status-success: oklch(0.52 0.15 152);
+	--status-warning: oklch(0.57 0.14 70);
+	--status-danger: oklch(0.55 0.21 25);
+
+	--on-accent: #fff;
+	--surface-selection: oklch(0.87 0.08 258);
+	--text-selection: oklch(0.2 0.03 258);
+
+	--shadow-card: 0 4px 16px -4px oklch(0.22 0.03 255 / 0.09), 0 1px 3px oklch(0.22 0.03 255 / 0.06);
+	--shadow-overlay: 0 12px 32px -6px oklch(0.22 0.03 255 / 0.18), 0 2px 6px oklch(0.22 0.03 255 / 0.06);
+	--shadow-modal: 0 28px 68px -14px oklch(0.22 0.03 255 / 0.28);
+}
