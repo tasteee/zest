@@ -42,7 +42,7 @@ const styles = css`
 		font-weight: var(--z-text-weight, var(--z-display-weight, var(--font-heading-weight, 700)));
 		font-variation-settings: var(--font-heading-settings, normal);
 		line-height: var(--line-height-none);
-		letter-spacing: calc(-0.03em * var(--font-heading-tracking-scale, 1));
+		letter-spacing: calc(-0.055em * var(--font-heading-tracking-scale, 1));
 		color: inherit;
 		text-wrap: balance;
 	}

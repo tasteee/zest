@@ -640,6 +640,7 @@ z-row.DocsTopbarEnd {
 
 .DocsElementTag {
 	--z-heading-font-family: var(--font-mono);
+	--font-heading-tracking-scale: 0.4;
 }
 
 .DocsArticle .DocsLede {
@@ -906,6 +907,7 @@ z-row.DocsTopbarEnd {
 .DocsArticle .DocsPartTag {
 	margin: 0;
 	--z-heading-font-family: var(--font-mono);
+	--font-heading-tracking-scale: 0.4;
 }
 
 .DocsArticle .DocsPartSummary {
