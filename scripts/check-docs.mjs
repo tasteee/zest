@@ -265,23 +265,6 @@ const checkMobileMenu = async (browser, base) => {
 		await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => undefined)
 		await page.click('.DocsMenuButton')
 		await page.waitForTimeout(600)
-		// TEMPORARY: print the open menu as base64 so the PR can show it. Reverted in the next commit.
-		for (const value of ['elements', 'elements/z-tooltip']) {
-			if (value !== 'elements') {
-				await page.goto(`${base}/docs/${value}`, { waitUntil: 'load' })
-				await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => undefined)
-				await page.click('.DocsMenuButton')
-				await page.waitForTimeout(600)
-			}
-			const shot = await page.screenshot({ type: 'png' })
-			console.log(`MENU-SHOT-BEGIN ${size.name} ${value.replace('/', '-')}`)
-			console.log(shot.toString('base64'))
-			console.log('MENU-SHOT-END')
-		}
-		await page.goto(`${base}/docs/elements`, { waitUntil: 'load' })
-		await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => undefined)
-		await page.click('.DocsMenuButton')
-		await page.waitForTimeout(600)
 		const menu = await page.evaluate(() => {
 			const sidebar = document.querySelector('.DocsMobileSheet z-sidebar')
 			const nav = sidebar?.shadowRoot?.querySelector('nav')
