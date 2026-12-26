@@ -463,12 +463,12 @@ z-row.DocsTopbarEnd {
 	--z-sheet-size: min(20rem, 88vw);
 }
 
+/* z-column stays a flex host so its base stretches to this height;
+   the sidebar then takes the space under the section rows and scrolls
+   inside it. A block host collapses the base to its content, which
+   gives the sidebar's 0 flex basis no room and hides every page. */
 .DocsMobileNav {
-	display: block;
 	height: calc(100dvh - 7rem);
-}
-.DocsMobileNav::part(base) {
-	flex-direction: column;
 }
 
 .DocsMobileSections {

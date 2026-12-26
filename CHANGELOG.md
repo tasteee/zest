@@ -9,6 +9,7 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ### Fixed
 
+- `z-sidebar` now scrolls its active link into view, centered, when a hidden list is shown, such as a sidebar inside a closed drawer or sheet that opens. Before, a sidebar that changed `value` while hidden opened at the top of its list with the active link out of sight.
 - `z-heading` letter spacing now tightens as the size grows, from `-0.02em` at `xs` to `-0.055em` at `xxl`. Every size from `sm` up used about `-0.014em`, so large headings looked loose. `z-display` moves from `-0.03em` to `-0.055em` to match. A page that raised `--font-heading-tracking-scale` to tighten its headings should remove the override. ([#110](https://github.com/tasteee/zest/issues/110))
 
 ## [2.0.0-rc.2] - 2026-12-24

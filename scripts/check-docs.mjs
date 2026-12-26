@@ -12,7 +12,8 @@
 // Every live example is audited with axe, and the docs' source is scanned for
 // corrupted text and for imports that would bypass the built package.
 // It also opens the ⌘K search and checks that no entry names a held-back
-// element and that every entry leads to a page that exists.
+// element and that every entry leads to a page that exists, and opens the
+// menu drawer at phone and tablet widths to check that it lists the pages.
 
 import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -248,6 +249,57 @@ const checkSearch = async (browser, base, knownRoutes) => {
 	return entries.length
 }
 
+// Below 980px the sidebar moves into the menu drawer. Open it at phone and
+// tablet widths and check that the section's page list has room and shows its
+// pages, not just the section links above it, and that a page deep in the
+// list opens the menu with its own link in view.
+const checkMobileMenu = async (browser, base) => {
+	const sizes = [
+		{ name: 'phone', width: 390, height: 800 },
+		{ name: 'tablet', width: 820, height: 1000 }
+	]
+	for (const size of sizes) {
+		const context = await browser.newContext({ viewport: { width: size.width, height: size.height } })
+		const page = await context.newPage()
+		await page.goto(`${base}/docs/elements`, { waitUntil: 'load' })
+		await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => undefined)
+		await page.click('.DocsMenuButton')
+		await page.waitForTimeout(600)
+		const menu = await page.evaluate(() => {
+			const sidebar = document.querySelector('.DocsMobileSheet z-sidebar')
+			const nav = sidebar?.shadowRoot?.querySelector('nav')
+			if (!nav) return null
+			const box = nav.getBoundingClientRect()
+			const links = [...nav.querySelectorAll('.link')]
+			const shown = links.filter((link) => {
+				const rect = link.getBoundingClientRect()
+				return rect.height > 0 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1
+			})
+			return { height: Math.round(box.height), shown: shown.length, total: links.length }
+		})
+		// A page deep in the list opens with its own link in view.
+		await page.goto(`${base}/docs/elements/z-tooltip`, { waitUntil: 'load' })
+		await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => undefined)
+		await page.click('.DocsMenuButton')
+		await page.waitForTimeout(600)
+		const isActiveShown = await page.evaluate(() => {
+			const nav = document.querySelector('.DocsMobileSheet z-sidebar')?.shadowRoot?.querySelector('nav')
+			const active = nav?.querySelector('.link.is-active')
+			if (!nav || !active) return false
+			const box = nav.getBoundingClientRect()
+			const rect = active.getBoundingClientRect()
+			return rect.height > 0 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1
+		})
+		await context.close()
+		const where = `menu (${size.name})`
+		if (!menu) report(where, 'has no page list for the section')
+		else if (menu.height < 160 || menu.shown < 5) {
+			report(where, `page list is ${menu.height}px tall and shows ${menu.shown} of ${menu.total} pages`)
+		}
+		if (!isActiveShown) report(where, 'opens on z-tooltip with its link scrolled out of view')
+	}
+}
+
 // Every public element has an API reference somewhere in the docs, and it has
 // the sections that element needs. The manifest decides what it needs.
 const checkElementPages = () => {
@@ -325,6 +377,7 @@ const main = async () => {
 
 	checkElementPages()
 	const searchCount = await checkSearch(browser, base, seen)
+	await checkMobileMenu(browser, base)
 	await browser.close()
 	server.close()
 
