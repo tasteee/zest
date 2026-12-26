@@ -251,7 +251,8 @@ const checkSearch = async (browser, base, knownRoutes) => {
 
 // Below 980px the sidebar moves into the menu drawer. Open it at phone and
 // tablet widths and check that the section's page list has room and shows its
-// pages, not just the section links above it.
+// pages, not just the section links above it, and that a page deep in the
+// list opens the menu with its own link in view.
 const checkMobileMenu = async (browser, base) => {
 	const sizes = [
 		{ name: 'phone', width: 390, height: 800 },
@@ -276,12 +277,26 @@ const checkMobileMenu = async (browser, base) => {
 			})
 			return { height: Math.round(box.height), shown: shown.length, total: links.length }
 		})
+		// A page deep in the list opens with its own link in view.
+		await page.goto(`${base}/docs/elements/z-tooltip`, { waitUntil: 'load' })
+		await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => undefined)
+		await page.click('.DocsMenuButton')
+		await page.waitForTimeout(600)
+		const isActiveShown = await page.evaluate(() => {
+			const nav = document.querySelector('.DocsMobileSheet z-sidebar')?.shadowRoot?.querySelector('nav')
+			const active = nav?.querySelector('.link.is-active')
+			if (!nav || !active) return false
+			const box = nav.getBoundingClientRect()
+			const rect = active.getBoundingClientRect()
+			return rect.height > 0 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1
+		})
 		await context.close()
 		const where = `menu (${size.name})`
 		if (!menu) report(where, 'has no page list for the section')
 		else if (menu.height < 160 || menu.shown < 5) {
 			report(where, `page list is ${menu.height}px tall and shows ${menu.shown} of ${menu.total} pages`)
 		}
+		if (!isActiveShown) report(where, 'opens on z-tooltip with its link scrolled out of view')
 	}
 }
 

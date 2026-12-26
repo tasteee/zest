@@ -487,16 +487,40 @@ export const ZSidebar = c(
 			return () => document.removeEventListener('keydown', onKeyDown)
 		}, [isDrawerMode, isDrawerOpen])
 
-		useEffect(() => {
+		// Keeps the active link in view. A changed value nudges the list the
+		// least distance; a list that was hidden and is now shown (a closed
+		// drawer or sheet opening) centers the link, since nothing scrolled it
+		// while it had no size.
+		const revealActive = (isCentered: boolean) => {
 			const root = (host.current as HTMLElement).shadowRoot
 			const nav = root?.querySelector('nav')
 			const active = root?.querySelector('.is-active')
 			if (!nav || !active) return
 			const bounds = nav.getBoundingClientRect()
 			const rect = active.getBoundingClientRect()
-			if (rect.top < bounds.top) nav.scrollTop -= bounds.top - rect.top + 12
-			else if (rect.bottom > bounds.bottom) nav.scrollTop += rect.bottom - bounds.bottom + 12
-		}, [props.value])
+			if (bounds.height === 0) return
+			const isAbove = rect.top < bounds.top
+			const isBelow = rect.bottom > bounds.bottom
+			if (!isAbove && !isBelow) return
+			if (isCentered) nav.scrollTop += rect.top + rect.height / 2 - (bounds.top + bounds.height / 2)
+			else if (isAbove) nav.scrollTop -= bounds.top - rect.top + 12
+			else nav.scrollTop += rect.bottom - bounds.bottom + 12
+		}
+
+		useEffect(() => revealActive(false), [props.value])
+
+		useEffect(() => {
+			const nav = (host.current as HTMLElement).shadowRoot?.querySelector('nav')
+			if (!nav || typeof ResizeObserver === 'undefined') return
+			let wasShown = nav.getBoundingClientRect().height > 0
+			const observer = new ResizeObserver(() => {
+				const isShown = nav.getBoundingClientRect().height > 0
+				if (isShown && !wasShown) revealActive(true)
+				wasShown = isShown
+			})
+			observer.observe(nav)
+			return () => observer.disconnect()
+		}, [])
 
 		const toggleGroup = (key: string) => {
 			setClosedGroups((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))
