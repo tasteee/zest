@@ -10,6 +10,8 @@ version and a prior deprecation. See `SUPPORT.md`.
 ### Fixed
 
 - `z-heading` letter spacing now tightens as the size grows, from `-0.02em` at `xs` to `-0.055em` at `xxl`. Every size from `sm` up used about `-0.014em`, so large headings looked loose. `z-display` moves from `-0.03em` to `-0.055em` to match. A page that raised `--font-heading-tracking-scale` to tighten its headings should remove the override. ([#110](https://github.com/tasteee/zest/issues/110))
+- React wrappers from `@tasteee/zest/react` now deliver props to elements that load after React renders them. Props were set before the element was registered, which hid its setters, so labels, kinds and arrays such as `tabs` never arrived unless the app imported the element first.
+- React wrappers no longer throw on React 19 when given a number prop with a one-word name, such as `rows` on `ZTextarea` or `max` on `ZSlider`. The number was passed as text, which the element rejects.
 
 ## [2.0.0-rc.2] - 2026-12-24
 
