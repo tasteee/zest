@@ -4083,6 +4083,18 @@
               "description": "Content at the bottom of the rail."
             },
             {
+              "name": "top-bar",
+              "description": "Optional bar above the screen."
+            },
+            {
+              "name": "right-bar",
+              "description": "Optional bar beside the screen."
+            },
+            {
+              "name": "bottom-bar",
+              "description": "Optional bar below the screen."
+            },
+            {
               "name": "",
               "description": "The main screen."
             }
@@ -4151,6 +4163,18 @@
             {
               "name": "screen",
               "description": "The inset scrollable main content screen."
+            },
+            {
+              "name": "top-bar",
+              "description": "The wrapper around the optional `top-bar` slot above the screen."
+            },
+            {
+              "name": "right-bar",
+              "description": "The wrapper around the optional `right-bar` slot beside the screen."
+            },
+            {
+              "name": "bottom-bar",
+              "description": "The wrapper around the optional `bottom-bar` slot below the screen."
             },
             {
               "name": "trigger",
@@ -5983,6 +6007,14 @@
                 "text": "boolean"
               },
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Height and text size of the trigger, using the shared control size scale."
             }
           ],
           "attributes": [
@@ -6121,6 +6153,14 @@
                 "text": "boolean"
               },
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Height and text size of the trigger, using the shared control size scale."
             }
           ],
           "events": [
@@ -13075,6 +13115,14 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
+              "name": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, restore the text from the start of editing and blur without emitting a change event."
             }
           ],
           "attributes": [
@@ -13229,6 +13277,14 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "name": "should-blur-on-escape",
+              "fieldName": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, restore the text from the start of editing and blur without emitting a change event."
             }
           ],
           "events": [
@@ -15718,6 +15774,14 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
+              "name": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, discard incomplete numeric text and blur without committing or snapping the value."
             }
           ],
           "attributes": [
@@ -15888,6 +15952,14 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "name": "should-blur-on-escape",
+              "fieldName": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, discard incomplete numeric text and blur without committing or snapping the value."
             }
           ],
           "events": [
