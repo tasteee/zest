@@ -65,7 +65,9 @@ const createZestReactComponent = (tagName, displayName, attrs, booleanList, prop
 				if (booleans.has(key)) {
 					if (value) domProps[attrName] = ''
 				} else if (value != null) {
-					domProps[attrName] = String(value)
+					// React 19 assigns this as a property when the element has one by that
+					// name, so a number must stay a number. As an attribute it prints the same.
+					domProps[attrName] = typeof value === 'number' ? value : String(value)
 				}
 				jsProps[key] = value
 				continue
@@ -90,7 +92,11 @@ const createZestReactComponent = (tagName, displayName, attrs, booleanList, prop
 
 		const syncProperties = React.useCallback(() => {
 			const el = innerRef.current
-			if (!el) return
+			// Until the element is registered, a prop set on it becomes an own property
+			// that hides the real setter for good. Attributes cover the wait, and the
+			// loading effect below calls this again once the element is ready.
+			if (!el || !customElements.get(tagName)) return
+			customElements.upgrade(el)
 			for (const [key, value] of Object.entries(latestJsPropsRef.current)) {
 				if (value === undefined) continue
 				if (el[key] !== value) {

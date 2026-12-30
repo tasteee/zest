@@ -51,6 +51,9 @@ version and a prior deprecation. See `SUPPORT.md`.
 - Vertical `pill` and `enclosed` tabs no longer show the thick bar that belongs to the `underline` kind.
 - `z-switch`, `z-checkbox`, and `z-radio` no longer reserve space for a label they do not have, so one named by `z-field` or `aria-label` lines up with the controls around it.
 - Clicking the text of a `z-combobox` opens its list whenever it is closed, also right after a pick. The list opens on the selected option, and screen readers follow the active `z-option`.
+- `z-sidebar` now scrolls its active link into view, centered, when a hidden list is shown, such as a sidebar inside a closed drawer or sheet that opens. Before, a sidebar that changed `value` while hidden opened at the top of its list with the active link out of sight.
+- React wrappers from `@tasteee/zest/react` now deliver props to elements that load after React renders them. Props were set before the element was registered, which hid its setters, so labels, kinds and arrays such as `tabs` never arrived unless the app imported the element first.
+- React wrappers no longer throw on React 19 when given a number prop with a one-word name, such as `rows` on `ZTextarea` or `max` on `ZSlider`. The number was passed as text, which the element rejects.
 - Fixed stale/truncated descriptions in `api-notes.json` for `z-input`, `z-number-input`, and `z-textarea`.
 
 ### Removed

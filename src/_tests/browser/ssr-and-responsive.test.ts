@@ -113,6 +113,28 @@ describe('DSD hydration & responsive app-shell navigation', () => {
 		wrapper.remove()
 	})
 
+	it('z-sidebar centers the active link when a hidden list is shown', async () => {
+		const wrapper = await mount(`<div id="panel" style="display: none; height: 300px"><z-sidebar id="hidden-sb"></z-sidebar></div>`)
+		const panel = wrapper.querySelector('#panel') as HTMLElement
+		const sidebar = wrapper.querySelector('#hidden-sb') as HTMLElement & { items: unknown[]; value: string }
+		sidebar.items = Array.from({ length: 60 }, (_, index) => ({ value: `page-${index}`, label: `Page ${index}` }))
+		sidebar.value = 'page-50'
+		await waitFrames(4)
+
+		panel.style.display = 'block'
+		await waitFrames(4)
+
+		const nav = sidebar.shadowRoot!.querySelector('nav')!
+		const active = sidebar.shadowRoot!.querySelector('.is-active')!
+		const bounds = nav.getBoundingClientRect()
+		const rect = active.getBoundingClientRect()
+		expect(nav.scrollTop).toBeGreaterThan(0)
+		expect(rect.top).toBeGreaterThanOrEqual(bounds.top)
+		expect(rect.bottom).toBeLessThanOrEqual(bounds.bottom)
+
+		wrapper.remove()
+	})
+
 	it('z-nav-menu collapses into a mobile menu drawer below collapse-below and selects nested items', async () => {
 		await page.viewport(480, 800)
 
