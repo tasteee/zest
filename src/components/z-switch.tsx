@@ -5,6 +5,7 @@ import { enableFieldLink, useFieldLink } from '../shared/field-link'
 import type { ControlSizeT } from '../shared/field-link'
 import { resolveControlDisabled, resolveControlSize, useGroupContext } from '../shared/group-context'
 import { c, css, event, useHost, useProp, useRef } from 'atomico'
+import { useOptionLabel } from '../shared/option-label'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -39,6 +40,7 @@ const styles = css`
 		--tone: var(--accent-primary);
 	}
 
+	label.is-xs { min-height: var(--control-height-xs); font-size: var(--font-size-xs); }
 	label.is-sm { min-height: var(--control-height-sm); }
 	label.is-lg { min-height: var(--control-height-lg); }
 
@@ -49,6 +51,8 @@ const styles = css`
 	:host([tone='tertiary']) label {
 		--tone: var(--accent-tertiary);
 	}
+
+	label.is-unlabelled { gap: 0; }
 
 	label.is-disabled {
 		opacity: 0.5;
@@ -74,6 +78,10 @@ const styles = css`
 			border-color var(--motion-fast) var(--ease-enter);
 	}
 
+	label.is-xs .track {
+		--switch-width: var(--z-switch-width, 1.75rem);
+		--switch-height: var(--z-switch-height, 1rem);
+	}
 	label.is-sm .track {
 		--switch-width: var(--z-switch-width, 2.125rem);
 		--switch-height: var(--z-switch-height, 1.2rem);
@@ -135,7 +143,8 @@ const styles = css`
 `
 
 const resolveSizeClass = (size: ControlSizeT): string => {
-	if (size === 'sm' || size === 'xs') return 'is-sm'
+	if (size === 'xs') return 'is-xs'
+	if (size === 'sm') return 'is-sm'
 	if (size === 'lg') return 'is-lg'
 	return 'is-md'
 }
@@ -171,8 +180,10 @@ export const ZSwitch = c(
 			}
 		})
 
+		const optionLabel = useOptionLabel(props.label)
 		const labelClass = ['label', resolveSizeClass(effectiveSize)]
 			.concat(isDisabled ? ['is-disabled'] : [])
+			.concat(optionLabel.hasLabel ? [] : ['is-unlabelled'])
 			.join(' ')
 
 		const trackClass = ['track'].concat(isChecked ? ['is-on'] : []).join(' ')
@@ -213,7 +224,7 @@ export const ZSwitch = c(
 						<span class="knob" part="thumb"></span>
 					</span>
 					<span class="label-text" part="label">
-						<slot>{props.label}</slot>
+						<slot ref={optionLabel.slotRef} onslotchange={optionLabel.syncSlot}>{props.label}</slot>
 					</span>
 				</label>
 				{renderDescriptions(descriptionText, errorText)}
@@ -228,7 +239,7 @@ export const ZSwitch = c(
 			isDisabled: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			isFullWidth: { type: Boolean, reflect: true },
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			name: { type: String, reflect: true },
 			value: String,

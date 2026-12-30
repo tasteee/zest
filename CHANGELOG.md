@@ -5,7 +5,7 @@ All notable changes to `@tasteee/zest`. The format follows
 [Semantic Versioning](https://semver.org/). A breaking change needs a major
 version and a prior deprecation. See `SUPPORT.md`.
 
-## [2.0.0] - 2026-12-30
+## [2.0.0-rc.3] - 2026-12-30
 
 ### Breaking Changes
 
@@ -26,6 +26,8 @@ version and a prior deprecation. See `SUPPORT.md`.
 - Typed React wrappers (`@tasteee/zest/react`) plus Vue and Svelte template typings (`@tasteee/zest/vue`, `@tasteee/zest/svelte`), with zero Atomico references in public `.d.ts` files.
 - Per-theme font stylesheets at `@tasteee/zest/fonts/<preset>.css` (including `ink.css`) and `@tasteee/zest/fonts/presets.css`.
 - `should-blur-on-enter` and `should-blur-on-escape` on `z-input` and `z-number-input`.
+- `size="xs|sm|md|lg"` on `z-tabs`, read from the shared `--control-height-*` scale so a tab list lines up with buttons and inputs. The default `md` list is now exactly as tall as an `md` button.
+- `size="xs"` on `z-switch`. A switch that inherited `xs` from a group used the `sm` track; it now has its own.
 - `size="xs|sm|md|lg"` on `z-color-picker`, `is-hidden` on `z-box` / `z-row` / `z-column` / `z-grid`, and `top-bar` / `right-bar` / `bottom-bar` slots on `z-chassis`.
 - Packed-package bundle registration regression test (`pnpm test:bundle`), run in both CI and the release workflow.
 - New core elements and declarative composition APIs (`z-icon`, `z-time-input`, `z-datetime-input`, `z-menubar`, `z-aspect-ratio`, `z-banner`, `z-visually-hidden`, `z-resizable-panels`, `z-panel`, `z-panel-handle`, `z-virtual-list`, `z-chart`, `z-file-attachment`, `z-attachment-chip`, `z-option`, `z-option-group`, composable `z-table`).
@@ -45,6 +47,10 @@ version and a prior deprecation. See `SUPPORT.md`.
 - `z-number-input` snaps committed values to the configured step and uses the monospace font token.
 - Added `./dist/chunks/*.js` to `package.json` `sideEffects` so bundlers never drop shared chunks that register `z-icon`, `z-calendar`, `z-color-panel`, and `z-theme-switcher`.
 - `z-icon` applies outline defaults (`fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;`) to bare `<svg>` elements without explicit `fill` or `stroke` attributes.
+- The active tab of `z-tabs kind="pill"` stands out in dark themes. It used the same colour as popovers, so inside one it looked like a hole in the track. It is now a flat fill with an inset hairline, with no shadow.
+- Vertical `pill` and `enclosed` tabs no longer show the thick bar that belongs to the `underline` kind.
+- `z-switch`, `z-checkbox`, and `z-radio` no longer reserve space for a label they do not have, so one named by `z-field` or `aria-label` lines up with the controls around it.
+- Clicking the text of a `z-combobox` opens its list whenever it is closed, also right after a pick. The list opens on the selected option, and screen readers follow the active `z-option`.
 - Fixed stale/truncated descriptions in `api-notes.json` for `z-input`, `z-number-input`, and `z-textarea`.
 
 ### Removed

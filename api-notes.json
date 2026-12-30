@@ -3042,7 +3042,7 @@
 			},
 			{
 				"keys": "↓ / ↑",
-				"action": "Open the list, then move, wrapping and skipping disabled options."
+				"action": "Open the list on the selected option, then move, wrapping and skipping disabled options."
 			},
 			{
 				"keys": "Enter",
@@ -3053,11 +3053,11 @@
 				"action": "Close the list and clear the search text."
 			}
 		],
-		"accessibility": "role=\"combobox\" on a native text input with aria-autocomplete, aria-expanded and aria-controls pointing at a listbox. Give it a label.",
+		"accessibility": "role=\"combobox\" on a native text input with aria-autocomplete, aria-expanded and aria-controls pointing at a listbox. The active option is exposed as the active descendant. Give it a label.",
 		"guidance": [
 			{
 				"title": "Dismissal",
-				"text": "Escape or a pointer press outside the control closes the list and clears its uncommitted query."
+				"text": "Choosing an option, Escape, or a pointer press outside the control closes the list and clears its uncommitted query. Clicking the text opens it again."
 			}
 		],
 		"cssParts": {
@@ -9570,12 +9570,13 @@
 			},
 			"size": {
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
 				],
 				"default": "md",
-				"description": "Size of the track and thumb."
+				"description": "Size of the switch. Each step is as tall as a button of the same size."
 			},
 			"tone": {
 				"values": [
@@ -9990,6 +9991,16 @@
 				],
 				"default": "underline"
 			},
+			"size": {
+				"description": "Height and text size of the tab list. Matches the same size of `z-button` and `z-input`, so they align in one row.",
+				"values": [
+					"xs",
+					"sm",
+					"md",
+					"lg"
+				],
+				"default": "md"
+			},
 			"is-vertical": {
 				"description": "Stacks the tab list vertically beside the active panel and switches keyboard navigation to Up/Down arrows.",
 				"default": "false"
@@ -10027,7 +10038,7 @@
 			},
 			{
 				"title": "When to use",
-				"text": "Tabs work best for a small set of related panels. Use links for destinations that need independent URLs and browser history."
+				"text": "Tabs switch between a small set of related panels. Use links for destinations that need independent URLs and browser history. To search or filter one list of options, use z-combobox with z-option-group headings, not tabs above a list."
 			}
 		],
 		"cssParts": {
@@ -10051,7 +10062,7 @@
 			},
 			"--z-tabs-tab-padding": {
 				"description": "Inner padding of each tab trigger.",
-				"default": "var(--space-3) var(--space-4)"
+				"default": "0 var(--space-4) (follows size)"
 			},
 			"--z-tabs-panel-padding-top": {
 				"description": "Top padding of each tab panel.",

@@ -13,6 +13,11 @@ export const ZSwitchDoc = () => (
 			description="Name the setting so the same label makes sense in both positions."
 		/>
 		<DocExample
+			demo="z-switch/sizes"
+			title="Match the controls beside it"
+			description="Each size is as tall as a button of the same size. Use xs in a dense panel, with z-field for the label."
+		/>
+		<DocExample
 			demo="z-switch/save-the-new-value-on"
 			title="Persist the new state"
 			description="Read event.detail.checked from the change event to save the Boolean setting."

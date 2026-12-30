@@ -23,6 +23,11 @@ export const ZTabsDoc = () => (
 			description="is-fitted splits a known, short set evenly across the available width."
 		/>
 		<DocExample
+			demo="z-tabs/sizes"
+			title="Match the controls beside it"
+			description="size uses the same height scale as buttons and inputs, so a tab list lines up with the controls in its row."
+		/>
+		<DocExample
 			demo="z-tabs/react-to-changes"
 			title="React to the selection"
 			description="change carries the selected value, e.g. to sync the URL or load data. Disabled tabs are skipped by arrow-key navigation."

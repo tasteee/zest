@@ -7,6 +7,7 @@ import { resolveControlDisabled, resolveControlSize, resolveInheritedValue, useG
 import { CheckboxGroupContext, hasGroupValue } from '../shared/group-channels'
 import { reportMisuse } from '../shared/misuse'
 import { c, css, event, useEffect, useHost, useProp, useRef } from 'atomico'
+import { useOptionLabel } from '../shared/option-label'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -52,6 +53,8 @@ const styles = css`
 	label.is-success { --tone: var(--status-success); }
 	label.is-warning { --tone: var(--status-warning); }
 	label.is-danger { --tone: var(--status-danger); }
+
+	label.is-unlabelled { gap: 0; }
 
 	label.is-disabled {
 		opacity: 0.5;
@@ -204,8 +207,10 @@ export const ZCheckbox = c(
 			}
 		})
 
+		const optionLabel = useOptionLabel(props.label)
 		const labelClass = ['label', resolveSizeClass(effectiveSize), `is-${effectiveTone}`]
 			.concat(isDisabled ? ['is-disabled'] : [])
+			.concat(optionLabel.hasLabel ? [] : ['is-unlabelled'])
 			.join(' ')
 
 		// Mixed wins over checked, as on a native checkbox.
@@ -250,7 +255,7 @@ export const ZCheckbox = c(
 						{boxMark}
 					</span>
 					<span class="label-text" part="label">
-						<slot>{props.label}</slot>
+						<slot ref={optionLabel.slotRef} onslotchange={optionLabel.syncSlot}>{props.label}</slot>
 					</span>
 				</label>
 				{renderDescriptions(descriptionText, errorText)}

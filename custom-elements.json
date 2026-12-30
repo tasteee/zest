@@ -22614,9 +22614,9 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
-              "description": "Size of the track and thumb."
+              "description": "Size of the switch. Each step is as tall as a button of the same size."
             },
             {
               "kind": "field",
@@ -22704,9 +22704,9 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
-              "description": "Size of the track and thumb."
+              "description": "Size of the switch. Each step is as tall as a button of the same size."
             },
             {
               "name": "tone",
@@ -23624,6 +23624,14 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Height and text size of the tab list. Matches the same size of `z-button` and `z-input`, so they align in one row."
+            },
+            {
+              "kind": "field",
               "name": "tone",
               "type": {
                 "text": "'primary' | 'secondary' | 'tertiary'"
@@ -23679,6 +23687,14 @@
                 "text": "'underline' | 'pill' | 'enclosed'"
               },
               "description": "Visual tab treatment: underline (default), pill, or enclosed."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Height and text size of the tab list. Matches the same size of `z-button` and `z-input`, so they align in one row."
             },
             {
               "name": "tone",
@@ -23742,7 +23758,7 @@
             {
               "name": "--z-tabs-tab-padding",
               "description": "Inner padding of each tab trigger.",
-              "default": "var(--space-3) var(--space-4)"
+              "default": "0 var(--space-4) (follows size)"
             },
             {
               "name": "--z-tabs-panel-padding-top",

@@ -14,7 +14,10 @@ import { OptionListContext, collectDeclarativeOptions, matchesOptionQuery, seria
 /*
  * z-combobox, a select you can type into. The trigger is a text input that
  * filters the option list as you type; matches highlight, Enter commits the
- * active row. Same bordered, floating popover as z-select. Options come from
+ * active row. Same bordered, floating popover as z-select. A click on the text
+ * opens the list whenever it is closed, also right after a pick, when the input
+ * still has focus and no focus event fires. It opens on the selected option,
+ * as the ARIA combobox pattern does. Options come from
  * an `options` array property: el.options = [{ value, label, isDisabled? }].
  */
 const styles = css`
@@ -487,6 +490,22 @@ export const ZCombobox = c(
 		})
 
 		const enabled = filtered.flatMap((option, index) => option.isDisabled ? [] : [index])
+		// Opens on the selected option, or on `fallback` when nothing is selected.
+		const openList = (fallback = enabled[0]) => {
+			if (isDisabled || isOpen) return
+			const selectedIndex = enabled.find((index) => selectedValues.includes(filtered[index].value))
+			setIsOpen(true)
+			setActiveIndex(selectedIndex ?? fallback ?? -1)
+		}
+
+		// Declarative options live in the host's own tree, where an id reference
+		// from this shadow root cannot reach. Element reflection can.
+		const activeOptionValue = isOpen ? filtered[activeIndex]?.value : undefined
+		useEffect(() => {
+			const input = inputRef.current
+			if (!input || !isDeclarative || !('ariaActiveDescendantElement' in input)) return
+			input.ariaActiveDescendantElement = declarativeOptions.find((option) => option.value === activeOptionValue)?.el ?? null
+		}, [isDeclarative, activeOptionValue, slotVersion])
 		useEffect(() => {
 			if (isDisabled) { setIsOpen(false); setQuery('') }
 		}, [isDisabled])
@@ -510,7 +529,7 @@ export const ZCombobox = c(
 			}
 			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 				e.preventDefault()
-				if (!isOpen) { setIsOpen(true); setActiveIndex((e.key === 'ArrowUp' ? enabled.at(-1) : enabled[0]) ?? -1); return }
+				if (!isOpen) { openList(e.key === 'ArrowUp' ? enabled.at(-1) : enabled[0]); return }
 				const position = enabled.indexOf(activeIndex)
 				setActiveIndex(enabled[(position + (e.key === 'ArrowDown' ? 1 : -1) + enabled.length) % enabled.length] ?? -1)
 			}
@@ -573,7 +592,8 @@ export const ZCombobox = c(
 						aria-controls="combobox-options"
 						aria-activedescendant={isOpen && activeIndex >= 0 && !isDeclarative ? `option-${activeIndex}` : undefined}
 						onblur={() => { setIsOpen(false); setQuery('') }}
-						onfocus={() => { if (!isDisabled) { setIsOpen(true); setActiveIndex(enabled[0] ?? -1) } }}
+						onfocus={() => openList()}
+						onclick={() => openList()}
 						oninput={(e: any) => {
 							const q = e.target.value
 							setQuery(q)

@@ -542,8 +542,9 @@ silently choosing.
 
 ### Rule 22 — Size and shape are one vocabulary
 
-Button-like controls and single-line form controls share the same height
-scale so buttons, inputs, and select triggers align in the same row.
+Button-like controls, tab lists, and single-line form controls share the same
+height scale so buttons, tabs, inputs, and select triggers align in the same
+row. A tab list's height includes its pill track.
 
 - `size` is `xs | sm | md | lg`, and each step reads one
   `--control-height-*` token. No control hardcodes a height.
@@ -667,7 +668,9 @@ style internal shadow-DOM regions without hacks or private selectors (Rules
 
 Resting Zest UI remains flat and hairline-bordered by default, while exposing
 global structural dials in `tokens.css` so themes can shift the entire system's
-material character without an unstyled mode:
+material character without an unstyled mode. Only what floats above the page
+(menus, popovers, dialogs, toasts) casts a shadow. A selected or active item is
+shown with a fill, an inset hairline, or both, never with a shadow:
 
 - **Structural dials:** `--control-surface` (`transparent`),
   `--control-border-width` (`1px`), `--card-surface` (`transparent`),
@@ -845,6 +848,7 @@ component.
 | 22 Size and shape are one vocabulary | 2026-11-22 | Dense editor UI: `--control-height-xs`, `z-button` `xs` and `is-icon`. |
 | Rule 22 shared single-line control sizes | 2026-11-28 | Extend the shared height scale to single-line form controls, including text, select, combobox, number, date, and tag inputs. |
 | Rule 22 compact density preset | 2026-11-25 | Editor scale applied at the region. |
+| Rule 22 tab lists | 2026-12-30 | `z-tabs` `size`: tab lists sat taller than the controls beside them. |
 | 23 A group that acts as one control is one tab stop | 2026-11-22 | `z-toggle-button-group` `columns` and roving focus. |
 | 24 Tints never rotate hue | 2026-11-22 | oklch mixes against neutrals turned tones grey-green. |
 | 25 Ghost controls use fill for interaction | 2026-11-28 | Match ghost input and select interactions to ghost buttons. |
@@ -858,3 +862,4 @@ component.
 | 31 Universal `::part()` contract | 2026-11-29 | Phase 2A: `part="base"` and canonical part vocabulary on 100% of public elements, documented in `api-notes.json` and checked at release. |
 | 32 Component tokens (`--z-*`) & `--layer-*` stacking | 2026-11-29 | Phase 2A: reserve `--z-*` exclusively for documented `--z-<component>-*` hooks; move z-index vars to `--layer-*`. |
 | 33 Structural visual-identity dials & surface variants | 2026-11-29 | Phase 2A: `--control-surface`, `--control-border-width`, `--card-surface`, `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, plus `filled`/`subtle`/`elevated` surface variants. |
+| Rule 33 flat selection | 2026-12-30 | The active pill in `z-tabs` cast a shadow inside its track. |

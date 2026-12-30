@@ -47,8 +47,8 @@ copy.
 - Misuse is reported, never guessed (Rule 21): `console.warn` in every
   build, through `reportMisuse` in `src/shared/misuse.ts`. The docs check
   fails on any warning.
-- Size and shape are one vocabulary (Rule 22): button-like and single-line
-  form controls use xs | sm | md | lg from `--control-height-*` tokens.
+- Size and shape are one vocabulary (Rule 22): button-like controls, tab
+  lists, and single-line form controls use xs | sm | md | lg from `--control-height-*` tokens.
   `is-icon` is the square icon-only shape, named with `aria-label`. Dense
   regions can apply `data-density="compact"`.
 - A group that acts as one control is one tab stop (Rule 23): roving
@@ -82,7 +82,8 @@ copy.
 - Structural identity dials & surfaces (Rule 33): flat defaults via
   `--control-surface`, `--control-border-width`, `--card-surface`,
   `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, plus opt-in
-  `filled` / `subtle` / `elevated` surface variants.
+  `filled` / `subtle` / `elevated` surface variants. Only floating surfaces cast
+  a shadow; selection uses fill and an inset hairline.
 
 ## Checklist for every change
 

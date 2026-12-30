@@ -4,6 +4,7 @@ import { resolveControlDisabled, resolveInheritedValue, useGroupContext } from '
 import { RadioGroupContext } from '../shared/group-channels'
 import { reportMisuse } from '../shared/misuse'
 import { c, css, event, useEffect, useHost, useProp } from 'atomico'
+import { useOptionLabel } from '../shared/option-label'
 import { oneOf } from '../shared/prop-types'
 
 /*
@@ -41,6 +42,8 @@ const styles = css`
 	label.is-success { --tone: var(--status-success); }
 	label.is-warning { --tone: var(--status-warning); }
 	label.is-danger { --tone: var(--status-danger); }
+
+	label.is-unlabelled { gap: 0; }
 
 	label.is-disabled {
 		opacity: 0.5;
@@ -126,8 +129,10 @@ export const ZRadio = c(
 			)
 		}, [radioGroup.inGroup, props.isChecked])
 
+		const optionLabel = useOptionLabel(props.label)
 		const labelClass = ['label', `is-${effectiveTone}`]
 			.concat(isDisabled ? ['is-disabled'] : [])
+			.concat(optionLabel.hasLabel ? [] : ['is-unlabelled'])
 			.join(' ')
 		const ringClass = ['ring'].concat(effectiveChecked ? ['is-checked'] : []).join(' ')
 		const ariaLabel = host.current?.getAttribute('aria-label') || undefined
@@ -153,7 +158,7 @@ export const ZRadio = c(
 						<span class="dot" part="dot"></span>
 					</span>
 					<span class="label-text" part="label">
-						<slot>{props.label}</slot>
+						<slot ref={optionLabel.slotRef} onslotchange={optionLabel.syncSlot}>{props.label}</slot>
 					</span>
 				</label>
 			</host>

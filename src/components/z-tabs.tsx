@@ -20,6 +20,9 @@ import { useChildItems, hasFlag } from '../shared/child-items'
  *
  * Keyboard: ←/→ move between tabs (skipping disabled), Home/End jump to ends.
  * Fires `change` with { value } on selection.
+ *
+ * `size` reads the shared --control-height-* scale (Rule 22): the whole tab
+ * list, pill track included, is as tall as a button or input of that size.
  */
 const styles = css`
 	:host {
@@ -39,8 +42,38 @@ const styles = css`
 		display: none;
 	}
 
+	/* Sizes. md is the default and has no rule of its own below. */
+	.list-wrap {
+		--list-height: var(--control-height-md);
+		--list-font-size: var(--font-size-sm);
+		--tab-padding-inline: var(--space-4);
+	}
+
+	:host([kind='pill']) .list-wrap {
+		--tab-padding-inline: var(--space-3);
+	}
+
+	:host([size='xs']) .list-wrap {
+		--list-height: var(--control-height-xs);
+		--list-font-size: var(--font-size-xs);
+		--tab-padding-inline: var(--space-2-5);
+	}
+
+	:host([size='sm']) .list-wrap {
+		--list-height: var(--control-height-sm);
+		--tab-padding-inline: var(--space-3);
+	}
+
+	:host([size='lg']) .list-wrap {
+		--list-height: var(--control-height-lg);
+		--list-font-size: var(--font-size-md);
+		--tab-padding-inline: var(--space-5);
+	}
+
 	.list {
 		display: flex;
+		box-sizing: border-box;
+		height: var(--list-height);
 		overflow-x: auto;
 		overflow-y: hidden;
 		gap: var(--z-tabs-gap, var(--space-1));
@@ -61,11 +94,13 @@ const styles = css`
 		gap: var(--space-2);
 		background: transparent;
 		border: 0;
-		padding: var(--z-tabs-tab-padding, var(--space-3) var(--space-4));
+		box-sizing: border-box;
+		padding: var(--z-tabs-tab-padding, 0 var(--tab-padding-inline));
 		margin-bottom: calc(var(--control-border-width) * -1);
 		font-family: inherit;
-		font-size: var(--font-size-sm);
+		font-size: var(--list-font-size);
 		font-weight: var(--font-weight-medium);
+		line-height: var(--line-height-none);
 		color: var(--text-secondary);
 		cursor: pointer;
 		white-space: nowrap;
@@ -124,8 +159,8 @@ const styles = css`
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 1.75rem;
-		height: 1.75rem;
+		width: min(1.75rem, var(--list-height));
+		height: min(1.75rem, var(--list-height));
 		padding: 0;
 		border: 0;
 		border-radius: var(--radius-sm);
@@ -146,15 +181,27 @@ const styles = css`
 		border-radius: var(--radius-md);
 	}
 	:host([kind='pill']) .tab {
-		border-bottom: none;
+		border: var(--control-border-width) solid transparent;
 		margin-bottom: 0;
-		padding: var(--space-1-5) var(--space-3);
 		border-radius: var(--radius-sm);
 	}
+	/* xs has no room for the full track inset. */
+	:host([kind='pill'][size='xs']) .list {
+		padding: var(--space-0-5);
+		border-radius: var(--radius-sm);
+	}
+	:host([kind='pill'][size='xs']) .tab {
+		border-radius: var(--radius-xs);
+	}
+	/* The active pill is flat: a fill lighter than its track and an inset
+	   hairline, not a shadow (Rule 33). A light palette's --surface-default is
+	   lighter than the track; a dark palette's is darker, and equals
+	   --surface-overlay, so there the pill would look like a hole cut through to
+	   the popover. Dark lifts the track towards the ink instead. */
 	:host([kind='pill']) .tab.is-active {
-		background: var(--surface-default);
+		background: light-dark(var(--surface-default), color-mix(in oklab, var(--text-primary) 14%, var(--surface-subtle)));
 		color: var(--text-primary);
-		box-shadow: var(--shadow-card);
+		border-color: var(--border-strong);
 	}
 
 	:host([kind='enclosed']) .tab {
@@ -182,10 +229,13 @@ const styles = css`
 	}
 	:host([is-vertical]) .list {
 		flex-direction: column;
+		height: auto;
 		border-bottom: none;
 		border-inline-end: var(--control-border-width) solid var(--z-tabs-border-color, var(--border-default));
 	}
 	:host([is-vertical]) .tab {
+		height: var(--list-height);
+		flex: none;
 		justify-content: flex-start;
 		margin-bottom: 0;
 		margin-inline-end: calc(var(--control-border-width) * -1);
@@ -194,6 +244,28 @@ const styles = css`
 	}
 	:host([is-vertical]) .tab.is-active {
 		border-inline-end-color: var(--z-tabs-indicator-color, var(--tone));
+	}
+	/* The bar beside the active tab belongs to the underline kind. Pill and
+	   enclosed already mark it with their own shape. */
+	:host([is-vertical][kind='pill']) .list {
+		border-inline-end: none;
+	}
+	:host([is-vertical][kind='pill']) .tab {
+		margin-inline-end: 0;
+		border: var(--control-border-width) solid transparent;
+	}
+	:host([is-vertical][kind='pill']) .tab.is-active {
+		border-color: var(--border-strong);
+	}
+	:host([is-vertical][kind='enclosed']) .tab {
+		border: var(--control-border-width) solid transparent;
+		border-inline-end: none;
+		border-radius: 0;
+		border-start-start-radius: var(--radius-md);
+		border-end-start-radius: var(--radius-md);
+	}
+	:host([is-vertical][kind='enclosed']) .tab.is-active {
+		border-color: var(--z-tabs-border-color, var(--border-default));
 	}
 	:host([is-vertical]) .panel {
 		padding-top: 0;
@@ -380,6 +452,7 @@ export const ZTabs = c(
 			value: { type: String, reflect: true },
 			tabs: { type: listOf<TabItemT>() },
 			kind: { type: oneOf('underline', 'pill', 'enclosed'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			isVertical: { type: Boolean, reflect: true },
 			isFitted: { type: Boolean, reflect: true },
