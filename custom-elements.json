@@ -4083,6 +4083,18 @@
               "description": "Content at the bottom of the rail."
             },
             {
+              "name": "top-bar",
+              "description": "Optional bar above the screen."
+            },
+            {
+              "name": "right-bar",
+              "description": "Optional bar beside the screen."
+            },
+            {
+              "name": "bottom-bar",
+              "description": "Optional bar below the screen."
+            },
+            {
               "name": "",
               "description": "The main screen."
             }
@@ -4151,6 +4163,18 @@
             {
               "name": "screen",
               "description": "The inset scrollable main content screen."
+            },
+            {
+              "name": "top-bar",
+              "description": "The wrapper around the optional `top-bar` slot above the screen."
+            },
+            {
+              "name": "right-bar",
+              "description": "The wrapper around the optional `right-bar` slot beside the screen."
+            },
+            {
+              "name": "bottom-bar",
+              "description": "The wrapper around the optional `bottom-bar` slot below the screen."
             },
             {
               "name": "trigger",
@@ -5983,6 +6007,14 @@
                 "text": "boolean"
               },
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Height and text size of the trigger, using the shared control size scale."
             }
           ],
           "attributes": [
@@ -6121,6 +6153,14 @@
                 "text": "boolean"
               },
               "description": "Blocks interaction, dims the element, and removes it from the keyboard focus order."
+            },
+            {
+              "name": "size",
+              "fieldName": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Height and text size of the trigger, using the shared control size scale."
             }
           ],
           "events": [
@@ -13075,6 +13115,22 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
+              "name": "shouldBlurOnEnter",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "When set, pressing Enter commits the edit and blurs the input without emitting a duplicate change event."
+            },
+            {
+              "kind": "field",
+              "name": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, restore the value from the start of editing (emitting a restoring input event if changed), skip change, and blur."
             }
           ],
           "attributes": [
@@ -13229,6 +13285,22 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "name": "should-blur-on-enter",
+              "fieldName": "shouldBlurOnEnter",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "When set, pressing Enter commits the edit and blurs the input without emitting a duplicate change event."
+            },
+            {
+              "name": "should-blur-on-escape",
+              "fieldName": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, restore the value from the start of editing (emitting a restoring input event if changed), skip change, and blur."
             }
           ],
           "events": [
@@ -13246,7 +13318,7 @@
                 "text": "CustomEvent<{ value: string }>"
               },
               "detail": "{ value: string }",
-              "description": "Fired when the field loses focus after its value changed."
+              "description": "Fired on Enter or blur when the value changed since focus or the last commit."
             }
           ],
           "slots": [
@@ -15685,7 +15757,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision)."
+              "description": "Enables horizontal drag-to-scrub value adjustment while unfocused (hold Shift for 10x finer pointer sensitivity on legal step increments)."
             },
             {
               "kind": "field",
@@ -15718,6 +15790,22 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "kind": "field",
+              "name": "shouldBlurOnEnter",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "When set, pressing Enter commits and snaps the edit and blurs without emitting a duplicate change event."
+            },
+            {
+              "kind": "field",
+              "name": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, revert any valid or invalid edit to the pre-focus value (emitting a restoring input event if changed), skip change, and blur."
             }
           ],
           "attributes": [
@@ -15855,7 +15943,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision)."
+              "description": "Enables horizontal drag-to-scrub value adjustment while unfocused (hold Shift for 10x finer pointer sensitivity on legal step increments)."
             },
             {
               "name": "is-full-width",
@@ -15888,6 +15976,22 @@
                 "text": "boolean"
               },
               "description": "Hides the element with display: none. It stays in the DOM and keeps its state."
+            },
+            {
+              "name": "should-blur-on-enter",
+              "fieldName": "shouldBlurOnEnter",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "When set, pressing Enter commits and snaps the edit and blurs without emitting a duplicate change event."
+            },
+            {
+              "name": "should-blur-on-escape",
+              "fieldName": "shouldBlurOnEscape",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "On Escape, revert any valid or invalid edit to the pre-focus value (emitting a restoring input event if changed), skip change, and blur."
             }
           ],
           "events": [
@@ -15897,7 +16001,7 @@
                 "text": "CustomEvent<{ value: number | null; rawValue: string; isValid: boolean }>"
               },
               "detail": "{ value: number | null; rawValue: string; isValid: boolean }",
-              "description": "Null, rawValue: string, isValid: boolean }`."
+              "description": "Fired on every keystroke, scrub step, or revert. Detail: `{ value: number | null, rawValue: string, isValid: boolean }`."
             },
             {
               "name": "change",
@@ -15905,7 +16009,7 @@
                 "text": "CustomEvent<{ value: number }>"
               },
               "detail": "{ value: number }",
-              "description": "Fires after a blur correction or step action."
+              "description": "Fired on Enter, blur, step action, or scrub release when the committed numeric value changed."
             }
           ],
           "slots": [

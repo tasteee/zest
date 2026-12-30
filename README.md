@@ -39,7 +39,7 @@ import '@tasteee/zest/z-field'
 ### All-in-one import
 
 For quick prototypes or apps using most of the catalog, one import registers
-all 119 public elements:
+all 143 public elements:
 
 ```js
 import '@tasteee/zest'          // registers every z element
@@ -70,7 +70,7 @@ import '@tasteee/zest/ink.css'  // design tokens: CSS custom properties
 | `@tasteee/zest/z-input` | ~2.7 kB | Form-associated input with native validity |
 | `@tasteee/zest/z-dialog` | ~1.2 kB | Modal `<dialog>` with focus trap |
 | `@tasteee/zest/z-select` | ~6.1 kB | Searchable top-layer popover select |
-| `@tasteee/zest` | ~314 kB | Full 119-element catalog + markdown & highlight core |
+| `@tasteee/zest` | ~314 kB | Full 143-element catalog + markdown & highlight core |
 | `@tasteee/zest/languages` | ~43.9 kB | Opt-in extra syntax-highlighting grammars |
 
 ### React
@@ -169,11 +169,11 @@ the public elements.
 
 #### Foundations
 
-`z-box` `z-display` `z-eyebrow` `z-text` `z-heading` `z-subheading` `z-label` `z-inline` `z-card` `z-line` `z-separator`
+`z-aspect-ratio` `z-box` `z-display` `z-eyebrow` `z-text` `z-heading` `z-subheading` `z-label` `z-inline` `z-card` `z-line` `z-separator` `z-visually-hidden`
 
 #### Layout
 
-`z-row` `z-column` `z-grid` `z-bento-grid` `z-bento-item` `z-center` `z-container` `z-section` `z-surface` `z-scroll-area` `z-spacer` `z-chassis` 
+`z-row` `z-column` `z-grid` `z-bento-grid` `z-bento-item` `z-center` `z-container` `z-section` `z-surface` `z-scroll-area` `z-spacer` `z-chassis` `z-panel` `z-panel-handle` `z-resizable-panels` `z-virtual-list`
 
 #### Actions
 
@@ -181,23 +181,23 @@ the public elements.
 
 #### Forms
 
-`z-field` `z-fieldset` `z-input` `z-number-input` `z-number-range-input` `z-date-input` `z-calendar` `z-textarea` `z-tag-input` `z-checkbox` `z-checkbox-group` `z-switch` `z-radio` `z-radio-group` `z-chip` `z-chip-group` `z-rating` `z-slider` `z-range` `z-select` `z-combobox` `z-filter` `z-color-picker` `z-color-panel` `z-color-swatch` `z-input-otp` `z-image-cropper`
+`z-field` `z-fieldset` `z-input` `z-number-input` `z-number-range-input` `z-date-input` `z-time-input` `z-datetime-input` `z-calendar` `z-textarea` `z-tag-input` `z-checkbox` `z-checkbox-group` `z-switch` `z-radio` `z-radio-group` `z-chip` `z-chip-group` `z-rating` `z-slider` `z-range` `z-select` `z-combobox` `z-option` `z-option-group` `z-filter` `z-color-picker` `z-color-panel` `z-color-swatch` `z-input-otp` `z-copy-field` `z-file-attachment` `z-attachment-chip` `z-image-cropper`
 
 #### Data Display
 
-`z-badge` `z-avatar` `z-avatar-stack` `z-image` `z-progress` `z-meter` `z-skeleton` `z-table` `z-pagination` `z-stat` `z-relative-time` `z-status-dot` `z-kbd` `z-list` `z-list-row` `z-tree` `z-timeline` `z-timeline-item` 
+`z-badge` `z-avatar` `z-avatar-stack` `z-image` `z-icon` `z-progress` `z-meter` `z-skeleton` `z-table` `z-table-head` `z-table-row` `z-table-cell` `z-pagination` `z-stat` `z-chart` `z-relative-time` `z-status-dot` `z-kbd` `z-list` `z-list-row` `z-tree` `z-tree-item` `z-timeline` `z-timeline-item` `z-markdown` `z-terminal`
 
 #### Navigation
 
-`z-breadcrumbs` `z-tabs` `z-stepper` `z-step` `z-collapsible` `z-accordion` `z-menu` `z-nav-menu` `z-sidebar` `z-dock` `z-dock-item`
+`z-breadcrumbs` `z-breadcrumb-item` `z-tabs` `z-tab` `z-stepper` `z-step` `z-collapsible` `z-accordion` `z-menu` `z-menu-item` `z-menu-label` `z-menu-separator` `z-menubar` `z-nav-menu` `z-nav-item` `z-sidebar` `z-sidebar-group` `z-sidebar-item` `z-dock` `z-dock-item`
 
 #### Overlays
 
-`z-tooltip` `z-popover` `z-hover-card` `z-dialog` `z-alert-dialog` `z-sheet` `z-drawer` `z-context-menu` `z-toaster` `z-command`
+`z-tooltip` `z-popover` `z-hover-card` `z-dialog` `z-alert-dialog` `z-sheet` `z-drawer` `z-context-menu` `z-toaster` `z-command` `z-command-item`
 
 #### Feedback & Specialized
 
-`z-alert` `z-callout` `z-empty-state` `z-code-block` `z-carousel` `z-marquee` `z-pointer-follow` `z-draggable` `z-drop-target` `z-sortable` `z-dropzone`
+`z-alert` `z-banner` `z-callout` `z-empty-state` `z-spinner` `z-theme-switcher` `z-code-block` `z-carousel` `z-marquee` `z-pointer-follow` `z-draggable` `z-drop-target` `z-sortable` `z-dropzone`
 
 ## Browser support
 

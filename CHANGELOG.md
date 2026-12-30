@@ -5,46 +5,47 @@ All notable changes to `@tasteee/zest`. The format follows
 [Semantic Versioning](https://semver.org/). A breaking change needs a major
 version and a prior deprecation. See `SUPPORT.md`.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-30
 
-### Fixed
+### Breaking Changes
 
-- `z-heading` letter spacing now tightens as the size grows, from `-0.02em` at `xs` to `-0.055em` at `xxl`. Every size from `sm` up used about `-0.014em`, so large headings looked loose. `z-display` moves from `-0.03em` to `-0.055em` to match. A page that raised `--font-heading-tracking-scale` to tighten its headings should remove the override. ([#110](https://github.com/tasteee/zest/issues/110))
-
-## [2.0.0-rc.2] - 2026-12-24
-
-### Added
-
-- Per-theme font stylesheets at `@tasteee/zest/fonts/<preset>.css` (including `ink.css`) and `@tasteee/zest/fonts/presets.css` for all preset font families.
-- `is-hidden` on `z-box`, `z-row`, `z-column`, and `z-grid` (via shared `boxProps` and `boxModelStyles`), matching the rest of the component library while keeping native `hidden` support.
-- Packed-package bundle registration regression test (`pnpm test:bundle`), run in CI to verify every element registers through both its subpath import and the root import when bundled with esbuild.
-- `size="xs|sm|md|lg"` on `z-color-picker`, using the shared control height scale.
-- `should-blur-on-escape` on `z-input` and `z-number-input` to leave editing without a blur-commit event.
-- `top-bar`, `right-bar`, and `bottom-bar` slots on `z-chassis` and documentation.
-
-### Changed
-
-- `@tasteee/zest/fonts.css` now loads only the default Ink theme's three font families (`Google Sans`, `DM Mono`, `DM Serif Display`) instead of all six preset families, and installation docs explain per-theme font sheets and self-hosting WOFF2 files.
-- Removed the unused `"Google Sans Fallback"` entry from `--font-sans` in `tokens.css`.
-
-### Fixed
-
-- Number input scrubbing now uses reliable pointer capture, cleanup and click-to-edit behavior, snaps committed values to the configured step, and uses the monospace font token.
-- Added `./dist/chunks/*.js` to `package.json` `sideEffects` so bundlers no longer drop shared chunks that register `z-icon`, `z-calendar`, `z-color-panel`, and `z-theme-switcher`. All public elements now register reliably from both subpath imports and `@tasteee/zest`.
-- `z-icon` now applies outline defaults (`fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;`) to bare `<svg>` elements without explicit `fill` or `stroke` attributes (both slotted and mounted via `src`/icon library), so the documented example and bare outline SVGs follow `tone` and `--z-icon-stroke-width` without affecting explicit filled icons.
-
-## [2.0.0-rc.1]
+- `label` is removed on 30 elements where it was only an accessible name. Use `aria-label` or wrap form controls in `z-field`.
+- `z-field` removes `is-required`, `error` (prop and slot), and `size`. Required, validity, and size are owned by the control and read by the field.
+- `is-invalid` is removed on every control. Use native constraints and `custom-validity` (synced with `setCustomValidity()`). Invalid styling and `aria-invalid` wait for interaction or submit for native constraints; a non-empty `custom-validity` activates `:state(user-invalid)` immediately.
+- `z-slider` and `z-range` header slots (`label`, `start`, `center`, `value`) move to `z-field`'s label row.
+- Group children no longer accept writable state their group owns (inherited disabled, size, tone, and selection flow through the shared group context channel).
+- `z-radio` and `z-switch` `label` props now render visible option text (matching `z-checkbox`).
+- `is-focused` is removed on `z-input` and `z-textarea`. Style with `:state(focused)` or `:focus-within`.
+- Row-edge slots unify on `start`, `end`, `center`, `below`, and `value` (replacing `prefix` / `suffix`).
+- Browser floor raised to Chrome/Edge 125+, Safari 17.5+, and Firefox 129+.
 
 ### Added
 
 - Interactive Theme Studio for previewing and exporting custom design tokens.
-- Per-element imports, Declarative Shadow DOM server rendering, and a Tailwind v4 bridge.
-- Typed React wrappers and Vue and Svelte integrations, plus runnable examples for React, Vue, Svelte, and Solid.
+- Per-element subpath imports, Declarative Shadow DOM server rendering (`@tasteee/zest/ssr`, `@tasteee/zest/ssr.css`), and a Tailwind v4 bridge (`@tasteee/zest/tailwind.css`).
+- Typed React wrappers (`@tasteee/zest/react`) plus Vue and Svelte template typings (`@tasteee/zest/vue`, `@tasteee/zest/svelte`), with zero Atomico references in public `.d.ts` files.
+- Per-theme font stylesheets at `@tasteee/zest/fonts/<preset>.css` (including `ink.css`) and `@tasteee/zest/fonts/presets.css`.
+- `should-blur-on-enter` and `should-blur-on-escape` on `z-input` and `z-number-input`.
+- `size="xs|sm|md|lg"` on `z-color-picker`, `is-hidden` on `z-box` / `z-row` / `z-column` / `z-grid`, and `top-bar` / `right-bar` / `bottom-bar` slots on `z-chassis`.
+- Packed-package bundle registration regression test (`pnpm test:bundle`), run in both CI and the release workflow.
+- New core elements and declarative composition APIs (`z-icon`, `z-time-input`, `z-datetime-input`, `z-menubar`, `z-aspect-ratio`, `z-banner`, `z-visually-hidden`, `z-resizable-panels`, `z-panel`, `z-panel-handle`, `z-virtual-list`, `z-chart`, `z-file-attachment`, `z-attachment-chip`, `z-option`, `z-option-group`, composable `z-table`).
 
 ### Changed
 
-- Form controls own their validity, and fields present it. Control slots, component parts, and theme tokens now follow consistent naming rules.
+- Form controls own their validity, and fields present it. Control slots, component parts (`::part()`), and theme tokens (`--z-<component>-*`, `--layer-*`) follow unified architecture rules.
 - Updated keyboard and focus behavior in menus, tabs, dialogs, and related controls.
+- `@tasteee/zest/fonts.css` loads only the default Ink theme's three font families (`Google Sans`, `DM Mono`, `DM Serif Display`), and removed the unused `"Google Sans Fallback"` entry from `--font-sans`.
+- Standalone `Enter` on `z-input` and `z-number-input` now commits edits without swallowing the key; inside a `<form>`, it commits/snaps before submitting.
+
+### Fixed
+
+- `z-heading` letter spacing now tightens as the size grows, from `-0.02em` at `xs` to `-0.055em` at `xxl` (`z-display` moves from `-0.03em` to `-0.055em` to match). ([#110](https://github.com/tasteee/zest/issues/110))
+- `z-number-input` scrubbing now uses `.is-scrubbable` with `ew-resize` over the digits when unfocused, leaves focused input editing alone, accumulates incremental `Shift` sensitivity (10x finer on legal steps) with zero mid-drag jump, reverts on `Escape` and `pointercancel`, skips interactive adornments/steppers, and suppresses spurious `change` events on unchanged blur or clamped drag.
+- `z-number-input` and `z-input` `should-blur-on-escape` now restore the pre-focus value (including valid typed digits in `z-number-input`), emit a restoring `input` event when changed, and never emit `change`.
+- `z-number-input` snaps committed values to the configured step and uses the monospace font token.
+- Added `./dist/chunks/*.js` to `package.json` `sideEffects` so bundlers never drop shared chunks that register `z-icon`, `z-calendar`, `z-color-panel`, and `z-theme-switcher`.
+- `z-icon` applies outline defaults (`fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;`) to bare `<svg>` elements without explicit `fill` or `stroke` attributes.
+- Fixed stale/truncated descriptions in `api-notes.json` for `z-input`, `z-number-input`, and `z-textarea`.
 
 ### Removed
 

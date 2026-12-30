@@ -55,6 +55,8 @@ jobs:
       # Builds zest and runs the release gate (held-back elements stay out).
       - run: pnpm build
 
+      - run: pnpm test:bundle
+
       - run: pnpm typecheck
 
       - run: pnpm check:framework-demos

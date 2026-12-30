@@ -319,6 +319,7 @@ export const useFormControl = (config: FormControlConfigT): FormControlT => {
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key !== 'Enter' || event.isComposing || event.defaultPrevented) return
 			if (config.isDisabled || isFormDisabled || config.isReadOnly) return
+			if (!internals?.form) return
 			event.preventDefault()
 			requestSubmit()
 		}

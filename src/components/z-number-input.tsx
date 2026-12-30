@@ -48,6 +48,8 @@ const styles = css`
 	.field.is-invalid:not(.is-ghost) { border-color: var(--status-danger); --tone: var(--status-danger); }
 	.field.is-ghost.is-invalid { --tone: var(--status-danger); background: color-mix(in oklch, var(--tone) 18%, transparent); }
 	.field.is-disabled { opacity: var(--control-disabled-opacity); pointer-events: none; }
+	.field.is-scrubbable { cursor: ew-resize; touch-action: pan-y; }
+	.field.is-scrubbable input { cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 	input { flex: 1 1 auto; min-width: 0; width: calc(5ch + var(--affix-length, 0) * 1ch); appearance: textfield; background: transparent; border: 0; outline: none; color: inherit; font: inherit; font-family: var(--font-mono); text-align: center; }
 	input::placeholder { color: var(--text-secondary); user-select: none; -webkit-user-select: none; }
 	input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
@@ -101,7 +103,9 @@ export const ZNumberInput = c(
 		const inputRef = useRef<HTMLInputElement>()
 		const [value, setValue] = useProp<number>('value')
 		const defaultValue = useRef(value)
-const skipBlurCommit = useRef(false)
+		const committedValue = useRef<number | null>(value ?? null)
+		const skipBlurCommit = useRef(false)
+		const isScrubbing = useRef(false)
 		const [rawValue, setRawValue] = useState(value == null ? '' : String(value))
 		const [isFocused, setIsFocused] = useState(false)
 		const inherited = useGroupContext()
@@ -126,7 +130,7 @@ const skipBlurCommit = useRef(false)
 			if (!isOnStep) return { flags: { stepMismatch: true }, message: t('valueOnStep', { low: Number((Math.floor(offset) * step + (min ?? 0)).toFixed(precision)), high: Number((Math.ceil(offset) * step + (min ?? 0)).toFixed(precision)) }) }
 			return { flags: {} }
 		}
-		const { isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
+		const { internals, isFormDisabled, isInvalid, isUserInvalid, validationMessage } = useFormControl({
 			value: parsed != null ? String(parsed) : '',
 			isDisabled: resolveControlDisabled(props.isDisabled, inherited),
 			isReadOnly: props.isReadOnly,
@@ -156,35 +160,56 @@ const skipBlurCommit = useRef(false)
 		}, [isFocused])
 
 		useEffect(() => {
-			if (!isFocused) setRawValue(value == null ? '' : String(value))
+			if (!isFocused && !isScrubbing.current) {
+				committedValue.current = value ?? null
+				setRawValue(value == null ? '' : String(value))
+			}
 		}, [value, isFocused])
 
 		const clamp = (next: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, next))
-		const commit = (next: number) => {
+		const snapAndClamp = (next: number) => {
 			// Snap to the nearest legal step relative to the step base (min when
 			// provided, otherwise 0), then round and clamp so fractional steps
 			// and bounds never leave floating-point drift or out-of-range values.
 			const stepBase = min ?? 0
 			const snapped = stepBase + Math.round((next - stepBase) / step) * step
 			const precision = Math.max(decimalPlaces(step), decimalPlaces(stepBase))
-			const normalized = clamp(Number(snapped.toFixed(Math.min(12, precision))))
+			return clamp(Number(snapped.toFixed(Math.min(12, precision))))
+		}
+		const syncFormState = (next: number | undefined) => {
+			if (!internals || isDisabled || props.isReadOnly) return
+			const formVal = next == null ? '' : String(next)
+			internals.setFormValue(formVal, formVal)
+			internals.setValidity({})
+		}
+		const commit = (next: number) => {
+			const normalized = snapAndClamp(next)
 			setValue(normalized)
 			setRawValue(String(normalized))
-			props.change({ value: normalized })
+			if (inputRef.current && isFocused) inputRef.current.value = String(normalized)
+			syncFormState(normalized)
+			if (normalized !== committedValue.current) {
+				committedValue.current = normalized
+				props.change({ value: normalized })
+			}
 		}
 
-		// Optional studio/editor horizontal drag-to-scrub (Shift = 0.1x fine precision)
+		// Optional studio/editor horizontal drag-to-scrub (Shift = 10x finer sensitivity on legal steps)
 		const onScrubPointerDown = (e: PointerEvent) => {
 			if (!props.canScrub || isDisabled || props.isReadOnly || e.button !== 0) return
 			const target = e.target as HTMLElement | null
-			if (target?.closest('.stepper')) return
+			if (target?.closest('.stepper, button, a, select, [tabindex]')) return
+			if (isFocused && target === inputRef.current) return
 			const pointerTarget = e.currentTarget as HTMLElement
 			const pointerId = e.pointerId
 			const startX = e.clientX
+			let lastX = e.clientX
 			const startVal = parsed ?? value ?? min ?? 0
+			let accumulatedSteps = 0
 			let dragged = false
 			let lastVal = startVal
 			let active = true
+			let prevDocCursor = ''
 
 			// Suppress competing native focus/text-selection drag while gesture is pending.
 			if (target === inputRef.current) e.preventDefault()
@@ -192,34 +217,62 @@ const skipBlurCommit = useRef(false)
 			const cleanup = () => {
 				if (!active) return
 				active = false
+				isScrubbing.current = false
+				if (dragged) document.documentElement.style.cursor = prevDocCursor
 				window.removeEventListener('pointermove', onMove)
 				window.removeEventListener('pointerup', onUp)
 				window.removeEventListener('pointercancel', onCancel)
-				window.removeEventListener('blur', onCancel)
+				window.removeEventListener('blur', onWindowBlur)
+				window.removeEventListener('keydown', onScrubKeyDown)
 				pointerTarget.removeEventListener('lostpointercapture', onCancel)
 				if (pointerTarget.hasPointerCapture?.(pointerId)) {
 					try { pointerTarget.releasePointerCapture(pointerId) } catch { /* ignore */ }
 				}
 			}
 
+			const revertAndCleanup = () => {
+				const didDrag = dragged
+				cleanup()
+				if (didDrag && lastVal !== startVal) {
+					setValue(startVal)
+					setRawValue(String(startVal))
+					props.input({ value: startVal, rawValue: String(startVal), isValid: true })
+				}
+			}
+
+			const onScrubKeyDown = (ke: KeyboardEvent) => {
+				if (ke.key === 'Escape' && dragged) {
+					ke.preventDefault()
+					ke.stopPropagation()
+					revertAndCleanup()
+				}
+			}
+
 			const onMove = (me: PointerEvent) => {
 				if (!active || me.pointerId !== pointerId) return
-				if ((me.buttons & 1) === 0) {
+				if (me.isTrusted && me.pointerType === 'mouse' && (me.buttons & 1) === 0) {
+					const didDrag = dragged
 					cleanup()
-					if (dragged) commit(lastVal)
+					if (didDrag && lastVal !== startVal) commit(lastVal)
 					return
 				}
-				const dx = me.clientX - startX
 				if (!dragged) {
-					if (Math.abs(dx) < 4) return
+					if (Math.abs(me.clientX - startX) < 4) return
 					dragged = true
+					isScrubbing.current = true
+					prevDocCursor = document.documentElement.style.cursor
+					document.documentElement.style.cursor = 'ew-resize'
 					try { pointerTarget.setPointerCapture?.(pointerId) } catch { /* ignore */ }
+					// Account for movement from startX across the threshold cleanly.
+					const initDx = me.clientX - startX
+					lastX = me.clientX
+					accumulatedSteps += initDx / (me.shiftKey ? 40 : 4)
+				} else {
+					const dx = me.clientX - lastX
+					lastX = me.clientX
+					accumulatedSteps += dx / (me.shiftKey ? 40 : 4)
 				}
-				const deltaSteps = Math.trunc(dx / 4)
-				const multiplier = me.shiftKey ? 0.1 : 1
-				const rawNext = startVal + deltaSteps * step * multiplier
-				const precision = Math.max(decimalPlaces(step) + (me.shiftKey ? 1 : 0), decimalPlaces(rawNext))
-				const next = clamp(Number(rawNext.toFixed(Math.min(12, precision))))
+				const next = snapAndClamp(startVal + Math.trunc(accumulatedSteps) * step)
 				if (next !== lastVal) {
 					lastVal = next
 					setValue(next)
@@ -233,7 +286,7 @@ const skipBlurCommit = useRef(false)
 				const didDrag = dragged
 				cleanup()
 				if (didDrag) {
-					commit(lastVal)
+					if (lastVal !== startVal) commit(lastVal)
 				} else if (target === inputRef.current) {
 					inputRef.current?.focus()
 					inputRef.current?.select()
@@ -241,13 +294,20 @@ const skipBlurCommit = useRef(false)
 			}
 
 			const onCancel = () => {
+				revertAndCleanup()
+			}
+
+			const onWindowBlur = () => {
+				const didDrag = dragged
 				cleanup()
+				if (didDrag && lastVal !== startVal) commit(lastVal)
 			}
 
 			window.addEventListener('pointermove', onMove)
 			window.addEventListener('pointerup', onUp)
 			window.addEventListener('pointercancel', onCancel)
-			window.addEventListener('blur', onCancel)
+			window.addEventListener('blur', onWindowBlur)
+			window.addEventListener('keydown', onScrubKeyDown)
 			pointerTarget.addEventListener('lostpointercapture', onCancel)
 		}
 		const stepValue = (direction: 1 | -1) => {
@@ -257,14 +317,25 @@ const skipBlurCommit = useRef(false)
 		}
 		const correctOnBlur = () => {
 			setIsFocused(false)
-if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
-			if (parsed == null) {
-				if (value != null) setRawValue(String(value))
-				else if (min != null) commit(min)
-				else setRawValue('')
+			if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
+			const currentRaw = inputRef.current?.value ?? rawValue
+			const currentParsed = isNumberText(currentRaw) ? Number(currentRaw) : null
+			if (currentParsed == null) {
+				if (committedValue.current != null) {
+					const prev = committedValue.current
+					const prevRaw = String(prev)
+					setValue(prev)
+					setRawValue(prevRaw)
+					syncFormState(prev)
+					if (value !== prev) props.input({ value: prev, rawValue: prevRaw, isValid: true })
+				} else if (min != null) {
+					commit(min)
+				} else {
+					setRawValue('')
+				}
 				return
 			}
-			commit(parsed)
+			commit(currentParsed)
 		}
 		// Blurred, a valid number shows with its prefix and suffix
 		// ("$60", "60bpm"). Focused, the input holds the bare number.
@@ -296,16 +367,18 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 			if (hasDoubledEnd) reportMisuse(host.current, 'double-end', 'z-number-input: both value-suffix and an end slot are set. Use one.')
 		}, [hasDoubledStart, hasDoubledEnd])
 
+		const isScrubbable = Boolean(props.canScrub && !isDisabled && !props.isReadOnly && !isFocused)
 		const fieldClass = ['field', resolveSizeClass(effectiveSize)]
 			.concat(props.kind && props.kind !== 'outline' ? [`is-${props.kind}`] : [])
 			.concat(hasStart ? ['has-start'] : [])
 			.concat(hasEnd ? ['has-end'] : [])
 			.concat(isFocused ? ['is-focused'] : [])
+			.concat(isScrubbable ? ['is-scrubbable'] : [])
 			.concat(isUserInvalid ? ['is-invalid'] : [])
 			.concat(isDisabled ? ['is-disabled'] : [])
 			.join(' ')
 
-		return <host shadowDom={{ delegatesFocus: true }}><div part="base" class={fieldClass} style={props.canScrub && !isDisabled && !props.isReadOnly ? 'cursor: ew-resize' : undefined} onpointerdown={onScrubPointerDown}>
+		return <host shadowDom={{ delegatesFocus: true }}><div part="base" class={fieldClass} onpointerdown={onScrubPointerDown}>
 			{props.hasStepperButtons && <button part="decrement" class="stepper" type="button" tabindex="-1" disabled={isDisabled || props.isReadOnly || (min != null && (parsed ?? value ?? min) <= min)} aria-label={t('decreaseValue')} onclick={() => stepValue(-1)}>−</button>}
 			<span class="adornment is-start" hidden={!hasStart} inert={isDisabled || undefined}><slot ref={startSlotRef} name="start" onslotchange={syncSlots} /></span>
 			<input
@@ -327,17 +400,45 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 				aria-label={accessibleName}
 				aria-describedby={describedBy(descriptionText, errorText)}
 				aria-invalid={isUserInvalid ? 'true' : undefined}
-				onfocus={(e: any) => { setIsFocused(true); e.target.select() }}
+				onfocus={(e: any) => { committedValue.current = value ?? null; setIsFocused(true); e.target.select() }}
 				onblur={correctOnBlur}
-				onkeydown={(e: KeyboardEvent) => { if (e.key === 'ArrowUp') { e.preventDefault(); stepValue(1) } if (e.key === 'ArrowDown') { e.preventDefault(); stepValue(-1) } 
-	if (props.shouldBlurOnEscape && e.key === 'Escape' && !e.isComposing) {
-		e.preventDefault()
-		e.stopPropagation()
-		skipBlurCommit.current = true
-		setRawValue(value == null ? '' : String(value))
-		inputRef.current?.blur()
-	}
-}}
+				onkeydown={(e: KeyboardEvent) => {
+					if (e.key === 'ArrowUp') { e.preventDefault(); stepValue(1); return }
+					if (e.key === 'ArrowDown') { e.preventDefault(); stepValue(-1); return }
+					if (e.key === 'Enter' && !e.isComposing && !isDisabled && !props.isReadOnly) {
+						const currentRaw = inputRef.current?.value ?? rawValue
+						const currentParsed = isNumberText(currentRaw) ? Number(currentRaw) : null
+						if (currentParsed != null) {
+							commit(currentParsed)
+						} else if (committedValue.current != null) {
+							const prev = committedValue.current
+							const prevRaw = String(prev)
+							setValue(prev)
+							setRawValue(prevRaw)
+							if (inputRef.current) inputRef.current.value = prevRaw
+							syncFormState(prev)
+							if (value !== prev) props.input({ value: prev, rawValue: prevRaw, isValid: true })
+						}
+						if (props.shouldBlurOnEnter) {
+							skipBlurCommit.current = true
+							inputRef.current?.blur()
+						}
+						return
+					}
+					if (props.shouldBlurOnEscape && e.key === 'Escape' && !e.isComposing) {
+						e.preventDefault()
+						e.stopPropagation()
+						skipBlurCommit.current = true
+						const prev = committedValue.current
+						const prevRaw = prev == null ? '' : String(prev)
+						const hadChanged = (value ?? null) !== prev || (inputRef.current?.value ?? rawValue) !== prevRaw
+						setValue((prev ?? undefined) as any)
+						setRawValue(prevRaw)
+						if (inputRef.current) inputRef.current.value = prevRaw
+						if (hadChanged) props.input({ value: prev, rawValue: prevRaw, isValid: prev != null })
+						inputRef.current?.blur()
+					}
+				}}
 				oninput={(e: any) => { e.stopPropagation(); const next = e.target.value; setRawValue(next); const numeric = isNumberText(next) ? Number(next) : null; if (numeric != null) setValue(numeric); const valid = numeric != null && (min == null || numeric >= min) && (max == null || numeric <= max); props.input({ value: numeric, rawValue: next, isValid: valid }) }}
 			/>
 			<span class="adornment is-end" hidden={!hasEnd} inert={isDisabled || undefined}><slot ref={endSlotRef} name="end" onslotchange={syncSlots} /></span>
@@ -367,7 +468,8 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 			isInline: { type: Boolean, reflect: true },
 			isBorderless: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-shouldBlurOnEscape: { type: Boolean, reflect: true },
+			shouldBlurOnEnter: { type: Boolean, reflect: true },
+			shouldBlurOnEscape: { type: Boolean, reflect: true },
 			input: event<{ value: number | null; rawValue: string; isValid: boolean }>({ bubbles: true, composed: true }),
 			change: event<{ value: number }>({ bubbles: true, composed: true })
 		},

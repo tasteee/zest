@@ -268,7 +268,7 @@ export const ZInput = c(
 		const [value, setValue] = useProp<string>('value')
 		const defaultValue = useRef(value ?? '')
 		const committedValue = useRef(value ?? '')
-const skipBlurCommit = useRef(false)
+		const skipBlurCommit = useRef(false)
 		const [isFocused, setIsFocused] = useState(false)
 		const [isRevealed, setIsRevealed] = useState(false)
 		const [hasStart, setHasStart] = useState(false)
@@ -348,19 +348,33 @@ const skipBlurCommit = useRef(false)
 						aria-describedby={describedBy(descriptionText, errorText)}
 						aria-invalid={isUserInvalid ? 'true' : undefined}
 						onfocus={() => { committedValue.current = value ?? ''; setIsFocused(true) }}
-onkeydown={(e: KeyboardEvent) => {
-	if (!props.shouldBlurOnEscape || e.key !== 'Escape' || e.isComposing) return
-	e.preventDefault()
-	e.stopPropagation()
-	skipBlurCommit.current = true
-	const prev = committedValue.current
-	setValue(prev)
-	if (inputRef.current) inputRef.current.value = prev
-	inputRef.current?.blur()
-}}
+						onkeydown={(e: KeyboardEvent) => {
+							if (e.key === 'Enter' && !e.isComposing && !isDisabled && !props.isReadOnly) {
+								const next = inputRef.current?.value ?? value ?? ''
+								if (next !== committedValue.current) {
+									committedValue.current = next
+									props.change({ value: next })
+								}
+								if (props.shouldBlurOnEnter) {
+									skipBlurCommit.current = true
+									inputRef.current?.blur()
+								}
+								return
+							}
+							if (!props.shouldBlurOnEscape || e.key !== 'Escape' || e.isComposing) return
+							e.preventDefault()
+							e.stopPropagation()
+							skipBlurCommit.current = true
+							const prev = committedValue.current
+							const current = inputRef.current?.value ?? value ?? ''
+							setValue(prev)
+							if (inputRef.current) inputRef.current.value = prev
+							if (current !== prev) props.input({ value: prev })
+							inputRef.current?.blur()
+						}}
 						onblur={(e: Event) => {
 							setIsFocused(false)
-if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
+							if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 							// Read the control, not the render closure: a keystroke and a blur
 							// in the same task would otherwise compare against a stale value.
 							const next = (e.target as HTMLInputElement).value
@@ -452,7 +466,8 @@ if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
 			isRequired: { type: Boolean, reflect: true },
 			isInline: { type: Boolean, reflect: true },
 			isHidden: { type: Boolean, reflect: true },
-shouldBlurOnEscape: { type: Boolean, reflect: true },
+			shouldBlurOnEnter: { type: Boolean, reflect: true },
+			shouldBlurOnEscape: { type: Boolean, reflect: true },
 			input: event<{ value: string }>({ bubbles: true, composed: true }),
 			change: event<{ value: string }>({ bubbles: true, composed: true })
 		},

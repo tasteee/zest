@@ -363,7 +363,7 @@ undo a control the consumer disabled.
    accordion, menu/popover triggers.
 4. [x] **Docs and notes.** Update demos and `api-notes.json`. `check:docs`
    catches any misuse left in a demo.
-5. [ ] **Release 2.0.0** with a short "what changed" list (§6).
+5. [x] **Release 2.0.0** with a short "what changed" list (§6).
 
 ---
 
@@ -373,9 +373,8 @@ undo a control the consumer disabled.
   as Rules 26–27 (with amendments C1–C10 from [`proposals/slots-review.md`](./proposals/slots-review.md)).
   Implemented across `z-field`, `z-fieldset`, `z-input`, `z-tag-input`,
   `z-number-input`, `z-badge`, `z-chip`, and `z-slider`.
-- **Browser floor.** `:state()` custom-state selectors need Chromium 125.
-  `SUPPORT.md` says 117 and the README says 119. Raise the floor to 125 and
-  make both say the same.
+- **Browser floor.** Resolved. `SUPPORT.md` and `README.md` both specify
+  Chrome/Edge 125+, Safari 17.5+, and Firefox 129+.
 
 ---
 

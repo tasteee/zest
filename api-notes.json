@@ -5572,9 +5572,13 @@
 				"description": "Shows a live character counter (or length/maxlength when maxlength is set).",
 				"default": "false"
 			},
+			"should-blur-on-enter": {
+				"default": "false",
+				"description": "When set, pressing Enter commits the edit and blurs the input without emitting a duplicate change event."
+			},
 			"should-blur-on-escape": {
 				"default": "false",
-				"description": "On Escape, restore the text from the start of editing and blur without emitting a change event."
+				"description": "On Escape, restore the value from the start of editing (emitting a restoring input event if changed), skip change, and blur."
 			}
 		},
 		"events": {
@@ -5583,7 +5587,7 @@
 				"detail": "{ value: string }"
 			},
 			"change": {
-				"description": "Fired when the field loses focus after its value changed.",
+				"description": "Fired on Enter or blur when the value changed since focus or the last commit.",
 				"detail": "{ value: string }"
 			}
 		},
@@ -5594,14 +5598,14 @@
 		"keyboard": [
 			{
 				"keys": "Enter",
-				"action": "Submits the owning form."
+				"action": "Commits the current edit (emitting change if changed), blurs when should-blur-on-enter is set, and submits the owning form when inside one."
 			},
 			{
 				"keys": "Esc",
-				"action": "When should-blur-on-escape is set, restore the text from the start of editing and blur."
+				"action": "When should-blur-on-escape is set, restore the value from the start of editing, emit a restoring input event if changed, and blur. Otherwise lets Escape bubble."
 			}
 		],
-		"accessibility": "A native input with a visible label. Description and error text are linked with aria-describedby, and an error marks the field invalid. Use label, or wrap it in z-field.",
+		"accessibility": "A native input. Wrap it in z-field for a visible label, or name it directly with aria-label or aria-labelledby. Description and error text are linked with aria-describedby, and user-invalid state sets aria-invalid=\"true\".",
 		"cssParts": {
 			"base": "Outer bordered input container.",
 			"control": "Native `<input>` element.",
@@ -6757,20 +6761,24 @@
 				"default": "outline"
 			},
 			"can-scrub": {
-				"description": "Enables horizontal drag-to-scrub value adjustment (hold Shift for 0.1x fine precision).",
+				"description": "Enables horizontal drag-to-scrub value adjustment while unfocused (hold Shift for 10x finer pointer sensitivity on legal step increments).",
 				"default": "false"
+			},
+			"should-blur-on-enter": {
+				"default": "false",
+				"description": "When set, pressing Enter commits and snaps the edit and blurs without emitting a duplicate change event."
 			},
 			"should-blur-on-escape": {
 				"default": "false",
-				"description": "On Escape, discard incomplete numeric text and blur without committing or snapping the value."
+				"description": "On Escape, revert any valid or invalid edit to the pre-focus value (emitting a restoring input event if changed), skip change, and blur."
 			}
 		},
 		"events": {
 			"input": {
-				"description": "Null, rawValue: string, isValid: boolean }`."
+				"description": "Fired on every keystroke, scrub step, or revert. Detail: `{ value: number | null, rawValue: string, isValid: boolean }`."
 			},
 			"change": {
-				"description": "Fires after a blur correction or step action."
+				"description": "Fired on Enter, blur, step action, or scrub release when the committed numeric value changed."
 			}
 		},
 		"keyboard": [
@@ -6780,11 +6788,11 @@
 			},
 			{
 				"keys": "Enter",
-				"action": "Submits the owning form."
+				"action": "Commits and snaps the current value (emitting change if changed), blurs when should-blur-on-enter is set, and submits the owning form when inside one."
 			},
 			{
 				"keys": "Esc",
-				"action": "When should-blur-on-escape is set, blur without committing the edit."
+				"action": "Reverts an active scrub drag with no change. When should-blur-on-escape is set while editing, reverts to the pre-focus value and blurs."
 			}
 		],
 		"accessibility": "role=\"spinbutton\" on a native input, so arrow keys step the value. Description and error text are linked with aria-describedby.",
@@ -10503,7 +10511,7 @@
 				"action": "Inserts a line break. It never submits the form."
 			}
 		],
-		"accessibility": "A native textarea with a visible label. Description and error text are linked with aria-describedby.",
+		"accessibility": "A native textarea. Wrap it in z-field for a visible label, or name it directly with aria-label or aria-labelledby. Description and error text are linked with aria-describedby, and user-invalid state sets aria-invalid=\"true\".",
 		"guidance": [
 			{
 				"title": "Use for prose",
