@@ -43,7 +43,7 @@ export default defineConfig({
 			{
 				// Pre-bundle Atomico up front: discovering it mid-run makes Vite
 				// reload the page and drop whichever files were importing.
-				optimizeDeps: { include: ['atomico', 'atomico/jsx-runtime', 'atomico/jsx-dev-runtime', 'axe-core', 'marked', 'lowlight', 'highlight.js'] },
+				optimizeDeps: { include: ['atomico', 'atomico/jsx-runtime', 'atomico/jsx-dev-runtime', 'axe-core', 'marked', 'lowlight', 'highlight.js', 'react', 'react-dom/client'] },
 				test: {
 					name: 'browser',
 					include: ['src/_tests/browser/**/*.test.ts'],
