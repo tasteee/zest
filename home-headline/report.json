@@ -195,6 +195,21 @@
   ],
   "overflow": 0
  },
+ "accent-light": {
+  "color": "oklch(0.5 0.02 146)",
+  "bg": "oklch(0.966 0.006 146)",
+  "weight": "400",
+  "style": "normal",
+  "family": "\"Google Sans\", system-ui, sans-serif",
+  "size": "76px",
+  "contrast": 5.43,
+  "faces": [
+   "400",
+   "500",
+   "600",
+   "700"
+  ]
+ },
  "after-light-phone": {
   "h1": [
    "One design",
@@ -288,6 +303,21 @@
    "variables make it yours."
   ],
   "overflow": 0
+ },
+ "accent-dark": {
+  "color": "oklch(0.68 0.0137 146.4)",
+  "bg": "oklch(0.1609 0.0137 146.4)",
+  "weight": "400",
+  "style": "normal",
+  "family": "\"Google Sans\", system-ui, sans-serif",
+  "size": "76px",
+  "contrast": 6.77,
+  "faces": [
+   "400",
+   "500",
+   "600",
+   "700"
+  ]
  },
  "after-dark-phone": {
   "h1": [
