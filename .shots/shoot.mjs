@@ -25,7 +25,7 @@ const browser = await chromium.launch()
 const report = {}
 for (const theme of ['light', 'dark']) for (const dir of ['before', 'after']) {
 	site = dir
-	const ctx = await browser.newContext({ viewport: { width: 900, height: 600 }, deviceScaleFactor: 2, colorScheme: theme })
+	const ctx = await browser.newContext({ viewport: { width: 1000, height: 600 }, deviceScaleFactor: 2, colorScheme: theme })
 	const p = await ctx.newPage()
 	p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(dir, m.text()))
 	await p.goto(`http://localhost:4180/bar?dir=${dir}&theme=${theme}`)
@@ -34,17 +34,21 @@ for (const theme of ['light', 'dark']) for (const dir of ['before', 'after']) {
 	report[`${dir}-${theme}`] = await p.evaluate(() => [...document.querySelectorAll('.row')].map((r) => [...r.children].slice(1).map((e) => { const b = (e.shadowRoot.querySelector('[part~=base]') ?? e).getBoundingClientRect(); return [b.width, b.height].map((n) => +n.toFixed(2)).join('x') }).join(' ')))
 	await ctx.close()
 	const docs = await browser.newContext({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 1.5, colorScheme: theme, reducedMotion: 'reduce' })
-	for (const [name, path, tag] of [['blocks', '/blocks', 'z-theme-switcher'], ['home', '/', 'z-theme-switcher'], ['studio', '/studio', '.StudioDock'], ['docs', '/docs/elements/z-theme-switcher', 'z-theme-switcher[size="lg"]']]) {
+	await docs.addInitScript((t) => localStorage.setItem('zest-theme-preference', t), theme)
+	const SCENES = [
+		['blocks', '/blocks', async (d) => ({ x: 0, y: 0, width: 1200, height: 200 })],
+		['settings', '/docs/elements/z-theme-switcher', async (d) => { await d.locator('summary[aria-label="Settings"]').first().click(); await d.waitForTimeout(500); return { x: 700, y: 0, width: 500, height: 320 } }],
+		['studio', '/studio', async (d) => { const b = await d.locator('.StudioDock').first().boundingBox(); return { x: 150, y: Math.max(0, b.y - 15), width: 900, height: Math.min(80, 800 - b.y + 15) } }],
+		['docs', '/docs/elements/z-theme-switcher', async (d) => { const l = d.locator('z-theme-switcher[size="lg"]').first(); await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); await d.waitForTimeout(800); const b = await l.boundingBox(); return { x: 320, y: b.y - 110, width: 880, height: 220 } }]
+	]
+	for (const [name, path, frame] of SCENES) {
 		const d = await docs.newPage()
 		try {
 			await d.goto(`http://localhost:4180${path}`); await d.waitForTimeout(3000)
-			const all = d.locator(tag); report[`${dir}-${theme}-${name}`] = await all.evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height))
-			const el = all.first(); await el.waitFor({ timeout: 8000 }); if (name !== 'blocks') await el.evaluate((e) => e.scrollIntoView({ block: 'center' })); await d.waitForTimeout(1200)
-			const b = await el.boundingBox()
-			const h = name === 'blocks' ? 220 : 300
-			const y = Math.max(0, Math.min(800 - h, b.y + b.height / 2 - h / 2))
-			await d.screenshot({ path: `${out}/${name}-${dir}-${theme}.png`, clip: { x: 0, y: name === 'blocks' ? 0 : y, width: 1200, height: h } })
-		} catch (e) { console.log('MISS', name, dir, theme, String(e).slice(0, 300)); await d.screenshot({ path: `${out}/${name}-${dir}-${theme}.png` }) }
+			const clip = await frame(d)
+			report[`${dir}-${theme}-${name}`] = await d.locator('z-theme-switcher:visible').evaluateAll((l) => l.map((e) => (e.getAttribute('size') ?? 'md') + ' ' + (e.getAttribute('kind') ?? '') + ' ' + e.getBoundingClientRect().height))
+			await d.screenshot({ path: `${out}/${name}-${dir}-${theme}.png`, clip })
+		} catch (e) { console.log('MISS', name, dir, theme, String(e).slice(0, 300)) }
 		await d.close()
 	}
 	await docs.close()
