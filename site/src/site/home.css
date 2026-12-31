@@ -511,10 +511,6 @@
 		background: transparent;
 	}
 
-	.HeroCopy h1 br {
-		display: none;
-	}
-
 	.HeroInstall {
 		inline-size: 100%;
 	}
