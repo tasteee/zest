@@ -1,0 +1,316 @@
+{
+ "before-light-desktop": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them yours",
+   "with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-light-phone": {
+  "h1": [
+   "Web components",
+   "that look like",
+   "you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML",
+   "and has zero runtime dependencies. Use our",
+   "light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-light-w320": {
+  "h1": [
+   "Web",
+   "components",
+   "that look like",
+   "you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain",
+   "HTML and has zero runtime",
+   "dependencies. Use our light and dark",
+   "themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-light-w600": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-light-w768": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-light-w1024": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-dark-desktop": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them yours",
+   "with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-dark-phone": {
+  "h1": [
+   "Web components",
+   "that look like",
+   "you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML",
+   "and has zero runtime dependencies. Use our",
+   "light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-dark-w320": {
+  "h1": [
+   "Web",
+   "components",
+   "that look like",
+   "you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain",
+   "HTML and has zero runtime",
+   "dependencies. Use our light and dark",
+   "themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-dark-w600": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-dark-w768": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "before-dark-w1024": {
+  "h1": [
+   "Web components that",
+   "look like you built them."
+  ],
+  "lede": [
+   "Zest works with any framework or plain HTML and has zero runtime",
+   "dependencies. Use our light and dark themes as they are, or make them",
+   "yours with a few CSS variables."
+  ],
+  "overflow": 0
+ },
+ "after-light-desktop": {
+  "h1": [
+   "One design system.",
+   "Any framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few CSS",
+   "variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-light-phone": {
+  "h1": [
+   "One design",
+   "system. Any",
+   "framework,",
+   "or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same",
+   "components work in any JavaScript framework",
+   "or plain HTML. Zero runtime dependencies, and a",
+   "few CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-light-w320": {
+  "h1": [
+   "One design",
+   "system. Any",
+   "framework,",
+   "or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so",
+   "the same components work in any",
+   "JavaScript framework or plain HTML.",
+   "Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-light-w600": {
+  "h1": [
+   "One design system. Any",
+   "framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-light-w768": {
+  "h1": [
+   "One design system.",
+   "Any framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-light-w1024": {
+  "h1": [
+   "One design system.",
+   "Any framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-dark-desktop": {
+  "h1": [
+   "One design system.",
+   "Any framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few CSS",
+   "variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-dark-phone": {
+  "h1": [
+   "One design",
+   "system. Any",
+   "framework,",
+   "or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same",
+   "components work in any JavaScript framework",
+   "or plain HTML. Zero runtime dependencies, and a",
+   "few CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-dark-w320": {
+  "h1": [
+   "One design",
+   "system. Any",
+   "framework,",
+   "or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so",
+   "the same components work in any",
+   "JavaScript framework or plain HTML.",
+   "Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-dark-w600": {
+  "h1": [
+   "One design system. Any",
+   "framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-dark-w768": {
+  "h1": [
+   "One design system.",
+   "Any framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ },
+ "after-dark-w1024": {
+  "h1": [
+   "One design system.",
+   "Any framework, or none."
+  ],
+  "lede": [
+   "Zest is built from custom elements, so the same components work in any",
+   "JavaScript framework or plain HTML. Zero runtime dependencies, and a few",
+   "CSS variables make it yours."
+  ],
+  "overflow": 0
+ }
+}
