@@ -375,6 +375,11 @@ undo a control the consumer disabled.
   `z-number-input`, `z-badge`, `z-chip`, and `z-slider`.
 - **Browser floor.** Resolved. `SUPPORT.md` and `README.md` both specify
   Chrome/Edge 125+, Safari 17.5+, and Firefox 129+.
+- **Hooks a component overwrites (Rule 32).** Fixed in
+  `src/shared/toggle-styles.ts`. Still open: `z-dialog.tsx` and
+  `z-alert-dialog.tsx` assign `--z-dialog-width` and
+  `--z-alert-dialog-width` on their inner `.dialog` when `size` is set, so a
+  consumer's width is ignored.
 
 ---
 

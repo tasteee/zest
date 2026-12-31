@@ -118,9 +118,13 @@ describe('input and select treatments', () => {
 		expect(getComputedStyle(ghost).borderTopColor).toBe(transparent)
 		expect([outline, soft, ghost].map((trigger) => trigger.getBoundingClientRect().height)).toEqual([28, 28, 28])
 
+		// The arrow is what tells a ghost select apart from plain text, and touch
+		// has no hover to reveal it, so it shows at rest like in every other kind.
 		const chevron = ghost.querySelector('.chevron')!
-		expect(getComputedStyle(chevron).visibility).toBe('hidden')
-		expect(getComputedStyle(outline.querySelector('.chevron')!).visibility).toBe('visible')
+		const outlineChevron = outline.querySelector('.chevron')!
+		expect(getComputedStyle(chevron).visibility).toBe('visible')
+		expect(getComputedStyle(chevron).color).toBe(getComputedStyle(outlineChevron).color)
+		expect(getComputedStyle(outlineChevron).visibility).toBe('visible')
 		expect(getComputedStyle(soft.querySelector('.chevron')!).visibility).toBe('visible')
 
 		const combobox = page.getByRole('combobox', { name: 'Ghost' })
@@ -132,7 +136,7 @@ describe('input and select treatments', () => {
 		expect(getComputedStyle(chevron).visibility).toBe('visible')
 
 		await combobox.unhover()
-		expect(getComputedStyle(chevron).visibility).toBe('hidden')
+		expect(getComputedStyle(chevron).visibility).toBe('visible')
 		ghost.focus()
 		expect(getComputedStyle(chevron).visibility).toBe('visible')
 		await userEvent.keyboard('{Enter}')

@@ -19,6 +19,11 @@ export const ZToggleButtonGroupDoc = () => (
 			description="Add is-multiple to let people combine bold, italic and underline."
 		/>
 		<DocExample
+			demo="z-toggle-button-group/soften-the-selected-item"
+			title="Soften the selected item"
+			description="In a quiet toolbar, set the item's CSS properties on the group. The border keeps the selected item clear without relying on the tint alone."
+		/>
+		<DocExample
 			demo="z-toggle-button-group/persist-the-group-selection"
 			title="Read the group selection"
 			description="Read event.detail.value on change. With is-multiple, it contains an array of selected values. In single mode it holds the selected value or undefined."
