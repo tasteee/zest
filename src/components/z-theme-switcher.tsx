@@ -38,27 +38,27 @@ const styles = css`
 		display: inline-flex;
 		user-select: none;
 		-webkit-user-select: none;
+		/* The whole control, track included, is one --control-height-* step
+		   tall, so it lines up with a button or select of the same size (Rule
+		   22). The segments get what is left inside the track's inset and
+		   border. */
 		--switcher-height: var(--control-height-md);
+		--switcher-segment-height: calc(var(--switcher-height) - 2 * (var(--switcher-inset) + var(--control-border-width)));
 		--switcher-padding-inline: 0.75rem;
 		--switcher-font-size: var(--font-size-sm);
 		--switcher-icon-size: 0.9375rem;
 		--switcher-gap: 0.4375rem;
 		--switcher-inset: 3px;
 		--switcher-radius: var(--radius-lg);
-		--switcher-button-size: calc(var(--switcher-height) + var(--space-1));
 	}
 
 	:host([is-hidden]) {
 		display: none;
 	}
 
-	/* The whole control, track included, is --control-height-xs tall, so it
-	   lines up with an xs button or select (Rule 22). The segments get what is
-	   left inside the track's inset and border. */
 	:host([size='xs']) {
 		--switcher-inset: 2px;
-		--switcher-height: calc(var(--control-height-xs) - 2 * (var(--switcher-inset) + var(--control-border-width)));
-		--switcher-button-size: var(--control-height-xs);
+		--switcher-height: var(--control-height-xs);
 		--switcher-padding-inline: 0.4375rem;
 		--switcher-font-size: var(--font-size-xs);
 		--switcher-icon-size: 0.75rem;
@@ -117,7 +117,7 @@ const styles = css`
 		justify-content: center;
 		gap: var(--switcher-gap);
 		box-sizing: border-box;
-		height: var(--switcher-height);
+		height: var(--switcher-segment-height);
 		padding-inline: var(--switcher-padding-inline);
 		border: var(--control-border-width) solid transparent;
 		border-radius: calc(var(--z-theme-switcher-radius, var(--switcher-radius)) - var(--switcher-inset));
@@ -158,8 +158,8 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		width: var(--switcher-button-size);
-		height: var(--switcher-button-size);
+		width: var(--switcher-height);
+		height: var(--switcher-height);
 		border: var(--control-border-width) solid var(--z-theme-switcher-border-color, var(--border-default));
 		border-radius: var(--z-theme-switcher-radius, var(--switcher-radius));
 		background: var(--z-theme-switcher-bg, var(--control-surface));
