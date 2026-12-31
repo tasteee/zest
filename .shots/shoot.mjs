@@ -39,6 +39,15 @@ for (const dir of ['before', 'after']) for (const theme of ['light', 'dark']) {
 		p.on('pageerror', (e) => console.log(dir, name, String(e)))
 		await p.goto('http://localhost:4180/'); await p.waitForSelector('#hero-heading'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2500)
 		report[`${dir}-${theme}-${name}`] = await p.evaluate(lines)
+		if (name === 'desktop' && dir === 'after') {
+			report[`accent-${theme}`] = await p.evaluate(() => {
+				const px = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3) }
+				const lum = (c) => { const [r, g, b] = px(c).map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+				const em = getComputedStyle(document.querySelector('#hero-heading em')); const bg = getComputedStyle(document.body).backgroundColor
+				const [hi, lo] = [lum(em.color), lum(bg)].sort((a, b) => b - a)
+				return { color: em.color, bg, weight: em.fontWeight, style: em.fontStyle, family: em.fontFamily, size: em.fontSize, contrast: +((hi + 0.05) / (lo + 0.05)).toFixed(2), faces: [...document.fonts].filter((f) => f.status === 'loaded' && f.family.includes('Google Sans')).map((f) => f.weight) }
+			})
+		}
 		if (shoot) await p.screenshot({ path: `${out}/${dir}-${theme}-${name}.png` })
 		await ctx.close()
 	}
