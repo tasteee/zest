@@ -165,8 +165,21 @@
 	margin-block-start: var(--space-6);
 }
 
+/* Always its own line under the buttons. */
 .HeroInstall {
-	inline-size: min(17.5rem, 100%);
+	flex: 0 0 100%;
+	min-inline-size: 0;
+}
+
+/* Fit the command in any preset font. The minimum covers browsers without field-sizing. */
+.HeroInstall z-copy-field {
+	inline-size: fit-content;
+	min-inline-size: min(20rem, 100%);
+	max-inline-size: 100%;
+}
+
+.HeroInstall z-copy-field::part(control) {
+	field-sizing: content;
 }
 
 /* ── 2. Floating Live Component Dreamscape (clone-free) ───── */
@@ -510,7 +523,7 @@
 		background: transparent;
 	}
 
-	.HeroInstall {
+	.HeroInstall z-copy-field {
 		inline-size: 100%;
 	}
 

@@ -64,12 +64,12 @@
 		font-size: 1.65rem;
 	}
 	.HomeHero { padding-block: 2rem 0; }
-	.HeroCopy, .HeroActions, .HeroInstall { min-width: 0; }
+	.HeroCopy, .HeroActions { min-width: 0; }
 	.HeroCopy h1 br { display: revert; }
 	.HeroCopy h1 { font-size: clamp(3rem, 5.6vw, 5rem); }
 	.HeroActions { gap: var(--space-4); }
 	.HeroLede { max-width: 42ch; }
-	.HeroInstall { flex-basis: min(100%, 18rem); max-width: 100%; font: 500 .8rem var(--font-mono); }
+	.HeroInstall { font: 500 .8rem var(--font-mono); }
 	.HeroInstall z-copy-field::part(trigger) { padding-inline: .65rem; }
 	.HeroActions z-button { --z-button-padding-inline: clamp(.75rem, 1.55vw, 1.35rem); }
 	.HomeTextLink {
@@ -393,7 +393,7 @@
 	.DeskScene > svg { flex: none; width: 5rem; }
 	.DeskWindow .HeroCopy { padding: .85rem; }
 	.DeskWindow .HeroInstall { font-size: .7rem; }
-	.DeskWindow .HeroInstall z-copy-field::part(control) { padding-inline: .4rem; }
+	.DeskWindow .HeroInstall z-copy-field::part(control) { padding-inline: .25rem; }
 	.ShopPack { rotate: 2deg; font-size: .875rem; }
 	.ShopPack > div button { padding: 0 4%; }
 }
