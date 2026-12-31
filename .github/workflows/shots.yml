@@ -1,0 +1,26 @@
+name: Theme switcher screenshots (temporary)
+on:
+  push:
+    branches: [scratch/theme-switcher-shots]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        with:
+          playwright: 'true'
+      - run: |
+          pnpm build && cp -r dist /tmp/after && pnpm build:site
+          git checkout origin/main -- src/components/z-theme-switcher.tsx
+          pnpm exec vite build && node scripts/copy-fonts.mjs && cp -r dist /tmp/before
+      - run: node .shots/shoot.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: /tmp/shots
+          retention-days: 1
