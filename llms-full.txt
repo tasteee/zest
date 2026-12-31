@@ -4657,6 +4657,7 @@ Match the switcher size to adjacent controls in the header.
 
 ```html
 <z-row gap="4" does-wrap aligns-y="center">
+  <z-theme-switcher size="xs"></z-theme-switcher>
   <z-theme-switcher size="sm"></z-theme-switcher>
   <z-theme-switcher size="md"></z-theme-switcher>
   <z-theme-switcher size="lg"></z-theme-switcher>
@@ -4700,7 +4701,7 @@ showTheme()
 | `tone` | `tone` | `'primary' \| 'secondary' \| 'tertiary'` | `—` | Accent color of the active choice. |
 | `themes` | `themes` | `ThemePreferenceT[]` | `—` | Which choices to offer and in what order, from light, dark and system. Set it from JavaScript. |
 | `is-icon-only` | `isIconOnly` | `boolean` | `false` | Hides the text labels and shows only icons. |
-| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `—` | Control height and text size. |
+| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `—` | Control height and text size. xs is exactly as tall as an xs button or select. |
 | `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 
 ### Events
@@ -4713,7 +4714,7 @@ showTheme()
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `--z-theme-switcher-radius` | `var(--radius-lg)` | Outer border radius of the switcher. |
+| `--z-theme-switcher-radius` | `var(--radius-lg)` | Outer border radius of the switcher. Defaults to var(--radius-sm) at size xs. |
 | `--z-theme-switcher-bg` | `var(--control-surface)` | Resting background fill of the switcher. |
 | `--z-theme-switcher-border-color` | `var(--border-default)` | Outer border color of the switcher. |
 | `--z-theme-switcher-active-bg` | `var(--text-primary)` | Background and border color of the selected segment. |

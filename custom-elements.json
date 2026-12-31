@@ -25021,9 +25021,9 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
-              "description": "Control height and text size."
+              "description": "Control height and text size. xs is exactly as tall as an xs button or select."
             },
             {
               "kind": "field",
@@ -25071,9 +25071,9 @@
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'xs' | 'sm' | 'md' | 'lg'"
               },
-              "description": "Control height and text size."
+              "description": "Control height and text size. xs is exactly as tall as an xs button or select."
             },
             {
               "name": "is-hidden",
@@ -25097,7 +25097,7 @@
           "cssProperties": [
             {
               "name": "--z-theme-switcher-radius",
-              "description": "Outer border radius of the switcher.",
+              "description": "Outer border radius of the switcher. Defaults to var(--radius-sm) at size xs.",
               "default": "var(--radius-lg)"
             },
             {
