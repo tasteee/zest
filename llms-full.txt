@@ -4701,7 +4701,7 @@ showTheme()
 | `tone` | `tone` | `'primary' \| 'secondary' \| 'tertiary'` | `—` | Accent color of the active choice. |
 | `themes` | `themes` | `ThemePreferenceT[]` | `—` | Which choices to offer and in what order, from light, dark and system. Set it from JavaScript. |
 | `is-icon-only` | `isIconOnly` | `boolean` | `false` | Hides the text labels and shows only icons. |
-| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `—` | Control height and text size. xs is exactly as tall as an xs button or select. |
+| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `—` | Control height and text size. Each size is exactly as tall as a button or select of the same size. |
 | `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 
 ### Events
