@@ -16,7 +16,7 @@ jobs:
           playwright: 'true'
       - run: |
           pnpm build && pnpm build:site && cp -r site/dist /tmp/after
-          git checkout 101d549 -- site/src/site/Home.tsx
+          git checkout 101d549 -- site/src/site/Home.tsx site/src/site/home.css
           pnpm build:site && cp -r site/dist /tmp/before
       - run: node .shots/shoot.mjs
       - env:

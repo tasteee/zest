@@ -32,7 +32,7 @@ const browser = await chromium.launch()
 const report = {}
 for (const dir of ['before', 'after']) for (const theme of ['light', 'dark']) {
 	site = dir
-	for (const [name, width, height, shoot] of [['desktop', 1440, 900, 1], ['phone', 390, 844, 1], ['w320', 320, 700, 0], ['w600', 600, 800, 0], ['w768', 768, 900, 0], ['w1024', 1024, 800, 0]]) {
+	for (const [name, width, height, shoot] of [['desktop', 1440, 900, 1], ['phone', 390, 844, 1], ['w320', 320, 700, 0], ['w430', 430, 900, 0], ['w600', 600, 800, 0], ['w768', 768, 900, 0], ['w1024', 1024, 800, 0]]) {
 		const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: name === 'phone' ? 2 : 1, colorScheme: theme, reducedMotion: 'reduce' })
 		await ctx.addInitScript((t) => localStorage.setItem('zest-theme-preference', t), theme)
 		const p = await ctx.newPage()
@@ -42,6 +42,15 @@ for (const dir of ['before', 'after']) for (const theme of ['light', 'dark']) {
 		if (shoot) await p.screenshot({ path: `${out}/${dir}-${theme}-${name}.png` })
 		await ctx.close()
 	}
+}
+for (const dir of ['before', 'after']) for (const preset of ['artcraft', 'posthog', 'gumroad', 'teenage-engineering']) for (const width of [390, 630, 660]) {
+	site = dir
+	const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
+	await ctx.addInitScript((v) => localStorage.setItem('zest-preset-preference', v), preset)
+	const p = await ctx.newPage()
+	await p.goto('http://localhost:4180/'); await p.waitForSelector('#hero-heading'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200)
+	report[`${dir}-preset-${preset}-${width}`] = await p.evaluate(() => { const b = document.querySelector('#hero-heading').getBoundingClientRect(); return [document.documentElement.dataset.zestPreset, document.querySelector('#hero-heading').innerText, b.width, b.height] })
+	await ctx.close()
 }
 writeFileSync(`${out}/report.json`, JSON.stringify(report, null, 1)); console.log(JSON.stringify(report, null, 1))
 await browser.close(); server.close()
