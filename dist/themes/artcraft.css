@@ -1,0 +1,94 @@
+/*
+ * ArtCraft · https://getartcraft.com/
+ * Load after ink.css or tokens.css. Optional fonts: fonts/artcraft.css.
+ * Layout and content stay with the application. The same components carry
+ * the print rules, section typography and catalog geometry in either mode.
+ */
+
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Geist";
+	--base-mono-font-family: "Geist Mono";
+	--font-heading-weight: 650;
+	--font-heading-tracking-scale: 0.54;
+	--font-heading-tracking: -0.03em;
+	--line-height-heading: 1.1;
+	--line-height-normal: 1.5;
+	--line-height-relaxed: 1.5;
+	--font-metadata-tracking: 0.04em;
+	--font-metadata-transform: none;
+	--font-metadata-size: var(--font-size-xs);
+
+	--base-radius: 6px;
+	--control-border-width: 1px;
+	--control-surface: var(--surface-page);
+	--card-surface: var(--surface-default);
+	--card-shadow: none;
+	--shadow-card: none;
+	--shadow-overlay: none;
+	--shadow-modal: none;
+	--focus-ring-offset: 2px;
+	--icon-stroke-width: 1.75;
+
+	--z-badge-radius: var(--radius-sm);
+	--z-chip-radius: var(--radius-md);
+	--z-button-radius: var(--radius-md);
+	--z-table-header-bg: var(--surface-default);
+	--z-bento-grid-gap: var(--control-border-width);
+	--z-bento-grid-bg: var(--border-default);
+	--z-bento-item-radius: 0px;
+	--z-bento-item-border-color: transparent;
+	--z-bento-item-bg: var(--surface-page);
+}
+
+/* Studio · carbon and precision blue */
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #0e0f12;
+	--color-neutral-1: #17191e;
+	--color-neutral-2: #1f2229;
+	--color-neutral-3: #282c34;
+	--color-neutral-4: #444955;
+	--color-neutral-5: #858b97;
+	--color-neutral-6: #8e939e;
+	--color-neutral-7: #c4c8d0;
+	--color-neutral-8: #f4f4f5;
+	--color-neutral-9: var(--color-neutral-8);
+
+	--base-accent-primary: #3b82f6;
+	--accent-secondary: #83b4ff;
+	--accent-tertiary: #71c9c4;
+	--on-accent: #fff;
+	--on-neutral: var(--color-neutral-0);
+	--status-success: #62c299;
+	--status-warning: #f59e0b;
+	--status-danger: #ef4444;
+	--surface-selection: #20447d;
+	--text-selection: var(--color-neutral-8);
+}
+
+/* Editorial · paper and ink, with cobalt for secondary actions */
+[data-theme="light"] {
+	--color-neutral-0: #f6f4ef;
+	--color-neutral-1: #efece6;
+	--color-neutral-2: #e8e5dd;
+	--color-neutral-3: #dcd8ce;
+	--color-neutral-4: #b6b2a8;
+	--color-neutral-5: #6c6861;
+	--color-neutral-6: #5c5a54;
+	--color-neutral-7: #383732;
+	--color-neutral-8: #141413;
+	--color-neutral-9: var(--color-neutral-8);
+
+	--base-accent-primary: var(--color-neutral-8);
+	--accent-secondary: #2563eb;
+	--accent-tertiary: #116961;
+	--on-accent: var(--color-neutral-0);
+	--on-neutral: var(--color-neutral-0);
+	--status-success: #256c4e;
+	--status-warning: #b45309;
+	--status-danger: #b91c1c;
+	--surface-selection: #ccdcfa;
+	--text-selection: var(--color-neutral-8);
+}
