@@ -27,6 +27,7 @@ version and a prior deprecation. See `SUPPORT.md`.
 - Per-theme font stylesheets at `@tasteee/zest/fonts/<preset>.css` (including `ink.css`) and `@tasteee/zest/fonts/presets.css`.
 - `should-blur-on-enter` and `should-blur-on-escape` on `z-input` and `z-number-input`.
 - `size="xs|sm|md|lg"` on `z-tabs`, read from the shared `--control-height-*` scale so a tab list lines up with buttons and inputs. The default `md` list is now exactly as tall as an `md` button.
+- `size="xs"` on `z-theme-switcher`, for both kinds. The whole control is exactly as tall as an `xs` button or select, so it lines up in a compact bar.
 - `size="xs"` on `z-switch`. A switch that inherited `xs` from a group used the `sm` track; it now has its own.
 - `size="xs|sm|md|lg"` on `z-color-picker`, `is-hidden` on `z-box` / `z-row` / `z-column` / `z-grid`, and `top-bar` / `right-bar` / `bottom-bar` slots on `z-chassis`.
 - Packed-package bundle registration regression test (`pnpm test:bundle`), run in both CI and the release workflow.

@@ -10556,8 +10556,9 @@
 		"summary": "Switches the page between light, dark and system themes.",
 		"props": {
 			"size": {
-				"description": "Control height and text size.",
+				"description": "Control height and text size. xs is exactly as tall as an xs button or select.",
 				"values": [
+					"xs",
 					"sm",
 					"md",
 					"lg"
@@ -10615,7 +10616,7 @@
 		},
 		"cssProperties": {
 			"--z-theme-switcher-radius": {
-				"description": "Outer border radius of the switcher.",
+				"description": "Outer border radius of the switcher. Defaults to var(--radius-sm) at size xs.",
 				"default": "var(--radius-lg)"
 			},
 			"--z-theme-switcher-bg": {
