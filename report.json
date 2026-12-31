@@ -1,0 +1,362 @@
+{
+ "before-light": {
+  "bars": [
+   {
+    "switcher": 40,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 40,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 36,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 36,
+    "select": 24,
+    "button": 24
+   }
+  ],
+  "sizes": {
+   "default xs segmented": [
+    48,
+    28
+   ],
+   "default xs icon": [
+    44,
+    28
+   ],
+   "default sm segmented": [
+    40,
+    32
+   ],
+   "default sm icon": [
+    36,
+    32
+   ],
+   "default md segmented": [
+    48,
+    40
+   ],
+   "default md icon": [
+    44,
+    40
+   ],
+   "default lg segmented": [
+    56,
+    48
+   ],
+   "default lg icon": [
+    52,
+    48
+   ],
+   "compact xs segmented": [
+    38,
+    24
+   ],
+   "compact xs icon": [
+    34,
+    24
+   ],
+   "compact sm segmented": [
+    36,
+    28
+   ],
+   "compact sm icon": [
+    32,
+    28
+   ],
+   "compact md segmented": [
+    38,
+    30
+   ],
+   "compact md icon": [
+    34,
+    30
+   ],
+   "compact lg segmented": [
+    48,
+    40
+   ],
+   "compact lg icon": [
+    44,
+    40
+   ]
+  }
+ },
+ "after-light": {
+  "bars": [
+   {
+    "switcher": 28,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 28,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 28,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 24,
+    "select": 24,
+    "button": 24
+   }
+  ],
+  "sizes": {
+   "default xs segmented": [
+    28,
+    28
+   ],
+   "default xs icon": [
+    28,
+    28
+   ],
+   "default sm segmented": [
+    40,
+    32
+   ],
+   "default sm icon": [
+    36,
+    32
+   ],
+   "default md segmented": [
+    48,
+    40
+   ],
+   "default md icon": [
+    44,
+    40
+   ],
+   "default lg segmented": [
+    56,
+    48
+   ],
+   "default lg icon": [
+    52,
+    48
+   ],
+   "compact xs segmented": [
+    24,
+    24
+   ],
+   "compact xs icon": [
+    24,
+    24
+   ],
+   "compact sm segmented": [
+    36,
+    28
+   ],
+   "compact sm icon": [
+    32,
+    28
+   ],
+   "compact md segmented": [
+    38,
+    30
+   ],
+   "compact md icon": [
+    34,
+    30
+   ],
+   "compact lg segmented": [
+    48,
+    40
+   ],
+   "compact lg icon": [
+    44,
+    40
+   ]
+  }
+ },
+ "before-dark": {
+  "bars": [
+   {
+    "switcher": 40,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 40,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 36,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 36,
+    "select": 24,
+    "button": 24
+   }
+  ],
+  "sizes": {
+   "default xs segmented": [
+    48,
+    28
+   ],
+   "default xs icon": [
+    44,
+    28
+   ],
+   "default sm segmented": [
+    40,
+    32
+   ],
+   "default sm icon": [
+    36,
+    32
+   ],
+   "default md segmented": [
+    48,
+    40
+   ],
+   "default md icon": [
+    44,
+    40
+   ],
+   "default lg segmented": [
+    56,
+    48
+   ],
+   "default lg icon": [
+    52,
+    48
+   ],
+   "compact xs segmented": [
+    38,
+    24
+   ],
+   "compact xs icon": [
+    34,
+    24
+   ],
+   "compact sm segmented": [
+    36,
+    28
+   ],
+   "compact sm icon": [
+    32,
+    28
+   ],
+   "compact md segmented": [
+    38,
+    30
+   ],
+   "compact md icon": [
+    34,
+    30
+   ],
+   "compact lg segmented": [
+    48,
+    40
+   ],
+   "compact lg icon": [
+    44,
+    40
+   ]
+  }
+ },
+ "after-dark": {
+  "bars": [
+   {
+    "switcher": 28,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 28,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 28,
+    "select": 28,
+    "button": 28
+   },
+   {
+    "switcher": 24,
+    "select": 24,
+    "button": 24
+   }
+  ],
+  "sizes": {
+   "default xs segmented": [
+    28,
+    28
+   ],
+   "default xs icon": [
+    28,
+    28
+   ],
+   "default sm segmented": [
+    40,
+    32
+   ],
+   "default sm icon": [
+    36,
+    32
+   ],
+   "default md segmented": [
+    48,
+    40
+   ],
+   "default md icon": [
+    44,
+    40
+   ],
+   "default lg segmented": [
+    56,
+    48
+   ],
+   "default lg icon": [
+    52,
+    48
+   ],
+   "compact xs segmented": [
+    24,
+    24
+   ],
+   "compact xs icon": [
+    24,
+    24
+   ],
+   "compact sm segmented": [
+    36,
+    28
+   ],
+   "compact sm icon": [
+    32,
+    28
+   ],
+   "compact md segmented": [
+    38,
+    30
+   ],
+   "compact md icon": [
+    34,
+    30
+   ],
+   "compact lg segmented": [
+    48,
+    40
+   ],
+   "compact lg icon": [
+    44,
+    40
+   ]
+  }
+ }
+}
