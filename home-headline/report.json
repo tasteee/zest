@@ -199,8 +199,8 @@
   "h1": [
    "One design",
    "system.",
-   "Any framework, or",
-   "none."
+   "Any framework,",
+   "or none."
   ],
   "lede": [
    "Zest is built from custom elements, so the same",
@@ -215,8 +215,8 @@
    "One design",
    "system.",
    "Any",
-   "framework, or",
-   "none."
+   "framework,",
+   "or none."
   ],
   "lede": [
    "Zest is built from custom elements, so",
@@ -230,8 +230,8 @@
  "after-light-w430": {
   "h1": [
    "One design system.",
-   "Any framework, or",
-   "none."
+   "Any framework,",
+   "or none."
   ],
   "lede": [
    "Zest is built from custom elements, so the same",
@@ -293,8 +293,8 @@
   "h1": [
    "One design",
    "system.",
-   "Any framework, or",
-   "none."
+   "Any framework,",
+   "or none."
   ],
   "lede": [
    "Zest is built from custom elements, so the same",
@@ -309,8 +309,8 @@
    "One design",
    "system.",
    "Any",
-   "framework, or",
-   "none."
+   "framework,",
+   "or none."
   ],
   "lede": [
    "Zest is built from custom elements, so",
@@ -324,8 +324,8 @@
  "after-dark-w430": {
   "h1": [
    "One design system.",
-   "Any framework, or",
-   "none."
+   "Any framework,",
+   "or none."
   ],
   "lede": [
    "Zest is built from custom elements, so the same",
@@ -370,149 +370,5 @@
    "CSS variables make it yours."
   ],
   "overflow": 0
- },
- "before-preset-artcraft-390": [
-  "artcraft",
-  "Web components.\nYour brand.",
-  358,
-  77.78125
- ],
- "before-preset-artcraft-630": [
-  "artcraft",
-  "Web components.\nYour brand.",
-  592.21875,
-  125.65625
- ],
- "before-preset-artcraft-660": [
-  "artcraft",
-  "Web components.\nYour brand.",
-  620.40625,
-  131.65625
- ],
- "before-preset-posthog-390": [
-  "posthog",
-  "Your UI,\nyour rules.",
-  304.4375,
-  76.4375
- ],
- "before-preset-posthog-630": [
-  "posthog",
-  "Your UI,\nyour rules.",
-  502.5625,
-  123.46875
- ],
- "before-preset-posthog-660": [
-  "posthog",
-  "Your UI,\nyour rules.",
-  526.65625,
-  129.34375
- ],
- "before-preset-gumroad-390": [
-  "gumroad",
-  "Make it\nyours.",
-  336.53125,
-  105.25
- ],
- "before-preset-gumroad-630": [
-  "gumroad",
-  "Make it\nyours.",
-  556.6875,
-  105.25
- ],
- "before-preset-gumroad-660": [
-  "gumroad",
-  "Make it\nyours.",
-  583.1875,
-  105.25
- ],
- "before-preset-teenage-engineering-390": [
-  "teenage-engineering",
-  "component\nsampler.",
-  358,
-  76.4375
- ],
- "before-preset-teenage-engineering-630": [
-  "teenage-engineering",
-  "component\nsampler.",
-  592.21875,
-  123.46875
- ],
- "before-preset-teenage-engineering-660": [
-  "teenage-engineering",
-  "component\nsampler.",
-  620.40625,
-  129.34375
- ],
- "after-preset-artcraft-390": [
-  "artcraft",
-  "Web components.\nYour brand.",
-  358,
-  77.78125
- ],
- "after-preset-artcraft-630": [
-  "artcraft",
-  "Web components.\nYour brand.",
-  592.21875,
-  125.65625
- ],
- "after-preset-artcraft-660": [
-  "artcraft",
-  "Web components.\nYour brand.",
-  620.40625,
-  131.65625
- ],
- "after-preset-posthog-390": [
-  "posthog",
-  "Your UI,\nyour rules.",
-  304.4375,
-  76.4375
- ],
- "after-preset-posthog-630": [
-  "posthog",
-  "Your UI,\nyour rules.",
-  502.5625,
-  123.46875
- ],
- "after-preset-posthog-660": [
-  "posthog",
-  "Your UI,\nyour rules.",
-  526.65625,
-  129.34375
- ],
- "after-preset-gumroad-390": [
-  "gumroad",
-  "Make it\nyours.",
-  336.53125,
-  105.25
- ],
- "after-preset-gumroad-630": [
-  "gumroad",
-  "Make it\nyours.",
-  556.6875,
-  105.25
- ],
- "after-preset-gumroad-660": [
-  "gumroad",
-  "Make it\nyours.",
-  583.1875,
-  105.25
- ],
- "after-preset-teenage-engineering-390": [
-  "teenage-engineering",
-  "component\nsampler.",
-  358,
-  76.4375
- ],
- "after-preset-teenage-engineering-630": [
-  "teenage-engineering",
-  "component\nsampler.",
-  592.21875,
-  123.46875
- ],
- "after-preset-teenage-engineering-660": [
-  "teenage-engineering",
-  "component\nsampler.",
-  620.40625,
-  129.34375
- ]
+ }
 }
