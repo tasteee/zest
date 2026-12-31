@@ -43,7 +43,7 @@ for (const dir of ['before', 'after']) for (const theme of ['light', 'dark']) {
 		await ctx.close()
 	}
 }
-for (const dir of ['before', 'after']) for (const preset of ['artcraft', 'posthog', 'gumroad', 'teenage-engineering']) for (const width of [390, 630, 660]) {
+for (const dir of ['before', 'after']) for (const preset of []) for (const width of [390, 630, 660]) {
 	site = dir
 	const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
 	await ctx.addInitScript((v) => localStorage.setItem('zest-preset-preference', v), preset)
