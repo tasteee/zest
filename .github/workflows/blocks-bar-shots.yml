@@ -1,0 +1,28 @@
+name: Blocks bar screenshots (temporary)
+on:
+  push:
+    branches: [assets/blocks-bar-xs]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        with:
+          playwright: 'true'
+      - run: |
+          pnpm build
+          pnpm build:site && cp -r site/dist /tmp/after
+          git checkout origin/main -- site/src/blocks/BlocksShell.tsx
+          grep -c 'z-theme-switcher size="sm"' site/src/blocks/BlocksShell.tsx
+          pnpm --filter @tasteee/zest-site exec vite build && cp -r site/dist /tmp/before
+          git checkout HEAD -- site/src/blocks/BlocksShell.tsx
+      - run: node .shots/shoot.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .shots && git commit -q -m "Screenshots of the Blocks bar" && git push
