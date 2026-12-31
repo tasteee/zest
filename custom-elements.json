@@ -19663,7 +19663,7 @@
               "type": {
                 "text": "'outline' | 'filled' | 'subtle' | 'soft' | 'ghost'"
               },
-              "description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost."
+              "description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost. Ghost has no resting fill or border; its dropdown arrow always shows."
             },
             {
               "kind": "field",
@@ -19793,7 +19793,7 @@
               "type": {
                 "text": "'outline' | 'filled' | 'subtle' | 'soft' | 'ghost'"
               },
-              "description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost."
+              "description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost. Ghost has no resting fill or border; its dropdown arrow always shows."
             },
             {
               "name": "size",

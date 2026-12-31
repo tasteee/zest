@@ -54,7 +54,8 @@ copy.
 - A group that acts as one control is one tab stop (Rule 23): roving
   tabindex, arrows move and never press; inside a toolbar the toolbar owns it.
 - Ghost controls use fill for interaction (Rule 25): hover, press, and open
-  or focused editing states keep the border transparent.
+  or focused editing states keep the border transparent. A dropdown arrow
+  shows at rest, never only on hover.
 - Tints never rotate hue (Rule 24): mix against `transparent` in oklch, or
   against an opaque neutral in oklab.
 - One slot vocabulary (Rule 26): row-edge and field-region slots use only
@@ -77,7 +78,8 @@ copy.
   `header`, `title`, `description`, `body`, `footer`, `label`, `icon`,
   `option`, `row`, `cell`, `close`), documented in `api-notes.json`.
 - Component tokens & stacking layers (Rule 32): `--z-<component>-*` is
-  reserved exclusively for documented consumer component tokens; floating
+  reserved exclusively for documented consumer component tokens. A component
+  reads its own hooks and never assigns them inside its shadow root. Floating
   z-index stacking uses `--layer-*` (`toolbar`, `menu`, `overlay`, `toast`).
 - Structural identity dials & surfaces (Rule 33): flat defaults via
   `--control-surface`, `--control-border-width`, `--card-surface`,

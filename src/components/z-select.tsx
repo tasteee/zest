@@ -242,10 +242,6 @@ const styles = css`
 		fill: none;
 	}
 
-	.trigger.is-ghost:not(:hover, :focus-visible, .is-open) .chevron {
-		visibility: hidden;
-	}
-
 	.trigger.is-open .chevron {
 		transform: rotate(180deg);
 		color: var(--tone);
