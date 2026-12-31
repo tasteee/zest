@@ -7,15 +7,22 @@ version and a prior deprecation. See `SUPPORT.md`.
 
 ## [Unreleased]
 
+### Added
+
+- `is-hoverable` on `z-tooltip` keeps the tooltip open while the pointer rests on it, as WCAG 1.4.13 (AA) asks for.
+
 ### Changed
 
 - `z-theme-switcher` is now exactly as tall as a `z-button` of the same size at `sm`, `md` and `lg`, for both kinds, as it already was at `xs`. The segmented kind gets 8px shorter (`sm` 40px to 32px, `md` 48px to 40px, `lg` 56px to 48px) and the icon kind 4px smaller. `md` is the default, so a switcher with no `size` shrinks too.
 - `z-select kind="ghost"` always shows its dropdown arrow. It was hidden until hover or focus, which left an empty gap and showed nothing on touch. Hide it with `z-select::part(icon) { display: none }`.
+- The pointer now passes through a `z-tooltip`, and the tooltip closes as soon as the pointer leaves its trigger. It no longer blocks what is under it. This default does not meet the hoverable part of WCAG 1.4.13 (AA); set `is-hoverable` where you need it.
 
 ### Fixed
 
 - The `--z-toggle-button-*` properties now win on `z-toggle-button-group` items for every kind, tone and size. Eight of them were overwritten inside the item.
 - A pressed `kind="soft"` item in a `z-toggle-button-group` no longer has a label in the color of its own fill. Pressed items without a tone are readable in the ArtCraft dark, Gumroad light and PostHog light themes.
+- Escape dismisses a `z-tooltip` that the pointer opened, also when focus is elsewhere.
+- Moving between neighboring tooltips opens the next one without the delay. Passing over a trigger whose tooltip never opened no longer makes the next one pop up at once.
 
 ## [2.0.0-rc.3] - 2026-12-30
 

@@ -9705,7 +9705,7 @@ Plain content. Keep the heading and description as real text, and give any actio
 
 ### Position a hint
 
-Hover or focus a trigger. If the tooltip would run off screen, it flips or shifts to stay visible. Give icon buttons an aria-label.
+Hover or focus a trigger. If the tooltip would run off screen, it flips or shifts to stay visible. The pointer passes through it, so it never blocks what is under it. Give icon buttons an aria-label.
 
 ```html
 <z-column gap="5" aligns-x="center">
@@ -9746,6 +9746,7 @@ Hover or focus a trigger. If the tooltip would run off screen, it flips or shift
 | `content` | `content` | `string` | `—` | Tooltip text (required; no content = no tooltip). |
 | `open-delay` | `openDelay` | `number` | `150` | Milliseconds the pointer must rest on the trigger before the tooltip opens. (range: 0–…) |
 | `does-hide-arrow` | `doesHideArrow` | `boolean` | `false` | Hides the arrow that points at the trigger. |
+| `is-hoverable` | `isHoverable` | `boolean` | `false` | Keeps the tooltip open while the pointer rests on it, as WCAG 1.4.13 (AA) asks for. It can then cover and block what is under it. Off by default. |
 | `is-disabled` | `isDisabled` | `boolean` | `false` | Blocks interaction, dims the element, and removes it from the keyboard focus order. |
 
 ### Slots
@@ -9753,7 +9754,7 @@ Hover or focus a trigger. If the tooltip would run off screen, it flips or shift
 | Slot | Description |
 | --- | --- |
 | `(default)` | The element the tooltip describes. |
-| `content` | Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop. |
+| `content` | Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) shown instead of the plain-text content prop. Display only: set content too, because that is the text screen readers get. |
 
 ### CSS Custom Properties
 
@@ -9782,11 +9783,13 @@ Hover or focus a trigger. If the tooltip would run off screen, it flips or shift
 
 ### Accessibility
 
-Forwards content as `aria-description` on the trigger, renders a `role="tooltip"` top-layer popover that remains open when hovered (WCAG 1.4.13), and dismisses on Escape or focus out.
+Forwards content as `aria-description` on the trigger and renders a `role="tooltip"` top-layer popover. Escape dismisses it, also when the pointer opened it and focus is elsewhere. By default the pointer passes through it and it closes when the pointer leaves the trigger, which does not meet the hoverable part of WCAG 1.4.13 (AA); people who use a screen magnifier may not reach the end of a long tip. Keep tips to a few words, keep needed text on the page, or set `is-hoverable`.
 
 ### Guidance
 
 - **Accessibility:** It opens on focus as well as hover, but it cannot replace an accessible name on an icon-only button.
+
+- **Something to read or use:** A tooltip is a label. Use z-hover-card for a preview people move onto, and z-popover for links, buttons or text worth copying.
 
 ---
 
@@ -18605,6 +18608,20 @@ shown with a fill, an inset hairline, or both, never with a shadow:
   `outline` and `ghost`; `z-card` supports `kind="outline | filled | subtle | elevated"`
   and `z-surface` applies `--shadow-card` on `is-elevated`.
 
+### Rule 34 — A tooltip is a label, not a surface
+
+`z-tooltip` describes its trigger and nothing more.
+
+- The pointer passes through it. It never covers or blocks what is under it,
+  and it closes when the pointer leaves the trigger.
+- Escape dismisses it, however it was opened, without taking the key from the
+  page.
+- Its content is display only. A preview that people move onto is a
+  `z-hover-card`; links, buttons and text worth copying go in a `z-popover`.
+- WCAG 1.4.13 (AA) asks that hover content can itself be hovered. The default
+  does not meet that part, by decision. `is-hoverable` opts in, and then the
+  tooltip can block what is under it.
+
 ---
 
 ## 6. Accessibility is a system invariant
@@ -18788,3 +18805,4 @@ component.
 | Rule 33 flat selection | 2026-12-30 | The active pill in `z-tabs` cast a shadow inside its track. |
 | Rule 25 identifying icons show at rest | 2026-12-31 | The ghost `z-select` hid its arrow until hover, which left a gap and showed nothing on touch. |
 | Rule 32 hooks are read, never assigned | 2026-12-31 | Toggle group items overwrote eight documented hooks, so a consumer's value was ignored. |
+| 34 A tooltip is a label, not a surface | 2026-12-31 | A tooltip stayed open under the pointer and blocked the control beneath it. The hoverable part of WCAG 1.4.13 becomes the `is-hoverable` opt-in. |

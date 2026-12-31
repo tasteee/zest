@@ -86,6 +86,9 @@ copy.
   `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, plus opt-in
   `filled` / `subtle` / `elevated` surface variants. Only floating surfaces cast
   a shadow; selection uses fill and an inset hairline.
+- A tooltip is a label, not a surface (Rule 34): the pointer passes through
+  it, leaving the trigger closes it, Escape dismisses it, and `is-hoverable`
+  is the opt-in for WCAG 1.4.13.
 
 ## Checklist for every change
 
