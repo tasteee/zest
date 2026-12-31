@@ -46,7 +46,9 @@ const styles = css`
 			opacity var(--motion-fast),
 			border-color var(--motion-fast),
 			background-color var(--motion-fast),
-			color var(--motion-fast);
+			color var(--motion-fast),
+			scale var(--motion-fast) var(--ease-enter),
+			border-radius var(--motion-fast) var(--ease-move);
 	}
 
 	button.is-full-width {
@@ -61,9 +63,14 @@ const styles = css`
 	/* sizes: each sets --button-height, which both the height and the
 	   square is-icon width read, so is-icon tracks whichever size is active. */
 
+	button {
+		--button-radius: var(--z-button-radius, var(--radius-md));
+		border-radius: var(--button-radius);
+	}
+
 	button.is-xs {
 		--button-height: var(--control-height-xs);
-		border-radius: var(--z-button-radius, var(--radius-sm));
+		--button-radius: var(--z-button-radius, var(--radius-sm));
 		height: var(--button-height);
 		padding-inline: var(--z-button-padding-inline, var(--space-2-5));
 		font-size: var(--font-size-xs);
@@ -71,7 +78,6 @@ const styles = css`
 
 	button.is-sm {
 		--button-height: var(--control-height-sm);
-		border-radius: var(--z-button-radius, var(--radius-md));
 		height: var(--button-height);
 		padding-inline: var(--z-button-padding-inline, var(--space-3-5));
 		font-size: var(--font-size-sm);
@@ -79,7 +85,6 @@ const styles = css`
 
 	button.is-md {
 		--button-height: var(--control-height-md);
-		border-radius: var(--z-button-radius, var(--radius-md));
 		height: var(--button-height);
 		padding-inline: var(--z-button-padding-inline, var(--space-4));
 		font-size: var(--font-size-sm);
@@ -87,7 +92,6 @@ const styles = css`
 
 	button.is-lg {
 		--button-height: var(--control-height-lg);
-		border-radius: var(--z-button-radius, var(--radius-md));
 		height: var(--button-height);
 		padding-inline: var(--z-button-padding-inline, var(--space-6));
 		font-size: var(--font-size-md);
@@ -253,7 +257,17 @@ const styles = css`
 		box-shadow: none;
 	}
 
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		button:enabled:hover:not(:active) {
+			scale: var(--z-button-hover-scale, none);
+		}
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
+		button:enabled:active {
+			border-radius: var(--z-button-press-radius, var(--button-radius));
+		}
+
 		button:is(.is-solid, .is-outline):active {
 			translate: var(--z-button-press-offset, none);
 		}

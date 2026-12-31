@@ -264,7 +264,10 @@ describe('token contract', () => {
 	})
 
 	it('theme presets stay inert (custom properties only) and declare both dark and light palettes', () => {
-		expect(themePresetFiles.map((file) => basename(file)).sort()).toEqual(['artcraft.css', 'gumroad.css', 'posthog.css', 'teenage-engineering.css'])
+		expect(themePresetFiles.map((file) => basename(file)).sort()).toEqual([
+			'artcraft.css', 'gumroad.css', 'material-expressive.css', 'posthog.css',
+			'spotify.css', 'stripe.css', 'teenage-engineering.css', 'vercel.css'
+		])
 		for (const file of themePresetFiles) {
 			const stripped = (text.get(file) ?? '').replace(/\/\*[\s\S]*?\*\//g, '')
 			expect(stripped, `${file} must not contain element selectors`).not.toMatch(/(^|\})\s*(html|body|button|input|label|::)/m)

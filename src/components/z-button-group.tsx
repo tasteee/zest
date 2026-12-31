@@ -24,6 +24,9 @@ const styles = css`
 
 	::slotted(*) {
 		--z-button-radius: 0;
+		/* Joined controls keep their shared edges during interaction. */
+		--z-button-hover-scale: initial;
+		--z-button-press-radius: initial;
 		flex-shrink: 0;
 	}
 

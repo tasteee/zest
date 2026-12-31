@@ -16,6 +16,7 @@ const tokensPath = join(root, 'src', 'tokens.css')
 // stylesheets are generated from this table so apps load only the families
 // their chosen theme needs.
 const FONT_FAMILIES = {
+	'Roboto Flex': 'family=Roboto+Flex:wght@400..900',
 	'Google Sans': 'family=Google+Sans:wght@400;500;600;700',
 	'DM Mono': 'family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500',
 	'DM Serif Display': 'family=DM+Serif+Display',
@@ -99,10 +100,11 @@ const buildInkResetFromTokens = (presetSources) => {
 	// unset. Clear them at every preset boundary, including nested previews.
 	const properties = (css) => [...css.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1])
 	const defaults = new Set(properties(stripped))
-	const extras = new Set(presetSources.flatMap(properties).filter((name) => !defaults.has(name)))
+	const authored = new Set(presetSources.flatMap(properties))
+	const extras = [...authored].filter((name) => !defaults.has(name))
 	const parts = []
-	if (extras.size) {
-		const resets = [...extras].map((name) => name + ': initial;')
+	if (extras.length) {
+		const resets = extras.map((name) => name + ': initial;')
 		parts.push('[data-zest-preset] {\n\t' + resets.join('\n\t') + '\n}')
 	}
 	for (const [, rawSel, body] of blocks) {
@@ -110,6 +112,11 @@ const buildInkResetFromTokens = (presetSources) => {
 		const trimmed = body.trim()
 		if (!trimmed) continue
 		if (sel === ':where(:root)') {
+			// Structural tokens such as weight and motion have Ink defaults. A
+			// nested preview must not inherit the outer brand's overrides.
+			const resets = trimmed.split(';').map((line) => line.trim())
+				.filter((line) => authored.has(line.split(':')[0]))
+			parts.push(':where([data-zest-preset]) [data-zest-preset] {\n\t' + resets.join(';\n\t') + ';\n}')
 			parts.push(
 				`[data-zest-preset="ink"],\n[data-zest-preset="ink"] [data-theme]:not([data-zest-preset]),\n[data-zest-preset="ink"] [data-zest-scope]:not([data-zest-preset]) {\n\t${trimmed.replace(/\n\s*/g, '\n\t')}\n}`
 			)

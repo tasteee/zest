@@ -1,0 +1,102 @@
+/* Independent Spotify study. Load after ink.css or tokens.css. See DESIGN.md. */
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "DM Sans";
+	--base-mono-font-family: "DM Mono";
+	--font-heading-weight: 850;
+	--font-heading-tracking-scale: 0.85;
+	--font-weight-medium: 650;
+	--font-weight-semibold: 750;
+	--font-weight-bold: 800;
+	--line-height-heading: 1.14;
+	--line-height-normal: 1.45;
+	--line-height-relaxed: 1.55;
+	--font-metadata-transform: none;
+	--font-metadata-tracking: normal;
+
+	--base-spacing: 0.2625rem;
+	--base-radius: 10px;
+	--card-surface: var(--surface-default);
+	--card-shadow: none;
+	--control-surface: var(--surface-subtle);
+	--focus-ring-offset: 3px;
+	--icon-stroke-width: 2.25;
+	--motion-fast: 80ms;
+	--motion-base: 160ms;
+	--on-neutral: var(--color-neutral-0);
+	--text-selection: var(--text-strong);
+
+	--z-card-border-color: transparent;
+	--z-card-radius: 8px;
+	--z-sidebar-border-color: transparent;
+	--z-sidebar-gap: var(--space-2);
+	--z-button-radius: var(--radius-full);
+	--z-button-hover-scale: 1.04;
+	--z-button-group-radius: var(--radius-full);
+	--z-badge-radius: 4px;
+	--z-input-radius: var(--radius-full);
+	--z-select-radius: var(--radius-full);
+	--z-combobox-radius: var(--radius-full);
+	--z-table-header-bg: var(--surface-default);
+	--z-table-border-color: transparent;
+	--z-table-row-hover-bg: var(--surface-subtle);
+	--z-slider-thumb-size: 0.875rem;
+	--z-progress-height: 4px;
+	--z-meter-height: 4px;
+	--z-bento-item-bg: var(--surface-default);
+	--z-bento-item-border-color: transparent;
+	--z-bento-grid-gap: var(--space-2);
+	--z-image-radius: 6px;
+}
+
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #000000;
+	--color-neutral-1: #121212;
+	--color-neutral-2: #242424;
+	--color-neutral-3: #373737;
+	--color-neutral-4: #727272;
+	--color-neutral-5: #a7a7a7;
+	--color-neutral-6: #b3b3b3;
+	--color-neutral-7: #dedede;
+	--color-neutral-8: #ffffff;
+	--color-neutral-9: #ffffff;
+
+	--base-accent-primary: #1ed760;
+	--accent-secondary: #70dda5;
+	--accent-tertiary: #c6abff;
+	--on-accent: #000000;
+	--status-success: #62e6a1;
+	--status-warning: #ffcc68;
+	--status-danger: #ff887d;
+	--surface-selection: #164e30;
+	--shadow-card: 0 6px 18px #0006;
+	--shadow-overlay: 0 8px 24px #0009;
+	--shadow-modal: 0 16px 48px #000b;
+}
+
+[data-theme="light"] {
+	--color-neutral-0: #ededed;
+	--color-neutral-1: #ffffff;
+	--color-neutral-2: #e2e2e2;
+	--color-neutral-3: #cccccc;
+	--color-neutral-4: #878787;
+	--color-neutral-5: #626262;
+	--color-neutral-6: #505050;
+	--color-neutral-7: #303030;
+	--color-neutral-8: #121212;
+	--color-neutral-9: #000000;
+
+	--base-accent-primary: #006b32;
+	--accent-secondary: #005d42;
+	--accent-tertiary: #6736af;
+	--on-accent: #ffffff;
+	--status-success: #006b32;
+	--status-warning: #804700;
+	--status-danger: #b3261e;
+	--surface-selection: #b5f2ca;
+	--shadow-card: 0 4px 16px #0002;
+	--shadow-overlay: 0 8px 24px #0003;
+	--shadow-modal: 0 16px 48px #0004;
+}

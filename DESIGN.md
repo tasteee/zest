@@ -198,6 +198,38 @@ The site loads `themes/presets.css` and `fonts/presets.css` for runtime changes.
 
 ---
 
+### Four interface studies
+
+These independent Zest presets share the same Fieldline dashboard, blocks and elements. The references informed the choices below. The token values are Zest adaptations. Each file in `src/themes` contains its complete palette and component settings. Use the preset ID for both the theme sheet and optional font sheet.
+
+#### Stripe (`stripe`)
+
+**Observed.** The checkout and billing examples on [Stripe](https://stripe.com/) separate totals, chart marks and form groups with cool hairlines. [Docs](https://docs.stripe.com/) uses compact semibold actions, quiet blue-grey navigation and white search fields. The [Elements appearance guide](https://docs.stripe.com/elements/appearance-api) distinguishes selected, focused and invalid states and shows light and Night treatments.
+
+**Applied.** Inter and IBM Plex Mono, navy text, shallow 6px controls, indigo actions and a tight shadow under white panels. A tinted table header, short meter and small tags keep numbers prominent. The dark study uses ink-blue layers and lighter periwinkle. Both use an accent focus ring and 150ms transitions.
+
+#### Spotify (`spotify`)
+
+**Observed.** The [web player](https://open.spotify.com/) layers #121212 panels and charcoal fields on black. Heavy headings sit above softer grey captions. The search and login controls are pills. Login grew to 1.04 times its resting size on hover. The [developer guidelines](https://developer.spotify.com/documentation/design) distinguish brand marks and type from the surrounding interface.
+
+**Applied.** DM Sans supplies the heavy weights. Green identifies actions and selection, with a black label on bright green in dark mode and white on deep green in the invented light mode. Open rows, borderless panels, slim tracks and generous gaps keep the hierarchy clear. Hover enlarges enabled buttons without shifting their neighbours.
+
+#### Material 3 Expressive (`material-expressive`)
+
+**Observed.** [Material](https://m3.material.io/) clusters rounded tonal containers with small gutters. The [type scale](https://m3.material.io/styles/typography/overview) pairs baseline and emphasized styles. [Shape](https://m3.material.io/styles/shape/overview), [buttons](https://m3.material.io/components/buttons/guidelines) and [motion](https://m3.material.io/styles/motion/overview) connect shape changes to interaction and describe spring motion. [Google’s research](https://design.google/library/expressive-material-design-google-research) shows the importance of a clear focal action.
+
+**Applied.** Roboto Flex emphasizes headings and field labels against lavender or plum panels. Violet actions, berry highlights, teal data, wide tracks and closely grouped bento cells carry the hierarchy. Round buttons tighten to 8px corners on press. A short overshooting easing curve approximates a spring. Filled fields have a flatter bottom edge so they read differently from actions.
+
+#### Vercel (`vercel`)
+
+**Observed.** [Vercel](https://vercel.com/) and [Geist](https://vercel.com/geist/introduction) pair tightly tracked headings with precise small text. [Colors](https://vercel.com/geist/colors) and [materials](https://vercel.com/geist/materials) call for single hairlines and translucent elevation. In dark mode the [medium button](https://vercel.com/geist/button) used a 6px radius and changed from #ededed to #ccc over 150ms. The [focused input](https://vercel.com/geist/input) kept a neutral ring.
+
+**Applied.** Geist and Geist Mono, black or near-white actions, 6px controls, 12px panels and a continuous one-pixel bento grid. Blue is secondary. Flat resting cards leave elevation to floating panels. The light mode pairs white with off-white, the dark mode black with near-black.
+
+All four retain the shared height scale and compact mode. Button feedback uses the optional `--z-button-hover-scale` and `--z-button-press-radius` hooks. Joined edges, disabled controls and reduced motion keep their resting geometry. To compare them, open the Theming guide or choose a preset in Studio and change the color scheme.
+
+---
+
 ## 8. Design Do’s & Don’ts (Guardrails for Humans & AI Tools)
 
 ### Do

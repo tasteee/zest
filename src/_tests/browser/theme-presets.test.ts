@@ -5,6 +5,10 @@ import artcraft from '../../../dist/themes/artcraft.css?raw'
 import posthog from '../../../dist/themes/posthog.css?raw'
 import gumroad from '../../../dist/themes/gumroad.css?raw'
 import instrument from '../../../dist/themes/teenage-engineering.css?raw'
+import stripe from '../../../dist/themes/stripe.css?raw'
+import spotify from '../../../dist/themes/spotify.css?raw'
+import expressive from '../../../dist/themes/material-expressive.css?raw'
+import vercel from '../../../dist/themes/vercel.css?raw'
 
 const root = document.documentElement
 const part = (host: Element, name = 'base') =>
@@ -97,7 +101,66 @@ describe.each([
 	})
 })
 
+const luminance = (rgb: string) => {
+	const [r, g, b] = rgb.match(/\d+/g)!.map((channel) => {
+		const c = Number(channel) / 255
+		return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+	})
+	return r * 0.2126 + g * 0.7152 + b * 0.0722
+}
+
+const studies = [
+	{ id: 'stripe', css: stripe, font: 'Inter', light: '#f6f8fb', dark: '#0c1324', radius: '6px' },
+	{ id: 'spotify', css: spotify, font: 'DM Sans', light: '#ededed', dark: '#000000', radius: '9999px' },
+	{ id: 'material-expressive', css: expressive, font: 'Roboto Flex', light: '#fdf8ff', dark: '#15111e', radius: '24px' },
+	{ id: 'vercel', css: vercel, font: 'Geist', light: '#fafafa', dark: '#000000', radius: '6px' }
+]
+
+describe.each(studies)('$id study', ({ id, css, font, light, dark, radius }) => {
+	it.each(['standalone', 'scoped'])('keeps the shared height scale and readable actions (%s)', async (sheet) => {
+		if (sheet === 'scoped') root.setAttribute('data-zest-preset', id)
+		const wrapper = await mount(`
+			${sheet === 'standalone' ? '<style>' + css + '</style>' : ''}
+			<z-card>
+				<z-button tone="primary">Create</z-button>
+				<z-input aria-label="Title"></z-input>
+				<z-button is-disabled>Delete</z-button>
+			</z-card>
+			<div data-density="compact"><z-button>Filter</z-button><z-theme-switcher></z-theme-switcher></div>
+			<z-button-group><z-button>First</z-button><z-button>Last</z-button></z-button-group>
+		`)
+		const button = part(wrapper.querySelector('z-button')!, 'control')
+		for (const mode of ['light', 'dark']) {
+			root.setAttribute('data-theme', mode)
+			await settle(wrapper)
+			expect(button.getPropertyValue('--surface-page').trim()).toBe(mode === 'light' ? light : dark)
+			expect(button.getPropertyValue('--font-sans')).toContain(font)
+			expect(button.borderRadius).toBe(radius)
+			expect(button.height).toBe('40px')
+			expect(wrapper.querySelector('z-input')!.getBoundingClientRect().height).toBe(40)
+			for (const control of wrapper.querySelectorAll('[data-density] > *')) {
+				expect(control.getBoundingClientRect().height).toBe(30)
+			}
+			expect(wrapper.querySelector('[is-disabled]')!.shadowRoot!.querySelector('button')!.disabled).toBe(true)
+			const joined = part(wrapper.querySelector('z-button-group z-button')!, 'control')
+			expect(joined.getPropertyValue('--z-button-hover-scale').trim()).toBe('')
+			expect(joined.getPropertyValue('--z-button-press-radius').trim()).toBe('')
+			const [low, high] = [button.color, button.backgroundColor].map(luminance).sort((a, b) => a - b)
+			expect((high + 0.05) / (low + 0.05)).toBeGreaterThanOrEqual(4.5)
+		}
+	})
+})
+
 describe('Preset boundaries', () => {
+	it('resets structural overrides and interaction hooks on nested previews', async () => {
+		root.setAttribute('data-zest-preset', 'spotify')
+		const wrapper = await mount('<section data-zest-preset="artcraft"><z-button>Save</z-button></section>')
+		const button = part(wrapper.querySelector('z-button')!, 'control')
+		expect(button.fontWeight).toBe('600')
+		expect(button.getPropertyValue('--motion-fast').trim()).toBe('140ms')
+		expect(button.getPropertyValue('--z-button-hover-scale').trim()).toBe('')
+	})
+
 	it('resets press effects and bento rules when previewing a different brand', async () => {
 		root.setAttribute('data-zest-preset', 'gumroad')
 		const wrapper = await mount(`

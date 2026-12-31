@@ -1101,6 +1101,14 @@
 				"description": "Resting shadow of solid and outline buttons. Clears while pressed.",
 				"default": "none"
 			},
+			"--z-button-hover-scale": {
+				"description": "Scale for enabled buttons on pointer hover with motion enabled. Joined buttons retain their shape.",
+				"default": "none"
+			},
+			"--z-button-press-radius": {
+				"description": "Corner radius while an enabled button is pressed with motion enabled. Joined buttons retain their shape.",
+				"default": "var(--z-button-radius)"
+			},
 			"--z-button-press-offset": {
 				"description": "CSS translate value for pressed solid and outline buttons when motion is enabled.",
 				"default": "none"

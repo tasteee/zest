@@ -17,7 +17,7 @@ import {
 import '@app/docs/shell.css'
 import './home.css'
 import './artcraft.css'
-import { BrandHero } from './BrandHero'
+import { brandHeroes } from './BrandHero'
 
 const GITHUB_URL = 'https://github.com/tasteee/zest'
 const NPM_URL = 'https://www.npmjs.com/package/@tasteee/zest'
@@ -131,6 +131,7 @@ export const Home = () => {
 	const framework = useFramework()
 	const preset = usePreset()
 	const isArtCraft = preset === 'artcraft'
+	const BrandHero = brandHeroes[preset]
 	const [isSearchOpen, setIsSearchOpen] = useState(false)
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 	const sheetRef = useRef<HTMLElement>(null)
@@ -211,7 +212,7 @@ export const Home = () => {
 
 			<main className="HomeMain">
 				<section className="HomeHero" aria-labelledby="hero-heading">
-					{preset === 'ink' || isArtCraft ? (
+					{!BrandHero ? (
 						<>
 							<div className="HomeHeroGridBg" aria-hidden="true" />
 							<div className="HeroCopy">
@@ -241,7 +242,7 @@ export const Home = () => {
 								</figure>
 							)}
 						</>
-					) : <BrandHero preset={preset}>{actions}</BrandHero>}
+					) : <BrandHero>{actions}</BrandHero>}
 				</section>
 
 				<LiveComponentShowcase />

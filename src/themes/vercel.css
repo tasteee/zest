@@ -1,0 +1,97 @@
+/* Independent Vercel study. Load after ink.css or tokens.css. See DESIGN.md. */
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Geist";
+	--base-mono-font-family: "Geist Mono";
+	--font-heading-weight: 600;
+	--font-heading-tracking-scale: 1;
+	--font-heading-tracking: -0.045em;
+	--font-weight-semibold: 550;
+	--line-height-heading: 1.16;
+	--line-height-normal: 1.5;
+	--line-height-relaxed: 1.6;
+	--font-metadata-transform: none;
+	--font-metadata-tracking: -0.015em;
+
+	--base-radius: 8px;
+	--card-surface: var(--surface-default);
+	--card-shadow: none;
+	--control-surface: var(--surface-default);
+	--focus-ring-offset: 2px;
+	--icon-stroke-width: 1.6;
+	--motion-fast: 150ms;
+	--ease-enter: ease;
+	--text-selection: var(--text-strong);
+	--on-neutral: var(--color-neutral-0);
+
+	--z-card-radius: var(--radius-xl);
+	--z-menu-radius: var(--radius-xl);
+	--z-dialog-radius: var(--radius-xl);
+	--z-button-radius: 6px;
+	--z-checkbox-radius: 4px;
+	--z-badge-radius: var(--radius-full);
+	--z-field-gap: var(--space-1-5);
+	--z-table-header-bg: var(--surface-page);
+	--z-table-row-hover-bg: var(--surface-subtle);
+	--z-stat-gap: var(--space-0-5);
+	--z-progress-height: 5px;
+	--z-meter-height: 5px;
+	--z-chart-stroke-width: 1.5;
+	--z-bento-grid-gap: 1px;
+	--z-bento-grid-bg: var(--border-default);
+	--z-bento-item-bg: var(--surface-page);
+	--z-bento-item-border-color: transparent;
+	--z-bento-item-radius: 0px;
+}
+
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #000000;
+	--color-neutral-1: #0a0a0a;
+	--color-neutral-2: #191919;
+	--color-neutral-3: #292929;
+	--color-neutral-4: #525252;
+	--color-neutral-5: #949494;
+	--color-neutral-6: #a1a1a1;
+	--color-neutral-7: #cccccc;
+	--color-neutral-8: #ededed;
+	--color-neutral-9: #ffffff;
+
+	--base-accent-primary: #ededed;
+	--accent-secondary: #52a8ff;
+	--accent-tertiary: #c472fb;
+	--on-accent: #0a0a0a;
+	--status-success: #62c073;
+	--status-warning: #ffb224;
+	--status-danger: #ff7c84;
+	--surface-selection: #143761;
+	--shadow-card: 0 2px 4px #0006;
+	--shadow-overlay: 0 4px 12px #0008, 0 0 0 1px #ffffff0d;
+	--shadow-modal: 0 16px 40px #0009;
+}
+
+[data-theme="light"] {
+	--color-neutral-0: #fafafa;
+	--color-neutral-1: #ffffff;
+	--color-neutral-2: #f2f2f2;
+	--color-neutral-3: #e5e5e5;
+	--color-neutral-4: #a3a3a3;
+	--color-neutral-5: #707070;
+	--color-neutral-6: #666666;
+	--color-neutral-7: #444444;
+	--color-neutral-8: #171717;
+	--color-neutral-9: #000000;
+
+	--base-accent-primary: #171717;
+	--accent-secondary: #0062c7;
+	--accent-tertiary: #7836b6;
+	--on-accent: #ffffff;
+	--status-success: #137438;
+	--status-warning: #8a4b00;
+	--status-danger: #c12632;
+	--surface-selection: #cce4ff;
+	--shadow-card: 0 2px 4px #0000000a;
+	--shadow-overlay: 0 4px 12px #00000014, 0 0 0 1px #00000008;
+	--shadow-modal: 0 16px 40px #0000001f;
+}

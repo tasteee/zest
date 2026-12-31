@@ -30,7 +30,10 @@ describe('Theme Studio storage, DOM application, and CSS exporters', () => {
 	})
 
 	it('offers the current brands and ignores retired preset preferences', () => {
-		expect(THEME_PRESETS.map(({ id }) => id)).toEqual(['ink', 'artcraft', 'posthog', 'gumroad', 'teenage-engineering'])
+		expect(THEME_PRESETS.map(({ id }) => id)).toEqual([
+			'ink', 'artcraft', 'posthog', 'gumroad', 'teenage-engineering',
+			'stripe', 'spotify', 'material-expressive', 'vercel'
+		])
 		window.localStorage.setItem(PRESET_STORAGE_KEY, 'haze')
 		expect(readStoredPreset()).toBe('ink')
 		expect(generateThemeCss(DEFAULT_STUDIO_STATE)).not.toContain('/themes/')

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type ComponentType, type ReactNode } from 'react'
 import { Link } from 'wouter'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Square } from '@phosphor-icons/react'
 import type { PresetIdT } from '@app/docs/preset-storage'
@@ -158,7 +158,8 @@ const Instrument = ({ children }: { children: ReactNode }) => {
 	)
 }
 
-export const BrandHero = ({ preset, children }: { preset: PresetIdT, children: ReactNode }) => {
-	const View = { posthog: Desktop, gumroad: Storefront, 'teenage-engineering': Instrument, ink: null, artcraft: null }[preset]
-	return View && <View>{children}</View>
+export const brandHeroes: Partial<Record<PresetIdT, ComponentType<{ children: ReactNode }>>> = {
+	posthog: Desktop,
+	gumroad: Storefront,
+	'teenage-engineering': Instrument
 }

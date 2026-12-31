@@ -35,6 +35,34 @@ export const THEME_PRESETS = [
 		tagline: 'A modular instrument with molded keys and a signal-orange display.',
 		dials: 'Inter · IBM Plex Mono',
 		importPath: '@tasteee/zest/themes/teenage-engineering.css'
+	},
+	{
+		id: 'stripe',
+		name: 'Stripe',
+		tagline: 'Stripe-inspired indigo actions, crisp fields and cool white panels.',
+		dials: 'Inter · IBM Plex Mono',
+		importPath: '@tasteee/zest/themes/stripe.css'
+	},
+	{
+		id: 'spotify',
+		name: 'Spotify',
+		tagline: 'Spotify-inspired layered surfaces, heavy type and green pills.',
+		dials: 'DM Sans · DM Mono',
+		importPath: '@tasteee/zest/themes/spotify.css'
+	},
+	{
+		id: 'material-expressive',
+		name: 'M3 Expressive',
+		tagline: 'Inspired by Material 3 Expressive. Tonal groups and shape-shifting buttons.',
+		dials: 'Roboto Flex · DM Mono',
+		importPath: '@tasteee/zest/themes/material-expressive.css'
+	},
+	{
+		id: 'vercel',
+		name: 'Vercel',
+		tagline: 'Vercel-inspired hairlines, monochrome actions and precise type.',
+		dials: 'Geist · Geist Mono',
+		importPath: '@tasteee/zest/themes/vercel.css'
 	}
 ] as const
 

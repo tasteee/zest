@@ -215,7 +215,7 @@ export const Example = () => {
 
 Load overrides after ink.css. Set base values on :root. Add data-zest-scope to a container to recompute derived scales there. Use data-theme="light" or "dark" to switch palettes and data-density="compact" to reduce control heights.
 
-Ink is the default. For the ArtCraft brand, import @tasteee/zest/fonts/artcraft.css (optional), @tasteee/zest/ink.css, then @tasteee/zest/themes/artcraft.css. The other studies use the same import order with posthog, gumroad or teenage-engineering in place of artcraft. All presets support light and dark modes. For a switchable brand or a scoped preview, use @tasteee/zest/themes/presets.css instead of the standalone ArtCraft sheet and set data-zest-preset="artcraft" on the document or container.
+Ink is the default. For the ArtCraft brand, import @tasteee/zest/fonts/artcraft.css (optional), @tasteee/zest/ink.css, then @tasteee/zest/themes/artcraft.css. The other studies use the same import order with posthog, gumroad, teenage-engineering, stripe, spotify, material-expressive or vercel in place of artcraft. These are independent Zest studies. All presets support light and dark modes. For a switchable brand or a scoped preview, use @tasteee/zest/themes/presets.css instead of the standalone ArtCraft sheet and set data-zest-preset="artcraft" on the document or container.
 
 ```css
 :root {
@@ -3765,6 +3765,8 @@ Set type="submit" to submit the nearest form. The default type is button.
 | `--z-button-color` | `var(--on-accent)` | Resting text and icon color of the button. |
 | `--z-button-border-color` | `transparent` | Resting border color of the button. |
 | `--z-button-shadow` | `none` | Resting shadow of solid and outline buttons. Clears while pressed. |
+| `--z-button-hover-scale` | `none` | Scale for enabled buttons on pointer hover with motion enabled. Joined buttons retain their shape. |
+| `--z-button-press-radius` | `var(--z-button-radius)` | Corner radius while an enabled button is pressed with motion enabled. Joined buttons retain their shape. |
 | `--z-button-press-offset` | `none` | CSS translate value for pressed solid and outline buttons when motion is enabled. |
 | `--z-button-radius` | `var(--radius-md)` | Corner radius of the button. |
 | `--z-button-padding-inline` | `var(--space-4)` | Horizontal inner padding of the button. |

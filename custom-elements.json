@@ -2588,6 +2588,16 @@
               "default": "none"
             },
             {
+              "name": "--z-button-hover-scale",
+              "description": "Scale for enabled buttons on pointer hover with motion enabled. Joined buttons retain their shape.",
+              "default": "none"
+            },
+            {
+              "name": "--z-button-press-radius",
+              "description": "Corner radius while an enabled button is pressed with motion enabled. Joined buttons retain their shape.",
+              "default": "var(--z-button-radius)"
+            },
+            {
               "name": "--z-button-press-offset",
               "description": "CSS translate value for pressed solid and outline buttons when motion is enabled.",
               "default": "none"

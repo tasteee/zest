@@ -463,7 +463,7 @@ Without a bundler, add these tags to the document head:
 	guide('theming', 'Theming', 'Override global, scoped and component tokens.',
 		`Load overrides after ink.css. Set base values on :root. Add data-zest-scope to a container to recompute derived scales there. Use data-theme="light" or "dark" to switch palettes and data-density="compact" to reduce control heights.
 
-Ink is the default. For the ArtCraft brand, import @tasteee/zest/fonts/artcraft.css (optional), @tasteee/zest/ink.css, then @tasteee/zest/themes/artcraft.css. The other studies use the same import order with posthog, gumroad or teenage-engineering in place of artcraft. All presets support light and dark modes. For a switchable brand or a scoped preview, use @tasteee/zest/themes/presets.css instead of the standalone ArtCraft sheet and set data-zest-preset="artcraft" on the document or container.
+Ink is the default. For the ArtCraft brand, import @tasteee/zest/fonts/artcraft.css (optional), @tasteee/zest/ink.css, then @tasteee/zest/themes/artcraft.css. The other studies use the same import order with posthog, gumroad, teenage-engineering, stripe, spotify, material-expressive or vercel in place of artcraft. These are independent Zest studies. All presets support light and dark modes. For a switchable brand or a scoped preview, use @tasteee/zest/themes/presets.css instead of the standalone ArtCraft sheet and set data-zest-preset="artcraft" on the document or container.
 
 \`\`\`css
 :root {

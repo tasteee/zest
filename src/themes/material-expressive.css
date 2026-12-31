@@ -1,0 +1,114 @@
+/* Independent M3 Expressive study. Load after ink.css or tokens.css. See DESIGN.md. */
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Roboto Flex";
+	--base-mono-font-family: "DM Mono";
+	--font-heading-weight: 680;
+	--font-heading-tracking-scale: 0.42;
+	--font-weight-medium: 550;
+	--font-weight-semibold: 650;
+	--line-height-heading: 1.2;
+	--line-height-normal: 1.55;
+	--line-height-relaxed: 1.65;
+	--font-metadata-transform: none;
+	--font-metadata-tracking: 0.025em;
+
+	--base-spacing: 0.265625rem;
+	--base-radius: 20px;
+	--card-surface: var(--surface-default);
+	--card-shadow: none;
+	--control-surface: var(--surface-subtle);
+	--border-focus: var(--accent-primary);
+	--focus-ring-offset: 3px;
+	--icon-stroke-width: 2.25;
+	--motion-fast: 180ms;
+	--motion-base: 300ms;
+	--ease-enter: cubic-bezier(0.2, 0, 0, 1);
+	--ease-move: cubic-bezier(0.26, 1.38, 0.42, 1);
+	--text-selection: var(--text-strong);
+	--on-neutral: var(--color-neutral-0);
+
+	--z-table-row-hover-bg: color-mix(in oklab, var(--accent-primary) 8%, var(--surface-default));
+	--z-card-border-color: transparent;
+	--z-card-radius: var(--radius-xl);
+	--z-dialog-radius: 28px;
+	--z-button-radius: 1.5rem;
+	--z-button-press-radius: 0.5rem;
+	--z-button-group-radius: var(--radius-full);
+	--z-badge-radius: var(--radius-full);
+	--z-checkbox-radius: 4px;
+	--z-input-radius: 8px 8px 2px 2px;
+	--z-select-radius: 8px 8px 2px 2px;
+	--z-combobox-radius: 8px 8px 2px 2px;
+	--z-textarea-radius: 8px 8px 2px 2px;
+	--z-field-gap: var(--space-2);
+	--z-field-label-color: var(--accent-primary);
+	--z-sidebar-gap: var(--space-2);
+	--z-table-header-bg: var(--surface-subtle);
+	--z-table-border-color: color-mix(in oklab, var(--border-default) 58%, transparent);
+	--z-tabs-indicator-color: var(--accent-primary);
+	--z-progress-height: 10px;
+	--z-meter-height: 10px;
+	--z-meter-track: var(--surface-subtle);
+	--z-progress-track: var(--surface-subtle);
+	--z-slider-track-height: 12px;
+	--z-slider-thumb-size: 1.375rem;
+	--z-chart-stroke-width: 3;
+	--z-bento-grid-gap: var(--space-1);
+	--z-bento-item-radius: var(--radius-xs);
+	--z-bento-item-bg: var(--surface-default);
+	--z-bento-item-border-color: transparent;
+	--z-callout-radius: var(--radius-lg);
+}
+
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #15111e;
+	--color-neutral-1: #241f32;
+	--color-neutral-2: #352e49;
+	--color-neutral-3: #4e4661;
+	--color-neutral-4: #807493;
+	--color-neutral-5: #b1a7c3;
+	--color-neutral-6: #cec3df;
+	--color-neutral-7: #e1d9ed;
+	--color-neutral-8: #f3ebff;
+	--color-neutral-9: #ffffff;
+
+	--base-accent-primary: #cbb7ff;
+	--accent-secondary: #ffaeda;
+	--accent-tertiary: #6fdad1;
+	--on-accent: #29125b;
+	--status-success: #90dfa6;
+	--status-warning: #ffcb83;
+	--status-danger: #ffb4ab;
+	--surface-selection: #513e7b;
+	--shadow-card: 0 2px 6px #08031155;
+	--shadow-overlay: 0 4px 12px #08031166;
+	--shadow-modal: 0 10px 32px #08031180;
+}
+
+[data-theme="light"] {
+	--color-neutral-0: #fdf8ff;
+	--color-neutral-1: #f1ebff;
+	--color-neutral-2: #e7dffd;
+	--color-neutral-3: #d1c6e4;
+	--color-neutral-4: #9387a6;
+	--color-neutral-5: #685e77;
+	--color-neutral-6: #51475f;
+	--color-neutral-7: #403751;
+	--color-neutral-8: #251c36;
+	--color-neutral-9: #170f25;
+
+	--base-accent-primary: #5935bf;
+	--accent-secondary: #993268;
+	--accent-tertiary: #006762;
+	--on-accent: #ffffff;
+	--status-success: #186335;
+	--status-warning: #814900;
+	--status-danger: #b3261e;
+	--surface-selection: #ddcaff;
+	--shadow-card: 0 2px 6px #26113e1c;
+	--shadow-overlay: 0 3px 10px #26113e24;
+	--shadow-modal: 0 12px 28px #26113e30;
+}

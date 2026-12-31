@@ -27,12 +27,16 @@ export const Theming = () => (
 			Preview changes in <Link href={`~${import.meta.env.BASE_URL}studio`}>Theme Studio</Link> and export your settings as CSS or a Tailwind theme.
 		</z-callout>
 
-		<z-heading className="DocsHeading2" tag="h2" size="xs">One dashboard. Five identities.</z-heading>
+		<z-heading className="DocsHeading2" tag="h2" size="xs">One dashboard, nine presets</z-heading>
 		<z-text>
 			Ink is the default. Try the same dashboard with a brand inspired by{' '}
 			<a href="https://getartcraft.com/">ArtCraft</a>, <a href="https://posthog.com/">PostHog</a>,{' '}
-			<a href="https://gumroad.com/">Gumroad</a> or{' '}
-			<a href="https://teenage.engineering/products/ep-133">Teenage Engineering</a>.
+			<a href="https://gumroad.com/">Gumroad</a>,{' '}
+			<a href="https://teenage.engineering/products/ep-133">Teenage Engineering</a>,{' '}
+			<a href="https://docs.stripe.com/">Stripe</a>, <a href="https://open.spotify.com/">Spotify</a>,{' '}
+			<a href="https://m3.material.io/">Material 3 Expressive</a> or{' '}
+			<a href="https://vercel.com/geist/introduction">Vercel</a>.
+			These independent Zest studies have no affiliation with the brands.
 			Choose a preset to apply it across the site. Switch modes in Settings.
 		</z-text>
 		<ThemePresetsGallery />

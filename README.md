@@ -85,10 +85,14 @@ in place of the two ArtCraft imports. Set `data-zest-preset="artcraft"` on
 | [PostHog](https://posthog.com/) | `posthog.css` | Beveled buttons and desktop windows |
 | [Gumroad](https://gumroad.com/) | `gumroad.css` | Heavy outlines, offset shadows and press feedback |
 | [Teenage Engineering](https://teenage.engineering/products/ep-133) | `teenage-engineering.css` | Raised keys and modular instrument panels |
+| [Stripe](https://docs.stripe.com/) | `stripe.css` | Indigo actions, cool panels and crisp fields |
+| [Spotify](https://open.spotify.com/) | `spotify.css` | Bold type, layered surfaces and responsive pills |
+| [Material 3 Expressive](https://m3.material.io/) | `material-expressive.css` | Tonal groups, emphasized type and shape changes on press |
+| [Vercel](https://vercel.com/geist/introduction) | `vercel.css` | Geist type, monochrome actions and hairline grids |
 
-Use the filename without `.css` as the preset ID. The theme sheets style
-components. The homepage examples in `site/src/site/BrandHero.tsx` show
-how to pair each brand with a distinct layout and interaction.
+Use the filename without `.css` as the preset ID. These are independent
+Zest studies with no brand affiliation. See [design notes](DESIGN.md#four-interface-studies)
+for the references and how they translate to components.
 
 ### Bundle budgets
 
