@@ -689,6 +689,20 @@ shown with a fill, an inset hairline, or both, never with a shadow:
   `outline` and `ghost`; `z-card` supports `kind="outline | filled | subtle | elevated"`
   and `z-surface` applies `--shadow-card` on `is-elevated`.
 
+### Rule 34 — A tooltip is a label, not a surface
+
+`z-tooltip` describes its trigger and nothing more.
+
+- The pointer passes through it. It never covers or blocks what is under it,
+  and it closes when the pointer leaves the trigger.
+- Escape dismisses it, however it was opened, without taking the key from the
+  page.
+- Its content is display only. A preview that people move onto is a
+  `z-hover-card`; links, buttons and text worth copying go in a `z-popover`.
+- WCAG 1.4.13 (AA) asks that hover content can itself be hovered. The default
+  does not meet that part, by decision. `is-hoverable` opts in, and then the
+  tooltip can block what is under it.
+
 ---
 
 ## 6. Accessibility is a system invariant
@@ -872,3 +886,4 @@ component.
 | Rule 33 flat selection | 2026-12-30 | The active pill in `z-tabs` cast a shadow inside its track. |
 | Rule 25 identifying icons show at rest | 2026-12-31 | The ghost `z-select` hid its arrow until hover, which left a gap and showed nothing on touch. |
 | Rule 32 hooks are read, never assigned | 2026-12-31 | Toggle group items overwrote eight documented hooks, so a consumer's value was ignored. |
+| 34 A tooltip is a label, not a surface | 2026-12-31 | A tooltip stayed open under the pointer and blocked the control beneath it. The hoverable part of WCAG 1.4.13 becomes the `is-hoverable` opt-in. |

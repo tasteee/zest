@@ -26754,6 +26754,14 @@
             },
             {
               "kind": "field",
+              "name": "isHoverable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the tooltip open while the pointer rests on it, as WCAG 1.4.13 (AA) asks for. It can then cover and block what is under it. Off by default."
+            },
+            {
+              "kind": "field",
               "name": "isDisabled",
               "type": {
                 "text": "boolean"
@@ -26819,6 +26827,14 @@
               "description": "Hides the arrow that points at the trigger."
             },
             {
+              "name": "is-hoverable",
+              "fieldName": "isHoverable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the tooltip open while the pointer rests on it, as WCAG 1.4.13 (AA) asks for. It can then cover and block what is under it. Off by default."
+            },
+            {
               "name": "is-disabled",
               "fieldName": "isDisabled",
               "type": {
@@ -26835,7 +26851,7 @@
             },
             {
               "name": "content",
-              "description": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop."
+              "description": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) shown instead of the plain-text content prop. Display only: set content too, because that is the text screen readers get."
             }
           ],
           "cssProperties": [

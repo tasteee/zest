@@ -9,7 +9,7 @@ export const ZTooltipDoc = () => (
 		<DocExample
 			demo="z-tooltip/placements"
 			title="Position a hint"
-			description="Hover or focus a trigger. If the tooltip would run off screen, it flips or shifts to stay visible. Give icon buttons an aria-label."
+			description="Hover or focus a trigger. If the tooltip would run off screen, it flips or shifts to stay visible. The pointer passes through it, so it never blocks what is under it. Give icon buttons an aria-label."
 		/>
 	</ComponentDoc>
 )

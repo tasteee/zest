@@ -11498,11 +11498,15 @@
 			"does-hide-arrow": {
 				"description": "Hides the arrow that points at the trigger.",
 				"default": "false"
+			},
+			"is-hoverable": {
+				"description": "Keeps the tooltip open while the pointer rests on it, as WCAG 1.4.13 (AA) asks for. It can then cover and block what is under it. Off by default.",
+				"default": "false"
 			}
 		},
 		"slots": {
 			"default": "The element the tooltip describes.",
-			"content": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) overriding the plain-text content prop."
+			"content": "Optional rich tooltip content (such as formatted text or <z-kbd> shortcuts) shown instead of the plain-text content prop. Display only: set content too, because that is the text screen readers get."
 		},
 		"keyboard": [
 			{
@@ -11514,11 +11518,15 @@
 				"action": "Hides it."
 			}
 		],
-		"accessibility": "Forwards content as `aria-description` on the trigger, renders a `role=\"tooltip\"` top-layer popover that remains open when hovered (WCAG 1.4.13), and dismisses on Escape or focus out.",
+		"accessibility": "Forwards content as `aria-description` on the trigger and renders a `role=\"tooltip\"` top-layer popover. Escape dismisses it, also when the pointer opened it and focus is elsewhere. By default the pointer passes through it and it closes when the pointer leaves the trigger, which does not meet the hoverable part of WCAG 1.4.13 (AA); people who use a screen magnifier may not reach the end of a long tip. Keep tips to a few words, keep needed text on the page, or set `is-hoverable`.",
 		"guidance": [
 			{
 				"title": "Accessibility",
 				"text": "It opens on focus as well as hover, but it cannot replace an accessible name on an icon-only button."
+			},
+			{
+				"title": "Something to read or use",
+				"text": "A tooltip is a label. Use z-hover-card for a preview people move onto, and z-popover for links, buttons or text worth copying."
 			}
 		],
 		"cssParts": {

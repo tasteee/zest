@@ -832,7 +832,7 @@ const buildLlmsIndex = () => {
 		'## Optional',
 		'',
 		'- [Custom Elements Manifest](custom-elements.json): Machine-readable Custom Elements Manifest for all public elements.',
-		'- [Architecture Reference](llms/architecture.txt): Full Zest Field & Control Architecture specification (Rules 1–33).'
+		'- [Architecture Reference](llms/architecture.txt): Full Zest Field & Control Architecture specification (Rules 1–34).'
 	)
 
 	return lines.join('\n')

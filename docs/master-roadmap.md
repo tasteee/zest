@@ -14,7 +14,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **Modal focus trapping & `is-static` Escape fix:** Add `trapTab` to [`z-sheet`](../src/components/z-sheet.tsx), [`z-drawer`](../src/components/z-drawer.tsx), and [`z-alert-dialog`](../src/components/z-alert-dialog.tsx); make `oncancel` respect `is-static` on `z-dialog`, `z-sheet`, and `z-drawer`.
 - [x] **`z-command` combobox ARIA:** Add `role="combobox"`, `aria-controls`, `aria-expanded`, and `aria-activedescendant` to the search `<input>` in [`z-command.tsx`](../src/components/z-command.tsx#L314-L324).
 - [x] **`z-nav-menu` overlay & keyboard overhaul:** Move dropdown panels to top-layer Popover API (`shared/overlay.ts`) and add full arrow/Home/End keyboard navigation in [`z-nav-menu.tsx`](../src/components/z-nav-menu.tsx).
-- [x] **`z-tooltip` WCAG 1.4.13 & arrow tint fix:** Make tooltips hoverable (pointer can move onto tooltip without dismissing) and sync `.arrow` background with toned `.surface` in [`z-tooltip.tsx`](../src/components/z-tooltip.tsx#L98-L106).
+- [x] **`z-tooltip` WCAG 1.4.13 & arrow tint fix:** Make tooltips hoverable (pointer can move onto tooltip without dismissing) and sync `.arrow` background with toned `.surface` in [`z-tooltip.tsx`](../src/components/z-tooltip.tsx#L98-L106). _Superseded on 2026-12-31 by Rule 34: hoverable is now the `is-hoverable` opt-in._
 - [x] **`z-pagination` form safety & Rule 22 height:** Add `type="button"` to all `<button>` elements and replace hardcoded `2.25rem` with `--control-height-*` in [`z-pagination.tsx`](../src/components/z-pagination.tsx#L153-L180).
 - [x] **`z-tree` bugs & RTL:** Pass `e.metaKey || e.ctrlKey` on row click for multi-select, implement or remove dead `doesShowGuides` prop, switch `paddingLeft` to `paddingInlineStart`, and support `aria-label` on `role="tree"` in [`z-tree.tsx`](../src/components/z-tree.tsx#L256-L305).
 - [x] **`z-toaster` neutral gradient bug:** Fix `.toast:not(.is-primary)` → `.toast:not(.is-neutral)` in [`z-toaster.tsx`](../src/components/z-toaster.tsx#L271).
@@ -109,7 +109,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **`z-input`:** Password visibility toggle (`can-reveal` on `type="password"`), clear button (`can-clear`), and optional `maxlength` character counter.
 - [x] **`z-select` & `z-combobox`:** Multi-select (`is-multiple`) with removable chips, `can-clear`, async/remote search (`search` event, `is-loading`, `filter="none"`), and creatable options.
 - [x] **`z-toaster`:** Action buttons (`action: { label, onClick }`), `toaster.promise(promise, { loading, success, error })`, `maxVisible` cap, and touch swipe-to-dismiss.
-- [x] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers.
+- [x] **`z-tooltip`:** Rich content slot (supporting `<z-kbd>` shortcuts), WCAG 1.4.13 hoverable persistence, and shared warm-up/skip-delay group across adjacent triggers. _Superseded on 2026-12-31 by Rule 34: hoverable is now the `is-hoverable` opt-in._
 - [x] **`z-dialog`, `z-sheet`, `z-alert-dialog`:** `size="sm | md | lg | xl | full"` presets, sticky header/footer scroll dividers, and `is-loading` async confirm state on `z-alert-dialog`.
 - [x] **`z-menu`:** Nested cascading submenus + controlled `is-open` prop.
 - [x] **`z-tabs`:** Visual kinds (`underline | pill | enclosed`), vertical orientation (`is-vertical`), and scrollable overflow arrows.
