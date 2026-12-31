@@ -2,6 +2,7 @@ import { useState, type ComponentType, type ReactNode } from 'react'
 import { Link } from 'wouter'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Square } from '@phosphor-icons/react'
 import type { PresetIdT } from '@app/docs/preset-storage'
+import { SpotifyHero } from './SpotifyHero'
 import './brands.css'
 
 // A little citrus desktop companion, drawn on a 48 × 44 pixel grid.
@@ -159,6 +160,7 @@ const Instrument = ({ children }: { children: ReactNode }) => {
 }
 
 export const brandHeroes: Partial<Record<PresetIdT, ComponentType<{ children: ReactNode }>>> = {
+	spotify: SpotifyHero,
 	posthog: Desktop,
 	gumroad: Storefront,
 	'teenage-engineering': Instrument
