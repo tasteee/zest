@@ -256,7 +256,7 @@ export const BlocksShell = ({ children, hasSidebar = false, activeDomain, active
 							</select>
 						</label>
 						<div className="BlocksToolbarControl">
-							<z-theme-switcher size="xs" />
+							<z-theme-switcher size="sm" />
 						</div>
 						<label className="BlocksToolbarControl">
 							<span>Density</span>
