@@ -119,8 +119,8 @@ describe('Phase 0 — z-nav-menu top-layer popover and keyboard navigation', () 
 	})
 })
 
-describe('Phase 0 — z-tooltip hoverability and arrow tone sync', () => {
-	it('allows pointer hover onto the tooltip surface and syncs arrow background with tone', async () => {
+describe('Phase 0 — z-tooltip pointer transparency and arrow tone sync', () => {
+	it('never takes the pointer, closes on leave, and syncs arrow background with tone', async () => {
 		const wrapper = await mount('<z-tooltip tone="secondary" open-delay="0" content="Save file"><button type="button">Save</button></z-tooltip>')
 		const host = wrapper.querySelector<HTMLElement>('z-tooltip')!
 		const surface = host.shadowRoot!.querySelector<HTMLElement>('.surface')!
@@ -131,14 +131,13 @@ describe('Phase 0 — z-tooltip hoverability and arrow tone sync', () => {
 		await settle(wrapper)
 
 		expect(surface.matches(':popover-open')).toBe(true)
-		expect(getComputedStyle(surface).pointerEvents).toBe('auto')
+		expect(getComputedStyle(surface).pointerEvents).toBe('none')
 		expect(getComputedStyle(arrow).backgroundColor).toBe(getComputedStyle(surface).backgroundColor)
 
-		// Leaving host then entering tooltip surface within grace window keeps tooltip open.
+		// Leaving the trigger closes it. The rest is in z-tooltip.pointer.test.ts.
 		host.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }))
-		surface.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }))
-		await new Promise((r) => setTimeout(r, 140))
-		expect(surface.matches(':popover-open')).toBe(true)
+		await settle(wrapper)
+		expect(surface.matches(':popover-open')).toBe(false)
 	})
 })
 

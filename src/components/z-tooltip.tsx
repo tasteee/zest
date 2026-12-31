@@ -21,13 +21,18 @@ import {
  * Opens after `open-delay` ms on pointerenter/focusin; closes on leave/blur or
  * Esc. Reuses the floating-surface chrome, just tighter.
  *
+ * The tip is a label, not a surface (Rule 34): it ignores the pointer, so it
+ * never covers what is under it, and it closes as soon as the pointer leaves
+ * the trigger. `is-hoverable` opts in to a tip the pointer can rest on.
+ *
  * The arrow is on by default, a tooltip that does not point at anything is
  * just a floating box, and at this size the tie to the trigger is the whole
  * job. `does-hide-arrow` drops it for the rare dense cluster where several
  * tooltips share an edge.
  */
 const ARROW_SIZE = 8
-const CLOSE_DELAY_MS = 100
+// is-hoverable only: time to travel from the trigger, across the gap, to the tip.
+const HOVERABLE_CLOSE_DELAY_MS = 300
 
 const styles = css`
 	.surface {
@@ -39,7 +44,8 @@ const styles = css`
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-snug);
-		pointer-events: auto;
+		/* A label, not a surface: the pointer reaches whatever is under the tip. */
+		pointer-events: none;
 		width: max-content;
 		user-select: none;
 		-webkit-user-select: none;
@@ -105,13 +111,18 @@ const styles = css`
 		--tooltip-bg: var(--z-tooltip-bg, color-mix(in oklab, var(--surface-inverse) 82%, var(--accent-tertiary)));
 		--tooltip-border: transparent;
 	}
+
+	/* The opt-in for WCAG 1.4.13: the pointer can rest on the tip. */
+	:host([is-hoverable]) .surface {
+		pointer-events: auto;
+	}
 `
 
 import { hasSlottedContent } from '../shared/slot'
 
 // Shared warm-up / skip-delay timestamp across all <z-tooltip> instances.
-// When a user moves from one tooltip trigger to an adjacent one within
-// SKIP_DELAY_MS, the next tooltip opens immediately without waiting for openDelay.
+// When a user moves from a trigger whose tooltip is on screen to another one
+// within SKIP_DELAY_MS, the next tooltip opens immediately, without openDelay.
 const SKIP_DELAY_MS = 400
 let lastTooltipClosedAt = 0
 
@@ -177,30 +188,39 @@ export const ZTooltip = c(
 			if (delay === 0) setIsOpen(true)
 			else timer.current = setTimeout(() => setIsOpen(true), delay)
 		}
-		const cancelClose = () => {
+		// Only a tip that was on screen keeps the next one warm. A pointer that
+		// merely passed over a trigger must not make the next tip pop up at once.
+		const close = () => {
 			clearTimeout(timer.current)
-		}
-		const scheduleClose = () => {
-			clearTimeout(timer.current)
-			timer.current = setTimeout(() => {
-				setIsOpen(false)
-				lastTooltipClosedAt = Date.now()
-			}, CLOSE_DELAY_MS)
-		}
-		const closeNow = () => {
-			clearTimeout(timer.current)
+			if (isOpen) lastTooltipClosedAt = Date.now()
 			setIsOpen(false)
-			lastTooltipClosedAt = Date.now()
 		}
+		// Entering a hoverable tip re-enters this host (the tip is inside its
+		// shadow root), so `open` runs again and cancels this timer.
+		const closeAfterGrace = () => {
+			clearTimeout(timer.current)
+			timer.current = setTimeout(close, HOVERABLE_CLOSE_DELAY_MS)
+		}
+
+		// Esc must dismiss a tip opened by the pointer too, when focus is somewhere
+		// else. The event is only observed, so the page still gets its Esc.
+		useEffect(() => {
+			if (!isOpen) return
+			const onDocumentKeyDown = (e: KeyboardEvent) => {
+				if (e.key === 'Escape') close()
+			}
+			document.addEventListener('keydown', onDocumentKeyDown, true)
+			return () => document.removeEventListener('keydown', onDocumentKeyDown, true)
+		}, [isOpen])
 
 		return (
 			<host
 				shadowDom
 				onpointerenter={open}
-				onpointerleave={scheduleClose}
+				onpointerleave={props.isHoverable ? closeAfterGrace : close}
 				onfocusin={open}
-				onfocusout={closeNow}
-				onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && closeNow()}
+				onfocusout={close}
+				onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && close()}
 			>
 				<slot ref={slotRef} onslotchange={syncDescription} />
 				<div
@@ -209,8 +229,6 @@ export const ZTooltip = c(
 					part="base panel"
 					popover="manual"
 					role="tooltip"
-					onpointerenter={cancelClose}
-					onpointerleave={scheduleClose}
 				>
 					<slot ref={contentSlotRef} name="content" onslotchange={syncRichContent} />
 					{!hasRichContent && props.content}
@@ -225,6 +243,7 @@ export const ZTooltip = c(
 			content: String,
 			openDelay: { type: Number },
 			doesHideArrow: { type: Boolean, reflect: true },
+			isHoverable: { type: Boolean, reflect: true },
 			isDisabled: { type: Boolean, reflect: true }
 		},
 		styles: [floatingSurfaceStyles, styles, interactionStyles]
