@@ -43,10 +43,27 @@ const styles = css`
 		--switcher-font-size: var(--font-size-sm);
 		--switcher-icon-size: 0.9375rem;
 		--switcher-gap: 0.4375rem;
+		--switcher-inset: 3px;
+		--switcher-radius: var(--radius-lg);
+		--switcher-button-size: calc(var(--switcher-height) + var(--space-1));
 	}
 
 	:host([is-hidden]) {
 		display: none;
+	}
+
+	/* The whole control, track included, is --control-height-xs tall, so it
+	   lines up with an xs button or select (Rule 22). The segments get what is
+	   left inside the track's inset and border. */
+	:host([size='xs']) {
+		--switcher-inset: 2px;
+		--switcher-height: calc(var(--control-height-xs) - 2 * (var(--switcher-inset) + var(--control-border-width)));
+		--switcher-button-size: var(--control-height-xs);
+		--switcher-padding-inline: 0.4375rem;
+		--switcher-font-size: var(--font-size-xs);
+		--switcher-icon-size: 0.75rem;
+		--switcher-gap: 0.3125rem;
+		--switcher-radius: var(--radius-sm);
 	}
 
 	:host([size='sm']) {
@@ -87,10 +104,10 @@ const styles = css`
 		display: inline-flex;
 		align-items: center;
 		box-sizing: border-box;
-		padding: 3px;
+		padding: var(--switcher-inset);
 		gap: 2px;
 		border: var(--control-border-width) solid var(--z-theme-switcher-border-color, var(--border-default));
-		border-radius: var(--z-theme-switcher-radius, var(--radius-lg));
+		border-radius: var(--z-theme-switcher-radius, var(--switcher-radius));
 		background: var(--z-theme-switcher-bg, var(--control-surface));
 	}
 
@@ -103,7 +120,7 @@ const styles = css`
 		height: var(--switcher-height);
 		padding-inline: var(--switcher-padding-inline);
 		border: var(--control-border-width) solid transparent;
-		border-radius: calc(var(--z-theme-switcher-radius, var(--radius-lg)) - 3px);
+		border-radius: calc(var(--z-theme-switcher-radius, var(--switcher-radius)) - var(--switcher-inset));
 		background: transparent;
 		color: var(--text-secondary);
 		font-family: inherit;
@@ -141,10 +158,10 @@ const styles = css`
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		width: calc(var(--switcher-height) + var(--space-1));
-		height: calc(var(--switcher-height) + var(--space-1));
+		width: var(--switcher-button-size);
+		height: var(--switcher-button-size);
 		border: var(--control-border-width) solid var(--z-theme-switcher-border-color, var(--border-default));
-		border-radius: var(--z-theme-switcher-radius, var(--radius-lg));
+		border-radius: var(--z-theme-switcher-radius, var(--switcher-radius));
 		background: var(--z-theme-switcher-bg, var(--control-surface));
 		color: var(--text-secondary);
 		cursor: pointer;
@@ -369,7 +386,7 @@ export const ZThemeSwitcher = c(
 			tone: { type: oneOf('primary', 'secondary', 'tertiary'), reflect: true },
 			themes: { type: listOf<ThemePreferenceT>() },
 			isIconOnly: { type: Boolean, reflect: true },
-			size: { type: oneOf('sm', 'md', 'lg'), reflect: true },
+			size: { type: oneOf('xs', 'sm', 'md', 'lg'), reflect: true },
 			isHidden: { type: Boolean, reflect: true },
 			change: event<{ preference: ThemePreferenceT; theme: ThemeT }>({ bubbles: true, composed: true })
 		},
