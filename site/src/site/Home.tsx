@@ -218,7 +218,7 @@ export const Home = () => {
 								{isArtCraft && <z-eyebrow>01/Zest · v{zestPackage.version}</z-eyebrow>}
 								<h1 id="hero-heading">
 									{isArtCraft ? <>Web components.<br />Your brand.</> : (
-										<>One design system. <br />Any framework, <em>or none.</em></>
+										<>One design system. <br />Any framework, <em>or&nbsp;none.</em></>
 									)}
 								</h1>
 
