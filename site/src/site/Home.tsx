@@ -218,14 +218,14 @@ export const Home = () => {
 								{isArtCraft && <z-eyebrow>01/Zest · v{zestPackage.version}</z-eyebrow>}
 								<h1 id="hero-heading">
 									{isArtCraft ? <>Web components.<br />Your brand.</> : (
-										<>Web components that <br />look like <em>you built them.</em></>
+										<>One design system. <br />Any framework, <em>or&nbsp;none.</em></>
 									)}
 								</h1>
 
 								<p className="HeroLede">
 									{isArtCraft
 										? 'Use Zest with any framework or plain HTML. Bring your own type, color, and layout with CSS.'
-										: 'Zest works with any framework or plain HTML and has zero runtime dependencies. Use our light and dark themes as they are, or make them yours with a few CSS variables.'}
+										: 'Zest is built from custom elements, so the same components work in any JavaScript framework or plain HTML. Zero runtime dependencies, and a few CSS variables make it yours.'}
 								</p>
 
 								{actions}

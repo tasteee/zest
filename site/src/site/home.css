@@ -146,10 +146,9 @@
 }
 
 .HeroCopy em {
-	font-family: var(--font-serif, Georgia, serif);
+	font-style: normal;
 	font-weight: 400;
-	font-style: italic;
-	letter-spacing: -0.03em;
+	color: var(--text-secondary);
 }
 
 .HeroLede {
@@ -509,10 +508,6 @@
 		justify-content: center;
 		border-color: transparent;
 		background: transparent;
-	}
-
-	.HeroCopy h1 br {
-		display: none;
 	}
 
 	.HeroInstall {
