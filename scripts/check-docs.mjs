@@ -142,7 +142,11 @@ const checkRoute = async (browser, base, route) => {
 	if (info.isNotFound) report(route, 'shows the 404 page')
 	// Plot, Voxel and Vink are separate apps with their own interfaces, and the
 	// /docs/x easter egg is a video player. Only the written pages need text.
-	const isWrittenPage = route === '/' || route.startsWith('/docs') || route.startsWith('/tools')
+	const isWrittenPage =
+		route === '/' ||
+		route.startsWith('/docs') ||
+		route.startsWith('/tools') ||
+		(route.startsWith('/blocks') && !route.startsWith('/blocks/preview/'))
 	const isEasterEgg = route === '/docs/x'
 	if (isWrittenPage && !isEasterEgg && info.textLength < 200) report(route, `almost empty (${info.textLength} characters)`)
 
@@ -223,7 +227,11 @@ const checkRoute = async (browser, base, route) => {
 		}
 	}
 	await context.close()
-	return links.filter(Boolean).filter(isInternalPage).map((href) => href.split('#')[0] || '/')
+	return links
+		.filter(Boolean)
+		.filter(isInternalPage)
+		.map((href) => href.split('#')[0] || '/')
+		.filter((href) => !href.startsWith('/blocks/preview/'))
 }
 
 const checkSearch = async (browser, base, knownRoutes) => {
@@ -243,7 +251,7 @@ const checkSearch = async (browser, base, knownRoutes) => {
 		const text = `${entry.value} ${entry.label} ${entry.keywords}`
 		const named = [...heldBack].filter((tag) => text.split(/[^a-z-]+/).includes(tag))
 		if (named.length) report('search', `"${entry.label}" names held-back ${named.join(', ')}`)
-		const route = `/docs/${entry.value}`
+		const route = (entry.value.startsWith('/') ? entry.value : `/docs/${entry.value}`).split('#')[0]
 		if (!knownRoutes.has(route)) report('search', `"${entry.label}" leads to ${route}, which the crawl never reached`)
 	}
 	return entries.length
@@ -365,7 +373,7 @@ const main = async () => {
 		executablePath: process.env.ZEST_BROWSER_PATH || undefined
 	})
 
-	const queue = ['/', '/docs/setup/introduction', '/docs/elements', '/docs/blocks']
+	const queue = ['/', '/docs/setup/introduction', '/docs/elements', '/blocks']
 	const seen = new Set()
 	while (queue.length) {
 		const route = queue.shift()

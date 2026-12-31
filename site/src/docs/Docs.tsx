@@ -5,7 +5,7 @@ import { Redirect, Route, Switch, useParams } from 'wouter'
 import { DocsLayout } from '@app/docs/DocsLayout'
 import { ELEMENT_PART_PARENTS, LEGACY_SECTION_IDS, pagesOf, sectionById } from '@app/docs/nav'
 import { ElementsIndex } from '@app/docs/ElementsIndex'
-import { BlocksIndex } from '@app/docs/blocks/BlocksIndex'
+import { getBlockById, getBlockUrl } from '@app/blocks/catalog'
 
 // Docs section. Rendered under <Route path="/docs" nest>, so paths here are
 // relative to /docs. DocsLayout stays mounted across navigation; pages only
@@ -22,7 +22,7 @@ const SectionIndex = () => {
 	const renamedSectionId = LEGACY_SECTION_IDS[section]
 	if (renamedSectionId) return <Redirect to={`/${renamedSectionId}`} replace />
 	if (section === 'elements') return <ElementsIndex />
-	if (section === 'blocks') return <BlocksIndex />
+	if (section === 'blocks') return <Redirect to="~/blocks" replace />
 	if (sectionById(section)) return <Redirect to={firstPage(section)} replace />
 	return <LegacyRedirect />
 }
@@ -31,6 +31,11 @@ const DocPage = () => {
 	const { section: sectionId, slug } = useParams<{ section: string; slug: string }>()
 	const renamedSectionId = LEGACY_SECTION_IDS[sectionId]
 	if (renamedSectionId) return <Redirect to={`/${renamedSectionId}/${slug}`} replace />
+
+	if (sectionId === 'blocks') {
+		const block = getBlockById(slug)
+		return <Redirect to={`~${block ? getBlockUrl(block) : '/blocks'}`} replace />
+	}
 
 	const parentSlug = ELEMENT_PART_PARENTS[slug]
 	const isElementPart = sectionId === 'elements' && Boolean(parentSlug)

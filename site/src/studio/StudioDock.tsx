@@ -20,6 +20,7 @@ import { ScaleControl } from '@app/docs/ScaleControl'
 import { StudioCopyButton } from '@app/docs/ThemeStudioCopyButton'
 import {
 	DEFAULT_COLORS,
+	ROLE_TOKENS,
 	PALETTE_RESET_EVENT,
 	applyPaletteColor,
 	clearPaletteColor,
@@ -30,10 +31,8 @@ import {
 } from '@app/docs/palette-storage'
 import {
 	applyPreset,
-	PRESET_CHANGE_EVENT,
-	readStoredPreset,
 	THEME_PRESETS,
-	type PresetIdT
+	usePreset
 } from '@app/docs/preset-storage'
 import {
 	BORDER_WIDTH_OPTIONS,
@@ -160,7 +159,7 @@ const useCustomEventRef = <T = unknown>(
 export const StudioDock = () => {
 	const [, navigate] = useLocation()
 	const [studio, setStudio] = useState<ThemeStudioStateT>(readStoredStudio)
-	const [preset, setPreset] = useState<PresetIdT>(readStoredPreset)
+	const preset = usePreset()
 	const [customColors, setCustomColors] = useState<CustomColorsT>(readStoredPalette)
 	const [pageTheme, setPageTheme] = useState<ThemeT>(getTheme)
 
@@ -204,15 +203,12 @@ export const StudioDock = () => {
 		setPageTheme(getTheme())
 		const unsubscribeTheme = subscribeToTheme((state) => setPageTheme(state.theme))
 		const onStudioChange = () => setStudio(readStoredStudio())
-		const onPresetChange = () => setPreset(readStoredPreset())
 		const onPaletteReset = () => setCustomColors(readStoredPalette())
 		window.addEventListener(STUDIO_CHANGE_EVENT, onStudioChange)
-		window.addEventListener(PRESET_CHANGE_EVENT, onPresetChange)
 		window.addEventListener(PALETTE_RESET_EVENT, onPaletteReset)
 		return () => {
 			unsubscribeTheme()
 			window.removeEventListener(STUDIO_CHANGE_EVENT, onStudioChange)
-			window.removeEventListener(PRESET_CHANGE_EVENT, onPresetChange)
 			window.removeEventListener(PALETTE_RESET_EVENT, onPaletteReset)
 		}
 	}, [])
@@ -241,6 +237,12 @@ export const StudioDock = () => {
 		const next = { ...studio, ...patch }
 		setStudio(next)
 		saveStudioState(next)
+	}
+
+	const rootStyle = getComputedStyle(document.documentElement)
+	const roleColor = (role: Exclude<ColorRoleT, 'neutral'>) => {
+		const value = rootStyle.getPropertyValue(ROLE_TOKENS[role]).trim()
+		return customColors[role] ?? (/^#[0-9a-f]{6}$/i.test(value) ? value : DEFAULT_COLORS[role])
 	}
 
 	const handleColorChange = (role: ColorRoleT, hex: string) => {
@@ -355,7 +357,7 @@ export const StudioDock = () => {
 	}
 
 	const handleSuggestHarmony = () => {
-		const anchorHex = customColors[activeRole] ?? DEFAULT_COLORS[activeRole]
+		const anchorHex = roleColor(activeRole)
 		const effectiveLocks = new Set(lockedRoles)
 		effectiveLocks.add(activeRole)
 		const suggestion = suggestHarmony(anchorHex, harmonyMode, effectiveLocks, customColors)
@@ -378,7 +380,7 @@ export const StudioDock = () => {
 	}
 
 	const handleMatchNeutralToPrimary = () => {
-		const primaryHex = customColors.primary ?? DEFAULT_COLORS.primary
+		const primaryHex = roleColor('primary')
 		const { h } = hexToOklch(primaryHex)
 		updateStudio({ neutralHue: Math.round(h), neutralChroma: 0.012 })
 	}
@@ -386,7 +388,6 @@ export const StudioDock = () => {
 	const handleResetAll = () => {
 		resetAllThemeCustomizations()
 		setStudio(readStoredStudio())
-		setPreset(readStoredPreset())
 		setCustomColors({})
 		toaster.show({
 			title: 'Theme reset',
@@ -441,11 +442,12 @@ export const StudioDock = () => {
 	const hasAnyCustomization =
 		preset !== 'ink' || isStudioCustomized(studio) || Object.keys(customColors).length > 0
 
-	const activeColorValue = customColors[activeRole] ?? DEFAULT_COLORS[activeRole]
+	const activeColorValue = roleColor(activeRole)
 	const contrastInfo = useMemo(() => getRoleContrastInfo(activeColorValue), [activeColorValue])
 	const displayHue = studio.neutralHue ?? 146
 	const displayChroma = studio.neutralChroma ?? 0.014
-	const displayRadius = studio.radiusPx ?? 10
+	const radius = rootStyle.getPropertyValue('--base-radius').trim()
+	const displayRadius = studio.radiusPx ?? Math.round(parseFloat(radius) * (radius.endsWith('rem') ? 16 : 1))
 	const activePresetMeta = THEME_PRESETS.find((item) => item.id === preset)
 
 	const selectedNeutralSwatch = useMemo(() => {
@@ -514,7 +516,7 @@ export const StudioDock = () => {
 					>
 						<z-row className="StudioPopHead" alignsX="between" alignsY="center">
 							<z-text size="xs" weight={600}>
-								{openMenu === 'preset' && 'Identity Presets'}
+								{openMenu === 'preset' && 'Brand presets'}
 								{openMenu === 'neutral' && 'Neutral Ramp'}
 								{openMenu === 'colors' && 'Brand & Status Colors'}
 								{openMenu === 'surface' && 'Surface, Geometry & Density'}
@@ -539,6 +541,8 @@ export const StudioDock = () => {
 									return (
 										<z-card
 											key={item.id}
+											data-zest-preset={item.id}
+											data-theme={pageTheme}
 											kind={isActive ? 'subtle' : 'filled'}
 											isReactive
 											className={isActive ? 'StudioPresetCard is-active' : 'StudioPresetCard'}
@@ -645,7 +649,7 @@ export const StudioDock = () => {
 									{ACCENT_ROLES.map((role) => {
 										const isActive = activeRole === role
 										const isLocked = lockedRoles.has(role)
-										const colorHex = customColors[role] ?? DEFAULT_COLORS[role]
+										const colorHex = roleColor(role)
 										return (
 											<z-row
 												key={role}
@@ -1025,6 +1029,7 @@ export const StudioDock = () => {
 						<z-button
 							size="sm"
 							kind={openMenu === 'preset' ? 'soft' : 'ghost'}
+							aria-label={`Brand preset, ${activePresetMeta?.name}`}
 							aria-expanded={openMenu === 'preset'}
 							onClick={() => toggleMenu('preset')}
 						>

@@ -43,7 +43,7 @@ const styles = css`
 
 	/* Headings are the one tier a theme may re-face. Everything here defaults
 	   back to the sans stack and its weight, so a theme that says nothing gets
-	   exactly what it always got; the haze theme swaps in a serif.
+	   exactly what it always got.
 	   --font-heading-settings carries variable-font axes, which is how a face
 	   like Fraunces gets its optical size and softness set without this
 	   component knowing either name. */
@@ -55,38 +55,38 @@ const styles = css`
 
 	.text.is-heading.is-xxl {
 		font-size: var(--font-size-7xl);
-		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.055em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-tight));
+		letter-spacing: var(--font-heading-tracking, calc(-0.055em * var(--font-heading-tracking-scale, 1)));
 	}
 
 	.text.is-heading.is-xl {
 		font-size: var(--font-size-6xl);
-		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.054em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-tight));
+		letter-spacing: var(--font-heading-tracking, calc(-0.054em * var(--font-heading-tracking-scale, 1)));
 	}
 
 	.text.is-heading.is-lg {
 		font-size: var(--font-size-5xl);
-		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.048em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-tight));
+		letter-spacing: var(--font-heading-tracking, calc(-0.048em * var(--font-heading-tracking-scale, 1)));
 	}
 
 	.text.is-heading.is-md {
 		font-size: var(--font-size-4xl);
-		line-height: var(--line-height-snug);
-		letter-spacing: calc(-0.04em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-snug));
+		letter-spacing: var(--font-heading-tracking, calc(-0.04em * var(--font-heading-tracking-scale, 1)));
 	}
 
 	.text.is-heading.is-sm {
 		font-size: var(--font-size-3xl);
-		line-height: var(--line-height-tight);
-		letter-spacing: calc(-0.03em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-tight));
+		letter-spacing: var(--font-heading-tracking, calc(-0.03em * var(--font-heading-tracking-scale, 1)));
 	}
 
 	.text.is-heading.is-xs {
 		font-size: var(--font-size-2xl);
-		line-height: var(--line-height-snug);
-		letter-spacing: calc(-0.02em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-snug));
+		letter-spacing: var(--font-heading-tracking, calc(-0.02em * var(--font-heading-tracking-scale, 1)));
 	}
 
 	/* ---------------------------------------------

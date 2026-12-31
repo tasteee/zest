@@ -25,6 +25,7 @@ const styles = css`
 		justify-content: center;
 		box-sizing: border-box;
 		font-family: var(--font-mono);
+		letter-spacing: var(--font-metadata-tracking, inherit);
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-none);
 		white-space: nowrap;

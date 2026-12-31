@@ -1,0 +1,78 @@
+/* Gumroad study. Load after ink.css or tokens.css. */
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "DM Sans";
+	--base-mono-font-family: "Space Mono";
+	--font-heading-weight: 500;
+	--font-heading-tracking-scale: 0.96;
+	--line-height-normal: 1.5;
+	--line-height-relaxed: 1.6;
+	--font-metadata-tracking: 0;
+	--font-metadata-transform: none;
+
+	--base-radius: 10px;
+	--control-border-width: 2px;
+	--control-surface: var(--surface-default);
+	--card-surface: var(--surface-default);
+	--shadow-card: 4px 4px 0 var(--text-primary);
+	--card-shadow: var(--shadow-card);
+	--shadow-overlay: 4px 4px 0 var(--text-primary);
+	--shadow-modal: 6px 6px 0 var(--text-primary);
+	--focus-ring-offset: 3px;
+	--icon-stroke-width: 2.25;
+	--accent-primary-text: color-mix(in oklab, var(--accent-primary) 40%, var(--text-primary));
+	--on-neutral: var(--color-neutral-0);
+	--text-selection: var(--color-neutral-9);
+
+	--z-button-radius: 5px;
+	--z-button-shadow: inset 0 0 0 1px var(--text-primary), 3px 3px 0 var(--text-primary);
+	--z-button-press-offset: 3px 3px;
+	--z-badge-radius: 30px;
+	--z-chip-radius: 30px;
+	--z-table-header-bg: var(--color-neutral-2);
+	--z-bento-grid-gap: var(--space-4);
+}
+
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #181518;
+	--color-neutral-1: #292529;
+	--color-neutral-2: #403b40;
+	--color-neutral-3: #bdb4bd;
+	--color-neutral-4: #dcd2db;
+	--color-neutral-5: #998e98;
+	--color-neutral-6: #c7bfc7;
+	--color-neutral-7: #e8e0e8;
+	--color-neutral-8: #fff6fb;
+	--color-neutral-9: #ffffff;
+	--base-accent-primary: #ff90e8;
+	--accent-secondary: #c5a7ff;
+	--accent-tertiary: #79e3bb;
+	--on-accent: #151415;
+	--status-success: #8fefb8;
+	--status-warning: #ffc900;
+	--status-danger: #ff8b77;
+	--surface-selection: #73285a;
+}
+
+[data-theme="light"] {
+	--color-neutral-0: #f4f4f0;
+	--color-neutral-1: #ffffff;
+	--color-neutral-2: #e9e8e3;
+	--color-neutral-3: #272525;
+	--color-neutral-4: #141212;
+	--color-neutral-5: #73716e;
+	--color-neutral-6: #595654;
+	--color-neutral-7: #383636;
+	--color-neutral-8: #151414;
+	--color-neutral-9: #000000;
+	--base-accent-primary: #ff90e8;
+	--accent-secondary: #7935bc;
+	--accent-tertiary: #006950;
+	--on-accent: #141414;
+	--status-success: #006949;
+	--status-warning: #955200;
+	--status-danger: #c52e1a;
+	--surface-selection: #ffceee;
+}

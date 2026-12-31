@@ -41,6 +41,8 @@ const styles = css`
 	.badge.is-secondary { --tone: var(--accent-secondary); }
 	.badge.is-tertiary { --tone: var(--accent-tertiary); }
 	.badge.is-primary { --tone: var(--accent-primary); }
+	.badge.is-primary:not(.is-solid) { --tone: var(--accent-primary-text, var(--accent-primary)); }
+	.badge.is-secondary:not(.is-solid) { --tone: var(--accent-secondary-text, var(--accent-secondary)); }
 	.badge.is-success { --tone: var(--status-success); }
 	.badge.is-warning { --tone: var(--status-warning); }
 	.badge.is-error { --tone: var(--status-danger); }
@@ -80,6 +82,8 @@ const styles = css`
 		color: var(--z-badge-color, var(--on-accent));
 	}
 	.badge.is-solid.is-primary { color: var(--z-badge-color, var(--on-accent)); }
+	.badge.is-solid.is-secondary { color: var(--z-badge-color, var(--on-secondary, var(--on-accent))); }
+	.badge.is-solid.is-neutral { color: var(--z-badge-color, var(--on-neutral, var(--on-accent))); }
 
 	.badge.is-outline {
 		background: var(--z-badge-bg, transparent);

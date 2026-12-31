@@ -71,7 +71,7 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
 - [x] **Universal `::part()` contract on 100% of public elements:** Expose consistent semantic parts (`base`, `control`, `trigger`, `panel`, `header`, `title`, `description`, `body`, `footer`, `label`, `icon`, `option`, `row`, `cell`, `close`) + publish anatomy docs and CEM metadata for every element.
 - [x] **Add & document consumer-facing component tokens (`--z-*`):** Currently only ~12 public elements expose real consumer CSS custom properties (the rest are z-index vars or internal JS plumbing). Add intentional, documented `--z-<component>-*` customization hooks across all core elements, and rename colliding z-index tokens (`--z-toolbar`, `--z-menu`, `--z-overlay`, `--z-toast`) to `--layer-*` or `--z-index-*`.
 - [x] **Structural Visual-Identity & Surface/Material Style dials:** Add structural design tokens (`--control-surface`, `--control-border-width`, `--card-surface`, `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`) plus opt-in surface variants (`filled`/`subtle`/elevated alongside flat outline/ghost) so brands can customize full visual identity without needing an unstyled headless mode.
-- [x] **Theme Preset Ecosystem:** Ship 5–6 curated, drop-in theme presets (e.g. *Ink*, *Paper/Editorial*, *Neutral SaaS*, *Soft Elevated*, *Studio Pro*, *High Contrast*) as standalone CSS sheets proving Zest's identity range.
+- [x] **Brand presets.** Keep Ink in light and dark. Ship ArtCraft, PostHog, Gumroad and Teenage Engineering as brand studies, with standalone and scoped CSS, a live comparison and Theme Studio export.
 - [x] **Expanded Interactive Theme Studio:** Upgrade the MVP color palette bar in the docs topbar into a full live Theme & Density Studio (neutral hue/chroma, brand accents, surface/material mode, radius, density, font stack, live multi-app preview, and one-click export to `theme.css` + Tailwind `@theme`).
 - [x] **Tailwind CSS v4 Bridge (`@tasteee/zest/tailwind.css`):** Publish a ready-to-import `@theme` stylesheet mapping Zest's semantic surface, text, border, accent, status, radius, and spacing tokens into Tailwind utility classes.
 
@@ -129,6 +129,17 @@ All 17 verified issues from [`docs/ux-audit-review.md`](./ux-audit-review.md) bu
   - `z-file-attachment`, `z-attachment-chip`
 - [x] **Showcase Homepage at `/`:** Replace the `/docs` redirect in [`site/src/App.tsx`](../site/src/App.tsx#L9-L19) with a high-craft interactive showcase proving taste and versatility in 3 seconds — live switchable mini-apps (SaaS Dashboard, Dense Creative/Audio Editor, AI Workspace, Marketing/Auth) wired directly to the live Theme & Density bar.
 - [x] **`llms.txt` & AI-Agent Composition Guide:** Auto-generate `llms.txt` and `llms-full.txt` from `custom-elements.json` + `architecture.md` + block recipes so AI coding assistants (Cursor, Antigravity, Claude Code, Copilot) generate accurate, idiomatic Zest code on the first try.
+
+---
+
+## Phase 5 — Massive Blocks Catalog & Visual Blocks Gallery (`/blocks`)
+
+Full competitive breakdown, `/blocks` gallery architecture, 10-domain catalog (~445 target blocks from 60 today), and quality bar live in [`docs/blocks-roadmap.md`](./blocks-roadmap.md).
+
+- [x] **5A. Gallery Infrastructure & Re-architecture:** Replace eager demo globbing in `site/src/docs/demos/registry.ts` with lazy per-category chunks + `IntersectionObserver`, ship standalone full-width `/blocks` shell (3-tier Domain → Category → Variants + `/blocks/preview/:id` iframe route), add live Theme/Density/Framework toolbar + responsive viewport switcher + element-tag filtering, migrate existing 60 blocks to cleaned-up taxonomy, and scale `scripts/check-docs.mjs` + `scripts/build-llms.mjs`.
+- [ ] **5B. High-Demand Core Expansion (~100–130 blocks):** Marketing essentials (Heroes, Features/Bento, Pricing, CTAs, Testimonials, Footers), Navbars & App Shells, Auth & Onboarding, Dashboards/Charts, and core Data Tables.
+- [ ] **5C. SaaS Depth & Ecommerce (~120–150 blocks):** Full Ecommerce & Storefront suite, Settings/Billing/Security, CRUD/File Managers, Productivity/Calendars/Scheduling, and Dense Studio Inspector panels.
+- [ ] **5D. AI/Chat, Content/Docs & Full Page Templates (~100+ blocks):** AI & Chat suite, Blog/Case Studies/Docs/System Status pages, and cohesive multi-section full-page templates.
 
 ---
 

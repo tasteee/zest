@@ -730,6 +730,10 @@
 				"description": "Height of each auto-generated row track.",
 				"default": "14rem"
 			},
+			"--z-bento-grid-bg": {
+				"description": "Grid background visible between cells. Pair a border color with a 1px gap for shared rules.",
+				"default": "transparent"
+			},
 			"--z-bento-grid-gap": {
 				"description": "Gap between grid cells.",
 				"default": "var(--space-4)"
@@ -1092,6 +1096,14 @@
 			"--z-button-border-color": {
 				"description": "Resting border color of the button.",
 				"default": "transparent"
+			},
+			"--z-button-shadow": {
+				"description": "Resting shadow of solid and outline buttons. Clears while pressed.",
+				"default": "none"
+			},
+			"--z-button-press-offset": {
+				"description": "CSS translate value for pressed solid and outline buttons when motion is enabled.",
+				"default": "none"
 			},
 			"--z-button-radius": {
 				"description": "Corner radius of the button.",
@@ -10556,7 +10568,7 @@
 		"summary": "Switches the page between light, dark and system themes.",
 		"props": {
 			"size": {
-				"description": "Control height and text size. xs is exactly as tall as an xs button or select.",
+				"description": "Control height and text size. Each size is exactly as tall as a button or select of the same size.",
 				"values": [
 					"xs",
 					"sm",

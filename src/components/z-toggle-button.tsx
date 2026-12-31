@@ -107,7 +107,7 @@ const styles = css`
 	button.is-neutral {
 		--tone: var(--text-primary);
 		--tone-text: var(--text-primary);
-		--tone-on-foreground: var(--on-accent);
+		--tone-on-foreground: var(--on-neutral, var(--on-accent));
 	}
 
 	button.is-primary {
@@ -126,6 +126,16 @@ const styles = css`
 		--tone: var(--accent-tertiary);
 		--tone-text: var(--accent-tertiary);
 		--tone-on-foreground: var(--on-accent);
+	}
+
+	/* --on-accent is tuned for the primary fill; the other accents derive
+	   their own label colour, as z-button does. */
+	button.is-secondary {
+		--tone-on-foreground: var(--on-secondary, oklch(from var(--tone) var(--on-tone-lightness) calc(c * var(--on-tone-chroma)) h));
+	}
+
+	button.is-tertiary {
+		--tone-on-foreground: oklch(from var(--tone) var(--on-tone-lightness) calc(c * var(--on-tone-chroma)) h);
 	}
 
 	button.is-success { --tone: var(--status-success); --tone-text: var(--status-success); }

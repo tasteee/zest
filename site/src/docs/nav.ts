@@ -15,7 +15,7 @@ import { Layout } from '@app/docs/Layout'
 import { Motion } from '@app/docs/design-system/Motion'
 import { Accessibility } from '@app/docs/design-system/Accessibility'
 import { Patterns } from '@app/docs/design-system/Patterns'
-import { BLOCKS } from '@app/docs/blocks/blocks'
+import { BLOCK_CATEGORIES, getBlocksByCategory } from '@app/blocks/catalog'
 
 /*
  * The docs information architecture, one source for the top bar, every
@@ -34,6 +34,8 @@ export type SectionT = {
 	id: SectionIdT
 	label: string
 	blurb: string
+	/** Optional standalone top-level route (e.g. /blocks outside /docs). */
+	href?: string
 	// Sections with a landing page list it first in the sidebar.
 	overviewLabel?: string
 	// Sections with many pages can offer an A–Z list beside the groups.
@@ -248,15 +250,13 @@ const BLOCKS_SECTION: SectionT = {
 	id: 'blocks',
 	label: 'Blocks',
 	blurb: 'Recipes that compose elements into real interfaces. Copy, paste, adapt.',
+	href: '/blocks',
 	overviewLabel: 'All blocks',
-	nav: BLOCKS.map((group) => ({
-		label: group.label,
-		items: group.items.map((block) => ({
-			slug: block.slug,
-			label: block.title,
-			Component: block.Component,
-			keywords: block.keywords
-		}))
+	nav: BLOCK_CATEGORIES.map((category) => ({
+		slug: `${category.domain}/${category.id}`,
+		label: category.title,
+		Component: () => null,
+		keywords: getBlocksByCategory(category.domain, category.id).map((b) => b.keywords).join(' ')
 	}))
 }
 

@@ -15,18 +15,20 @@ jobs:
         with:
           playwright: 'true'
       - run: |
-          pnpm build && cp -r dist /tmp/after && pnpm build:site
-          git checkout origin/main -- src/components/z-theme-switcher.tsx
-          pnpm exec vite build && node scripts/copy-fonts.mjs && cp -r dist /tmp/before
+          pnpm build && pnpm build:site
+          mkdir -p /tmp/after /tmp/before && cp -r dist /tmp/after/dist && cp -r site/dist /tmp/after/site
+          git checkout 56d3e4160a6af84a5ea91df752ac9941093a4261 -- src site
+          pnpm build && pnpm build:site
+          cp -r dist /tmp/before/dist && cp -r site/dist /tmp/before/site
       - run: node .shots/shoot.mjs
-      # Only the pictures, on their own branch, so the pull request can show them.
+      # Only the pictures, in their own folder on the existing pictures branch.
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd /tmp/shots
-          git init -q -b assets/theme-switcher-xs
+          git clone -q --depth 1 -b assets/theme-switcher-xs "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/assets
+          cd /tmp/assets
+          rm -rf sizes && cp -r /tmp/shots sizes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Screenshots for pull request 115"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -A && git commit -q -m "Screenshots for the theme switcher heights"
           git push origin assets/theme-switcher-xs

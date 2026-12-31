@@ -6,6 +6,10 @@ import * as zest from '@tasteee/zest'
  * text is both rendered into the preview and shown in the code view, so the
  * code a reader copies is exactly the code that's running.
  *
+ * Element demos load eagerly for synchronous docs rendering. Block demos live
+ * under `demos/blocks/` and load lazily on demand so the gallery scales to
+ * hundreds of recipes without bloating the main site chunk.
+ *
  * Scripts are written as ordinary page code (`document.querySelector`,
  * `import { toaster } from '@tasteee/zest'`). They run with `document`
  * scoped to their own preview, so two demos on one page can both say
@@ -13,30 +17,73 @@ import * as zest from '@tasteee/zest'
  * elements.
  */
 
-const files = import.meta.glob('./**/*.{html,js,css}', {
+const eagerFiles = import.meta.glob(['./**/*.{html,js,css}', '!./blocks/**'], {
 	query: '?raw',
 	import: 'default',
 	eager: true
 }) as Record<string, string>
 
+const lazyBlockFiles = import.meta.glob('./blocks/*.{html,js,css}', {
+	query: '?raw',
+	import: 'default'
+}) as Record<string, () => Promise<string>>
+
 export type DemoFileT = { name: string; language: string; code: string }
 export type DemoT = { id: string; html: string; js?: string; css?: string; files: DemoFileT[] }
 
 const cache = new Map<string, DemoT>()
+const inflight = new Map<string, Promise<DemoT | undefined>>()
 
-export const getDemo = (id: string): DemoT | undefined => {
-	const cached = cache.get(id)
-	if (cached) return cached
-	const html = files[`./${id}.html`]
-	if (html == null) return undefined
-	const js = files[`./${id}.js`]
-	const css = files[`./${id}.css`]
+const buildDemo = (id: string, html: string, js?: string, css?: string): DemoT => {
 	const demoFiles: DemoFileT[] = [{ name: 'index.html', language: 'html', code: html }]
 	if (js) demoFiles.push({ name: 'main.js', language: 'js', code: js })
 	if (css) demoFiles.push({ name: 'styles.css', language: 'css', code: css })
-	const demo = { id, html, js, css, files: demoFiles }
+	return { id, html, js, css, files: demoFiles }
+}
+
+/** Synchronous lookup for eager element demos (and already-cached block demos). */
+export const getDemo = (id: string): DemoT | undefined => {
+	const cached = cache.get(id)
+	if (cached) return cached
+	const html = eagerFiles[`./${id}.html`]
+	if (html == null) return undefined
+	const demo = buildDemo(id, html, eagerFiles[`./${id}.js`], eagerFiles[`./${id}.css`])
 	cache.set(id, demo)
 	return demo
+}
+
+/** Async lookup for lazy block demos (falls back to eager/cached demos). */
+export const loadDemo = async (id: string): Promise<DemoT | undefined> => {
+	const existing = getDemo(id)
+	if (existing) return existing
+	const pending = inflight.get(id)
+	if (pending) return pending
+
+	const htmlLoader = lazyBlockFiles[`./${id}.html`]
+	if (!htmlLoader) return undefined
+
+	const jsLoader = lazyBlockFiles[`./${id}.js`]
+	const cssLoader = lazyBlockFiles[`./${id}.css`]
+
+	const promise = Promise.all([
+		htmlLoader(),
+		jsLoader ? jsLoader() : Promise.resolve(undefined),
+		cssLoader ? cssLoader() : Promise.resolve(undefined)
+	])
+		.then(([html, js, css]) => {
+			const demo = buildDemo(id, html, js, css)
+			cache.set(id, demo)
+			inflight.delete(id)
+			return demo
+		})
+		.catch((error) => {
+			inflight.delete(id)
+			console.error(`[docs] failed to load demo "${id}"`, error)
+			return undefined
+		})
+
+	inflight.set(id, promise)
+	return promise
 }
 
 // A side-effect import of an opt-in zest module. The docs site loads these once

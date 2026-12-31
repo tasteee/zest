@@ -19,13 +19,13 @@ import { useLocale } from '../shared/locale'
 const styles = css`
 	:host {
 		display: block;
-		--tone: var(--accent-primary);
+		--tone: var(--accent-primary-text, var(--accent-primary));
 		width: 100%;
 		min-width: 0;
 	}
 
 	:host([tone='secondary']) {
-		--tone: var(--accent-secondary);
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 
 	:host([tone='tertiary']) {

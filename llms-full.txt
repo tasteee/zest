@@ -215,6 +215,8 @@ export const Example = () => {
 
 Load overrides after ink.css. Set base values on :root. Add data-zest-scope to a container to recompute derived scales there. Use data-theme="light" or "dark" to switch palettes and data-density="compact" to reduce control heights.
 
+Ink is the default. For the ArtCraft brand, import @tasteee/zest/fonts/artcraft.css (optional), @tasteee/zest/ink.css, then @tasteee/zest/themes/artcraft.css. The other studies use the same import order with posthog, gumroad or teenage-engineering in place of artcraft. All presets support light and dark modes. For a switchable brand or a scoped preview, use @tasteee/zest/themes/presets.css instead of the standalone ArtCraft sheet and set data-zest-preset="artcraft" on the document or container.
+
 ```css
 :root {
   --base-radius: 0.5rem;
@@ -326,7 +328,7 @@ Zest uses a three-tier OKLCH color system:
 | `--border-default` | `var(--color-neutral-3)` |
 | `--border-strong` | `var(--color-neutral-4)` |
 | `--border-focus` | `color-mix(in oklab, var(--text-primary) 80%, transparent)` |
-| `--accent-primary` | `var(--color-neutral-8)` |
+| `--accent-primary` | `var(--base-accent-primary, var(--color-neutral-8))` |
 | `--tone` | `var(--accent-primary)` |
 
 ### Chart & Syntax Tokens
@@ -2981,6 +2983,7 @@ Set the tile dimensions with col-span and row-span. Use the icon and background 
 | --- | --- | --- |
 | `--z-bento-grid-columns` | `3` | Number of equal-width grid columns. |
 | `--z-bento-grid-row-height` | `14rem` | Height of each auto-generated row track. |
+| `--z-bento-grid-bg` | `transparent` | Grid background visible between cells. Pair a border color with a 1px gap for shared rules. |
 | `--z-bento-grid-gap` | `var(--space-4)` | Gap between grid cells. |
 
 ### CSS Parts
@@ -3761,6 +3764,8 @@ Set type="submit" to submit the nearest form. The default type is button.
 | `--z-button-bg` | `var(--tone)` | Resting background fill of the button. |
 | `--z-button-color` | `var(--on-accent)` | Resting text and icon color of the button. |
 | `--z-button-border-color` | `transparent` | Resting border color of the button. |
+| `--z-button-shadow` | `none` | Resting shadow of solid and outline buttons. Clears while pressed. |
+| `--z-button-press-offset` | `none` | CSS translate value for pressed solid and outline buttons when motion is enabled. |
 | `--z-button-radius` | `var(--radius-md)` | Corner radius of the button. |
 | `--z-button-padding-inline` | `var(--space-4)` | Horizontal inner padding of the button. |
 
@@ -4696,7 +4701,7 @@ showTheme()
 | `tone` | `tone` | `'primary' \| 'secondary' \| 'tertiary'` | `—` | Accent color of the active choice. |
 | `themes` | `themes` | `ThemePreferenceT[]` | `—` | Which choices to offer and in what order, from light, dark and system. Set it from JavaScript. |
 | `is-icon-only` | `isIconOnly` | `boolean` | `false` | Hides the text labels and shows only icons. |
-| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `—` | Control height and text size. xs is exactly as tall as an xs button or select. |
+| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `—` | Control height and text size. Each size is exactly as tall as a button or select of the same size. |
 | `is-hidden` | `isHidden` | `boolean` | `false` | Hides the element with display: none. It stays in the DOM and keeps its state. |
 
 ### Events
@@ -15323,14 +15328,487 @@ A decorative cursor effect, hidden from assistive technology. It never replaces 
 
 # Part 4 — Block Recipes (60 recipes)
 
-## Block Category: Application
+## Block Category: Marketing & Landing
+
+# Block: Hero
+
+> A centered headline, supporting line, and two calls to action.
+
+- **Category:** Marketing & Landing / heroes
+- **Gallery route:** `/blocks/marketing/heroes#hero`
+- **Keywords:** landing headline cta
+
+### Centered hero
+
+Keep one primary action; the second is an outline.
+
+```html
+<z-column gap="5" aligns-x="center" style="width: min(40rem, 100%); text-align: center; padding: 2rem 0">
+  <z-badge tone="secondary">New · Version 2 is here</z-badge>
+  <z-display>Ship interfaces that feel finished.</z-display>
+  <z-text size="lg" color="muted">A calm, fast toolkit for teams who care about the details.</z-text>
+  <z-row gap="2" aligns-x="center">
+    <z-button tone="secondary" size="lg">Get started</z-button>
+    <z-button kind="outline" size="lg">Read the docs</z-button>
+  </z-row>
+</z-column>
+```
+
+---
+
+# Block: Feature grid
+
+> A bento of feature tiles, where spans signal what matters most.
+
+- **Category:** Marketing & Landing / features
+- **Gallery route:** `/blocks/marketing/features#feature-grid`
+- **Keywords:** features bento grid landing
+
+### Bento features
+
+Wide tiles carry the lead features.
+
+```html
+<z-bento-grid columns="3" gap="3" row-height="9rem" style="width: min(52rem, 100%)">
+  <z-bento-item col-span="2">
+    <z-column gap="1" style="padding: 1.25rem">
+      <z-heading size="xs">Realtime sync</z-heading>
+      <z-text size="sm" color="muted">Edits land on every device in under 100 ms.</z-text>
+    </z-column>
+  </z-bento-item>
+  <z-bento-item>
+    <z-column gap="1" style="padding: 1.25rem">
+      <z-heading size="xs">Private</z-heading>
+      <z-text size="sm" color="muted">Encrypted end to end.</z-text>
+    </z-column>
+  </z-bento-item>
+  <z-bento-item>
+    <z-column gap="1" style="padding: 1.25rem">
+      <z-heading size="xs">Offline</z-heading>
+      <z-text size="sm" color="muted">Keep working without a connection.</z-text>
+    </z-column>
+  </z-bento-item>
+  <z-bento-item col-span="2">
+    <z-column gap="1" style="padding: 1.25rem">
+      <z-heading size="xs">Built for teams</z-heading>
+      <z-text size="sm" color="muted">Roles, comments, and a full audit trail.</z-text>
+    </z-column>
+  </z-bento-item>
+</z-bento-grid>
+```
+
+---
+
+# Block: Pricing
+
+> Three plan cards with the recommended one accented and badged.
+
+- **Category:** Marketing & Landing / pricing
+- **Gallery route:** `/blocks/marketing/pricing#pricing`
+- **Keywords:** plans tiers price
+
+### Three tiers
+
+Cards reflow from three columns to one with no media queries.
+
+```html
+<z-grid min-column-width="14rem" gap="3" style="width: min(52rem, 100%)">
+  <z-card gap="4" style="padding: 1.5rem">
+    <z-column gap="1">
+      <z-text weight="600">Hobby</z-text>
+      <z-row gap="1" aligns-y="end"><z-stat value="$0" size="lg"></z-stat><z-text size="sm" color="muted">/ month</z-text></z-row>
+    </z-column>
+    <z-column gap="2">
+      <z-text size="sm">1 project</z-text>
+      <z-text size="sm">Community support</z-text>
+    </z-column>
+    <z-button kind="outline" is-full-width>Get started</z-button>
+  </z-card>
+  <z-card gap="4" style="padding: 1.5rem; border-color: var(--accent-secondary)">
+    <z-column gap="1">
+      <z-row gap="2" aligns-y="center"><z-text weight="600">Pro</z-text><z-badge tone="secondary">Popular</z-badge></z-row>
+      <z-row gap="1" aligns-y="end"><z-stat value="$12" size="lg"></z-stat><z-text size="sm" color="muted">/ month</z-text></z-row>
+    </z-column>
+    <z-column gap="2">
+      <z-text size="sm">Unlimited projects</z-text>
+      <z-text size="sm">Priority support</z-text>
+      <z-text size="sm">Custom domains</z-text>
+    </z-column>
+    <z-button tone="secondary" is-full-width>Start free trial</z-button>
+  </z-card>
+  <z-card gap="4" style="padding: 1.5rem">
+    <z-column gap="1">
+      <z-text weight="600">Team</z-text>
+      <z-row gap="1" aligns-y="end"><z-stat value="$29" size="lg"></z-stat><z-text size="sm" color="muted">/ seat</z-text></z-row>
+    </z-column>
+    <z-column gap="2">
+      <z-text size="sm">Everything in Pro</z-text>
+      <z-text size="sm">SSO and audit log</z-text>
+    </z-column>
+    <z-button kind="outline" is-full-width>Contact sales</z-button>
+  </z-card>
+</z-grid>
+```
+
+---
+
+# Block: Compare plans
+
+> Plans side by side in a table, one row per feature.
+
+- **Category:** Marketing & Landing / pricing
+- **Gallery route:** `/blocks/marketing/pricing#compare-plans`
+- **Keywords:** compare table plans features
+
+### Feature table
+
+Center-aligned columns make the checkmarks easy to scan.
+
+```html
+<div style="width: min(44rem, 100%)">
+  <z-table id="plans"></z-table>
+</div>
+```
+
+```js
+const table = document.querySelector('#plans')
+
+table.columns = [
+  { key: 'feature', label: 'Feature' },
+  { key: 'hobby', label: 'Hobby', align: 'center' },
+  { key: 'pro', label: 'Pro', align: 'center' },
+  { key: 'team', label: 'Team', align: 'center' }
+]
+table.rows = [
+  { id: 1, feature: 'Projects', hobby: '1', pro: 'Unlimited', team: 'Unlimited' },
+  { id: 2, feature: 'Custom domains', hobby: '—', pro: '✓', team: '✓' },
+  { id: 3, feature: 'Priority support', hobby: '—', pro: '✓', team: '✓' },
+  { id: 4, feature: 'SSO and audit log', hobby: '—', pro: '—', team: '✓' }
+]
+```
+
+---
+
+# Block: Logo strip
+
+> A slow marquee of customer names under a short lead-in.
+
+- **Category:** Marketing & Landing / social-proof
+- **Gallery route:** `/blocks/marketing/social-proof#logo-strip`
+- **Keywords:** logos customers social proof marquee
+
+### Trusted by
+
+Swap the headings for logos; has-fade softens the edges.
+
+```html
+<z-column gap="3" style="width: min(48rem, 100%)">
+  <z-text size="sm" color="muted" style="text-align: center">Trusted by teams at</z-text>
+  <z-marquee has-fade>
+    <z-heading size="xs" color="muted">Northwind</z-heading>
+    <z-heading size="xs" color="muted">Globex</z-heading>
+    <z-heading size="xs" color="muted">Initech</z-heading>
+    <z-heading size="xs" color="muted">Umbrella</z-heading>
+    <z-heading size="xs" color="muted">Hooli</z-heading>
+    <z-heading size="xs" color="muted">Stark</z-heading>
+  </z-marquee>
+</z-column>
+```
+
+---
+
+# Block: Testimonials
+
+> Quote cards with an avatar, a name, and a role.
+
+- **Category:** Marketing & Landing / social-proof
+- **Gallery route:** `/blocks/marketing/social-proof#testimonial-grid`
+- **Keywords:** reviews quotes social proof
+
+### Three quotes
+
+Each card is a quote above its author.
+
+```html
+<z-grid min-column-width="15rem" gap="3" style="width: min(54rem, 100%)">
+  <z-card gap="4" style="padding: 1.25rem">
+    <z-text size="sm">“We replaced three tools with this and nobody missed them.”</z-text>
+    <z-row gap="3" aligns-y="center">
+      <z-avatar name="Ada Lovelace" size="sm"></z-avatar>
+      <z-column gap="0"><z-text size="sm" weight="600">Ada Lovelace</z-text><z-text size="xs" color="muted">CTO, Northwind</z-text></z-column>
+    </z-row>
+  </z-card>
+  <z-card gap="4" style="padding: 1.25rem">
+    <z-text size="sm">“The defaults are good enough that we rarely override anything.”</z-text>
+    <z-row gap="3" aligns-y="center">
+      <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
+      <z-column gap="0"><z-text size="sm" weight="600">Grace Hopper</z-text><z-text size="xs" color="muted">Design lead, Globex</z-text></z-column>
+    </z-row>
+  </z-card>
+  <z-card gap="4" style="padding: 1.25rem">
+    <z-text size="sm">“Setup took an afternoon. Onboarding the team took ten minutes.”</z-text>
+    <z-row gap="3" aligns-y="center">
+      <z-avatar name="Alan Turing" size="sm"></z-avatar>
+      <z-column gap="0"><z-text size="sm" weight="600">Alan Turing</z-text><z-text size="xs" color="muted">Engineer, Initech</z-text></z-column>
+    </z-row>
+  </z-card>
+</z-grid>
+```
+
+---
+
+# Block: FAQ
+
+> Questions in a single-open accordion.
+
+- **Category:** Marketing & Landing / social-proof
+- **Gallery route:** `/blocks/marketing/social-proof#faq`
+- **Keywords:** faq accordion questions
+
+### Accordion FAQ
+
+type="single" keeps one answer in focus.
+
+```html
+<z-column gap="4" style="width: min(36rem, 100%)">
+  <z-heading size="xs" tag="h2">Frequently asked questions</z-heading>
+  <z-accordion type="single" value='["trial"]'>
+    <z-collapsible value="trial" label="Is there a free trial?">Yes. Every paid plan starts with 14 days free, no card needed.</z-collapsible>
+    <z-collapsible value="cancel" label="Can I cancel any time?">Yes. Cancel from settings and you keep access until the period ends.</z-collapsible>
+    <z-collapsible value="team" label="Do you offer team discounts?">Teams of 10 or more get volume pricing. Contact sales.</z-collapsible>
+  </z-accordion>
+</z-column>
+```
+
+---
+
+# Block: Call to action
+
+> A closing banner with one line, one sentence, and two actions.
+
+- **Category:** Marketing & Landing / ctas-contact
+- **Gallery route:** `/blocks/marketing/ctas-contact#cta`
+- **Keywords:** cta banner conversion
+
+### Closing banner
+
+Keep one primary action and one quieter alternative.
+
+```html
+<z-surface level="1" is-bordered radius="xl" style="width: min(46rem, 100%); padding: 2.5rem 2rem">
+  <z-column gap="4" aligns-x="center" style="text-align: center">
+    <z-heading size="md" tag="h2">Ready when you are.</z-heading>
+    <z-text color="muted" style="max-width: 32rem">Start free. Add your team when it feels right. Cancel any time.</z-text>
+    <z-row gap="2" aligns-x="center">
+      <z-button tone="secondary">Get started</z-button>
+      <z-button kind="outline">Talk to sales</z-button>
+    </z-row>
+  </z-column>
+</z-surface>
+```
+
+---
+
+# Block: Newsletter signup
+
+> A single-line email capture on a quiet surface.
+
+- **Category:** Marketing & Landing / ctas-contact
+- **Gallery route:** `/blocks/marketing/ctas-contact#newsletter-signup`
+- **Keywords:** subscribe email footer
+
+### Email and subscribe
+
+The input grows; the button keeps its size.
+
+```html
+<z-surface level="1" is-bordered radius="lg" style="width: min(34rem, 100%); padding: 1.5rem">
+  <z-column gap="4">
+    <z-column gap="1">
+      <z-heading size="xs" tag="h2">Stay in the loop</z-heading>
+      <z-text size="sm" color="muted">One email a month. Unsubscribe any time.</z-text>
+    </z-column>
+    <z-row gap="2" does-wrap>
+      <z-input type="email" placeholder="you@example.com" aria-label="Email" style="flex: 1; min-width: 12rem"></z-input>
+      <z-button tone="secondary">Subscribe</z-button>
+    </z-row>
+  </z-column>
+</z-surface>
+```
+
+---
+
+# Block: Contact form
+
+> A form with a select, a textarea, and a pending submit that ends in a toast.
+
+- **Category:** Marketing & Landing / ctas-contact
+- **Gallery route:** `/blocks/marketing/ctas-contact#contact-form`
+- **Keywords:** contact support message form
+
+### Send a message
+
+Submit shows the loading state, then confirms.
+
+```html
+<z-card gap="5" style="width: min(30rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Contact us</z-heading>
+    <z-text size="sm" color="muted">We reply within one business day.</z-text>
+  </z-column>
+  <form id="contact">
+    <z-column gap="4">
+      <z-input aria-label="Name" name="name" autocomplete="name"></z-input>
+      <z-input aria-label="Email" type="email" name="email" autocomplete="email"></z-input>
+      <z-select id="topic" aria-label="Topic" placeholder="Choose a topic"></z-select>
+      <z-textarea aria-label="Message" name="message" rows="4"></z-textarea>
+      <z-button id="send" type="submit" tone="secondary" is-full-width>Send message</z-button>
+    </z-column>
+  </form>
+</z-card>
+```
+
+```js
+import { toaster } from '@tasteee/zest'
+
+document.querySelector('#topic').options = [
+  { value: 'sales', label: 'Sales' },
+  { value: 'support', label: 'Support' },
+  { value: 'other', label: 'Something else' }
+]
+
+const form = document.querySelector('#contact')
+const send = document.querySelector('#send')
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  send.isLoading = true
+
+  // stand-in for a real request
+  setTimeout(() => {
+    send.isLoading = false
+    toaster.show({ id: 'contact', title: 'Message sent', description: 'We’ll be in touch soon.', tone: 'success' })
+  }, 800)
+})
+```
+
+---
+
+# Block: Footer
+
+> A brand blurb, two link columns, and a legal row under a divider.
+
+- **Category:** Marketing & Landing / footers
+- **Gallery route:** `/blocks/marketing/footers#footer-basic`
+- **Keywords:** footer links legal
+
+### Basic footer
+
+Columns wrap on narrow screens; the divider sets off the legal row.
+
+```html
+<z-column gap="5" style="width: min(52rem, 100%); padding: 2rem 0">
+  <z-row gap="6" aligns-x="between" does-wrap>
+    <z-column gap="2" style="max-width: 16rem">
+      <z-row gap="2" aligns-y="center"><z-avatar name="Acme" size="xs" is-square tone="tertiary"></z-avatar><z-text weight="600">Acme</z-text></z-row>
+      <z-text size="sm" color="muted">Calm tools for teams who care about the details.</z-text>
+    </z-column>
+    <z-row gap="8" does-wrap>
+      <z-column gap="2">
+        <z-text size="sm" weight="600">Product</z-text>
+        <z-link href="#" size="sm" tone="primary">Features</z-link>
+        <z-link href="#" size="sm" tone="primary">Pricing</z-link>
+        <z-link href="#" size="sm" tone="primary">Changelog</z-link>
+      </z-column>
+      <z-column gap="2">
+        <z-text size="sm" weight="600">Company</z-text>
+        <z-link href="#" size="sm" tone="primary">About</z-link>
+        <z-link href="#" size="sm" tone="primary">Careers</z-link>
+        <z-link href="#" size="sm" tone="primary">Contact</z-link>
+      </z-column>
+    </z-row>
+  </z-row>
+  <z-line></z-line>
+  <z-row aligns-x="between" does-wrap gap="3">
+    <z-text size="xs" color="muted">© 2026 Acme, Inc.</z-text>
+    <z-row gap="4">
+      <z-link href="#" size="sm" tone="primary">Privacy</z-link>
+      <z-link href="#" size="sm" tone="primary">Terms</z-link>
+    </z-row>
+  </z-row>
+</z-column>
+```
+
+---
+
+# Block: Mega footer
+
+> Four link columns beside a newsletter signup.
+
+- **Category:** Marketing & Landing / footers
+- **Gallery route:** `/blocks/marketing/footers#footer-mega`
+- **Keywords:** footer mega newsletter links
+
+### Four columns and signup
+
+z-grid gives the columns equal width without media queries.
+
+```html
+<z-column gap="6" style="width: min(56rem, 100%); padding: 2rem 0">
+  <z-row gap="6" aligns-x="between" does-wrap>
+    <z-column gap="3" style="max-width: 18rem">
+      <z-text weight="600">Acme</z-text>
+      <z-text size="sm" color="muted">Get one email a month with what shipped.</z-text>
+      <z-row gap="2">
+        <z-input type="email" placeholder="you@example.com" aria-label="Email" size="sm" style="flex: 1"></z-input>
+        <z-button tone="secondary" size="sm">Subscribe</z-button>
+      </z-row>
+    </z-column>
+    <z-grid columns="4" gap="6" style="flex: 1; min-width: 20rem; max-width: 34rem">
+    <z-column gap="2">
+      <z-text size="sm" weight="600">Product</z-text>
+      <z-link href="#" size="sm" tone="primary">Features</z-link>
+      <z-link href="#" size="sm" tone="primary">Pricing</z-link>
+      <z-link href="#" size="sm" tone="primary">Integrations</z-link>
+      <z-link href="#" size="sm" tone="primary">Changelog</z-link>
+    </z-column>
+    <z-column gap="2">
+      <z-text size="sm" weight="600">Resources</z-text>
+      <z-link href="#" size="sm" tone="primary">Docs</z-link>
+      <z-link href="#" size="sm" tone="primary">Guides</z-link>
+      <z-link href="#" size="sm" tone="primary">Blog</z-link>
+      <z-link href="#" size="sm" tone="primary">Status</z-link>
+    </z-column>
+    <z-column gap="2">
+      <z-text size="sm" weight="600">Company</z-text>
+      <z-link href="#" size="sm" tone="primary">About</z-link>
+      <z-link href="#" size="sm" tone="primary">Careers</z-link>
+      <z-link href="#" size="sm" tone="primary">Press</z-link>
+      <z-link href="#" size="sm" tone="primary">Contact</z-link>
+    </z-column>
+    <z-column gap="2">
+      <z-text size="sm" weight="600">Legal</z-text>
+      <z-link href="#" size="sm" tone="primary">Privacy</z-link>
+      <z-link href="#" size="sm" tone="primary">Terms</z-link>
+      <z-link href="#" size="sm" tone="primary">Security</z-link>
+    </z-column>
+    </z-grid>
+  </z-row>
+  <z-line></z-line>
+  <z-text size="xs" color="muted">© 2026 Acme, Inc. All rights reserved.</z-text>
+</z-column>
+```
+
+---
+
+## Block Category: Navigation & App Shells
 
 # Block: App shell
 
 > A sidebar-led application frame: brand and account pinned in the sidebar’s header and footer, nested project groups, and a content region that follows the selection.
 
-- **Category:** Application
-- **Docs route:** `/docs/blocks/app-shell`
+- **Category:** Navigation & App Shells / app-shells
+- **Gallery route:** `/blocks/navigation/app-shells#app-shell`
 - **Keywords:** layout sidebar navigation frame
 
 ### Sidebar + content
@@ -15405,74 +15883,646 @@ nav.addEventListener('select', (event) => {
 
 ---
 
-# Block: Settings panel
+# Block: Sidebar with groups
 
-> Tabs as a pure controller: the panels live outside z-tabs and simply follow its value, with a sticky action row underneath.
+> A sidebar with a pinned brand and account and nav items in labelled groups.
 
-- **Category:** Application
-- **Docs route:** `/docs/blocks/settings-panel`
-- **Keywords:** tabs form preferences
+- **Category:** Navigation & App Shells / sidebars
+- **Gallery route:** `/blocks/navigation/sidebars#sidebar-groups`
+- **Keywords:** sidebar navigation groups
 
-### Tabbed settings
+### Grouped navigation
 
-Listen for change on z-tabs and show the matching section, wherever it lives in the tree.
+Groups come from nesting items; badges ride on the item.
 
 ```html
-<z-card gap="0" style="width: min(36rem, 100%); padding: 0">
-  <z-tabs id="settings-tabs" value="general" style="padding: 0.25rem 1.25rem 0">
-    <z-tab value="general">General</z-tab>
-    <z-tab value="notifications">Notifications</z-tab>
-    <z-tab value="billing" is-disabled>Billing</z-tab>
-  </z-tabs>
+<div style="height: 22rem">
+  <z-sidebar id="nav" value="overview">
+    <z-row slot="header" gap="2" aligns-y="center">
+      <z-avatar name="Acme" size="xs" is-square tone="tertiary"></z-avatar>
+      <z-text weight="600">Acme</z-text>
+    </z-row>
+    <z-row slot="footer" gap="2" aligns-y="center">
+      <z-avatar name="Ada Lovelace" size="xs" status="online"></z-avatar>
+      <z-text size="xs" color="muted">Ada Lovelace</z-text>
+    </z-row>
+  </z-sidebar>
+</div>
+```
 
-  <!-- the tabs are a controller here: panels live outside z-tabs and follow its value -->
-  <section data-panel="general" style="padding: 1.25rem">
-    <z-column gap="4">
-      <z-field label="Workspace name">
-        <z-input value="Acme Inc."></z-input>
-      </z-field>
-      <z-field label="Workspace URL" description="Changing this breaks existing links.">
-        <z-input value="acme"></z-input>
-      </z-field>
-    </z-column>
-  </section>
+```js
+const nav = document.querySelector('#nav')
 
-  <section data-panel="notifications" style="padding: 1.25rem" hidden>
-    <z-column gap="3">
-      <z-switch is-checked>Email me about mentions</z-switch>
-      <z-switch is-checked>Weekly summary</z-switch>
-      <z-switch>Product updates</z-switch>
-    </z-column>
-  </section>
+nav.items = [
+  { value: 'overview', label: 'Overview' },
+  {
+    label: 'Workspace',
+    items: [
+      { value: 'projects', label: 'Projects', badge: '8' },
+      { value: 'tasks', label: 'Tasks' },
+      { value: 'reports', label: 'Reports' }
+    ]
+  },
+  {
+    label: 'Settings',
+    items: [
+      { value: 'members', label: 'Members' },
+      { value: 'billing', label: 'Billing' }
+    ]
+  }
+]
 
-  <z-row gap="2" aligns-x="end" style="padding: 0.875rem 1.25rem; border-top: 1px solid var(--border-default)">
-    <z-button kind="plain">Cancel</z-button>
-    <z-button id="save" tone="secondary">Save changes</z-button>
+nav.addEventListener('select', (event) => (nav.value = event.detail.value))
+```
+
+---
+
+# Block: Inset sidebar
+
+> A sidebar beside a content area that sits on its own surface.
+
+- **Category:** Navigation & App Shells / sidebars
+- **Gallery route:** `/blocks/navigation/sidebars#sidebar-inset`
+- **Keywords:** sidebar inset layout
+
+### Inset content
+
+The frame owns the border and radius; the sidebar owns selection.
+
+```html
+<z-row gap="0" style="width: min(46rem, 100%); height: 20rem; border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden">
+  <z-sidebar id="nav" value="inbox" style="height: 100%"></z-sidebar>
+  <z-column gap="3" padding="5" style="flex: 1; min-width: 0; background: var(--surface-page)">
+    <z-heading id="title" size="xs" tag="h2">Inbox</z-heading>
+    <z-text size="sm" color="muted">The content sits on its own surface, inset from the sidebar.</z-text>
+  </z-column>
+</z-row>
+```
+
+```js
+const nav = document.querySelector('#nav')
+const title = document.querySelector('#title')
+
+nav.items = [
+  { value: 'inbox', label: 'Inbox' },
+  { value: 'sent', label: 'Sent' },
+  { value: 'drafts', label: 'Drafts' },
+  { value: 'trash', label: 'Trash' }
+]
+
+nav.addEventListener('select', (event) => {
+  nav.value = event.detail.value
+  title.textContent = nav.items.find((item) => item.value === event.detail.value).label
+})
+```
+
+---
+
+# Block: Simple navbar
+
+> Brand, three links, and two actions in a bordered bar.
+
+- **Category:** Navigation & App Shells / navbars
+- **Gallery route:** `/blocks/navigation/navbars#navbar-simple`
+- **Keywords:** navbar header top nav
+
+### Brand, links, actions
+
+Plain z-link elements are enough when nothing opens.
+
+```html
+<z-row aligns-x="between" aligns-y="center" gap="4" style="width: min(52rem, 100%); padding: 0.75rem 1rem; border: 1px solid var(--border-default); border-radius: var(--radius-lg)">
+  <z-row gap="2" aligns-y="center">
+    <z-avatar name="Acme" size="xs" is-square tone="tertiary"></z-avatar>
+    <z-text weight="600">Acme</z-text>
   </z-row>
+  <z-row gap="5" aligns-y="center">
+    <z-link href="#" size="sm" tone="primary">Product</z-link>
+    <z-link href="#" size="sm" tone="primary">Pricing</z-link>
+    <z-link href="#" size="sm" tone="primary">Docs</z-link>
+  </z-row>
+  <z-row gap="2">
+    <z-button kind="plain" size="sm">Sign in</z-button>
+    <z-button tone="secondary" size="sm">Get started</z-button>
+  </z-row>
+</z-row>
+```
+
+---
+
+# Block: Navbar with dropdowns
+
+> A navbar whose items open panels with a description under each destination.
+
+- **Category:** Navigation & App Shells / navbars
+- **Gallery route:** `/blocks/navigation/navbars#navbar-dropdowns`
+- **Keywords:** navbar mega menu dropdown nav-menu
+
+### Menus with descriptions
+
+z-nav-menu takes the whole tree as one array.
+
+```html
+<z-row aligns-x="between" aligns-y="center" gap="4" style="width: min(52rem, 100%); padding: 0.5rem 1rem; border: 1px solid var(--border-default); border-radius: var(--radius-lg)">
+  <z-text weight="600">Acme</z-text>
+  <z-nav-menu id="menu"></z-nav-menu>
+  <z-button tone="secondary" size="sm">Get started</z-button>
+</z-row>
+```
+
+```js
+document.querySelector('#menu').items = [
+  {
+    value: 'products',
+    label: 'Products',
+    children: [
+      { value: 'analytics', label: 'Analytics', description: 'Track the work that matters' },
+      { value: 'automation', label: 'Automation', description: 'Make repeatable work disappear' },
+      { value: 'insights', label: 'Insights', description: 'Answers without a spreadsheet' }
+    ]
+  },
+  {
+    value: 'resources',
+    label: 'Resources',
+    children: [
+      { value: 'docs', label: 'Documentation', description: 'Guides and API reference' },
+      { value: 'blog', label: 'Blog', description: 'Product news and write-ups' }
+    ]
+  },
+  { value: 'pricing', label: 'Pricing', href: '#pricing' }
+]
+```
+
+---
+
+# Block: Floating navbar
+
+> A compact pill that floats centered above the page.
+
+- **Category:** Navigation & App Shells / navbars
+- **Gallery route:** `/blocks/navigation/navbars#navbar-floating`
+- **Keywords:** navbar floating pill
+
+### Floating pill
+
+A rounded surface with a border replaces a full-width bar.
+
+```html
+<z-row aligns-x="center" style="width: min(52rem, 100%)">
+  <z-surface level="1" is-bordered radius="full" style="padding: 0.375rem 0.5rem 0.375rem 1rem">
+    <z-row gap="5" aligns-y="center">
+      <z-text weight="600">Acme</z-text>
+      <z-link href="#" size="sm" tone="primary">Product</z-link>
+      <z-link href="#" size="sm" tone="primary">Pricing</z-link>
+      <z-link href="#" size="sm" tone="primary">Docs</z-link>
+      <z-button tone="secondary" size="sm">Sign up</z-button>
+    </z-row>
+  </z-surface>
+</z-row>
+```
+
+---
+
+# Block: Page header
+
+> Breadcrumbs, a title with metadata, and the page’s primary actions.
+
+- **Category:** Navigation & App Shells / headers-search
+- **Gallery route:** `/blocks/navigation/headers-search#page-header`
+- **Keywords:** breadcrumbs title toolbar heading
+
+### Breadcrumbs + actions
+
+Actions sit right and wrap below the title on narrow screens.
+
+```html
+<z-column gap="3" style="width: min(44rem, 100%)">
+  <z-breadcrumbs id="crumbs"></z-breadcrumbs>
+  <z-row aligns-x="between" aligns-y="center" does-wrap gap="3">
+    <z-column gap="1">
+      <z-heading size="md" tag="h1">Design system</z-heading>
+      <z-text size="sm" color="muted">14 files · updated 2 hours ago</z-text>
+    </z-column>
+    <z-row gap="2">
+      <z-button kind="outline">Share</z-button>
+      <z-button tone="secondary">New file</z-button>
+    </z-row>
+  </z-row>
+  <z-line></z-line>
+</z-column>
+```
+
+```js
+document.querySelector('#crumbs').items = [
+  { label: 'Projects', href: '#' },
+  { label: 'Acme', href: '#' },
+  { label: 'Design system' }
+]
+```
+
+---
+
+# Block: Command palette
+
+> Rich, declarative command rows (avatars, badges, shortcuts), grouped results, a custom empty state, and a hint footer.
+
+- **Category:** Navigation & App Shells / headers-search
+- **Gallery route:** `/blocks/navigation/headers-search#command-palette`
+- **Keywords:** search cmdk spotlight
+
+### Composed palette
+
+Each z-command-item’s own content becomes its row; filtering uses its label or text.
+
+```html
+<z-column gap="3" aligns-x="start">
+  <z-command id="palette" placeholder="Search commands, people, projects…">
+    <z-button slot="trigger" kind="outline">
+      Open command palette <z-kbd>⌘K</z-kbd>
+    </z-button>
+
+    <z-command-item value="new-project" group="Create" shortcut="⌘N">
+      <span>✦</span> New project
+    </z-command-item>
+    <z-command-item value="invite" group="Create" keywords="team member people">
+      <span>＋</span> Invite teammate
+    </z-command-item>
+
+    <z-command-item value="ada" group="People" label="Ada Lovelace" keywords="design">
+      <z-avatar name="Ada Lovelace" size="xs"></z-avatar>
+      Ada Lovelace
+      <z-badge size="sm" kind="outline">Design</z-badge>
+    </z-command-item>
+    <z-command-item value="grace" group="People" label="Grace Hopper" keywords="engineering">
+      <z-avatar name="Grace Hopper" size="xs"></z-avatar>
+      Grace Hopper
+      <z-badge size="sm" kind="outline">Engineering</z-badge>
+    </z-command-item>
+
+    <z-command-item value="settings" group="Navigate" shortcut="⌘,">Settings</z-command-item>
+    <z-command-item value="billing" group="Navigate" is-disabled>Billing (admins only)</z-command-item>
+
+    <z-column slot="empty" gap="1" aligns-x="center">
+      <z-text size="sm">Nothing matches.</z-text>
+      <z-text size="xs" color="muted">Try a project name or a teammate.</z-text>
+    </z-column>
+
+    <z-row slot="footer" gap="3">
+      <z-text size="xs" color="muted"><z-kbd size="sm">↑</z-kbd> <z-kbd size="sm">↓</z-kbd> navigate</z-text>
+      <z-text size="xs" color="muted"><z-kbd size="sm">↵</z-kbd> select</z-text>
+    </z-row>
+  </z-command>
+
+  <z-text id="picked" size="sm" color="muted">Nothing selected yet.</z-text>
+</z-column>
+```
+
+```js
+const palette = document.querySelector('#palette')
+const picked = document.querySelector('#picked')
+
+palette.addEventListener('select', (event) => {
+  picked.textContent = `Selected: ${event.detail.value}`
+})
+```
+
+---
+
+## Block Category: Auth & Onboarding
+
+# Block: Sign in
+
+> A compact authentication card: labelled fields, a remember-me choice, a pending submit state, and a secondary provider.
+
+- **Category:** Auth & Onboarding / sign-in-up
+- **Gallery route:** `/blocks/auth/sign-in-up#sign-in`
+- **Keywords:** auth login authentication
+
+### Email and password
+
+Submitting shows the button’s loading state, then confirms with a toast.
+
+```html
+<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Welcome back</z-heading>
+    <z-text size="sm" color="muted">Sign in to continue to your workspace.</z-text>
+  </z-column>
+
+  <form id="sign-in">
+    <z-column gap="4">
+      <z-field label="Email">
+        <z-input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
+      </z-field>
+      <z-field label="Password">
+        <z-input type="password" name="password" placeholder="••••••••" autocomplete="current-password"></z-input>
+      </z-field>
+      <z-row aligns-x="between" aligns-y="center">
+        <z-checkbox name="remember" is-checked>Remember me</z-checkbox>
+        <z-link href="#" size="sm">Forgot password?</z-link>
+      </z-row>
+      <z-button id="submit" type="submit" tone="secondary" is-full-width>Sign in</z-button>
+    </z-column>
+  </form>
+
+  <z-separator label="or"></z-separator>
+  <z-button kind="outline" is-full-width>Continue with GitHub</z-button>
 </z-card>
 ```
 
 ```js
 import { toaster } from '@tasteee/zest'
 
-const tabs = document.querySelector('#settings-tabs')
-const panels = document.querySelectorAll('[data-panel]')
+const form = document.querySelector('#sign-in')
+const submit = document.querySelector('#submit')
 
-tabs.addEventListener('change', (event) => {
-  panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== event.detail.value))
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  submit.isLoading = true
+
+  // stand-in for a real request
+  setTimeout(() => {
+    submit.isLoading = false
+    toaster.show({ id: 'sign-in', title: 'Signed in', description: 'Welcome back, Ada.', tone: 'success' })
+  }, 900)
 })
-
-document.querySelector('#save').addEventListener('click', () => toaster.show('Settings saved'))
 ```
 
 ---
+
+# Block: Sign up
+
+> An account-creation card with name, email, password, and a terms checkbox.
+
+- **Category:** Auth & Onboarding / sign-in-up
+- **Gallery route:** `/blocks/auth/sign-in-up#sign-up`
+- **Keywords:** register signup account auth
+
+### Create account
+
+Paired inputs share a row; the password field explains its rule.
+
+```html
+<z-card gap="5" style="width: min(26rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Create your account</z-heading>
+    <z-text size="sm" color="muted">Free for 14 days. No card needed.</z-text>
+  </z-column>
+  <form id="sign-up">
+    <z-column gap="4">
+      <z-row gap="3">
+        <z-input aria-label="First name" name="first" autocomplete="given-name" style="flex: 1"></z-input>
+        <z-input aria-label="Last name" name="last" autocomplete="family-name" style="flex: 1"></z-input>
+      </z-row>
+      <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
+      <z-input aria-label="Password" type="password" name="password" description="At least 8 characters." autocomplete="new-password"></z-input>
+      <z-checkbox name="terms" is-required>I agree to the terms and privacy policy</z-checkbox>
+      <z-button type="submit" tone="secondary" is-full-width>Create account</z-button>
+    </z-column>
+  </form>
+  <z-text size="sm" color="muted" style="text-align: center">
+    Already have an account? <z-link href="#">Sign in</z-link>
+  </z-text>
+</z-card>
+```
+
+---
+
+# Block: Verification code
+
+> A six-digit code entry that unlocks its button only once complete.
+
+- **Category:** Auth & Onboarding / sign-in-up
+- **Gallery route:** `/blocks/auth/sign-in-up#otp-verification`
+- **Keywords:** otp 2fa code verify
+
+### Email code
+
+Listen for change and compare the value length to enable the button.
+
+```html
+<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem; text-align: center">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Check your email</z-heading>
+    <z-text size="sm" color="muted">We sent a 6-digit code to ada@example.com.</z-text>
+  </z-column>
+  <z-row aligns-x="center">
+    <z-input-otp id="code" length="6" is-numeric aria-label="Verification code"></z-input-otp>
+  </z-row>
+  <z-button id="verify" tone="secondary" is-full-width is-disabled>Verify</z-button>
+  <z-text size="sm" color="muted">Didn’t get it? <z-link href="#">Resend code</z-link></z-text>
+</z-card>
+```
+
+```js
+const code = document.querySelector('#code')
+const verify = document.querySelector('#verify')
+
+// the button unlocks only once every digit is in
+code.addEventListener('change', (event) => {
+  const digits = String(event.detail.value ?? '')
+  verify.isDisabled = digits.length < 6
+})
+```
+
+---
+
+# Block: Forgot password
+
+> Ask for an email, send a reset link, and confirm with a toast.
+
+- **Category:** Auth & Onboarding / recovery-verification
+- **Gallery route:** `/blocks/auth/recovery-verification#forgot-password`
+- **Keywords:** auth reset recover email
+
+### Request a reset
+
+Submit shows the loading state, then the toast confirms.
+
+```html
+<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Forgot your password?</z-heading>
+    <z-text size="sm" color="muted">Enter your email and we’ll send a reset link.</z-text>
+  </z-column>
+  <form id="forgot">
+    <z-column gap="4">
+      <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
+      <z-button id="send" type="submit" tone="secondary" is-full-width>Send reset link</z-button>
+    </z-column>
+  </form>
+  <z-text size="sm" color="muted" style="text-align: center"><z-link href="#">Back to sign in</z-link></z-text>
+</z-card>
+```
+
+```js
+import { toaster } from '@tasteee/zest'
+
+const form = document.querySelector('#forgot')
+const send = document.querySelector('#send')
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  send.isLoading = true
+
+  // stand-in for a real request
+  setTimeout(() => {
+    send.isLoading = false
+    toaster.show({ id: 'forgot', title: 'Check your email', description: 'The link expires in one hour.', tone: 'success' })
+  }, 800)
+})
+```
+
+---
+
+# Block: Reset password
+
+> New password and confirmation, with the mismatch shown once the second field is done.
+
+- **Category:** Auth & Onboarding / recovery-verification
+- **Gallery route:** `/blocks/auth/recovery-verification#reset-password`
+- **Keywords:** auth password reset validation
+
+### Choose a new password
+
+Validation waits for change, not every keystroke.
+
+```html
+<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Choose a new password</z-heading>
+    <z-text size="sm" color="muted">Use at least 8 characters.</z-text>
+  </z-column>
+  <form id="reset">
+    <z-column gap="4">
+      <z-field label="New password">
+        <z-input id="password" type="password" name="password" autocomplete="new-password"></z-input>
+      </z-field>
+      <z-field label="Confirm password">
+        <z-input id="confirm" type="password" name="confirm" autocomplete="new-password"></z-input>
+      </z-field>
+      <z-button type="submit" tone="secondary" is-full-width>Update password</z-button>
+    </z-column>
+  </form>
+</z-card>
+```
+
+```js
+const form = document.querySelector('#reset')
+const password = document.querySelector('#password')
+const confirm = document.querySelector('#confirm')
+
+// show the mismatch after the second field is filled, not while typing
+confirm.addEventListener('change', () => {
+  const doesMatch = confirm.value === password.value
+  confirm.setCustomValidity(doesMatch ? '' : 'Passwords don’t match.')
+})
+
+form.addEventListener('submit', (event) => event.preventDefault())
+```
+
+---
+
+# Block: Magic link
+
+> Passwordless sign-in by email, with a fallback to a password.
+
+- **Category:** Auth & Onboarding / recovery-verification
+- **Gallery route:** `/blocks/auth/recovery-verification#magic-link`
+- **Keywords:** auth passwordless email link
+
+### Email link
+
+The outline button keeps the fallback quieter than the main action.
+
+```html
+<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Sign in with a link</z-heading>
+    <z-text size="sm" color="muted">No password. We’ll email you a one-time link.</z-text>
+  </z-column>
+  <z-column gap="4">
+    <z-input aria-label="Email" type="email" placeholder="you@example.com" autocomplete="email"></z-input>
+    <z-button tone="secondary" is-full-width>Email me a link</z-button>
+  </z-column>
+  <z-separator label="or"></z-separator>
+  <z-button kind="outline" is-full-width>Use a password instead</z-button>
+</z-card>
+```
+
+---
+
+# Block: Two-factor
+
+> A code entry with a tab for backup codes.
+
+- **Category:** Auth & Onboarding / recovery-verification
+- **Gallery route:** `/blocks/auth/recovery-verification#two-factor`
+- **Keywords:** auth 2fa mfa otp
+
+### Authenticator or backup
+
+z-tabs holds both methods so the card never changes size.
+
+```html
+<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Two-factor authentication</z-heading>
+    <z-text size="sm" color="muted">Enter a code from your authenticator app.</z-text>
+  </z-column>
+  <z-tabs value="app">
+    <z-tab value="app">Authenticator</z-tab>
+    <z-tab value="backup">Backup code</z-tab>
+    <z-column slot="app" gap="4" style="padding-top: 1rem">
+      <z-row aligns-x="center"><z-input-otp length="6" is-numeric aria-label="Authenticator code"></z-input-otp></z-row>
+      <z-button tone="secondary" is-full-width>Verify</z-button>
+    </z-column>
+    <z-column slot="backup" gap="4" style="padding-top: 1rem">
+      <z-input aria-label="Backup code" placeholder="xxxx-xxxx"></z-input>
+      <z-button tone="secondary" is-full-width>Verify</z-button>
+    </z-column>
+  </z-tabs>
+</z-card>
+```
+
+---
+
+# Block: Verify email
+
+> A confirmation screen with the two things people need next.
+
+- **Category:** Auth & Onboarding / recovery-verification
+- **Gallery route:** `/blocks/auth/recovery-verification#verify-email`
+- **Keywords:** auth verify email confirm
+
+### Check your inbox
+
+An empty state works as a status page.
+
+```html
+<z-empty-state
+  heading="Verify your email"
+  description="We sent a link to ada@example.com. Open it to finish setting up your account."
+  is-bordered
+  style="width: min(30rem, 100%)"
+>
+  <z-row gap="2" aligns-x="center">
+    <z-button tone="secondary">Open email app</z-button>
+    <z-button kind="outline">Resend email</z-button>
+  </z-row>
+</z-empty-state>
+```
+
+---
+
+## Block Category: Dashboards & Analytics
 
 # Block: Stats overview
 
 > A row of KPI cards: a label, a big number, and a badge for the trend.
 
-- **Category:** Application
-- **Docs route:** `/docs/blocks/stats-overview`
+- **Category:** Dashboards & Analytics / metrics-feeds
+- **Gallery route:** `/blocks/dashboards/metrics-feeds#stats-overview`
 - **Keywords:** dashboard kpi metrics analytics cards
 
 ### Four KPI cards
@@ -15506,12 +16556,106 @@ z-grid reflows the cards by min-column-width, so no breakpoints are needed.
 
 ---
 
+# Block: Activity feed
+
+> A card of recent events: avatar, one sentence, and a relative time.
+
+- **Category:** Dashboards & Analytics / metrics-feeds
+- **Gallery route:** `/blocks/dashboards/metrics-feeds#activity-feed`
+- **Keywords:** feed timeline notifications log
+
+### Recent activity
+
+Each z-list-row holds an avatar and two lines of text.
+
+```html
+<z-card gap="0" style="width: min(30rem, 100%); padding: 0">
+  <z-row aligns-x="between" aligns-y="center" style="padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border-default)">
+    <z-heading size="xs" tag="h2">Recent activity</z-heading>
+    <z-link href="#" size="sm">View all</z-link>
+  </z-row>
+  <z-list is-plain aria-label="Recent activity">
+    <z-list-row>
+      <z-avatar name="Ada Lovelace" size="sm"></z-avatar>
+      <div>
+        <z-text size="sm"><strong>Ada</strong> commented on <strong>Design system</strong></z-text>
+        <z-text size="xs" color="muted" style="display: block">2 minutes ago</z-text>
+      </div>
+    </z-list-row>
+    <z-list-row>
+      <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
+      <div>
+        <z-text size="sm"><strong>Grace</strong> merged <strong>#214</strong></z-text>
+        <z-text size="xs" color="muted" style="display: block">1 hour ago</z-text>
+      </div>
+    </z-list-row>
+    <z-list-row>
+      <z-avatar name="Alan Turing" size="sm"></z-avatar>
+      <div>
+        <z-text size="sm"><strong>Alan</strong> invited 3 people</z-text>
+        <z-text size="xs" color="muted" style="display: block">Yesterday</z-text>
+      </div>
+    </z-list-row>
+  </z-list>
+</z-card>
+```
+
+---
+
+# Block: Leaderboard
+
+> A ranked list with a rank, an avatar, a name, and a score.
+
+- **Category:** Dashboards & Analytics / metrics-feeds
+- **Gallery route:** `/blocks/dashboards/metrics-feeds#leaderboard`
+- **Keywords:** ranking top list scores
+
+### Top contributors
+
+Mono numerals keep ranks and scores aligned.
+
+```html
+<z-card gap="0" style="width: min(30rem, 100%); padding: 0">
+  <z-heading size="xs" tag="h2" style="padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-default)">Top contributors</z-heading>
+  <z-list is-plain aria-label="Top contributors">
+    <z-list-row>
+      <z-text weight="600" style="width: 1.5rem; font-family: var(--font-mono)">1</z-text>
+      <z-row gap="3" aligns-y="center">
+        <z-avatar name="Ada Lovelace" size="sm"></z-avatar>
+        <z-text>Ada Lovelace</z-text>
+      </z-row>
+      <z-text size="sm" color="muted" style="font-family: var(--font-mono)">2,481</z-text>
+    </z-list-row>
+    <z-list-row>
+      <z-text weight="600" style="width: 1.5rem; font-family: var(--font-mono)">2</z-text>
+      <z-row gap="3" aligns-y="center">
+        <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
+        <z-text>Grace Hopper</z-text>
+      </z-row>
+      <z-text size="sm" color="muted" style="font-family: var(--font-mono)">1,902</z-text>
+    </z-list-row>
+    <z-list-row>
+      <z-text weight="600" style="width: 1.5rem; font-family: var(--font-mono)">3</z-text>
+      <z-row gap="3" aligns-y="center">
+        <z-avatar name="Alan Turing" size="sm"></z-avatar>
+        <z-text>Alan Turing</z-text>
+      </z-row>
+      <z-text size="sm" color="muted" style="font-family: var(--font-mono)">1,640</z-text>
+    </z-list-row>
+  </z-list>
+</z-card>
+```
+
+---
+
+## Block Category: Data Tables, Lists & CRUD
+
 # Block: Data table
 
 > A filterable table with a search box, a status select, a live result count, and pagination.
 
-- **Category:** Application
-- **Docs route:** `/docs/blocks/data-table`
+- **Category:** Data Tables, Lists & CRUD / data-tables
+- **Gallery route:** `/blocks/tables/data-tables#data-table`
 - **Keywords:** table filter search list pagination
 
 ### Search and filter
@@ -15577,703 +16721,12 @@ render()
 
 ---
 
-# Block: Activity feed
-
-> A card of recent events: avatar, one sentence, and a relative time.
-
-- **Category:** Application
-- **Docs route:** `/docs/blocks/activity-feed`
-- **Keywords:** feed timeline notifications log
-
-### Recent activity
-
-Each z-list-row holds an avatar and two lines of text.
-
-```html
-<z-card gap="0" style="width: min(30rem, 100%); padding: 0">
-  <z-row aligns-x="between" aligns-y="center" style="padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border-default)">
-    <z-heading size="xs" tag="h2">Recent activity</z-heading>
-    <z-link href="#" size="sm">View all</z-link>
-  </z-row>
-  <z-list is-plain aria-label="Recent activity">
-    <z-list-row>
-      <z-avatar name="Ada Lovelace" size="sm"></z-avatar>
-      <div>
-        <z-text size="sm"><strong>Ada</strong> commented on <strong>Design system</strong></z-text>
-        <z-text size="xs" color="muted" style="display: block">2 minutes ago</z-text>
-      </div>
-    </z-list-row>
-    <z-list-row>
-      <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
-      <div>
-        <z-text size="sm"><strong>Grace</strong> merged <strong>#214</strong></z-text>
-        <z-text size="xs" color="muted" style="display: block">1 hour ago</z-text>
-      </div>
-    </z-list-row>
-    <z-list-row>
-      <z-avatar name="Alan Turing" size="sm"></z-avatar>
-      <div>
-        <z-text size="sm"><strong>Alan</strong> invited 3 people</z-text>
-        <z-text size="xs" color="muted" style="display: block">Yesterday</z-text>
-      </div>
-    </z-list-row>
-  </z-list>
-</z-card>
-```
-
----
-
-# Block: Team members
-
-> People with an inline role select on each row.
-
-- **Category:** Application
-- **Docs route:** `/docs/blocks/team-members`
-- **Keywords:** users people roles permissions list
-
-### Roles per person
-
-Options are assigned from JavaScript, since they are an array.
-
-```html
-<z-card gap="0" style="width: min(36rem, 100%); padding: 0">
-  <z-column gap="1" style="padding: 1.25rem; border-bottom: 1px solid var(--border-default)">
-    <z-heading size="xs" tag="h2">Team</z-heading>
-    <z-text size="sm" color="muted">Invite people and choose what they can do.</z-text>
-  </z-column>
-  <z-list is-plain aria-label="Team members">
-    <z-list-row>
-      <z-avatar name="Ada Lovelace" size="sm" status="online"></z-avatar>
-      <div style="flex: 1; min-width: 0">
-        <z-text weight="600">Ada Lovelace</z-text>
-        <z-text size="sm" color="muted" style="display: block">ada@example.com</z-text>
-      </div>
-      <z-select id="role-ada" aria-label="Role for Ada Lovelace" size="sm" value="owner" style="width: 8rem"></z-select>
-    </z-list-row>
-    <z-list-row>
-      <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
-      <div style="flex: 1; min-width: 0">
-        <z-text weight="600">Grace Hopper</z-text>
-        <z-text size="sm" color="muted" style="display: block">grace@example.com</z-text>
-      </div>
-      <z-select id="role-grace" aria-label="Role for Grace Hopper" size="sm" value="editor" style="width: 8rem"></z-select>
-    </z-list-row>
-  </z-list>
-</z-card>
-```
-
-```js
-const ROLES = [
-  { value: 'owner', label: 'Owner' },
-  { value: 'editor', label: 'Editor' },
-  { value: 'viewer', label: 'Viewer' }
-]
-
-for (const select of document.querySelectorAll('z-select')) {
-  select.options = ROLES
-}
-```
-
----
-
-# Block: Page header
-
-> Breadcrumbs, a title with metadata, and the page’s primary actions.
-
-- **Category:** Application
-- **Docs route:** `/docs/blocks/page-header`
-- **Keywords:** breadcrumbs title toolbar heading
-
-### Breadcrumbs + actions
-
-Actions sit right and wrap below the title on narrow screens.
-
-```html
-<z-column gap="3" style="width: min(44rem, 100%)">
-  <z-breadcrumbs id="crumbs"></z-breadcrumbs>
-  <z-row aligns-x="between" aligns-y="center" does-wrap gap="3">
-    <z-column gap="1">
-      <z-heading size="md" tag="h1">Design system</z-heading>
-      <z-text size="sm" color="muted">14 files · updated 2 hours ago</z-text>
-    </z-column>
-    <z-row gap="2">
-      <z-button kind="outline">Share</z-button>
-      <z-button tone="secondary">New file</z-button>
-    </z-row>
-  </z-row>
-  <z-line></z-line>
-</z-column>
-```
-
-```js
-document.querySelector('#crumbs').items = [
-  { label: 'Projects', href: '#' },
-  { label: 'Acme', href: '#' },
-  { label: 'Design system' }
-]
-```
-
----
-
-# Block: Notification preferences
-
-> Switches with a label and a one-line description each.
-
-- **Category:** Application
-- **Docs route:** `/docs/blocks/notification-prefs`
-- **Keywords:** switch settings notifications email
-
-### Per-event switches
-
-The description says what each switch actually sends.
-
-```html
-<z-card gap="0" style="width: min(34rem, 100%); padding: 0">
-  <z-column gap="1" style="padding: 1.25rem; border-bottom: 1px solid var(--border-default)">
-    <z-heading size="xs" tag="h2">Notifications</z-heading>
-    <z-text size="sm" color="muted">Choose what reaches your inbox.</z-text>
-  </z-column>
-  <z-column gap="4" style="padding: 1.25rem">
-    <z-switch is-checked description="When someone @mentions you.">Mentions</z-switch>
-    <z-switch is-checked description="Replies to your threads.">Comments</z-switch>
-    <z-switch description="A Monday summary of what you missed.">Weekly digest</z-switch>
-  </z-column>
-</z-card>
-```
-
----
-
-## Block Category: Forms
-
-# Block: Sign in
-
-> A compact authentication card: labelled fields, a remember-me choice, a pending submit state, and a secondary provider.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/sign-in`
-- **Keywords:** auth login authentication
-
-### Email and password
-
-Submitting shows the button’s loading state, then confirms with a toast.
-
-```html
-<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Welcome back</z-heading>
-    <z-text size="sm" color="muted">Sign in to continue to your workspace.</z-text>
-  </z-column>
-
-  <form id="sign-in">
-    <z-column gap="4">
-      <z-field label="Email">
-        <z-input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
-      </z-field>
-      <z-field label="Password">
-        <z-input type="password" name="password" placeholder="••••••••" autocomplete="current-password"></z-input>
-      </z-field>
-      <z-row aligns-x="between" aligns-y="center">
-        <z-checkbox name="remember" is-checked>Remember me</z-checkbox>
-        <z-link href="#" size="sm">Forgot password?</z-link>
-      </z-row>
-      <z-button id="submit" type="submit" tone="secondary" is-full-width>Sign in</z-button>
-    </z-column>
-  </form>
-
-  <z-separator label="or"></z-separator>
-  <z-button kind="outline" is-full-width>Continue with GitHub</z-button>
-</z-card>
-```
-
-```js
-import { toaster } from '@tasteee/zest'
-
-const form = document.querySelector('#sign-in')
-const submit = document.querySelector('#submit')
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault()
-  submit.isLoading = true
-
-  // stand-in for a real request
-  setTimeout(() => {
-    submit.isLoading = false
-    toaster.show({ id: 'sign-in', title: 'Signed in', description: 'Welcome back, Ada.', tone: 'success' })
-  }, 900)
-})
-```
-
----
-
-# Block: Sign up
-
-> An account-creation card with name, email, password, and a terms checkbox.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/sign-up`
-- **Keywords:** register signup account auth
-
-### Create account
-
-Paired inputs share a row; the password field explains its rule.
-
-```html
-<z-card gap="5" style="width: min(26rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Create your account</z-heading>
-    <z-text size="sm" color="muted">Free for 14 days. No card needed.</z-text>
-  </z-column>
-  <form id="sign-up">
-    <z-column gap="4">
-      <z-row gap="3">
-        <z-input aria-label="First name" name="first" autocomplete="given-name" style="flex: 1"></z-input>
-        <z-input aria-label="Last name" name="last" autocomplete="family-name" style="flex: 1"></z-input>
-      </z-row>
-      <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
-      <z-input aria-label="Password" type="password" name="password" description="At least 8 characters." autocomplete="new-password"></z-input>
-      <z-checkbox name="terms" is-required>I agree to the terms and privacy policy</z-checkbox>
-      <z-button type="submit" tone="secondary" is-full-width>Create account</z-button>
-    </z-column>
-  </form>
-  <z-text size="sm" color="muted" style="text-align: center">
-    Already have an account? <z-link href="#">Sign in</z-link>
-  </z-text>
-</z-card>
-```
-
----
-
-# Block: Verification code
-
-> A six-digit code entry that unlocks its button only once complete.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/otp-verification`
-- **Keywords:** otp 2fa code verify
-
-### Email code
-
-Listen for change and compare the value length to enable the button.
-
-```html
-<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem; text-align: center">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Check your email</z-heading>
-    <z-text size="sm" color="muted">We sent a 6-digit code to ada@example.com.</z-text>
-  </z-column>
-  <z-row aligns-x="center">
-    <z-input-otp id="code" length="6" is-numeric aria-label="Verification code"></z-input-otp>
-  </z-row>
-  <z-button id="verify" tone="secondary" is-full-width is-disabled>Verify</z-button>
-  <z-text size="sm" color="muted">Didn’t get it? <z-link href="#">Resend code</z-link></z-text>
-</z-card>
-```
-
-```js
-const code = document.querySelector('#code')
-const verify = document.querySelector('#verify')
-
-// the button unlocks only once every digit is in
-code.addEventListener('change', (event) => {
-  const digits = String(event.detail.value ?? '')
-  verify.isDisabled = digits.length < 6
-})
-```
-
----
-
-# Block: Profile form
-
-> Avatar controls, text fields, and a footer action row.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/profile-form`
-- **Keywords:** profile account edit avatar form
-
-### Edit profile
-
-The footer is separated by a border, not a shadow.
-
-```html
-<z-card gap="0" style="width: min(36rem, 100%); padding: 0">
-  <z-column gap="4" style="padding: 1.5rem">
-    <z-row gap="4" aligns-y="center">
-      <z-avatar name="Ada Lovelace" size="xl"></z-avatar>
-      <z-column gap="1">
-        <z-text weight="600">Profile photo</z-text>
-        <z-row gap="2">
-          <z-button size="sm" kind="outline">Upload</z-button>
-          <z-button size="sm" kind="plain">Remove</z-button>
-        </z-row>
-      </z-column>
-    </z-row>
-    <z-input aria-label="Display name" value="Ada Lovelace"></z-input>
-    <z-input aria-label="Username" value="ada" description="Appears in your profile URL."></z-input>
-    <z-textarea aria-label="Bio" rows="3" placeholder="A sentence or two about you."></z-textarea>
-  </z-column>
-  <z-row gap="2" aligns-x="end" style="padding: 0.875rem 1.5rem; border-top: 1px solid var(--border-default)">
-    <z-button kind="plain">Cancel</z-button>
-    <z-button tone="secondary">Save profile</z-button>
-  </z-row>
-</z-card>
-```
-
----
-
-# Block: Contact form
-
-> A form with a select, a textarea, and a pending submit that ends in a toast.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/contact-form`
-- **Keywords:** contact support message form
-
-### Send a message
-
-Submit shows the loading state, then confirms.
-
-```html
-<z-card gap="5" style="width: min(30rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Contact us</z-heading>
-    <z-text size="sm" color="muted">We reply within one business day.</z-text>
-  </z-column>
-  <form id="contact">
-    <z-column gap="4">
-      <z-input aria-label="Name" name="name" autocomplete="name"></z-input>
-      <z-input aria-label="Email" type="email" name="email" autocomplete="email"></z-input>
-      <z-select id="topic" aria-label="Topic" placeholder="Choose a topic"></z-select>
-      <z-textarea aria-label="Message" name="message" rows="4"></z-textarea>
-      <z-button id="send" type="submit" tone="secondary" is-full-width>Send message</z-button>
-    </z-column>
-  </form>
-</z-card>
-```
-
-```js
-import { toaster } from '@tasteee/zest'
-
-document.querySelector('#topic').options = [
-  { value: 'sales', label: 'Sales' },
-  { value: 'support', label: 'Support' },
-  { value: 'other', label: 'Something else' }
-]
-
-const form = document.querySelector('#contact')
-const send = document.querySelector('#send')
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault()
-  send.isLoading = true
-
-  // stand-in for a real request
-  setTimeout(() => {
-    send.isLoading = false
-    toaster.show({ id: 'contact', title: 'Message sent', description: 'We’ll be in touch soon.', tone: 'success' })
-  }, 800)
-})
-```
-
----
-
-# Block: Payment form
-
-> A plan choice and card fields with the right autocomplete hints.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/payment-form`
-- **Keywords:** checkout billing card payment
-
-### Card details
-
-autocomplete tokens let browsers fill every field.
-
-```html
-<z-card gap="5" style="width: min(30rem, 100%); padding: 1.75rem">
-  <z-heading size="xs" tag="h2">Payment</z-heading>
-  <z-radio-group aria-label="Plan" value="monthly" is-horizontal>
-    <z-radio value="monthly">Monthly · $12</z-radio>
-    <z-radio value="yearly">Yearly · $120</z-radio>
-  </z-radio-group>
-  <z-column gap="4">
-    <z-input aria-label="Name on card" autocomplete="cc-name"></z-input>
-    <z-input aria-label="Card number" inputmode="numeric" placeholder="1234 1234 1234 1234" autocomplete="cc-number"></z-input>
-    <z-row gap="3">
-      <z-input aria-label="Expiry" placeholder="MM / YY" autocomplete="cc-exp" style="flex: 1"></z-input>
-      <z-input aria-label="CVC" inputmode="numeric" placeholder="123" autocomplete="cc-csc" style="flex: 1"></z-input>
-    </z-row>
-  </z-column>
-  <z-button tone="secondary" is-full-width>Pay $12.00</z-button>
-</z-card>
-```
-
----
-
-# Block: Newsletter signup
-
-> A single-line email capture on a quiet surface.
-
-- **Category:** Forms
-- **Docs route:** `/docs/blocks/newsletter-signup`
-- **Keywords:** subscribe email footer
-
-### Email and subscribe
-
-The input grows; the button keeps its size.
-
-```html
-<z-surface level="1" is-bordered radius="lg" style="width: min(34rem, 100%); padding: 1.5rem">
-  <z-column gap="4">
-    <z-column gap="1">
-      <z-heading size="xs" tag="h2">Stay in the loop</z-heading>
-      <z-text size="sm" color="muted">One email a month. Unsubscribe any time.</z-text>
-    </z-column>
-    <z-row gap="2" does-wrap>
-      <z-input type="email" placeholder="you@example.com" aria-label="Email" style="flex: 1; min-width: 12rem"></z-input>
-      <z-button tone="secondary">Subscribe</z-button>
-    </z-row>
-  </z-column>
-</z-surface>
-```
-
----
-
-## Block Category: Feedback
-
-# Block: Upload progress
-
-> One toast id per job, updated in place from progress to outcome, so a long task never floods the stack.
-
-- **Category:** Feedback
-- **Docs route:** `/docs/blocks/upload-progress`
-- **Keywords:** toast toaster notification
-
-### Progress to result
-
-Re-showing an active id updates that toast and restarts its countdown.
-
-```html
-<z-column gap="4" aligns-x="center">
-  <z-text size="sm" color="muted" style="max-width: 36ch; text-align: center">
-    One toast id follows the whole job: it updates in place from progress to result instead of stacking.
-  </z-text>
-  <z-row gap="2" does-wrap aligns-x="center">
-    <z-button id="upload" tone="secondary">Upload file</z-button>
-    <z-button id="fail" kind="outline">Upload a huge file</z-button>
-  </z-row>
-</z-column>
-```
-
-```js
-import { toaster } from '@tasteee/zest'
-
-const upload = (willFail) => {
-  const id = 'upload'
-  toaster.show({ id, title: 'Uploading report.pdf…', description: '0%', duration: Infinity })
-
-  let percent = 0
-  const tick = setInterval(() => {
-    percent += 20
-    if (willFail && percent >= 60) {
-      clearInterval(tick)
-      toaster.show({ id, title: 'Upload failed', description: 'The file is over the 25 MB limit.', tone: 'danger', duration: 6000 })
-      return
-    }
-    if (percent >= 100) {
-      clearInterval(tick)
-      toaster.show({ id, title: 'Upload complete', description: 'report.pdf is ready to share.', tone: 'success' })
-      return
-    }
-    toaster.show({ id, title: 'Uploading report.pdf…', description: `${percent}%`, duration: Infinity })
-  }, 500)
-}
-
-document.querySelector('#upload').addEventListener('click', () => upload(false))
-document.querySelector('#fail').addEventListener('click', () => upload(true))
-```
-
----
-
-# Block: Empty state
-
-> The first-run screen for a collection: what belongs here, and the one or two ways to start.
-
-- **Category:** Feedback
-- **Docs route:** `/docs/blocks/empty-state`
-- **Keywords:** blank zero first run
-
-### No projects yet
-
-```html
-<z-empty-state
-  heading="No projects yet"
-  description="Projects keep related files, people, and decisions together. Start one from scratch or import from GitHub."
-  is-bordered
-  style="width: min(32rem, 100%)"
->
-  <z-row gap="2" aligns-x="center">
-    <z-button tone="secondary">New project</z-button>
-    <z-button kind="outline">Import from GitHub</z-button>
-  </z-row>
-</z-empty-state>
-```
-
----
-
-# Block: Not found
-
-> A 404 screen that says what happened and offers two ways out.
-
-- **Category:** Feedback
-- **Docs route:** `/docs/blocks/not-found`
-- **Keywords:** 404 error missing
-
-### Missing page
-
-An empty state doubles as an error page.
-
-```html
-<z-empty-state
-  heading="We can’t find that page"
-  description="The page you’re looking for moved or never existed."
-  style="width: min(32rem, 100%)"
->
-  <z-row gap="2" aligns-x="center">
-    <z-button tone="secondary">Go home</z-button>
-    <z-button kind="outline">Contact support</z-button>
-  </z-row>
-</z-empty-state>
-```
-
----
-
-# Block: Loading skeleton
-
-> Placeholder shapes that match the content they stand in for.
-
-- **Category:** Feedback
-- **Docs route:** `/docs/blocks/loading-skeleton`
-- **Keywords:** skeleton loading placeholder
-
-### Profile row
-
-Same layout as the loaded card, so nothing jumps.
-
-```html
-<z-card is-horizontal gap="4" style="width: min(30rem, 100%); padding: 1.25rem; align-items: center">
-  <z-skeleton shape="circle" width="3rem" height="3rem"></z-skeleton>
-  <z-column gap="2" style="flex: 1">
-    <z-skeleton shape="text" width="40%"></z-skeleton>
-    <z-skeleton shape="text" lines="2"></z-skeleton>
-  </z-column>
-</z-card>
-```
-
----
-
-# Block: Cookie banner
-
-> A compact consent bar with a clear accept and reject.
-
-- **Category:** Feedback
-- **Docs route:** `/docs/blocks/cookie-banner`
-- **Keywords:** cookies consent privacy banner
-
-### Consent bar
-
-Both actions get equal weight except for the tone.
-
-```html
-<z-surface level="1" is-bordered radius="lg" style="width: min(40rem, 100%); padding: 1rem 1.25rem">
-  <z-row gap="4" aligns-y="center" does-wrap>
-    <z-text size="sm" style="flex: 1; min-width: 14rem">
-      We use cookies to keep you signed in and understand how the site is used.
-      <z-link href="#" size="sm">Learn more</z-link>
-    </z-text>
-    <z-row gap="2">
-      <z-button kind="outline" size="sm">Reject</z-button>
-      <z-button tone="secondary" size="sm">Accept all</z-button>
-    </z-row>
-  </z-row>
-</z-surface>
-```
-
----
-
-## Block Category: Overlays
-
-# Block: Command palette
-
-> Rich, declarative command rows (avatars, badges, shortcuts), grouped results, a custom empty state, and a hint footer.
-
-- **Category:** Overlays
-- **Docs route:** `/docs/blocks/command-palette`
-- **Keywords:** search cmdk spotlight
-
-### Composed palette
-
-Each z-command-item’s own content becomes its row; filtering uses its label or text.
-
-```html
-<z-column gap="3" aligns-x="start">
-  <z-command id="palette" placeholder="Search commands, people, projects…">
-    <z-button slot="trigger" kind="outline">
-      Open command palette <z-kbd>⌘K</z-kbd>
-    </z-button>
-
-    <z-command-item value="new-project" group="Create" shortcut="⌘N">
-      <span>✦</span> New project
-    </z-command-item>
-    <z-command-item value="invite" group="Create" keywords="team member people">
-      <span>＋</span> Invite teammate
-    </z-command-item>
-
-    <z-command-item value="ada" group="People" label="Ada Lovelace" keywords="design">
-      <z-avatar name="Ada Lovelace" size="xs"></z-avatar>
-      Ada Lovelace
-      <z-badge size="sm" kind="outline">Design</z-badge>
-    </z-command-item>
-    <z-command-item value="grace" group="People" label="Grace Hopper" keywords="engineering">
-      <z-avatar name="Grace Hopper" size="xs"></z-avatar>
-      Grace Hopper
-      <z-badge size="sm" kind="outline">Engineering</z-badge>
-    </z-command-item>
-
-    <z-command-item value="settings" group="Navigate" shortcut="⌘,">Settings</z-command-item>
-    <z-command-item value="billing" group="Navigate" is-disabled>Billing (admins only)</z-command-item>
-
-    <z-column slot="empty" gap="1" aligns-x="center">
-      <z-text size="sm">Nothing matches.</z-text>
-      <z-text size="xs" color="muted">Try a project name or a teammate.</z-text>
-    </z-column>
-
-    <z-row slot="footer" gap="3">
-      <z-text size="xs" color="muted"><z-kbd size="sm">↑</z-kbd> <z-kbd size="sm">↓</z-kbd> navigate</z-text>
-      <z-text size="xs" color="muted"><z-kbd size="sm">↵</z-kbd> select</z-text>
-    </z-row>
-  </z-command>
-
-  <z-text id="picked" size="sm" color="muted">Nothing selected yet.</z-text>
-</z-column>
-```
-
-```js
-const palette = document.querySelector('#palette')
-const picked = document.querySelector('#picked')
-
-palette.addEventListener('select', (event) => {
-  picked.textContent = `Selected: ${event.detail.value}`
-})
-```
-
----
-
 # Block: Row actions
 
 > An overflow menu on a list row that routes its destructive action through a confirmation dialog.
 
-- **Category:** Overlays
-- **Docs route:** `/docs/blocks/row-actions`
+- **Category:** Data Tables, Lists & CRUD / data-tables
+- **Gallery route:** `/blocks/tables/data-tables#row-actions`
 - **Keywords:** menu dropdown delete confirm
 
 ### Menu into confirmation
@@ -16326,48 +16779,12 @@ confirm.addEventListener('confirm', () => {
 
 ---
 
-# Block: Invite dialog
-
-> A dialog with a field, a role select, and a footer action row.
-
-- **Category:** Overlays
-- **Docs route:** `/docs/blocks/invite-dialog`
-- **Keywords:** dialog modal invite share
-
-### Invite people
-
-The trigger lives inside the dialog, so no script opens it.
-
-```html
-<z-dialog heading="Invite people" description="They’ll get an email with a link to join.">
-  <z-button slot="trigger" tone="secondary">Invite</z-button>
-  <z-column gap="4">
-    <z-input aria-label="Email addresses" placeholder="ada@example.com, grace@example.com"></z-input>
-    <z-select id="invite-role" aria-label="Role" value="editor"></z-select>
-  </z-column>
-  <z-row slot="footer" gap="2" aligns-x="end">
-    <z-button kind="plain">Cancel</z-button>
-    <z-button tone="secondary">Send invites</z-button>
-  </z-row>
-</z-dialog>
-```
-
-```js
-document.querySelector('#invite-role').options = [
-  { value: 'viewer', label: 'Viewer' },
-  { value: 'editor', label: 'Editor' },
-  { value: 'admin', label: 'Admin' }
-]
-```
-
----
-
 # Block: Filter sheet
 
 > A side sheet of filters with Reset and Show results.
 
-- **Category:** Overlays
-- **Docs route:** `/docs/blocks/filter-sheet`
+- **Category:** Data Tables, Lists & CRUD / data-tables
+- **Gallery route:** `/blocks/tables/data-tables#filter-sheet`
 - **Keywords:** sheet drawer filters faceted
 
 ### Filters
@@ -16399,12 +16816,175 @@ Radio, slider, and switch cover most filter types.
 
 ---
 
+## Block Category: Settings, Billing & Account
+
+# Block: Settings panel
+
+> Tabs as a pure controller: the panels live outside z-tabs and simply follow its value, with a sticky action row underneath.
+
+- **Category:** Settings, Billing & Account / account-profile
+- **Gallery route:** `/blocks/settings/account-profile#settings-panel`
+- **Keywords:** tabs form preferences
+
+### Tabbed settings
+
+Listen for change on z-tabs and show the matching section, wherever it lives in the tree.
+
+```html
+<z-card gap="0" style="width: min(36rem, 100%); padding: 0">
+  <z-tabs id="settings-tabs" value="general" style="padding: 0.25rem 1.25rem 0">
+    <z-tab value="general">General</z-tab>
+    <z-tab value="notifications">Notifications</z-tab>
+    <z-tab value="billing" is-disabled>Billing</z-tab>
+  </z-tabs>
+
+  <!-- the tabs are a controller here: panels live outside z-tabs and follow its value -->
+  <section data-panel="general" style="padding: 1.25rem">
+    <z-column gap="4">
+      <z-field label="Workspace name">
+        <z-input value="Acme Inc."></z-input>
+      </z-field>
+      <z-field label="Workspace URL" description="Changing this breaks existing links.">
+        <z-input value="acme"></z-input>
+      </z-field>
+    </z-column>
+  </section>
+
+  <section data-panel="notifications" style="padding: 1.25rem" hidden>
+    <z-column gap="3">
+      <z-switch is-checked>Email me about mentions</z-switch>
+      <z-switch is-checked>Weekly summary</z-switch>
+      <z-switch>Product updates</z-switch>
+    </z-column>
+  </section>
+
+  <z-row gap="2" aligns-x="end" style="padding: 0.875rem 1.25rem; border-top: 1px solid var(--border-default)">
+    <z-button kind="plain">Cancel</z-button>
+    <z-button id="save" tone="secondary">Save changes</z-button>
+  </z-row>
+</z-card>
+```
+
+```js
+import { toaster } from '@tasteee/zest'
+
+const tabs = document.querySelector('#settings-tabs')
+const panels = document.querySelectorAll('[data-panel]')
+
+tabs.addEventListener('change', (event) => {
+  panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== event.detail.value))
+})
+
+document.querySelector('#save').addEventListener('click', () => toaster.show('Settings saved'))
+```
+
+---
+
+# Block: Profile form
+
+> Avatar controls, text fields, and a footer action row.
+
+- **Category:** Settings, Billing & Account / account-profile
+- **Gallery route:** `/blocks/settings/account-profile#profile-form`
+- **Keywords:** profile account edit avatar form
+
+### Edit profile
+
+The footer is separated by a border, not a shadow.
+
+```html
+<z-card gap="0" style="width: min(36rem, 100%); padding: 0">
+  <z-column gap="4" style="padding: 1.5rem">
+    <z-row gap="4" aligns-y="center">
+      <z-avatar name="Ada Lovelace" size="xl"></z-avatar>
+      <z-column gap="1">
+        <z-text weight="600">Profile photo</z-text>
+        <z-row gap="2">
+          <z-button size="sm" kind="outline">Upload</z-button>
+          <z-button size="sm" kind="plain">Remove</z-button>
+        </z-row>
+      </z-column>
+    </z-row>
+    <z-input aria-label="Display name" value="Ada Lovelace"></z-input>
+    <z-input aria-label="Username" value="ada" description="Appears in your profile URL."></z-input>
+    <z-textarea aria-label="Bio" rows="3" placeholder="A sentence or two about you."></z-textarea>
+  </z-column>
+  <z-row gap="2" aligns-x="end" style="padding: 0.875rem 1.5rem; border-top: 1px solid var(--border-default)">
+    <z-button kind="plain">Cancel</z-button>
+    <z-button tone="secondary">Save profile</z-button>
+  </z-row>
+</z-card>
+```
+
+---
+
+# Block: User profile
+
+> A profile header with status, badges, and a stat row.
+
+- **Category:** Settings, Billing & Account / account-profile
+- **Gallery route:** `/blocks/settings/account-profile#user-profile`
+- **Keywords:** profile user account stats
+
+### Profile header
+
+Status shows on the avatar; the stat row sits under a border.
+
+```html
+<z-card gap="0" style="width: min(34rem, 100%); padding: 0">
+  <z-row gap="4" aligns-y="center" style="padding: 1.5rem">
+    <z-avatar name="Ada Lovelace" size="xl" status="online"></z-avatar>
+    <z-column gap="1" style="flex: 1; min-width: 0">
+      <z-heading size="sm" tag="h2">Ada Lovelace</z-heading>
+      <z-text size="sm" color="muted">Staff engineer · London</z-text>
+      <z-row gap="2"><z-badge tone="secondary">Admin</z-badge><z-badge kind="outline">Joined 2024</z-badge></z-row>
+    </z-column>
+    <z-button kind="outline" size="sm">Message</z-button>
+  </z-row>
+  <z-row gap="6" style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-default)">
+    <z-stat value="48" label="Projects" size="md"></z-stat>
+    <z-stat value="1.2k" label="Commits" size="md"></z-stat>
+    <z-stat value="9" label="Teams" size="md"></z-stat>
+  </z-row>
+</z-card>
+```
+
+---
+
+# Block: Notification preferences
+
+> Switches with a label and a one-line description each.
+
+- **Category:** Settings, Billing & Account / account-profile
+- **Gallery route:** `/blocks/settings/account-profile#notification-prefs`
+- **Keywords:** switch settings notifications email
+
+### Per-event switches
+
+The description says what each switch actually sends.
+
+```html
+<z-card gap="0" style="width: min(34rem, 100%); padding: 0">
+  <z-column gap="1" style="padding: 1.25rem; border-bottom: 1px solid var(--border-default)">
+    <z-heading size="xs" tag="h2">Notifications</z-heading>
+    <z-text size="sm" color="muted">Choose what reaches your inbox.</z-text>
+  </z-column>
+  <z-column gap="4" style="padding: 1.25rem">
+    <z-switch is-checked description="When someone @mentions you.">Mentions</z-switch>
+    <z-switch is-checked description="Replies to your threads.">Comments</z-switch>
+    <z-switch description="A Monday summary of what you missed.">Weekly digest</z-switch>
+  </z-column>
+</z-card>
+```
+
+---
+
 # Block: Danger zone
 
 > A destructive action isolated in its own card and gated by a confirm dialog.
 
-- **Category:** Overlays
-- **Docs route:** `/docs/blocks/danger-zone`
+- **Category:** Settings, Billing & Account / account-profile
+- **Gallery route:** `/blocks/settings/account-profile#danger-zone`
 - **Keywords:** delete destructive confirm settings
 
 ### Delete workspace
@@ -16442,592 +17022,65 @@ open.addEventListener('click', () => {
 
 ---
 
-## Block Category: Marketing
+# Block: Team members
 
-# Block: Hero
+> People with an inline role select on each row.
 
-> A centered headline, supporting line, and two calls to action.
+- **Category:** Settings, Billing & Account / team-access
+- **Gallery route:** `/blocks/settings/team-access#team-members`
+- **Keywords:** users people roles permissions list
 
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/hero`
-- **Keywords:** landing headline cta
+### Roles per person
 
-### Centered hero
-
-Keep one primary action; the second is an outline.
+Options are assigned from JavaScript, since they are an array.
 
 ```html
-<z-column gap="5" aligns-x="center" style="width: min(40rem, 100%); text-align: center; padding: 2rem 0">
-  <z-badge tone="secondary">New · Version 2 is here</z-badge>
-  <z-display>Ship interfaces that feel finished.</z-display>
-  <z-text size="lg" color="muted">A calm, fast toolkit for teams who care about the details.</z-text>
-  <z-row gap="2" aligns-x="center">
-    <z-button tone="secondary" size="lg">Get started</z-button>
-    <z-button kind="outline" size="lg">Read the docs</z-button>
-  </z-row>
-</z-column>
-```
-
----
-
-# Block: Pricing
-
-> Three plan cards with the recommended one accented and badged.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/pricing`
-- **Keywords:** plans tiers price
-
-### Three tiers
-
-Cards reflow from three columns to one with no media queries.
-
-```html
-<z-grid min-column-width="14rem" gap="3" style="width: min(52rem, 100%)">
-  <z-card gap="4" style="padding: 1.5rem">
-    <z-column gap="1">
-      <z-text weight="600">Hobby</z-text>
-      <z-row gap="1" aligns-y="end"><z-stat value="$0" size="lg"></z-stat><z-text size="sm" color="muted">/ month</z-text></z-row>
-    </z-column>
-    <z-column gap="2">
-      <z-text size="sm">1 project</z-text>
-      <z-text size="sm">Community support</z-text>
-    </z-column>
-    <z-button kind="outline" is-full-width>Get started</z-button>
-  </z-card>
-  <z-card gap="4" style="padding: 1.5rem; border-color: var(--accent-secondary)">
-    <z-column gap="1">
-      <z-row gap="2" aligns-y="center"><z-text weight="600">Pro</z-text><z-badge tone="secondary">Popular</z-badge></z-row>
-      <z-row gap="1" aligns-y="end"><z-stat value="$12" size="lg"></z-stat><z-text size="sm" color="muted">/ month</z-text></z-row>
-    </z-column>
-    <z-column gap="2">
-      <z-text size="sm">Unlimited projects</z-text>
-      <z-text size="sm">Priority support</z-text>
-      <z-text size="sm">Custom domains</z-text>
-    </z-column>
-    <z-button tone="secondary" is-full-width>Start free trial</z-button>
-  </z-card>
-  <z-card gap="4" style="padding: 1.5rem">
-    <z-column gap="1">
-      <z-text weight="600">Team</z-text>
-      <z-row gap="1" aligns-y="end"><z-stat value="$29" size="lg"></z-stat><z-text size="sm" color="muted">/ seat</z-text></z-row>
-    </z-column>
-    <z-column gap="2">
-      <z-text size="sm">Everything in Pro</z-text>
-      <z-text size="sm">SSO and audit log</z-text>
-    </z-column>
-    <z-button kind="outline" is-full-width>Contact sales</z-button>
-  </z-card>
-</z-grid>
-```
-
----
-
-# Block: Feature grid
-
-> A bento of feature tiles, where spans signal what matters most.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/feature-grid`
-- **Keywords:** features bento grid landing
-
-### Bento features
-
-Wide tiles carry the lead features.
-
-```html
-<z-bento-grid columns="3" gap="3" row-height="9rem" style="width: min(52rem, 100%)">
-  <z-bento-item col-span="2">
-    <z-column gap="1" style="padding: 1.25rem">
-      <z-heading size="xs">Realtime sync</z-heading>
-      <z-text size="sm" color="muted">Edits land on every device in under 100 ms.</z-text>
-    </z-column>
-  </z-bento-item>
-  <z-bento-item>
-    <z-column gap="1" style="padding: 1.25rem">
-      <z-heading size="xs">Private</z-heading>
-      <z-text size="sm" color="muted">Encrypted end to end.</z-text>
-    </z-column>
-  </z-bento-item>
-  <z-bento-item>
-    <z-column gap="1" style="padding: 1.25rem">
-      <z-heading size="xs">Offline</z-heading>
-      <z-text size="sm" color="muted">Keep working without a connection.</z-text>
-    </z-column>
-  </z-bento-item>
-  <z-bento-item col-span="2">
-    <z-column gap="1" style="padding: 1.25rem">
-      <z-heading size="xs">Built for teams</z-heading>
-      <z-text size="sm" color="muted">Roles, comments, and a full audit trail.</z-text>
-    </z-column>
-  </z-bento-item>
-</z-bento-grid>
-```
-
----
-
-# Block: FAQ
-
-> Questions in a single-open accordion.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/faq`
-- **Keywords:** faq accordion questions
-
-### Accordion FAQ
-
-type="single" keeps one answer in focus.
-
-```html
-<z-column gap="4" style="width: min(36rem, 100%)">
-  <z-heading size="xs" tag="h2">Frequently asked questions</z-heading>
-  <z-accordion type="single" value='["trial"]'>
-    <z-collapsible value="trial" label="Is there a free trial?">Yes. Every paid plan starts with 14 days free, no card needed.</z-collapsible>
-    <z-collapsible value="cancel" label="Can I cancel any time?">Yes. Cancel from settings and you keep access until the period ends.</z-collapsible>
-    <z-collapsible value="team" label="Do you offer team discounts?">Teams of 10 or more get volume pricing. Contact sales.</z-collapsible>
-  </z-accordion>
-</z-column>
-```
-
----
-
-# Block: Footer
-
-> A brand blurb, two link columns, and a legal row under a divider.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/footer-basic`
-- **Keywords:** footer links legal
-
-### Basic footer
-
-Columns wrap on narrow screens; the divider sets off the legal row.
-
-```html
-<z-column gap="5" style="width: min(52rem, 100%); padding: 2rem 0">
-  <z-row gap="6" aligns-x="between" does-wrap>
-    <z-column gap="2" style="max-width: 16rem">
-      <z-row gap="2" aligns-y="center"><z-avatar name="Acme" size="xs" is-square tone="tertiary"></z-avatar><z-text weight="600">Acme</z-text></z-row>
-      <z-text size="sm" color="muted">Calm tools for teams who care about the details.</z-text>
-    </z-column>
-    <z-row gap="8" does-wrap>
-      <z-column gap="2">
-        <z-text size="sm" weight="600">Product</z-text>
-        <z-link href="#" size="sm" tone="primary">Features</z-link>
-        <z-link href="#" size="sm" tone="primary">Pricing</z-link>
-        <z-link href="#" size="sm" tone="primary">Changelog</z-link>
-      </z-column>
-      <z-column gap="2">
-        <z-text size="sm" weight="600">Company</z-text>
-        <z-link href="#" size="sm" tone="primary">About</z-link>
-        <z-link href="#" size="sm" tone="primary">Careers</z-link>
-        <z-link href="#" size="sm" tone="primary">Contact</z-link>
-      </z-column>
-    </z-row>
-  </z-row>
-  <z-line></z-line>
-  <z-row aligns-x="between" does-wrap gap="3">
-    <z-text size="xs" color="muted">© 2026 Acme, Inc.</z-text>
-    <z-row gap="4">
-      <z-link href="#" size="sm" tone="primary">Privacy</z-link>
-      <z-link href="#" size="sm" tone="primary">Terms</z-link>
-    </z-row>
-  </z-row>
-</z-column>
-```
-
----
-
-# Block: Mega footer
-
-> Four link columns beside a newsletter signup.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/footer-mega`
-- **Keywords:** footer mega newsletter links
-
-### Four columns and signup
-
-z-grid gives the columns equal width without media queries.
-
-```html
-<z-column gap="6" style="width: min(56rem, 100%); padding: 2rem 0">
-  <z-row gap="6" aligns-x="between" does-wrap>
-    <z-column gap="3" style="max-width: 18rem">
-      <z-text weight="600">Acme</z-text>
-      <z-text size="sm" color="muted">Get one email a month with what shipped.</z-text>
-      <z-row gap="2">
-        <z-input type="email" placeholder="you@example.com" aria-label="Email" size="sm" style="flex: 1"></z-input>
-        <z-button tone="secondary" size="sm">Subscribe</z-button>
-      </z-row>
-    </z-column>
-    <z-grid columns="4" gap="6" style="flex: 1; min-width: 20rem; max-width: 34rem">
-    <z-column gap="2">
-      <z-text size="sm" weight="600">Product</z-text>
-      <z-link href="#" size="sm" tone="primary">Features</z-link>
-      <z-link href="#" size="sm" tone="primary">Pricing</z-link>
-      <z-link href="#" size="sm" tone="primary">Integrations</z-link>
-      <z-link href="#" size="sm" tone="primary">Changelog</z-link>
-    </z-column>
-    <z-column gap="2">
-      <z-text size="sm" weight="600">Resources</z-text>
-      <z-link href="#" size="sm" tone="primary">Docs</z-link>
-      <z-link href="#" size="sm" tone="primary">Guides</z-link>
-      <z-link href="#" size="sm" tone="primary">Blog</z-link>
-      <z-link href="#" size="sm" tone="primary">Status</z-link>
-    </z-column>
-    <z-column gap="2">
-      <z-text size="sm" weight="600">Company</z-text>
-      <z-link href="#" size="sm" tone="primary">About</z-link>
-      <z-link href="#" size="sm" tone="primary">Careers</z-link>
-      <z-link href="#" size="sm" tone="primary">Press</z-link>
-      <z-link href="#" size="sm" tone="primary">Contact</z-link>
-    </z-column>
-    <z-column gap="2">
-      <z-text size="sm" weight="600">Legal</z-text>
-      <z-link href="#" size="sm" tone="primary">Privacy</z-link>
-      <z-link href="#" size="sm" tone="primary">Terms</z-link>
-      <z-link href="#" size="sm" tone="primary">Security</z-link>
-    </z-column>
-    </z-grid>
-  </z-row>
-  <z-line></z-line>
-  <z-text size="xs" color="muted">© 2026 Acme, Inc. All rights reserved.</z-text>
-</z-column>
-```
-
----
-
-# Block: Logo strip
-
-> A slow marquee of customer names under a short lead-in.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/logo-strip`
-- **Keywords:** logos customers social proof marquee
-
-### Trusted by
-
-Swap the headings for logos; has-fade softens the edges.
-
-```html
-<z-column gap="3" style="width: min(48rem, 100%)">
-  <z-text size="sm" color="muted" style="text-align: center">Trusted by teams at</z-text>
-  <z-marquee has-fade>
-    <z-heading size="xs" color="muted">Northwind</z-heading>
-    <z-heading size="xs" color="muted">Globex</z-heading>
-    <z-heading size="xs" color="muted">Initech</z-heading>
-    <z-heading size="xs" color="muted">Umbrella</z-heading>
-    <z-heading size="xs" color="muted">Hooli</z-heading>
-    <z-heading size="xs" color="muted">Stark</z-heading>
-  </z-marquee>
-</z-column>
-```
-
----
-
-# Block: Testimonials
-
-> Quote cards with an avatar, a name, and a role.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/testimonial-grid`
-- **Keywords:** reviews quotes social proof
-
-### Three quotes
-
-Each card is a quote above its author.
-
-```html
-<z-grid min-column-width="15rem" gap="3" style="width: min(54rem, 100%)">
-  <z-card gap="4" style="padding: 1.25rem">
-    <z-text size="sm">“We replaced three tools with this and nobody missed them.”</z-text>
-    <z-row gap="3" aligns-y="center">
-      <z-avatar name="Ada Lovelace" size="sm"></z-avatar>
-      <z-column gap="0"><z-text size="sm" weight="600">Ada Lovelace</z-text><z-text size="xs" color="muted">CTO, Northwind</z-text></z-column>
-    </z-row>
-  </z-card>
-  <z-card gap="4" style="padding: 1.25rem">
-    <z-text size="sm">“The defaults are good enough that we rarely override anything.”</z-text>
-    <z-row gap="3" aligns-y="center">
+<z-card gap="0" style="width: min(36rem, 100%); padding: 0">
+  <z-column gap="1" style="padding: 1.25rem; border-bottom: 1px solid var(--border-default)">
+    <z-heading size="xs" tag="h2">Team</z-heading>
+    <z-text size="sm" color="muted">Invite people and choose what they can do.</z-text>
+  </z-column>
+  <z-list is-plain aria-label="Team members">
+    <z-list-row>
+      <z-avatar name="Ada Lovelace" size="sm" status="online"></z-avatar>
+      <div style="flex: 1; min-width: 0">
+        <z-text weight="600">Ada Lovelace</z-text>
+        <z-text size="sm" color="muted" style="display: block">ada@example.com</z-text>
+      </div>
+      <z-select id="role-ada" aria-label="Role for Ada Lovelace" size="sm" value="owner" style="width: 8rem"></z-select>
+    </z-list-row>
+    <z-list-row>
       <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
-      <z-column gap="0"><z-text size="sm" weight="600">Grace Hopper</z-text><z-text size="xs" color="muted">Design lead, Globex</z-text></z-column>
-    </z-row>
-  </z-card>
-  <z-card gap="4" style="padding: 1.25rem">
-    <z-text size="sm">“Setup took an afternoon. Onboarding the team took ten minutes.”</z-text>
-    <z-row gap="3" aligns-y="center">
-      <z-avatar name="Alan Turing" size="sm"></z-avatar>
-      <z-column gap="0"><z-text size="sm" weight="600">Alan Turing</z-text><z-text size="xs" color="muted">Engineer, Initech</z-text></z-column>
-    </z-row>
-  </z-card>
-</z-grid>
-```
-
----
-
-# Block: Call to action
-
-> A closing banner with one line, one sentence, and two actions.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/cta`
-- **Keywords:** cta banner conversion
-
-### Closing banner
-
-Keep one primary action and one quieter alternative.
-
-```html
-<z-surface level="1" is-bordered radius="xl" style="width: min(46rem, 100%); padding: 2.5rem 2rem">
-  <z-column gap="4" aligns-x="center" style="text-align: center">
-    <z-heading size="md" tag="h2">Ready when you are.</z-heading>
-    <z-text color="muted" style="max-width: 32rem">Start free. Add your team when it feels right. Cancel any time.</z-text>
-    <z-row gap="2" aligns-x="center">
-      <z-button tone="secondary">Get started</z-button>
-      <z-button kind="outline">Talk to sales</z-button>
-    </z-row>
-  </z-column>
-</z-surface>
-```
-
----
-
-# Block: Compare plans
-
-> Plans side by side in a table, one row per feature.
-
-- **Category:** Marketing
-- **Docs route:** `/docs/blocks/compare-plans`
-- **Keywords:** compare table plans features
-
-### Feature table
-
-Center-aligned columns make the checkmarks easy to scan.
-
-```html
-<div style="width: min(44rem, 100%)">
-  <z-table id="plans"></z-table>
-</div>
+      <div style="flex: 1; min-width: 0">
+        <z-text weight="600">Grace Hopper</z-text>
+        <z-text size="sm" color="muted" style="display: block">grace@example.com</z-text>
+      </div>
+      <z-select id="role-grace" aria-label="Role for Grace Hopper" size="sm" value="editor" style="width: 8rem"></z-select>
+    </z-list-row>
+  </z-list>
+</z-card>
 ```
 
 ```js
-const table = document.querySelector('#plans')
-
-table.columns = [
-  { key: 'feature', label: 'Feature' },
-  { key: 'hobby', label: 'Hobby', align: 'center' },
-  { key: 'pro', label: 'Pro', align: 'center' },
-  { key: 'team', label: 'Team', align: 'center' }
+const ROLES = [
+  { value: 'owner', label: 'Owner' },
+  { value: 'editor', label: 'Editor' },
+  { value: 'viewer', label: 'Viewer' }
 ]
-table.rows = [
-  { id: 1, feature: 'Projects', hobby: '1', pro: 'Unlimited', team: 'Unlimited' },
-  { id: 2, feature: 'Custom domains', hobby: '—', pro: '✓', team: '✓' },
-  { id: 3, feature: 'Priority support', hobby: '—', pro: '✓', team: '✓' },
-  { id: 4, feature: 'SSO and audit log', hobby: '—', pro: '—', team: '✓' }
-]
+
+for (const select of document.querySelectorAll('z-select')) {
+  select.options = ROLES
+}
 ```
 
 ---
-
-## Block Category: Auth
-
-# Block: Forgot password
-
-> Ask for an email, send a reset link, and confirm with a toast.
-
-- **Category:** Auth
-- **Docs route:** `/docs/blocks/forgot-password`
-- **Keywords:** auth reset recover email
-
-### Request a reset
-
-Submit shows the loading state, then the toast confirms.
-
-```html
-<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Forgot your password?</z-heading>
-    <z-text size="sm" color="muted">Enter your email and we’ll send a reset link.</z-text>
-  </z-column>
-  <form id="forgot">
-    <z-column gap="4">
-      <z-input aria-label="Email" type="email" name="email" placeholder="you@example.com" autocomplete="email"></z-input>
-      <z-button id="send" type="submit" tone="secondary" is-full-width>Send reset link</z-button>
-    </z-column>
-  </form>
-  <z-text size="sm" color="muted" style="text-align: center"><z-link href="#">Back to sign in</z-link></z-text>
-</z-card>
-```
-
-```js
-import { toaster } from '@tasteee/zest'
-
-const form = document.querySelector('#forgot')
-const send = document.querySelector('#send')
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault()
-  send.isLoading = true
-
-  // stand-in for a real request
-  setTimeout(() => {
-    send.isLoading = false
-    toaster.show({ id: 'forgot', title: 'Check your email', description: 'The link expires in one hour.', tone: 'success' })
-  }, 800)
-})
-```
-
----
-
-# Block: Reset password
-
-> New password and confirmation, with the mismatch shown once the second field is done.
-
-- **Category:** Auth
-- **Docs route:** `/docs/blocks/reset-password`
-- **Keywords:** auth password reset validation
-
-### Choose a new password
-
-Validation waits for change, not every keystroke.
-
-```html
-<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Choose a new password</z-heading>
-    <z-text size="sm" color="muted">Use at least 8 characters.</z-text>
-  </z-column>
-  <form id="reset">
-    <z-column gap="4">
-      <z-field label="New password">
-        <z-input id="password" type="password" name="password" autocomplete="new-password"></z-input>
-      </z-field>
-      <z-field label="Confirm password">
-        <z-input id="confirm" type="password" name="confirm" autocomplete="new-password"></z-input>
-      </z-field>
-      <z-button type="submit" tone="secondary" is-full-width>Update password</z-button>
-    </z-column>
-  </form>
-</z-card>
-```
-
-```js
-const form = document.querySelector('#reset')
-const password = document.querySelector('#password')
-const confirm = document.querySelector('#confirm')
-
-// show the mismatch after the second field is filled, not while typing
-confirm.addEventListener('change', () => {
-  const doesMatch = confirm.value === password.value
-  confirm.setCustomValidity(doesMatch ? '' : 'Passwords don’t match.')
-})
-
-form.addEventListener('submit', (event) => event.preventDefault())
-```
-
----
-
-# Block: Magic link
-
-> Passwordless sign-in by email, with a fallback to a password.
-
-- **Category:** Auth
-- **Docs route:** `/docs/blocks/magic-link`
-- **Keywords:** auth passwordless email link
-
-### Email link
-
-The outline button keeps the fallback quieter than the main action.
-
-```html
-<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Sign in with a link</z-heading>
-    <z-text size="sm" color="muted">No password. We’ll email you a one-time link.</z-text>
-  </z-column>
-  <z-column gap="4">
-    <z-input aria-label="Email" type="email" placeholder="you@example.com" autocomplete="email"></z-input>
-    <z-button tone="secondary" is-full-width>Email me a link</z-button>
-  </z-column>
-  <z-separator label="or"></z-separator>
-  <z-button kind="outline" is-full-width>Use a password instead</z-button>
-</z-card>
-```
-
----
-
-# Block: Two-factor
-
-> A code entry with a tab for backup codes.
-
-- **Category:** Auth
-- **Docs route:** `/docs/blocks/two-factor`
-- **Keywords:** auth 2fa mfa otp
-
-### Authenticator or backup
-
-z-tabs holds both methods so the card never changes size.
-
-```html
-<z-card gap="5" style="width: min(24rem, 100%); padding: 1.75rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Two-factor authentication</z-heading>
-    <z-text size="sm" color="muted">Enter a code from your authenticator app.</z-text>
-  </z-column>
-  <z-tabs value="app">
-    <z-tab value="app">Authenticator</z-tab>
-    <z-tab value="backup">Backup code</z-tab>
-    <z-column slot="app" gap="4" style="padding-top: 1rem">
-      <z-row aligns-x="center"><z-input-otp length="6" is-numeric aria-label="Authenticator code"></z-input-otp></z-row>
-      <z-button tone="secondary" is-full-width>Verify</z-button>
-    </z-column>
-    <z-column slot="backup" gap="4" style="padding-top: 1rem">
-      <z-input aria-label="Backup code" placeholder="xxxx-xxxx"></z-input>
-      <z-button tone="secondary" is-full-width>Verify</z-button>
-    </z-column>
-  </z-tabs>
-</z-card>
-```
-
----
-
-# Block: Verify email
-
-> A confirmation screen with the two things people need next.
-
-- **Category:** Auth
-- **Docs route:** `/docs/blocks/verify-email`
-- **Keywords:** auth verify email confirm
-
-### Check your inbox
-
-An empty state works as a status page.
-
-```html
-<z-empty-state
-  heading="Verify your email"
-  description="We sent a link to ada@example.com. Open it to finish setting up your account."
-  is-bordered
-  style="width: min(30rem, 100%)"
->
-  <z-row gap="2" aligns-x="center">
-    <z-button tone="secondary">Open email app</z-button>
-    <z-button kind="outline">Resend email</z-button>
-  </z-row>
-</z-empty-state>
-```
-
----
-
-## Block Category: Settings
 
 # Block: Members
 
 > A member table under a header with the invite action.
 
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/settings-members`
+- **Category:** Settings, Billing & Account / team-access
+- **Gallery route:** `/blocks/settings/team-access#settings-members`
 - **Keywords:** settings members team table
 
 ### Members table
@@ -17064,12 +17117,209 @@ table.rows = [
 
 ---
 
+# Block: Invite user
+
+> An inline invite form: email, role, send.
+
+- **Category:** Settings, Billing & Account / team-access
+- **Gallery route:** `/blocks/settings/team-access#invite-user`
+- **Keywords:** settings invite email role
+
+### Inline invite
+
+The input grows; the select and button keep their size.
+
+```html
+<z-card gap="3" style="width: min(34rem, 100%); padding: 1.25rem">
+  <z-column gap="1">
+    <z-heading size="xs" tag="h2">Invite teammates</z-heading>
+    <z-text size="sm" color="muted">They’ll get an email with a link to join.</z-text>
+  </z-column>
+  <z-row gap="2" does-wrap>
+    <z-input type="email" placeholder="name@example.com" aria-label="Email" style="flex: 1; min-width: 12rem"></z-input>
+    <z-select id="role" aria-label="Role" value="editor" style="width: 8rem"></z-select>
+    <z-button tone="secondary">Send invite</z-button>
+  </z-row>
+  <z-text size="xs" color="muted">Viewers can read. Editors can change. Admins can invite.</z-text>
+</z-card>
+```
+
+```js
+document.querySelector('#role').options = [
+  { value: 'viewer', label: 'Viewer' },
+  { value: 'editor', label: 'Editor' },
+  { value: 'admin', label: 'Admin' }
+]
+```
+
+---
+
+# Block: Invite dialog
+
+> A dialog with a field, a role select, and a footer action row.
+
+- **Category:** Settings, Billing & Account / team-access
+- **Gallery route:** `/blocks/settings/team-access#invite-dialog`
+- **Keywords:** dialog modal invite share
+
+### Invite people
+
+The trigger lives inside the dialog, so no script opens it.
+
+```html
+<z-dialog heading="Invite people" description="They’ll get an email with a link to join.">
+  <z-button slot="trigger" tone="secondary">Invite</z-button>
+  <z-column gap="4">
+    <z-input aria-label="Email addresses" placeholder="ada@example.com, grace@example.com"></z-input>
+    <z-select id="invite-role" aria-label="Role" value="editor"></z-select>
+  </z-column>
+  <z-row slot="footer" gap="2" aligns-x="end">
+    <z-button kind="plain">Cancel</z-button>
+    <z-button tone="secondary">Send invites</z-button>
+  </z-row>
+</z-dialog>
+```
+
+```js
+document.querySelector('#invite-role').options = [
+  { value: 'viewer', label: 'Viewer' },
+  { value: 'editor', label: 'Editor' },
+  { value: 'admin', label: 'Admin' }
+]
+```
+
+---
+
+# Block: Billing
+
+> The current plan, seat usage, and an invoice table.
+
+- **Category:** Settings, Billing & Account / billing-payments
+- **Gallery route:** `/blocks/settings/billing-payments#billing`
+- **Keywords:** settings billing plan invoices
+
+### Plan and invoices
+
+The progress bar shows usage without a chart.
+
+```html
+<z-column gap="4" style="width: min(40rem, 100%)">
+  <z-card gap="3" style="padding: 1.25rem">
+    <z-row aligns-x="between" aligns-y="center" gap="3" does-wrap>
+      <z-column gap="1">
+        <z-row gap="2" aligns-y="center"><z-text weight="600">Pro plan</z-text><z-badge tone="secondary">Current</z-badge></z-row>
+        <z-text size="sm" color="muted">$12 per month. Renews on Dec 6.</z-text>
+      </z-column>
+      <z-button kind="outline" size="sm">Change plan</z-button>
+    </z-row>
+    <z-progress aria-label="Seats used" value="60"></z-progress>
+    <z-text size="xs" color="muted">6 of 10 seats used</z-text>
+  </z-card>
+  <z-card gap="0" style="padding: 0">
+    <z-heading size="xs" tag="h2" style="padding: 1.25rem 1.25rem 0.75rem">Invoices</z-heading>
+    <div style="padding: 0 1.25rem 1.25rem"><z-table id="invoices"></z-table></div>
+  </z-card>
+</z-column>
+```
+
+```js
+const table = document.querySelector('#invoices')
+
+table.columns = [
+  { key: 'date', label: 'Date' },
+  { key: 'amount', label: 'Amount', isMono: true },
+  { key: 'status', label: 'Status', align: 'end' }
+]
+table.rows = [
+  { id: 1, date: 'Nov 6, 2026', amount: '$12.00', status: 'Paid' },
+  { id: 2, date: 'Oct 6, 2026', amount: '$12.00', status: 'Paid' },
+  { id: 3, date: 'Sep 6, 2026', amount: '$12.00', status: 'Paid' }
+]
+```
+
+---
+
+# Block: Payment methods
+
+> Saved cards with a default badge and per-row actions.
+
+- **Category:** Settings, Billing & Account / billing-payments
+- **Gallery route:** `/blocks/settings/billing-payments#payment-methods`
+- **Keywords:** settings payment card billing
+
+### Saved cards
+
+Only the non-default card offers Make default.
+
+```html
+<z-card gap="0" style="width: min(34rem, 100%); padding: 0">
+  <z-row aligns-x="between" aligns-y="center" gap="3" style="padding: 1.25rem; border-bottom: 1px solid var(--border-default)">
+    <z-heading size="xs" tag="h2">Payment methods</z-heading>
+    <z-button kind="outline" size="sm">Add card</z-button>
+  </z-row>
+  <z-list is-plain aria-label="Payment methods">
+    <z-list-row>
+      <div style="flex: 1; min-width: 0">
+        <z-row gap="2" aligns-y="center"><z-text weight="600">Visa ending 4242</z-text><z-badge tone="secondary">Default</z-badge></z-row>
+        <z-text size="sm" color="muted" style="display: block">Expires 08 / 28</z-text>
+      </div>
+      <z-row gap="2" aligns-x="end"><z-button kind="ghost" size="sm">Remove</z-button></z-row>
+    </z-list-row>
+    <z-list-row>
+      <div style="flex: 1; min-width: 0">
+        <z-text weight="600">Mastercard ending 1881</z-text>
+        <z-text size="sm" color="muted" style="display: block">Expires 02 / 27</z-text>
+      </div>
+      <z-row gap="2" aligns-x="end">
+        <z-button kind="outline" size="sm">Make default</z-button>
+        <z-button kind="ghost" size="sm">Remove</z-button>
+      </z-row>
+    </z-list-row>
+  </z-list>
+</z-card>
+```
+
+---
+
+# Block: Payment form
+
+> A plan choice and card fields with the right autocomplete hints.
+
+- **Category:** Settings, Billing & Account / billing-payments
+- **Gallery route:** `/blocks/settings/billing-payments#payment-form`
+- **Keywords:** checkout billing card payment
+
+### Card details
+
+autocomplete tokens let browsers fill every field.
+
+```html
+<z-card gap="5" style="width: min(30rem, 100%); padding: 1.75rem">
+  <z-heading size="xs" tag="h2">Payment</z-heading>
+  <z-radio-group aria-label="Plan" value="monthly" is-horizontal>
+    <z-radio value="monthly">Monthly · $12</z-radio>
+    <z-radio value="yearly">Yearly · $120</z-radio>
+  </z-radio-group>
+  <z-column gap="4">
+    <z-input aria-label="Name on card" autocomplete="cc-name"></z-input>
+    <z-input aria-label="Card number" inputmode="numeric" placeholder="1234 1234 1234 1234" autocomplete="cc-number"></z-input>
+    <z-row gap="3">
+      <z-input aria-label="Expiry" placeholder="MM / YY" autocomplete="cc-exp" style="flex: 1"></z-input>
+      <z-input aria-label="CVC" inputmode="numeric" placeholder="123" autocomplete="cc-csc" style="flex: 1"></z-input>
+    </z-row>
+  </z-column>
+  <z-button tone="secondary" is-full-width>Pay $12.00</z-button>
+</z-card>
+```
+
+---
+
 # Block: Integrations
 
 > Connected apps with an on/off switch per row.
 
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/settings-integrations`
+- **Category:** Settings, Billing & Account / integrations-api
+- **Gallery route:** `/blocks/settings/integrations-api#settings-integrations`
 - **Keywords:** settings integrations apps connect
 
 ### Connect and disconnect
@@ -17117,8 +17367,8 @@ Every row is an avatar, a name with a line of context, and a switch.
 
 > Masked keys with copy and revoke actions.
 
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/api-keys`
+- **Category:** Settings, Billing & Account / integrations-api
+- **Gallery route:** `/blocks/settings/integrations-api#api-keys`
 - **Keywords:** settings api keys token copy
 
 ### Key list
@@ -17171,377 +17421,95 @@ for (const button of document.querySelectorAll('.copy')) {
 
 ---
 
-# Block: Billing
+## Block Category: Ecommerce & Storefront
 
-> The current plan, seat usage, and an invoice table.
+# Block: Shopping cart
 
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/billing`
-- **Keywords:** settings billing plan invoices
+> Line items with a name, a detail, and a price, then totals and a checkout button.
 
-### Plan and invoices
+- **Category:** Ecommerce & Storefront / cart-checkout
+- **Gallery route:** `/blocks/ecommerce/cart-checkout#shopping-cart`
+- **Keywords:** cart ecommerce basket
 
-The progress bar shows usage without a chart.
+### Cart summary
+
+Mono numerals keep prices aligned.
 
 ```html
-<z-column gap="4" style="width: min(40rem, 100%)">
-  <z-card gap="3" style="padding: 1.25rem">
-    <z-row aligns-x="between" aligns-y="center" gap="3" does-wrap>
-      <z-column gap="1">
-        <z-row gap="2" aligns-y="center"><z-text weight="600">Pro plan</z-text><z-badge tone="secondary">Current</z-badge></z-row>
-        <z-text size="sm" color="muted">$12 per month. Renews on Dec 6.</z-text>
-      </z-column>
-      <z-button kind="outline" size="sm">Change plan</z-button>
+<z-card gap="4" style="width: min(30rem, 100%); padding: 1.5rem">
+  <z-heading size="xs" tag="h2">Your cart</z-heading>
+  <z-column gap="4">
+    <z-row gap="3" aligns-y="center">
+      <z-avatar name="Canvas tote" size="md" is-square></z-avatar>
+      <z-column gap="0" style="flex: 1; min-width: 0"><z-text weight="600">Canvas tote</z-text><z-text size="sm" color="muted">Natural · One size</z-text></z-column>
+      <z-text weight="600" style="font-family: var(--font-mono)">$32.00</z-text>
     </z-row>
-    <z-progress aria-label="Seats used" value="60"></z-progress>
-    <z-text size="xs" color="muted">6 of 10 seats used</z-text>
-  </z-card>
-  <z-card gap="0" style="padding: 0">
-    <z-heading size="xs" tag="h2" style="padding: 1.25rem 1.25rem 0.75rem">Invoices</z-heading>
-    <div style="padding: 0 1.25rem 1.25rem"><z-table id="invoices"></z-table></div>
-  </z-card>
-</z-column>
-```
-
-```js
-const table = document.querySelector('#invoices')
-
-table.columns = [
-  { key: 'date', label: 'Date' },
-  { key: 'amount', label: 'Amount', isMono: true },
-  { key: 'status', label: 'Status', align: 'end' }
-]
-table.rows = [
-  { id: 1, date: 'Nov 6, 2026', amount: '$12.00', status: 'Paid' },
-  { id: 2, date: 'Oct 6, 2026', amount: '$12.00', status: 'Paid' },
-  { id: 3, date: 'Sep 6, 2026', amount: '$12.00', status: 'Paid' }
-]
-```
-
----
-
-# Block: Payment methods
-
-> Saved cards with a default badge and per-row actions.
-
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/payment-methods`
-- **Keywords:** settings payment card billing
-
-### Saved cards
-
-Only the non-default card offers Make default.
-
-```html
-<z-card gap="0" style="width: min(34rem, 100%); padding: 0">
-  <z-row aligns-x="between" aligns-y="center" gap="3" style="padding: 1.25rem; border-bottom: 1px solid var(--border-default)">
-    <z-heading size="xs" tag="h2">Payment methods</z-heading>
-    <z-button kind="outline" size="sm">Add card</z-button>
-  </z-row>
-  <z-list is-plain aria-label="Payment methods">
-    <z-list-row>
-      <div style="flex: 1; min-width: 0">
-        <z-row gap="2" aligns-y="center"><z-text weight="600">Visa ending 4242</z-text><z-badge tone="secondary">Default</z-badge></z-row>
-        <z-text size="sm" color="muted" style="display: block">Expires 08 / 28</z-text>
-      </div>
-      <z-row gap="2" aligns-x="end"><z-button kind="ghost" size="sm">Remove</z-button></z-row>
-    </z-list-row>
-    <z-list-row>
-      <div style="flex: 1; min-width: 0">
-        <z-text weight="600">Mastercard ending 1881</z-text>
-        <z-text size="sm" color="muted" style="display: block">Expires 02 / 27</z-text>
-      </div>
-      <z-row gap="2" aligns-x="end">
-        <z-button kind="outline" size="sm">Make default</z-button>
-        <z-button kind="ghost" size="sm">Remove</z-button>
-      </z-row>
-    </z-list-row>
-  </z-list>
-</z-card>
-```
-
----
-
-# Block: Invite user
-
-> An inline invite form: email, role, send.
-
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/invite-user`
-- **Keywords:** settings invite email role
-
-### Inline invite
-
-The input grows; the select and button keep their size.
-
-```html
-<z-card gap="3" style="width: min(34rem, 100%); padding: 1.25rem">
-  <z-column gap="1">
-    <z-heading size="xs" tag="h2">Invite teammates</z-heading>
-    <z-text size="sm" color="muted">They’ll get an email with a link to join.</z-text>
+    <z-row gap="3" aligns-y="center">
+      <z-avatar name="Ceramic mug" size="md" is-square></z-avatar>
+      <z-column gap="0" style="flex: 1; min-width: 0"><z-text weight="600">Ceramic mug</z-text><z-text size="sm" color="muted">Slate · 350 ml</z-text></z-column>
+      <z-text weight="600" style="font-family: var(--font-mono)">$18.00</z-text>
+    </z-row>
   </z-column>
-  <z-row gap="2" does-wrap>
-    <z-input type="email" placeholder="name@example.com" aria-label="Email" style="flex: 1; min-width: 12rem"></z-input>
-    <z-select id="role" aria-label="Role" value="editor" style="width: 8rem"></z-select>
-    <z-button tone="secondary">Send invite</z-button>
-  </z-row>
-  <z-text size="xs" color="muted">Viewers can read. Editors can change. Admins can invite.</z-text>
-</z-card>
-```
-
-```js
-document.querySelector('#role').options = [
-  { value: 'viewer', label: 'Viewer' },
-  { value: 'editor', label: 'Editor' },
-  { value: 'admin', label: 'Admin' }
-]
-```
-
----
-
-# Block: User profile
-
-> A profile header with status, badges, and a stat row.
-
-- **Category:** Settings
-- **Docs route:** `/docs/blocks/user-profile`
-- **Keywords:** profile user account stats
-
-### Profile header
-
-Status shows on the avatar; the stat row sits under a border.
-
-```html
-<z-card gap="0" style="width: min(34rem, 100%); padding: 0">
-  <z-row gap="4" aligns-y="center" style="padding: 1.5rem">
-    <z-avatar name="Ada Lovelace" size="xl" status="online"></z-avatar>
-    <z-column gap="1" style="flex: 1; min-width: 0">
-      <z-heading size="sm" tag="h2">Ada Lovelace</z-heading>
-      <z-text size="sm" color="muted">Staff engineer · London</z-text>
-      <z-row gap="2"><z-badge tone="secondary">Admin</z-badge><z-badge kind="outline">Joined 2024</z-badge></z-row>
-    </z-column>
-    <z-button kind="outline" size="sm">Message</z-button>
-  </z-row>
-  <z-row gap="6" style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-default)">
-    <z-stat value="48" label="Projects" size="md"></z-stat>
-    <z-stat value="1.2k" label="Commits" size="md"></z-stat>
-    <z-stat value="9" label="Teams" size="md"></z-stat>
-  </z-row>
-</z-card>
-```
-
----
-
-## Block Category: Navigation
-
-# Block: Sidebar with groups
-
-> A sidebar with a pinned brand and account and nav items in labelled groups.
-
-- **Category:** Navigation
-- **Docs route:** `/docs/blocks/sidebar-groups`
-- **Keywords:** sidebar navigation groups
-
-### Grouped navigation
-
-Groups come from nesting items; badges ride on the item.
-
-```html
-<div style="height: 22rem">
-  <z-sidebar id="nav" value="overview">
-    <z-row slot="header" gap="2" aligns-y="center">
-      <z-avatar name="Acme" size="xs" is-square tone="tertiary"></z-avatar>
-      <z-text weight="600">Acme</z-text>
-    </z-row>
-    <z-row slot="footer" gap="2" aligns-y="center">
-      <z-avatar name="Ada Lovelace" size="xs" status="online"></z-avatar>
-      <z-text size="xs" color="muted">Ada Lovelace</z-text>
-    </z-row>
-  </z-sidebar>
-</div>
-```
-
-```js
-const nav = document.querySelector('#nav')
-
-nav.items = [
-  { value: 'overview', label: 'Overview' },
-  {
-    label: 'Workspace',
-    items: [
-      { value: 'projects', label: 'Projects', badge: '8' },
-      { value: 'tasks', label: 'Tasks' },
-      { value: 'reports', label: 'Reports' }
-    ]
-  },
-  {
-    label: 'Settings',
-    items: [
-      { value: 'members', label: 'Members' },
-      { value: 'billing', label: 'Billing' }
-    ]
-  }
-]
-
-nav.addEventListener('select', (event) => (nav.value = event.detail.value))
-```
-
----
-
-# Block: Inset sidebar
-
-> A sidebar beside a content area that sits on its own surface.
-
-- **Category:** Navigation
-- **Docs route:** `/docs/blocks/sidebar-inset`
-- **Keywords:** sidebar inset layout
-
-### Inset content
-
-The frame owns the border and radius; the sidebar owns selection.
-
-```html
-<z-row gap="0" style="width: min(46rem, 100%); height: 20rem; border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden">
-  <z-sidebar id="nav" value="inbox" style="height: 100%"></z-sidebar>
-  <z-column gap="3" padding="5" style="flex: 1; min-width: 0; background: var(--surface-page)">
-    <z-heading id="title" size="xs" tag="h2">Inbox</z-heading>
-    <z-text size="sm" color="muted">The content sits on its own surface, inset from the sidebar.</z-text>
+  <z-line></z-line>
+  <z-column gap="2">
+    <z-row aligns-x="between"><z-text size="sm" color="muted">Subtotal</z-text><z-text size="sm">$50.00</z-text></z-row>
+    <z-row aligns-x="between"><z-text size="sm" color="muted">Shipping</z-text><z-text size="sm">$5.00</z-text></z-row>
+    <z-row aligns-x="between"><z-text weight="600">Total</z-text><z-text weight="600">$55.00</z-text></z-row>
   </z-column>
-</z-row>
-```
-
-```js
-const nav = document.querySelector('#nav')
-const title = document.querySelector('#title')
-
-nav.items = [
-  { value: 'inbox', label: 'Inbox' },
-  { value: 'sent', label: 'Sent' },
-  { value: 'drafts', label: 'Drafts' },
-  { value: 'trash', label: 'Trash' }
-]
-
-nav.addEventListener('select', (event) => {
-  nav.value = event.detail.value
-  title.textContent = nav.items.find((item) => item.value === event.detail.value).label
-})
+  <z-button tone="secondary" is-full-width>Checkout</z-button>
+</z-card>
 ```
 
 ---
 
-# Block: Simple navbar
+# Block: Checkout
 
-> Brand, three links, and two actions in a bordered bar.
+> Shipping fields and delivery choice beside an order summary.
 
-- **Category:** Navigation
-- **Docs route:** `/docs/blocks/navbar-simple`
-- **Keywords:** navbar header top nav
+- **Category:** Ecommerce & Storefront / cart-checkout
+- **Gallery route:** `/blocks/ecommerce/cart-checkout#checkout`
+- **Keywords:** checkout ecommerce order
 
-### Brand, links, actions
+### Shipping and summary
 
-Plain z-link elements are enough when nothing opens.
-
-```html
-<z-row aligns-x="between" aligns-y="center" gap="4" style="width: min(52rem, 100%); padding: 0.75rem 1rem; border: 1px solid var(--border-default); border-radius: var(--radius-lg)">
-  <z-row gap="2" aligns-y="center">
-    <z-avatar name="Acme" size="xs" is-square tone="tertiary"></z-avatar>
-    <z-text weight="600">Acme</z-text>
-  </z-row>
-  <z-row gap="5" aligns-y="center">
-    <z-link href="#" size="sm" tone="primary">Product</z-link>
-    <z-link href="#" size="sm" tone="primary">Pricing</z-link>
-    <z-link href="#" size="sm" tone="primary">Docs</z-link>
-  </z-row>
-  <z-row gap="2">
-    <z-button kind="plain" size="sm">Sign in</z-button>
-    <z-button tone="secondary" size="sm">Get started</z-button>
-  </z-row>
-</z-row>
-```
-
----
-
-# Block: Navbar with dropdowns
-
-> A navbar whose items open panels with a description under each destination.
-
-- **Category:** Navigation
-- **Docs route:** `/docs/blocks/navbar-dropdowns`
-- **Keywords:** navbar mega menu dropdown nav-menu
-
-### Menus with descriptions
-
-z-nav-menu takes the whole tree as one array.
+The summary stays at the top of its column while the form grows.
 
 ```html
-<z-row aligns-x="between" aligns-y="center" gap="4" style="width: min(52rem, 100%); padding: 0.5rem 1rem; border: 1px solid var(--border-default); border-radius: var(--radius-lg)">
-  <z-text weight="600">Acme</z-text>
-  <z-nav-menu id="menu"></z-nav-menu>
-  <z-button tone="secondary" size="sm">Get started</z-button>
-</z-row>
-```
-
-```js
-document.querySelector('#menu').items = [
-  {
-    value: 'products',
-    label: 'Products',
-    children: [
-      { value: 'analytics', label: 'Analytics', description: 'Track the work that matters' },
-      { value: 'automation', label: 'Automation', description: 'Make repeatable work disappear' },
-      { value: 'insights', label: 'Insights', description: 'Answers without a spreadsheet' }
-    ]
-  },
-  {
-    value: 'resources',
-    label: 'Resources',
-    children: [
-      { value: 'docs', label: 'Documentation', description: 'Guides and API reference' },
-      { value: 'blog', label: 'Blog', description: 'Product news and write-ups' }
-    ]
-  },
-  { value: 'pricing', label: 'Pricing', href: '#pricing' }
-]
-```
-
----
-
-# Block: Floating navbar
-
-> A compact pill that floats centered above the page.
-
-- **Category:** Navigation
-- **Docs route:** `/docs/blocks/navbar-floating`
-- **Keywords:** navbar floating pill
-
-### Floating pill
-
-A rounded surface with a border replaces a full-width bar.
-
-```html
-<z-row aligns-x="center" style="width: min(52rem, 100%)">
-  <z-surface level="1" is-bordered radius="full" style="padding: 0.375rem 0.5rem 0.375rem 1rem">
-    <z-row gap="5" aligns-y="center">
-      <z-text weight="600">Acme</z-text>
-      <z-link href="#" size="sm" tone="primary">Product</z-link>
-      <z-link href="#" size="sm" tone="primary">Pricing</z-link>
-      <z-link href="#" size="sm" tone="primary">Docs</z-link>
-      <z-button tone="secondary" size="sm">Sign up</z-button>
+<z-grid min-column-width="18rem" gap="4" style="width: min(52rem, 100%)">
+  <z-card gap="4" style="padding: 1.5rem">
+    <z-heading size="xs" tag="h2">Shipping</z-heading>
+    <z-input aria-label="Full name" autocomplete="name"></z-input>
+    <z-input aria-label="Address" autocomplete="street-address"></z-input>
+    <z-row gap="3">
+      <z-input aria-label="City" autocomplete="address-level2" style="flex: 1"></z-input>
+      <z-input aria-label="Postcode" autocomplete="postal-code" style="flex: 1"></z-input>
     </z-row>
-  </z-surface>
-</z-row>
+    <z-radio-group aria-label="Delivery" value="standard">
+      <z-radio value="standard">Standard · $5.00 · 3–5 days</z-radio>
+      <z-radio value="express">Express · $12.00 · next day</z-radio>
+    </z-radio-group>
+  </z-card>
+  <z-card gap="4" style="padding: 1.5rem; align-self: start">
+    <z-heading size="xs" tag="h2">Order summary</z-heading>
+    <z-row aligns-x="between"><z-text size="sm">Canvas tote × 1</z-text><z-text size="sm">$32.00</z-text></z-row>
+    <z-row aligns-x="between"><z-text size="sm">Ceramic mug × 1</z-text><z-text size="sm">$18.00</z-text></z-row>
+    <z-line></z-line>
+    <z-row aligns-x="between"><z-text weight="600">Total</z-text><z-text weight="600">$55.00</z-text></z-row>
+    <z-button tone="secondary" is-full-width>Place order</z-button>
+  </z-card>
+</z-grid>
 ```
 
 ---
 
-## Block Category: Productivity
+## Block Category: Productivity, Collab & Studio Tools
 
 # Block: Kanban
 
 > Three columns of cards you can reorder or drag between columns.
 
-- **Category:** Productivity
-- **Docs route:** `/docs/blocks/kanban`
+- **Category:** Productivity, Collab & Studio Tools / boards-issues
+- **Gallery route:** `/blocks/productivity/boards-issues#kanban`
 - **Keywords:** board columns drag sortable tasks
 
 ### Drag within and across columns
@@ -17576,12 +17544,97 @@ Each column is a vertical z-sortable sharing the same group.
 
 ---
 
+# Block: Issue list
+
+> Rows with a status dot, a title, a line of context, and a label.
+
+- **Category:** Productivity, Collab & Studio Tools / boards-issues
+- **Gallery route:** `/blocks/productivity/boards-issues#issue-list`
+- **Keywords:** issues bugs tracker list
+
+### Issues with status
+
+The dot carries state; the badge carries the kind.
+
+```html
+<z-card gap="0" style="width: min(42rem, 100%); padding: 0">
+  <z-row aligns-x="between" aligns-y="center" gap="3" style="padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-default)">
+    <z-heading size="xs" tag="h2">Issues</z-heading>
+    <z-button tone="secondary" size="sm">New issue</z-button>
+  </z-row>
+  <z-list is-plain aria-label="Issues">
+    <z-list-row>
+      <z-status-dot status="busy"></z-status-dot>
+      <div style="flex: 1; min-width: 0">
+        <z-text weight="600">Menu loses focus after closing</z-text>
+        <z-text size="sm" color="muted" style="display: block">#214 · opened 2 days ago by Grace</z-text>
+      </div>
+      <z-badge tone="danger">Bug</z-badge>
+    </z-list-row>
+    <z-list-row>
+      <z-status-dot status="online"></z-status-dot>
+      <div style="flex: 1; min-width: 0">
+        <z-text weight="600">Add a compact table density</z-text>
+        <z-text size="sm" color="muted" style="display: block">#209 · opened 5 days ago by Alan</z-text>
+      </div>
+      <z-badge tone="secondary">Feature</z-badge>
+    </z-list-row>
+    <z-list-row>
+      <z-status-dot status="offline"></z-status-dot>
+      <div style="flex: 1; min-width: 0">
+        <z-text weight="600">Docs typo on the dialog page</z-text>
+        <z-text size="sm" color="muted" style="display: block">#198 · closed last week</z-text>
+      </div>
+      <z-badge kind="outline">Docs</z-badge>
+    </z-list-row>
+  </z-list>
+</z-card>
+```
+
+---
+
+# Block: Changelog
+
+> Versions in reverse order, each with a date and a short summary.
+
+- **Category:** Productivity, Collab & Studio Tools / boards-issues
+- **Gallery route:** `/blocks/productivity/boards-issues#changelog`
+- **Keywords:** releases versions notes updates
+
+### Release notes
+
+A line between entries is enough; no timeline needed.
+
+```html
+<z-column gap="6" style="width: min(36rem, 100%)">
+  <z-column gap="2">
+    <z-row gap="2" aligns-y="center"><z-heading size="xs" tag="h2">Version 2.1</z-heading><z-badge tone="secondary">Latest</z-badge></z-row>
+    <z-text size="sm" color="muted">November 6, 2026</z-text>
+    <z-text size="sm">Added the Vue and Solid guides, a compact table density, and faster menu opening.</z-text>
+  </z-column>
+  <z-line></z-line>
+  <z-column gap="2">
+    <z-heading size="xs" tag="h2">Version 2.0</z-heading>
+    <z-text size="sm" color="muted">October 14, 2026</z-text>
+    <z-text size="sm">A new token scale, redesigned dialogs, and motion that respects reduced-motion settings.</z-text>
+  </z-column>
+  <z-line></z-line>
+  <z-column gap="2">
+    <z-heading size="xs" tag="h2">Version 1.9</z-heading>
+    <z-text size="sm" color="muted">September 2, 2026</z-text>
+    <z-text size="sm">Fixed focus return on menus and a flicker in the sidebar collapse.</z-text>
+  </z-column>
+</z-column>
+```
+
+---
+
 # Block: Inbox
 
 > A message list beside a reading pane that follows the selection.
 
-- **Category:** Productivity
-- **Docs route:** `/docs/blocks/inbox`
+- **Category:** Productivity, Collab & Studio Tools / inbox-tasks
+- **Gallery route:** `/blocks/productivity/inbox-tasks#inbox`
 - **Keywords:** mail messages list detail
 
 ### List and detail
@@ -17633,8 +17686,8 @@ show(MESSAGES[0])
 
 > Checkboxes with a live count of what’s left.
 
-- **Category:** Productivity
-- **Docs route:** `/docs/blocks/todo-list`
+- **Category:** Productivity, Collab & Studio Tools / inbox-tasks
+- **Gallery route:** `/blocks/productivity/inbox-tasks#todo-list`
 - **Keywords:** tasks checklist checkbox
 
 ### Live remaining count
@@ -17672,214 +17725,164 @@ update()
 
 ---
 
-# Block: Issue list
+## Block Category: Feedback, Content, Docs & Utility
 
-> Rows with a status dot, a title, a line of context, and a label.
+# Block: Empty state
 
-- **Category:** Productivity
-- **Docs route:** `/docs/blocks/issue-list`
-- **Keywords:** issues bugs tracker list
+> The first-run screen for a collection: what belongs here, and the one or two ways to start.
 
-### Issues with status
+- **Category:** Feedback, Content, Docs & Utility / states-loading
+- **Gallery route:** `/blocks/feedback/states-loading#empty-state`
+- **Keywords:** blank zero first run
 
-The dot carries state; the badge carries the kind.
+### No projects yet
 
 ```html
-<z-card gap="0" style="width: min(42rem, 100%); padding: 0">
-  <z-row aligns-x="between" aligns-y="center" gap="3" style="padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-default)">
-    <z-heading size="xs" tag="h2">Issues</z-heading>
-    <z-button tone="secondary" size="sm">New issue</z-button>
+<z-empty-state
+  heading="No projects yet"
+  description="Projects keep related files, people, and decisions together. Start one from scratch or import from GitHub."
+  is-bordered
+  style="width: min(32rem, 100%)"
+>
+  <z-row gap="2" aligns-x="center">
+    <z-button tone="secondary">New project</z-button>
+    <z-button kind="outline">Import from GitHub</z-button>
   </z-row>
-  <z-list is-plain aria-label="Issues">
-    <z-list-row>
-      <z-status-dot status="busy"></z-status-dot>
-      <div style="flex: 1; min-width: 0">
-        <z-text weight="600">Menu loses focus after closing</z-text>
-        <z-text size="sm" color="muted" style="display: block">#214 · opened 2 days ago by Grace</z-text>
-      </div>
-      <z-badge tone="danger">Bug</z-badge>
-    </z-list-row>
-    <z-list-row>
-      <z-status-dot status="online"></z-status-dot>
-      <div style="flex: 1; min-width: 0">
-        <z-text weight="600">Add a compact table density</z-text>
-        <z-text size="sm" color="muted" style="display: block">#209 · opened 5 days ago by Alan</z-text>
-      </div>
-      <z-badge tone="secondary">Feature</z-badge>
-    </z-list-row>
-    <z-list-row>
-      <z-status-dot status="offline"></z-status-dot>
-      <div style="flex: 1; min-width: 0">
-        <z-text weight="600">Docs typo on the dialog page</z-text>
-        <z-text size="sm" color="muted" style="display: block">#198 · closed last week</z-text>
-      </div>
-      <z-badge kind="outline">Docs</z-badge>
-    </z-list-row>
-  </z-list>
+</z-empty-state>
+```
+
+---
+
+# Block: Not found
+
+> A 404 screen that says what happened and offers two ways out.
+
+- **Category:** Feedback, Content, Docs & Utility / states-loading
+- **Gallery route:** `/blocks/feedback/states-loading#not-found`
+- **Keywords:** 404 error missing
+
+### Missing page
+
+An empty state doubles as an error page.
+
+```html
+<z-empty-state
+  heading="We can’t find that page"
+  description="The page you’re looking for moved or never existed."
+  style="width: min(32rem, 100%)"
+>
+  <z-row gap="2" aligns-x="center">
+    <z-button tone="secondary">Go home</z-button>
+    <z-button kind="outline">Contact support</z-button>
+  </z-row>
+</z-empty-state>
+```
+
+---
+
+# Block: Loading skeleton
+
+> Placeholder shapes that match the content they stand in for.
+
+- **Category:** Feedback, Content, Docs & Utility / states-loading
+- **Gallery route:** `/blocks/feedback/states-loading#loading-skeleton`
+- **Keywords:** skeleton loading placeholder
+
+### Profile row
+
+Same layout as the loaded card, so nothing jumps.
+
+```html
+<z-card is-horizontal gap="4" style="width: min(30rem, 100%); padding: 1.25rem; align-items: center">
+  <z-skeleton shape="circle" width="3rem" height="3rem"></z-skeleton>
+  <z-column gap="2" style="flex: 1">
+    <z-skeleton shape="text" width="40%"></z-skeleton>
+    <z-skeleton shape="text" lines="2"></z-skeleton>
+  </z-column>
 </z-card>
 ```
 
 ---
 
-# Block: Leaderboard
+# Block: Upload progress
 
-> A ranked list with a rank, an avatar, a name, and a score.
+> One toast id per job, updated in place from progress to outcome, so a long task never floods the stack.
 
-- **Category:** Productivity
-- **Docs route:** `/docs/blocks/leaderboard`
-- **Keywords:** ranking top list scores
+- **Category:** Feedback, Content, Docs & Utility / overlays-consent
+- **Gallery route:** `/blocks/feedback/overlays-consent#upload-progress`
+- **Keywords:** toast toaster notification
 
-### Top contributors
+### Progress to result
 
-Mono numerals keep ranks and scores aligned.
-
-```html
-<z-card gap="0" style="width: min(30rem, 100%); padding: 0">
-  <z-heading size="xs" tag="h2" style="padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-default)">Top contributors</z-heading>
-  <z-list is-plain aria-label="Top contributors">
-    <z-list-row>
-      <z-text weight="600" style="width: 1.5rem; font-family: var(--font-mono)">1</z-text>
-      <z-row gap="3" aligns-y="center">
-        <z-avatar name="Ada Lovelace" size="sm"></z-avatar>
-        <z-text>Ada Lovelace</z-text>
-      </z-row>
-      <z-text size="sm" color="muted" style="font-family: var(--font-mono)">2,481</z-text>
-    </z-list-row>
-    <z-list-row>
-      <z-text weight="600" style="width: 1.5rem; font-family: var(--font-mono)">2</z-text>
-      <z-row gap="3" aligns-y="center">
-        <z-avatar name="Grace Hopper" size="sm" tone="tertiary"></z-avatar>
-        <z-text>Grace Hopper</z-text>
-      </z-row>
-      <z-text size="sm" color="muted" style="font-family: var(--font-mono)">1,902</z-text>
-    </z-list-row>
-    <z-list-row>
-      <z-text weight="600" style="width: 1.5rem; font-family: var(--font-mono)">3</z-text>
-      <z-row gap="3" aligns-y="center">
-        <z-avatar name="Alan Turing" size="sm"></z-avatar>
-        <z-text>Alan Turing</z-text>
-      </z-row>
-      <z-text size="sm" color="muted" style="font-family: var(--font-mono)">1,640</z-text>
-    </z-list-row>
-  </z-list>
-</z-card>
-```
-
----
-
-# Block: Changelog
-
-> Versions in reverse order, each with a date and a short summary.
-
-- **Category:** Productivity
-- **Docs route:** `/docs/blocks/changelog`
-- **Keywords:** releases versions notes updates
-
-### Release notes
-
-A line between entries is enough; no timeline needed.
+Re-showing an active id updates that toast and restarts its countdown.
 
 ```html
-<z-column gap="6" style="width: min(36rem, 100%)">
-  <z-column gap="2">
-    <z-row gap="2" aligns-y="center"><z-heading size="xs" tag="h2">Version 2.1</z-heading><z-badge tone="secondary">Latest</z-badge></z-row>
-    <z-text size="sm" color="muted">November 6, 2026</z-text>
-    <z-text size="sm">Added the Vue and Solid guides, a compact table density, and faster menu opening.</z-text>
-  </z-column>
-  <z-line></z-line>
-  <z-column gap="2">
-    <z-heading size="xs" tag="h2">Version 2.0</z-heading>
-    <z-text size="sm" color="muted">October 14, 2026</z-text>
-    <z-text size="sm">A new token scale, redesigned dialogs, and motion that respects reduced-motion settings.</z-text>
-  </z-column>
-  <z-line></z-line>
-  <z-column gap="2">
-    <z-heading size="xs" tag="h2">Version 1.9</z-heading>
-    <z-text size="sm" color="muted">September 2, 2026</z-text>
-    <z-text size="sm">Fixed focus return on menus and a flicker in the sidebar collapse.</z-text>
-  </z-column>
+<z-column gap="4" aligns-x="center">
+  <z-text size="sm" color="muted" style="max-width: 36ch; text-align: center">
+    One toast id follows the whole job: it updates in place from progress to result instead of stacking.
+  </z-text>
+  <z-row gap="2" does-wrap aligns-x="center">
+    <z-button id="upload" tone="secondary">Upload file</z-button>
+    <z-button id="fail" kind="outline">Upload a huge file</z-button>
+  </z-row>
 </z-column>
 ```
 
----
+```js
+import { toaster } from '@tasteee/zest'
 
-## Block Category: Ecommerce
+const upload = (willFail) => {
+  const id = 'upload'
+  toaster.show({ id, title: 'Uploading report.pdf…', description: '0%', duration: Infinity })
 
-# Block: Shopping cart
+  let percent = 0
+  const tick = setInterval(() => {
+    percent += 20
+    if (willFail && percent >= 60) {
+      clearInterval(tick)
+      toaster.show({ id, title: 'Upload failed', description: 'The file is over the 25 MB limit.', tone: 'danger', duration: 6000 })
+      return
+    }
+    if (percent >= 100) {
+      clearInterval(tick)
+      toaster.show({ id, title: 'Upload complete', description: 'report.pdf is ready to share.', tone: 'success' })
+      return
+    }
+    toaster.show({ id, title: 'Uploading report.pdf…', description: `${percent}%`, duration: Infinity })
+  }, 500)
+}
 
-> Line items with a name, a detail, and a price, then totals and a checkout button.
-
-- **Category:** Ecommerce
-- **Docs route:** `/docs/blocks/shopping-cart`
-- **Keywords:** cart ecommerce basket
-
-### Cart summary
-
-Mono numerals keep prices aligned.
-
-```html
-<z-card gap="4" style="width: min(30rem, 100%); padding: 1.5rem">
-  <z-heading size="xs" tag="h2">Your cart</z-heading>
-  <z-column gap="4">
-    <z-row gap="3" aligns-y="center">
-      <z-avatar name="Canvas tote" size="md" is-square></z-avatar>
-      <z-column gap="0" style="flex: 1; min-width: 0"><z-text weight="600">Canvas tote</z-text><z-text size="sm" color="muted">Natural · One size</z-text></z-column>
-      <z-text weight="600" style="font-family: var(--font-mono)">$32.00</z-text>
-    </z-row>
-    <z-row gap="3" aligns-y="center">
-      <z-avatar name="Ceramic mug" size="md" is-square></z-avatar>
-      <z-column gap="0" style="flex: 1; min-width: 0"><z-text weight="600">Ceramic mug</z-text><z-text size="sm" color="muted">Slate · 350 ml</z-text></z-column>
-      <z-text weight="600" style="font-family: var(--font-mono)">$18.00</z-text>
-    </z-row>
-  </z-column>
-  <z-line></z-line>
-  <z-column gap="2">
-    <z-row aligns-x="between"><z-text size="sm" color="muted">Subtotal</z-text><z-text size="sm">$50.00</z-text></z-row>
-    <z-row aligns-x="between"><z-text size="sm" color="muted">Shipping</z-text><z-text size="sm">$5.00</z-text></z-row>
-    <z-row aligns-x="between"><z-text weight="600">Total</z-text><z-text weight="600">$55.00</z-text></z-row>
-  </z-column>
-  <z-button tone="secondary" is-full-width>Checkout</z-button>
-</z-card>
+document.querySelector('#upload').addEventListener('click', () => upload(false))
+document.querySelector('#fail').addEventListener('click', () => upload(true))
 ```
 
 ---
 
-# Block: Checkout
+# Block: Cookie banner
 
-> Shipping fields and delivery choice beside an order summary.
+> A compact consent bar with a clear accept and reject.
 
-- **Category:** Ecommerce
-- **Docs route:** `/docs/blocks/checkout`
-- **Keywords:** checkout ecommerce order
+- **Category:** Feedback, Content, Docs & Utility / overlays-consent
+- **Gallery route:** `/blocks/feedback/overlays-consent#cookie-banner`
+- **Keywords:** cookies consent privacy banner
 
-### Shipping and summary
+### Consent bar
 
-The summary stays at the top of its column while the form grows.
+Both actions get equal weight except for the tone.
 
 ```html
-<z-grid min-column-width="18rem" gap="4" style="width: min(52rem, 100%)">
-  <z-card gap="4" style="padding: 1.5rem">
-    <z-heading size="xs" tag="h2">Shipping</z-heading>
-    <z-input aria-label="Full name" autocomplete="name"></z-input>
-    <z-input aria-label="Address" autocomplete="street-address"></z-input>
-    <z-row gap="3">
-      <z-input aria-label="City" autocomplete="address-level2" style="flex: 1"></z-input>
-      <z-input aria-label="Postcode" autocomplete="postal-code" style="flex: 1"></z-input>
+<z-surface level="1" is-bordered radius="lg" style="width: min(40rem, 100%); padding: 1rem 1.25rem">
+  <z-row gap="4" aligns-y="center" does-wrap>
+    <z-text size="sm" style="flex: 1; min-width: 14rem">
+      We use cookies to keep you signed in and understand how the site is used.
+      <z-link href="#" size="sm">Learn more</z-link>
+    </z-text>
+    <z-row gap="2">
+      <z-button kind="outline" size="sm">Reject</z-button>
+      <z-button tone="secondary" size="sm">Accept all</z-button>
     </z-row>
-    <z-radio-group aria-label="Delivery" value="standard">
-      <z-radio value="standard">Standard · $5.00 · 3–5 days</z-radio>
-      <z-radio value="express">Express · $12.00 · next day</z-radio>
-    </z-radio-group>
-  </z-card>
-  <z-card gap="4" style="padding: 1.5rem; align-self: start">
-    <z-heading size="xs" tag="h2">Order summary</z-heading>
-    <z-row aligns-x="between"><z-text size="sm">Canvas tote × 1</z-text><z-text size="sm">$32.00</z-text></z-row>
-    <z-row aligns-x="between"><z-text size="sm">Ceramic mug × 1</z-text><z-text size="sm">$18.00</z-text></z-row>
-    <z-line></z-line>
-    <z-row aligns-x="between"><z-text weight="600">Total</z-text><z-text weight="600">$55.00</z-text></z-row>
-    <z-button tone="secondary" is-full-width>Place order</z-button>
-  </z-card>
-</z-grid>
+  </z-row>
+</z-surface>
 ```
 
 ---

@@ -6,7 +6,7 @@ Zest is an architectural, tactile, framework-agnostic Web Component design syste
 
 - **Default Identity ("Ink"):** Flat by default, zero resting drop shadows, quiet sage-tinted dark neutrals (`oklch` hue `146.4`, chroma `0.0137`), crisp `1px` hairline borders, and neutral monochrome chrome so the user's content—charts, media, code, status, and domain accents—supplies the color.
 - **Tactile Materiality:** Hierarchy comes from measured tonal surface steps (`neutral-0` → `neutral-1` → `neutral-2`) and `1px` hairlines (`neutral-3` / `neutral-4`), never heavy drop shadows, neon glow blobs, or noisy glassmorphism.
-- **Adaptable Structural Identity:** While **Ink** is flat and quiet by default, Zest exposes structural identity dials (`--control-surface`, `--control-border-width`, `--card-surface`, `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, `--base-radius`, `--base-font-size`) so any surface or application can transform cleanly across 7 curated identities—from broadsheet print (**Editorial**) to dense hardware consoles (**Studio Pro**) to elevated consumer SaaS (**Soft Elevated**) and neo-brutalist pop (**Brutalist**).
+- **Brand identity.** Ink is Zest's default in light and dark. The ArtCraft study uses the same components in a numbered catalog with shared rules between cells. A brand sets typography, geometry and surface tokens. The page supplies the section order, content and links.
 
 ---
 
@@ -60,7 +60,7 @@ Zest uses a three-tier color architecture: **Palette** (`--color-neutral-0..9`),
 ### Font Families
 - **UI & Headings (`--font-sans`):** `Google Sans`, system-ui fallback. Clean geometric sans-serif with crisp numerals and tight display tracking.
 - **Technical & Code (`--font-mono`):** `DM Mono`, `Geist Mono`, `Fira Code` fallback. Used for code blocks, bundle sizes, keyboard shortcuts (`<z-kbd>`), token tags, and tabular data.
-- **Editorial / Serif (`--font-serif`):** `DM Serif Display`, `Iowan Old Style`, Georgia fallback. Opt-in heading face for **Haze** and **Editorial** presets.
+- **Editorial / Serif (`--font-serif`):** `DM Serif Display`, `Iowan Old Style`, Georgia fallback. Available for applications that opt into serif headings.
 
 ### Type Scale (`--base-font-size: 16px` default; `14px` in `data-density="compact"`)
 
@@ -94,10 +94,10 @@ Zest uses a three-tier color architecture: **Palette** (`--color-neutral-0..9`),
 
 - **Flat Resting State:** `--card-shadow: none`, `--control-surface: transparent`, `--control-border-width: 1px`. Pressed and selected states shift surface tint—never elevation.
 - **Floating Shadows (Overlays Only):**
-  - `--shadow-card`: Opt-in subtle elevation for elevated presets.
+  - `--shadow-card`: Opt-in elevation for cards. ArtCraft sets it to `none`.
   - `--shadow-overlay`: Menus, popovers, tooltips, toasts (paired with `--surface-overlay` and `--layer-menu: 50` / `--layer-overlay: 60`).
   - `--shadow-modal`: Dialogs, sheets, drawers (rendered in the browser Top Layer).
-- **Focus Treatment:** Crisp focus ring via `--border-focus` (flush `0px` offset by default; `2px` offset in High Contrast / Soft Elevated / Brutalist). Never use a blurred drop shadow as a focus indicator.
+- **Focus Treatment:** Crisp focus ring via `--border-focus` (flush `0px` offset by default; `2px` offset in ArtCraft). Never use a blurred drop shadow as a focus indicator.
 - **Ghost Controls (Rule 25):** Ghost buttons and inputs use subtle surface fill for hover, active, and focused states while keeping borders transparent.
 - **Motion Physics:**
   - Micro feedback: `80ms` (`--motion-instant`) · Controls: `140ms` (`--motion-fast`) · Panels: `200ms` (`--motion-base`) · Sheets/Drawers: `280ms` (`--motion-slow`).
@@ -125,19 +125,76 @@ Zest uses a three-tier color architecture: **Palette** (`--color-neutral-0..9`),
 
 ---
 
-## 7. Curated Theme Presets (7 Identities)
+## 7. Brand presets
 
-Zest ships 7 drop-in identities that mutate the exact same markup via CSS custom properties:
+**Ink** uses Google Sans and DM Mono on sage neutrals, transparent controls, and a 10px base radius. Keep the default `ink.css` for this identity.
 
-| Preset | Mood & Domain | Structural Dials | Typography |
-| :--- | :--- | :--- | :--- |
-| **Ink** *(default)* | Quiet sage-charcoal developer craft | `10px` radius · `1px` border · flat · transparent controls | Google Sans + DM Mono |
-| **Haze** | Atmospheric lavender paper & twilight ink | `14px` radius · hue `292` · soft card shadows · `1.6px` icons | DM Serif Display + Manrope |
-| **Editorial** | Broadsheet print & literary publishing | `0px` sharp corners · warm stone (`hue 78`) · vermilion accent | DM Serif Display + Manrope + IBM Plex Mono |
-| **Soft Elevated** | Airy consumer & productivity SaaS | `14px` radius · cool slate · filled inputs · elevated cards · cobalt accent | Manrope + IBM Plex Mono |
-| **Studio Pro** | Dense DAW / CAD / audio hardware console | `4px` radius · `14px` compact scale · recessed matte controls · amber LED | Outfit + IBM Plex Mono |
-| **Brutalist** | Neo-brutalist graphic pop | `4px` radius · `2px` ink borders · `4px` hard zero-blur offset shadows | Outfit + DM Mono |
-| **High Contrast** | WCAG AAA maximum legibility | `6px` radius · pure `#000`/`#FFF` · `2px` borders · `2px` offset focus ring | Google Sans + IBM Plex Mono |
+The brand studies pair a standalone token sheet with a homepage composition. All ship light and dark palettes.
+
+- [PostHog](https://posthog.com/) uses IBM Plex Sans and Mono, beveled buttons, squared window frames and a pixel-art desktop. Its folder shortcuts open the guide, elements and blocks.
+- [Gumroad](https://gumroad.com/) uses DM Sans and Space Mono, two-pixel outlines, offset shadows and contrasting color fields. Its storefront lets visitors browse illustrated packs.
+- [Teenage Engineering](https://teenage.engineering/products/ep-133) uses Inter and IBM Plex Mono, molded keys, orange indicators and a recessed display. Its keypad switches between eight live components.
+
+The Teenage Engineering study is based on the hardware of the [EP-133 K.O. II](https://teenage.engineering/products/ep-133), not on the company website. Colours were sampled from the product image on that page on 2026-12-31.
+
+| Hardware | Zest role (light) |
+| --- | --- |
+| Silver-grey chassis `#d6d3cf`, off-white upper panel `#e7e4e0`, seams `#b4b1af` | `--surface-page`, `--surface-default`, `--border-default` |
+| Black keycaps `#181717` | `--accent-primary` and `--text-primary`: everyday controls are keys |
+| Signal orange `#fe5b16` (COMMIT, SAMPLE, RECORD, one knob) | `--accent-secondary`: the commit action |
+| Grey PLAY key `#545252` | `--accent-tertiary` |
+
+Dark mode reads the black display and keys as the surface ramp; the device has no dark variant, so that ramp is an interpretation. Radii stay shallow, headings are light, legends are uppercase mono. Inter and IBM Plex Mono stand in for the proprietary lettering.
+
+Two deliberate departures from the hardware: legends on orange are black, not white, because white on this orange is about 3:1; and orange text mixes toward black (`--accent-secondary-text`). Blue appears on the device only as small data segments in the display, so no control or action uses it.
+
+Presets with a light accent use `--accent-primary-text` or `--accent-secondary-text` for navigation and small labels. Solid controls retain the saturated fill. Buttons use `--z-button-shadow` and `--z-button-press-offset` to indicate depth. Reduced motion disables travel.
+
+**[ArtCraft](https://getartcraft.com/)** pairs editorial print with precision engineering. Load `themes/artcraft.css` after Ink and optionally load `fonts/artcraft.css`. Both modes use Geist for the interface, Geist Mono for indices and metadata, a 6px base radius, 4px buttons, 2px status tags and 1px rules. Cards and floating panels have no shadows.
+
+| Zest role | Editorial light | Studio dark |
+| --- | --- | --- |
+| `--surface-page` | `#F6F4EF` | `#0E0F12` |
+| `--surface-default` | `#EFECE6` | `#17191E` |
+| `--border-default` | `#DCD8CE` | `#282C34` |
+| `--text-primary` | `#141413` | `#F4F4F5` |
+| `--text-secondary` | `#5C5A54` | `#8E939E` |
+| `--accent-primary` | `#141413` | `#3B82F6` |
+| `--on-accent` | `#F6F4EF` | `#FFFFFF` |
+| `--status-warning` | `#B45309` | `#F59E0B` |
+| `--status-danger` | `#B91C1C` | `#EF4444` |
+
+Use `z-eyebrow` for a section index such as `01/Library`, then a sentence-case `z-heading` with a 10px gap. Use `z-bento-grid` with its default gap to join the cells with a hairline. A catalog entry pairs its index and category with a framed 16:10 preview, title, short description, availability and an underlined action. See the Theming guide for the dashboard comparison.
+
+Here is a catalog entry using the dashboard from Zest Studio. In a wider catalog, increase `columns` and add one `z-bento-item` per entry.
+
+```html
+<section data-zest-preset="artcraft" data-theme="light"
+         style="background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans)">
+  <z-column gap="2-5">
+    <z-eyebrow>01/Theme Studio</z-eyebrow>
+    <z-heading tag="h2">One dashboard. Two brands.</z-heading>
+    <z-bento-grid columns="1" row-height="auto">
+      <z-bento-item>
+        <z-column gap="2-5">
+          <z-eyebrow>01 / Sales dashboard</z-eyebrow>
+          <z-image src="/media/studio-artcraft-light.jpg" alt="Fieldline sales pipeline"
+                   ratio="16:10" style="border: 1px solid var(--border-default)"></z-image>
+          <z-heading tag="h3" size="xs">Fieldline</z-heading>
+          <z-text>Track deals from first contact to close.</z-text>
+          <z-row gap="2" aligns-y="center">
+            <z-badge kind="outline" size="sm">Live demo</z-badge>
+            <z-eyebrow>Web · Light · Dark</z-eyebrow>
+          </z-row>
+          <z-link href="/studio" underline="always">Explore Studio ↗</z-link>
+        </z-column>
+      </z-bento-item>
+    </z-bento-grid>
+  </z-column>
+</section>
+```
+
+The site loads `themes/presets.css` and `fonts/presets.css` for runtime changes. Set `data-zest-preset="artcraft"` on the document or a section. The separate `data-theme` attribute chooses light or dark for either brand.
 
 ---
 

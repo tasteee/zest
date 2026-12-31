@@ -262,6 +262,7 @@
 
 /* Presets */
 .StudioPresetCard {
+	font-family: var(--font-sans);
 	--z-card-padding: var(--space-2-5) var(--space-3);
 	--z-card-gap: 3px;
 	--z-card-radius: var(--radius-md);

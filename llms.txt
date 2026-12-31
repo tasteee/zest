@@ -192,95 +192,92 @@
 
 - [All Blocks Index](llms/blocks.txt): Complete categorized index of all 60 composition recipes.
 
-### Application
+### Marketing & Landing
+
+- [Hero](llms/blocks/hero.txt): A centered headline, supporting line, and two calls to action.
+- [Feature grid](llms/blocks/feature-grid.txt): A bento of feature tiles, where spans signal what matters most.
+- [Pricing](llms/blocks/pricing.txt): Three plan cards with the recommended one accented and badged.
+- [Compare plans](llms/blocks/compare-plans.txt): Plans side by side in a table, one row per feature.
+- [Logo strip](llms/blocks/logo-strip.txt): A slow marquee of customer names under a short lead-in.
+- [Testimonials](llms/blocks/testimonial-grid.txt): Quote cards with an avatar, a name, and a role.
+- [FAQ](llms/blocks/faq.txt): Questions in a single-open accordion.
+- [Call to action](llms/blocks/cta.txt): A closing banner with one line, one sentence, and two actions.
+- [Newsletter signup](llms/blocks/newsletter-signup.txt): A single-line email capture on a quiet surface.
+- [Contact form](llms/blocks/contact-form.txt): A form with a select, a textarea, and a pending submit that ends in a toast.
+- [Footer](llms/blocks/footer-basic.txt): A brand blurb, two link columns, and a legal row under a divider.
+- [Mega footer](llms/blocks/footer-mega.txt): Four link columns beside a newsletter signup.
+
+### Navigation & App Shells
 
 - [App shell](llms/blocks/app-shell.txt): A sidebar-led application frame: brand and account pinned in the sidebar’s header and footer, nested project groups, and a content region that follows the selection.
-- [Settings panel](llms/blocks/settings-panel.txt): Tabs as a pure controller: the panels live outside z-tabs and simply follow its value, with a sticky action row underneath.
-- [Stats overview](llms/blocks/stats-overview.txt): A row of KPI cards: a label, a big number, and a badge for the trend.
-- [Data table](llms/blocks/data-table.txt): A filterable table with a search box, a status select, a live result count, and pagination.
-- [Activity feed](llms/blocks/activity-feed.txt): A card of recent events: avatar, one sentence, and a relative time.
-- [Team members](llms/blocks/team-members.txt): People with an inline role select on each row.
+- [Sidebar with groups](llms/blocks/sidebar-groups.txt): A sidebar with a pinned brand and account and nav items in labelled groups.
+- [Inset sidebar](llms/blocks/sidebar-inset.txt): A sidebar beside a content area that sits on its own surface.
+- [Simple navbar](llms/blocks/navbar-simple.txt): Brand, three links, and two actions in a bordered bar.
+- [Navbar with dropdowns](llms/blocks/navbar-dropdowns.txt): A navbar whose items open panels with a description under each destination.
+- [Floating navbar](llms/blocks/navbar-floating.txt): A compact pill that floats centered above the page.
 - [Page header](llms/blocks/page-header.txt): Breadcrumbs, a title with metadata, and the page’s primary actions.
-- [Notification preferences](llms/blocks/notification-prefs.txt): Switches with a label and a one-line description each.
+- [Command palette](llms/blocks/command-palette.txt): Rich, declarative command rows (avatars, badges, shortcuts), grouped results, a custom empty state, and a hint footer.
 
-### Forms
+### Auth & Onboarding
 
 - [Sign in](llms/blocks/sign-in.txt): A compact authentication card: labelled fields, a remember-me choice, a pending submit state, and a secondary provider.
 - [Sign up](llms/blocks/sign-up.txt): An account-creation card with name, email, password, and a terms checkbox.
 - [Verification code](llms/blocks/otp-verification.txt): A six-digit code entry that unlocks its button only once complete.
-- [Profile form](llms/blocks/profile-form.txt): Avatar controls, text fields, and a footer action row.
-- [Contact form](llms/blocks/contact-form.txt): A form with a select, a textarea, and a pending submit that ends in a toast.
-- [Payment form](llms/blocks/payment-form.txt): A plan choice and card fields with the right autocomplete hints.
-- [Newsletter signup](llms/blocks/newsletter-signup.txt): A single-line email capture on a quiet surface.
-
-### Feedback
-
-- [Upload progress](llms/blocks/upload-progress.txt): One toast id per job, updated in place from progress to outcome, so a long task never floods the stack.
-- [Empty state](llms/blocks/empty-state.txt): The first-run screen for a collection: what belongs here, and the one or two ways to start.
-- [Not found](llms/blocks/not-found.txt): A 404 screen that says what happened and offers two ways out.
-- [Loading skeleton](llms/blocks/loading-skeleton.txt): Placeholder shapes that match the content they stand in for.
-- [Cookie banner](llms/blocks/cookie-banner.txt): A compact consent bar with a clear accept and reject.
-
-### Overlays
-
-- [Command palette](llms/blocks/command-palette.txt): Rich, declarative command rows (avatars, badges, shortcuts), grouped results, a custom empty state, and a hint footer.
-- [Row actions](llms/blocks/row-actions.txt): An overflow menu on a list row that routes its destructive action through a confirmation dialog.
-- [Invite dialog](llms/blocks/invite-dialog.txt): A dialog with a field, a role select, and a footer action row.
-- [Filter sheet](llms/blocks/filter-sheet.txt): A side sheet of filters with Reset and Show results.
-- [Danger zone](llms/blocks/danger-zone.txt): A destructive action isolated in its own card and gated by a confirm dialog.
-
-### Marketing
-
-- [Hero](llms/blocks/hero.txt): A centered headline, supporting line, and two calls to action.
-- [Pricing](llms/blocks/pricing.txt): Three plan cards with the recommended one accented and badged.
-- [Feature grid](llms/blocks/feature-grid.txt): A bento of feature tiles, where spans signal what matters most.
-- [FAQ](llms/blocks/faq.txt): Questions in a single-open accordion.
-- [Footer](llms/blocks/footer-basic.txt): A brand blurb, two link columns, and a legal row under a divider.
-- [Mega footer](llms/blocks/footer-mega.txt): Four link columns beside a newsletter signup.
-- [Logo strip](llms/blocks/logo-strip.txt): A slow marquee of customer names under a short lead-in.
-- [Testimonials](llms/blocks/testimonial-grid.txt): Quote cards with an avatar, a name, and a role.
-- [Call to action](llms/blocks/cta.txt): A closing banner with one line, one sentence, and two actions.
-- [Compare plans](llms/blocks/compare-plans.txt): Plans side by side in a table, one row per feature.
-
-### Auth
-
 - [Forgot password](llms/blocks/forgot-password.txt): Ask for an email, send a reset link, and confirm with a toast.
 - [Reset password](llms/blocks/reset-password.txt): New password and confirmation, with the mismatch shown once the second field is done.
 - [Magic link](llms/blocks/magic-link.txt): Passwordless sign-in by email, with a fallback to a password.
 - [Two-factor](llms/blocks/two-factor.txt): A code entry with a tab for backup codes.
 - [Verify email](llms/blocks/verify-email.txt): A confirmation screen with the two things people need next.
 
-### Settings
+### Dashboards & Analytics
 
+- [Stats overview](llms/blocks/stats-overview.txt): A row of KPI cards: a label, a big number, and a badge for the trend.
+- [Activity feed](llms/blocks/activity-feed.txt): A card of recent events: avatar, one sentence, and a relative time.
+- [Leaderboard](llms/blocks/leaderboard.txt): A ranked list with a rank, an avatar, a name, and a score.
+
+### Data Tables, Lists & CRUD
+
+- [Data table](llms/blocks/data-table.txt): A filterable table with a search box, a status select, a live result count, and pagination.
+- [Row actions](llms/blocks/row-actions.txt): An overflow menu on a list row that routes its destructive action through a confirmation dialog.
+- [Filter sheet](llms/blocks/filter-sheet.txt): A side sheet of filters with Reset and Show results.
+
+### Settings, Billing & Account
+
+- [Settings panel](llms/blocks/settings-panel.txt): Tabs as a pure controller: the panels live outside z-tabs and simply follow its value, with a sticky action row underneath.
+- [Profile form](llms/blocks/profile-form.txt): Avatar controls, text fields, and a footer action row.
+- [User profile](llms/blocks/user-profile.txt): A profile header with status, badges, and a stat row.
+- [Notification preferences](llms/blocks/notification-prefs.txt): Switches with a label and a one-line description each.
+- [Danger zone](llms/blocks/danger-zone.txt): A destructive action isolated in its own card and gated by a confirm dialog.
+- [Team members](llms/blocks/team-members.txt): People with an inline role select on each row.
 - [Members](llms/blocks/settings-members.txt): A member table under a header with the invite action.
-- [Integrations](llms/blocks/settings-integrations.txt): Connected apps with an on/off switch per row.
-- [API keys](llms/blocks/api-keys.txt): Masked keys with copy and revoke actions.
+- [Invite user](llms/blocks/invite-user.txt): An inline invite form: email, role, send.
+- [Invite dialog](llms/blocks/invite-dialog.txt): A dialog with a field, a role select, and a footer action row.
 - [Billing](llms/blocks/billing.txt): The current plan, seat usage, and an invoice table.
 - [Payment methods](llms/blocks/payment-methods.txt): Saved cards with a default badge and per-row actions.
-- [Invite user](llms/blocks/invite-user.txt): An inline invite form: email, role, send.
-- [User profile](llms/blocks/user-profile.txt): A profile header with status, badges, and a stat row.
+- [Payment form](llms/blocks/payment-form.txt): A plan choice and card fields with the right autocomplete hints.
+- [Integrations](llms/blocks/settings-integrations.txt): Connected apps with an on/off switch per row.
+- [API keys](llms/blocks/api-keys.txt): Masked keys with copy and revoke actions.
 
-### Navigation
-
-- [Sidebar with groups](llms/blocks/sidebar-groups.txt): A sidebar with a pinned brand and account and nav items in labelled groups.
-- [Inset sidebar](llms/blocks/sidebar-inset.txt): A sidebar beside a content area that sits on its own surface.
-- [Simple navbar](llms/blocks/navbar-simple.txt): Brand, three links, and two actions in a bordered bar.
-- [Navbar with dropdowns](llms/blocks/navbar-dropdowns.txt): A navbar whose items open panels with a description under each destination.
-- [Floating navbar](llms/blocks/navbar-floating.txt): A compact pill that floats centered above the page.
-
-### Productivity
-
-- [Kanban](llms/blocks/kanban.txt): Three columns of cards you can reorder or drag between columns.
-- [Inbox](llms/blocks/inbox.txt): A message list beside a reading pane that follows the selection.
-- [Todo list](llms/blocks/todo-list.txt): Checkboxes with a live count of what’s left.
-- [Issue list](llms/blocks/issue-list.txt): Rows with a status dot, a title, a line of context, and a label.
-- [Leaderboard](llms/blocks/leaderboard.txt): A ranked list with a rank, an avatar, a name, and a score.
-- [Changelog](llms/blocks/changelog.txt): Versions in reverse order, each with a date and a short summary.
-
-### Ecommerce
+### Ecommerce & Storefront
 
 - [Shopping cart](llms/blocks/shopping-cart.txt): Line items with a name, a detail, and a price, then totals and a checkout button.
 - [Checkout](llms/blocks/checkout.txt): Shipping fields and delivery choice beside an order summary.
+
+### Productivity, Collab & Studio Tools
+
+- [Kanban](llms/blocks/kanban.txt): Three columns of cards you can reorder or drag between columns.
+- [Issue list](llms/blocks/issue-list.txt): Rows with a status dot, a title, a line of context, and a label.
+- [Changelog](llms/blocks/changelog.txt): Versions in reverse order, each with a date and a short summary.
+- [Inbox](llms/blocks/inbox.txt): A message list beside a reading pane that follows the selection.
+- [Todo list](llms/blocks/todo-list.txt): Checkboxes with a live count of what’s left.
+
+### Feedback, Content, Docs & Utility
+
+- [Empty state](llms/blocks/empty-state.txt): The first-run screen for a collection: what belongs here, and the one or two ways to start.
+- [Not found](llms/blocks/not-found.txt): A 404 screen that says what happened and offers two ways out.
+- [Loading skeleton](llms/blocks/loading-skeleton.txt): Placeholder shapes that match the content they stand in for.
+- [Upload progress](llms/blocks/upload-progress.txt): One toast id per job, updated in place from progress to outcome, so a long task never floods the stack.
+- [Cookie banner](llms/blocks/cookie-banner.txt): A compact consent bar with a clear accept and reject.
 
 ## Optional
 

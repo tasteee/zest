@@ -1,0 +1,399 @@
+:root[data-zest-preset]:not([data-zest-preset="ink"]) {
+	.DreamscapeStage {
+		padding: 0;
+		mask-image: none;
+		background: none;
+		border: 0;
+	}
+
+	.DreamscapeCanvas {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		inline-size: 100%;
+		align-items: stretch;
+		min-block-size: 0;
+	}
+
+	.DreamCluster {
+		position: static;
+		container-type: inline-size;
+		gap: var(--space-5);
+		justify-content: flex-start;
+		will-change: auto;
+	}
+
+	.DreamCluster z-calendar {
+		width: 100%;
+		--z-calendar-padding: var(--space-1);
+	}
+
+	.DreamCluster z-calendar::part(base) {
+		inline-size: 100%;
+	}
+
+	.DreamCluster z-input-otp {
+		--z-input-otp-gap: var(--space-1-5);
+		--z-input-otp-size: min(2.5rem, calc((100cqi - 5 * var(--space-1-5)) / 6));
+	}
+
+	@media (max-width: 77.99rem) {
+		.DreamscapeCanvas {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 42rem) {
+		.DreamscapeCanvas {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.DreamCluster {
+			padding: var(--space-4) clamp(0.5rem, 3vw, 1rem);
+		}
+	}
+}
+
+:root:is([data-zest-preset="posthog"], [data-zest-preset="gumroad"], [data-zest-preset="teenage-engineering"]) {
+	.HomeTopbarBand::after, .DocsBrandOrb { display: none; }
+	.DocsBrandWord {
+		background: none;
+		animation: none;
+		color: var(--text-primary);
+		letter-spacing: -.06em;
+		font-weight: 700;
+		font-size: 1.65rem;
+	}
+	.HomeHero { padding-block: 2rem 0; }
+	.HeroCopy, .HeroActions, .HeroInstall { min-width: 0; }
+	.HeroCopy h1 br { display: revert; }
+	.HeroCopy h1 { font-size: clamp(3rem, 5.6vw, 5rem); }
+	.HeroActions { gap: var(--space-4); }
+	.HeroLede { max-width: 42ch; }
+	.HeroInstall { flex-basis: min(100%, 18rem); max-width: 100%; font: 500 .8rem var(--font-mono); }
+	.HeroInstall z-copy-field::part(trigger) { padding-inline: .65rem; }
+	.HeroActions z-button { --z-button-padding-inline: clamp(.75rem, 1.55vw, 1.35rem); }
+	.HomeTextLink {
+		color: var(--text-primary);
+		display: inline-flex;
+		align-items: center;
+		gap: .5rem;
+		text-underline-offset: .2em;
+	}
+	.DreamscapeStage { padding: 0 6px 6px 0; }
+	.DreamscapeCanvas { gap: var(--space-4); }
+	.DreamCluster {
+		min-width: 0;
+		min-height: auto;
+		box-sizing: border-box;
+		background: var(--card-surface);
+		padding: clamp(.65rem, 1vw, 1rem);
+		border: var(--control-border-width) solid var(--border-default);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--card-shadow);
+	}
+	.StudioDock { background: var(--surface-overlay); border-radius: var(--radius-lg); box-shadow: var(--shadow-overlay); }
+	.StudioPresetCard { flex-shrink: 0; }
+	@media (max-width: 58rem) {
+		.HomeHero { padding-block-start: 1rem; }
+		.HeroCopy h1 { font-size: clamp(2rem, 10vw, 4.5rem); }
+	}
+}
+
+/* PostHog · a desktop with a resizable readme window and shortcut folders. */
+:root[data-zest-preset="posthog"] {
+	--desktop: #bde4f8;
+	&:not([data-theme="light"]) { --desktop: #253952; }
+	--dots: radial-gradient(color-mix(in srgb, var(--text-primary) 22%, transparent) .8px, transparent 1px) 0 0 / 12px 12px;
+	.HomeTopbar, .DocsTopbar, .BlocksCategoryCard, .DocsSidebar {
+		box-shadow: var(--card-shadow);
+		border: 1px solid var(--text-primary);
+	}
+	.DocsBrandWord::after { content: '_'; color: var(--accent-primary); }
+	.DreamCluster, .CrmKpiCard, .CrmFlushCard, .CrmInspectorCard {
+		--z-card-border-color: var(--text-primary);
+		border-color: var(--text-primary);
+	}
+	.CrmMain, .BlocksThumbWrap { background: var(--dots); }
+	.CrmTopbar { border-color: var(--text-primary); }
+	.DreamCluster > z-eyebrow, .CrmCardHeader {
+		display: block;
+		padding: .45rem .8rem;
+		background: var(--color-neutral-2);
+		border-bottom: 1px solid var(--text-primary);
+		font-family: var(--font-mono);
+	}
+	.DreamCluster > z-eyebrow { margin: calc(-1 * clamp(.65rem, 1vw, 1rem)); margin-bottom: 0; }
+	.CrmCardHeader { display: flex; }
+}
+.ZestDesktop {
+	background: var(--dots), var(--desktop);
+	display: grid;
+	grid-template-columns: 56% 1fr;
+	align-items: center;
+	padding: clamp(1rem, 3.8vw, 3.5rem);
+	border: 1px solid var(--text-primary);
+	border-radius: var(--radius-lg);
+	gap: 4%;
+}
+.DeskWindow {
+	min-width: 0;
+	background: var(--surface-page);
+	border: 1px solid var(--text-primary);
+	border-radius: 6px;
+	box-shadow: 4px 4px var(--text-primary);
+	.HeroCopy { padding: clamp(1rem, 3vw, 2.75rem); }
+}
+.DeskBar {
+	display: flex;
+	align-items: center;
+	gap: .75rem;
+	padding: 5px 8px 5px 12px;
+	font: 500 .85rem var(--font-mono);
+	border-bottom: 1px solid;
+	&::before, &::after {
+		content: '';
+		flex: 1;
+		height: 13px;
+		background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 3px);
+	}
+	button {
+		order: 1;
+		display: grid;
+		place-items: center;
+		background: var(--surface-page);
+		color: inherit;
+		width: 26px;
+		height: 24px;
+		border: 1px solid;
+		cursor: pointer;
+	}
+}
+.DeskScene {
+	display: flex;
+	align-items: center;
+	gap: 7%;
+	> svg { min-width: 0; flex: 1; }
+	nav { display: grid; gap: 1.75rem; }
+	a {
+		display: grid;
+		justify-items: center;
+		gap: .5rem;
+		color: var(--text-primary);
+		font: 500 .8rem var(--font-mono);
+		text-decoration: none;
+	}
+	nav svg { width: 3rem; }
+	span { background: var(--surface-page); padding: 1px 5px; }
+	a:hover span { background: var(--text-primary); color: var(--surface-page); }
+}
+.ZestDesktop[data-expanded="true"] {
+	grid-template-columns: 1fr;
+	.DeskScene { display: none; }
+	.HeroLede { max-width: 62ch; }
+}
+
+/* Gumroad · full-width color fields and illustrated packs. */
+:root[data-zest-preset="gumroad"] {
+	--shop-pink: #ff90e8;
+	--shop-yellow: #ffc900;
+	&:not([data-theme="light"]) { --shop-pink: #592342; --shop-yellow: #45340e; }
+	.HomeTopbarBand {
+		padding-block: 0;
+		max-width: none;
+		border-bottom: 2px solid;
+	}
+	.HomeTopbar { max-width: var(--home-max-w); margin: auto; border: 0; min-height: 4.75rem; }
+	.DocsBrandWord { font-size: 2rem; letter-spacing: -.09em; }
+	.HomeHero { padding-top: 0; }
+	.HeroCopy h1 { font-size: clamp(3.5rem, 7.6vw, 7rem); line-height: .94; letter-spacing: -.075em; }
+	.HeroLede { color: inherit; }
+	.HeroActions z-button:first-child { --z-button-bg: var(--text-primary); --z-button-color: var(--surface-page); --z-button-border-color: var(--text-primary); }
+	.DreamCluster, .CrmKpiCard, .BlocksCategoryCard {
+		&:nth-child(4n + 1) { background: var(--shop-pink); }
+		&:nth-child(4n + 3) { background: var(--shop-yellow); }
+	}
+	.CrmTopbar, .DocsSidebar { background: var(--shop-pink); }
+	.HomeBand + .HomeBand { border-top: 2px solid; }
+	.CatVisualStage, .BlocksThumbWrap { border-bottom: 2px solid; background: var(--shop-yellow); }
+}
+.ZestShop {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	&::before {
+		position: absolute;
+		content: '';
+		z-index: -1;
+		inset: 0 calc(50% - 50vw);
+		background: linear-gradient(90deg, var(--shop-pink) 50%, var(--shop-yellow) 50%);
+		border-bottom: 2px solid;
+	}
+	.HeroCopy { padding-block: clamp(2rem, 5.5vw, 5rem); align-self: center; padding-right: 6%; }
+}
+.ShopShelf {
+	display: grid;
+	place-items: center;
+	border-left: 2px solid;
+	padding: 2.5rem 7%;
+}
+.ShopPack {
+	width: min(100%, 26rem);
+	background: var(--surface-default);
+	border: 2px solid;
+	border-radius: 10px;
+	box-shadow: 6px 6px var(--text-primary);
+	rotate: 4deg;
+	overflow: hidden;
+	a { color: inherit; text-decoration: none; }
+	> a {
+		position: relative;
+		display: block;
+		padding: 4%;
+		border-bottom: 2px solid;
+		&:focus-visible { outline-offset: -5px; }
+		svg { display: block; width: 100%; }
+		span {
+			position: absolute;
+			right: 6%;
+			top: 6%;
+			background: #fff9eb;
+			color: #111;
+			padding: .25em .7em;
+			border: 2px solid;
+			border-radius: 100%;
+			font-size: clamp(1rem, 2vw, 1.65rem);
+			rotate: 12deg;
+		}
+	}
+	> div {
+		display: flex;
+		align-items: stretch;
+		justify-content: space-between;
+		text-align: center;
+		min-height: 4rem;
+		a { align-self: center; padding: .25rem; font-weight: 600; }
+		a:hover { text-decoration: underline; }
+		button { background: none; color: inherit; border: 0; cursor: pointer; padding: 0 5%; font-size: 1.35rem; }
+		button:hover { background: var(--accent-primary); color: var(--on-accent); }
+		button:focus-visible { outline-offset: -4px; }
+		button:first-child { border-right: 2px solid; }
+		button:last-child { border-left: 2px solid; }
+	}
+}
+
+/* Teenage Engineering · keypad, live display and equipment panels. */
+:root[data-zest-preset="teenage-engineering"] {
+	.DocsBrandWord::before { content: '◢ '; color: var(--accent-secondary); }
+	.HomeTopbar, .DocsTopbar, .CrmTopbar { background: var(--surface-default); box-shadow: var(--card-shadow); }
+	.HomeHero { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid; }
+	.HeroCopy h1 { letter-spacing: -.065em; }
+	.HomeSectionHeading { text-transform: lowercase; }
+	.DreamCluster > z-eyebrow, .CrmMonoStat, .CrmCardHeader { font-family: var(--font-mono); }
+	.DreamCluster > z-eyebrow::before, .CrmCardHeader::before {
+		content: '';
+		display: inline-block;
+		width: .55rem;
+		height: .55rem;
+		margin-right: .6rem;
+		background: var(--accent-secondary);
+	}
+	.CrmKpiCard { --card-surface: var(--color-neutral-2); }
+	.CrmTopbar { border-bottom: 3px solid var(--accent-secondary); }
+	.DreamscapeCanvas, .CrmMetrics::part(base), .BlocksCategoryGrid { gap: .6rem; }
+	.CatVisualStage, .BlocksThumbWrap { background: var(--color-neutral-2); }
+}
+.ZestInstrument {
+	display: grid;
+	grid-template-columns: 1fr 1.06fr;
+	align-items: center;
+	gap: 5%;
+}
+.Sampler {
+	width: 100%;
+	max-width: 37rem;
+	min-width: 0;
+	box-sizing: border-box;
+	padding: 5%;
+	border: 1px solid var(--border-strong);
+	border-radius: 16px;
+	background: var(--color-neutral-2);
+	box-shadow: inset 0 2px 1px #fff6, 0 4px 0 var(--border-default), 0 5px 0 var(--border-strong), 0 15px 18px -12px #0006;
+}
+.SamplerHead {
+	display: flex;
+	gap: .8em;
+	align-items: center;
+	margin-bottom: 4%;
+	font: 500 clamp(.62rem, 1vw, .82rem) var(--font-mono);
+	b { font: 700 1.55em var(--font-sans); letter-spacing: -.05em; }
+	i { flex: 1; height: 1.15em; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px); }
+}
+.SamplerScreen {
+	background: radial-gradient(#393a38 .6px, #161716 .8px) 0 0 / 4px 4px;
+	color: #ff7637;
+	font: 500 1rem var(--font-mono);
+	border: 3px solid #101110;
+	border-radius: 6px;
+	padding: 4%;
+	margin-bottom: 5%;
+	box-shadow: inset 0 4px 5px #0009, 0 1px 1px #fff9;
+	a { color: inherit; text-decoration: none; display: flex; justify-content: space-between; }
+	a:hover { text-decoration: underline; }
+	> div { display: grid; align-items: center; min-height: 5.5rem; }
+}
+.SamplerPads {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: .75rem .55rem;
+	button {
+		display: grid;
+		text-align: left;
+		gap: .45em;
+		padding: .7em;
+		cursor: pointer;
+		color: #1c1c19;
+		background: #f6f6f3;
+		border: 1px solid #0004;
+		border-radius: .4rem;
+		font: 500 clamp(.62rem, 1vw, .8rem) var(--font-sans);
+		box-shadow: inset 0 2px 0 #fff4, 0 3px 0 #949490, 0 4px 4px #0005;
+	}
+	b { font: 600 1.65em var(--font-sans); letter-spacing: -.05em; }
+	button:nth-child(n+5) { background: #333433; color: white; }
+	button[aria-pressed="true"] { background: #ff5c17; color: #121312; }
+	button:hover { filter: brightness(.91); }
+	button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+	button:active { box-shadow: inset 0 2px 4px #0003; }
+	@media (prefers-reduced-motion: no-preference) {
+		button:active { translate: 0 3px; }
+	}
+}
+
+@media (max-width: 58rem) {
+	.ZestDesktop, .ZestShop, .ZestInstrument { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+	.DeskScene { justify-content: space-around; }
+	.DeskScene > svg { max-width: 9rem; }
+	.DeskScene nav { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+	.DeskScene nav svg { width: 2.15rem; }
+	.ZestShop { gap: 0; }
+	.ZestShop::before { background: var(--shop-pink); }
+	.ShopShelf {
+		margin-inline: calc(50% - 50vw);
+		padding: 3rem 10%;
+		background: var(--shop-yellow);
+		border: 0;
+		border-block: 2px solid;
+	}
+	.Sampler { justify-self: center; }
+	.SamplerPads button { font-size: clamp(.58rem, 2.5vw, .85rem); padding: .65em .3em; }
+}
+@media (max-width: 30rem) {
+	.ZestDesktop { padding: .7rem; }
+	.DeskScene { flex-direction: column; gap: .75rem; }
+	.DeskScene > svg { flex: none; width: 5rem; }
+	.DeskWindow .HeroCopy { padding: .85rem; }
+	.DeskWindow .HeroInstall { font-size: .7rem; }
+	.DeskWindow .HeroInstall z-copy-field::part(control) { padding-inline: .4rem; }
+	.ShopPack { rotate: 2deg; font-size: .875rem; }
+	.ShopPack > div button { padding: 0 4%; }
+}

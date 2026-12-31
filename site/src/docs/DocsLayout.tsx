@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { Link, useLocation } from 'wouter'
 import zestPackage from '@tasteee/zest/package.json'
 import { SECTIONS, pagesOf, sectionById, sidebarItemsOf, type SectionT, type SidebarSortT } from '@app/docs/nav'
+import { ALL_BLOCKS, getBlockUrl } from '@app/blocks/catalog'
 import { useFramework } from '@app/docs/frameworks/framework-storage'
 import { markFrameworkPage } from '@app/docs/frameworks/mark-framework-page'
 import { primeRoll } from '@app/site/Roll'
@@ -108,7 +109,7 @@ const SectionNav = ({ active, onNavigate }: { active?: SectionT; onNavigate?: ()
 		{SECTIONS.map((section) => (
 			<Link
 				key={section.id}
-				href={`/${section.id}`}
+				href={section.href ? `~${section.href}` : `/${section.id}`}
 				className={section.id === active?.id ? 'is-active' : undefined}
 				aria-current={section.id === active?.id ? 'page' : undefined}
 				onClick={onNavigate}
@@ -139,7 +140,7 @@ const MobileSectionLink = (props: MobileSectionLinkPropsT) => {
 
 	return (
 		<Link
-			href={`/${props.section.id}`}
+			href={props.section.href ? `~${props.section.href}` : `/${props.section.id}`}
 			className={linkClassName}
 			aria-current={ariaCurrent}
 			onClick={props.onNavigate}
@@ -279,7 +280,11 @@ const Search = ({
 	onNavigate: (path: string) => void
 }) => {
 	const ref = useRef<HTMLElement>(null)
-	useElementEvent(ref, 'select', (event) => onNavigate(`/${event.detail.value}`))
+	useElementEvent(ref, 'select', (event) => {
+		const val = String(event.detail?.value ?? '')
+		if (!val) return
+		onNavigate(val.startsWith('/') ? `~${val}` : `/${val}`)
+	})
 	useElementEvent(ref, 'close', () => setIsOpen(false))
 
 	useEffect(() => {
@@ -295,7 +300,7 @@ const Search = ({
 
 	return (
 		<z-command ref={ref as never} isOpen={isOpen} placeholder="Search the docs…">
-			{SECTIONS.flatMap((section) =>
+			{SECTIONS.filter((section) => section.id !== 'blocks').flatMap((section) =>
 				pagesOf(section).map((page) => (
 					<z-command-item
 						key={`${section.id}/${page.slug}`}
@@ -309,6 +314,18 @@ const Search = ({
 					</z-command-item>
 				))
 			)}
+			{ALL_BLOCKS.map((block) => (
+				<z-command-item
+					key={`block/${block.id}`}
+					value={getBlockUrl(block)}
+					label={block.title}
+					group="Blocks"
+					keywords={[block.domain, block.category, block.keywords, ...block.elements].filter(Boolean).join(' ')}
+				>
+					<span className="DocsSearchLabel">{block.title}</span>
+					<span className="DocsSearchGroup">{block.domain}</span>
+				</z-command-item>
+			))}
 			<span slot="footer" className="DocsSearchFooter">
 				<span>
 					<kbd>↑</kbd>

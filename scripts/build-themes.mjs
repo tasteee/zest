@@ -19,9 +19,13 @@ const FONT_FAMILIES = {
 	'Google Sans': 'family=Google+Sans:wght@400;500;600;700',
 	'DM Mono': 'family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500',
 	'DM Serif Display': 'family=DM+Serif+Display',
-	'IBM Plex Mono': 'family=IBM+Plex+Mono:wght@300;400;500;600',
-	Outfit: 'family=Outfit:wght@100..900',
-	Manrope: 'family=Manrope:wght@200..800'
+	'IBM Plex Sans': 'family=IBM+Plex+Sans:wght@400;500;600;700',
+	'IBM Plex Mono': 'family=IBM+Plex+Mono:wght@400;500;600;700',
+	'DM Sans': 'family=DM+Sans:wght@400..900',
+	'Space Mono': 'family=Space+Mono:wght@400;700',
+	Inter: 'family=Inter:wght@300..900',
+	Geist: 'family=Geist:wght@100..900',
+	'Geist Mono': 'family=Geist+Mono:wght@100..900'
 }
 
 const extractThemeFontFamilies = (cssSource) => {
@@ -87,11 +91,20 @@ const scopePresetCss = (name, cssSource) => {
 	return `/* Preset: ${name} */\n${scoped.join('\n\n')}`
 }
 
-const buildInkResetFromTokens = () => {
+const buildInkResetFromTokens = (presetSources) => {
 	const tokensCss = readFileSync(tokensPath, 'utf8')
 	const stripped = tokensCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media\s*\([^)]*\)\s*\{[\s\S]*?\}\s*\}/g, '')
 	const blocks = [...stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+	// A brand can opt into component hooks and typography that Ink leaves
+	// unset. Clear them at every preset boundary, including nested previews.
+	const properties = (css) => [...css.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1])
+	const defaults = new Set(properties(stripped))
+	const extras = new Set(presetSources.flatMap(properties).filter((name) => !defaults.has(name)))
 	const parts = []
+	if (extras.size) {
+		const resets = [...extras].map((name) => name + ': initial;')
+		parts.push('[data-zest-preset] {\n\t' + resets.join('\n\t') + '\n}')
+	}
 	for (const [, rawSel, body] of blocks) {
 		const sel = rawSel.replace(/\s+/g, ' ').trim()
 		const trimmed = body.trim()
@@ -122,13 +135,13 @@ export const buildThemes = () => ({
 		const presetFiles = readdirSync(srcThemesDir)
 			.filter((name) => name.endsWith('.css'))
 			.sort()
+		const sources = new Map(presetFiles.map((file) => [file, readFileSync(join(srcThemesDir, file), 'utf8')]))
 		const combinedSections = [
 			`/*\n * Zest Theme Presets (scoped bundle — generated from src/tokens.css + src/themes/*.css).\n *\n * Import after @tasteee/zest/ink.css (or tokens.css) and set\n * data-zest-preset="ink | ${presetFiles.map((f) => f.slice(0, -4)).join(' | ')}"\n * on <html> or any container element.\n */`,
-			buildInkResetFromTokens()
+			buildInkResetFromTokens([...sources.values()])
 		]
 
-		for (const file of presetFiles) {
-			const source = readFileSync(join(srcThemesDir, file), 'utf8')
+		for (const [file, source] of sources) {
 			this.emitFile({ type: 'asset', fileName: `themes/${file}`, source })
 			combinedSections.push(scopePresetCss(file.slice(0, -4), source))
 		}
@@ -147,9 +160,9 @@ export const buildThemes = () => ({
 		})
 
 		const allFamilies = [...inkFamilies]
-		for (const file of presetFiles) {
+		for (const [file, source] of sources) {
 			const presetName = file.slice(0, -4)
-			const presetFamilies = extractThemeFontFamilies(readFileSync(join(srcThemesDir, file), 'utf8'))
+			const presetFamilies = extractThemeFontFamilies(source)
 			for (const family of presetFamilies) {
 				if (!allFamilies.includes(family)) allFamilies.push(family)
 			}

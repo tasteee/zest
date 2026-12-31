@@ -45,14 +45,14 @@ const styles = css`
 		border-radius: var(--z-sidebar-radius, var(--radius-lg));
 		padding: var(--space-2) var(--space-3) var(--space-3);
 		color: var(--text-primary);
-		--tone: var(--accent-primary);
+		--tone: var(--accent-primary-text, var(--accent-primary));
 		transition: width var(--motion-fast) var(--ease-enter);
 		user-select: none;
 		-webkit-user-select: none;
 	}
 
 	:host([tone='secondary']) {
-		--tone: var(--accent-secondary);
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 
 	:host([tone='tertiary']) {

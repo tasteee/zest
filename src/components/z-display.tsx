@@ -41,8 +41,8 @@ const styles = css`
 		font-family: var(--z-display-font-family, var(--font-heading, inherit));
 		font-weight: var(--z-text-weight, var(--z-display-weight, var(--font-heading-weight, 700)));
 		font-variation-settings: var(--font-heading-settings, normal);
-		line-height: var(--line-height-none);
-		letter-spacing: calc(-0.055em * var(--font-heading-tracking-scale, 1));
+		line-height: var(--line-height-heading, var(--line-height-none));
+		letter-spacing: var(--font-heading-tracking, calc(-0.055em * var(--font-heading-tracking-scale, 1)));
 		color: inherit;
 		text-wrap: balance;
 	}

@@ -13,38 +13,27 @@ export type GoogleFontEntryT = {
 	isSystem?: boolean
 }
 
-export const PRELOADED_FAMILIES = new Set([
-	'Google Sans',
-	'Manrope',
-	'Outfit',
-	'DM Serif Display',
-	'DM Mono',
-	'IBM Plex Mono',
-	'system-ui',
-	'ui-monospace'
-])
-
 export const GOOGLE_FONTS_CATALOG: ReadonlyArray<GoogleFontEntryT> = [
-	// Preloaded in @tasteee/zest/fonts.css
+	// Preloaded in @tasteee/zest/fonts/presets.css
 	{ family: 'Google Sans', category: 'sans-serif', preloaded: true },
-	{ family: 'Manrope', category: 'sans-serif', preloaded: true },
-	{ family: 'Outfit', category: 'sans-serif', preloaded: true },
+	{ family: 'Manrope', category: 'sans-serif' },
+	{ family: 'Outfit', category: 'sans-serif' },
 	{ family: 'DM Serif Display', category: 'serif', preloaded: true },
 	{ family: 'DM Mono', category: 'monospace', preloaded: true },
 	{ family: 'IBM Plex Mono', category: 'monospace', preloaded: true },
 	{ family: 'system-ui', category: 'sans-serif', preloaded: true, isSystem: true },
 
 	// Popular Sans-Serif
-	{ family: 'Inter', category: 'sans-serif' },
+	{ family: 'Inter', category: 'sans-serif', preloaded: true },
 	{ family: 'Plus Jakarta Sans', category: 'sans-serif' },
-	{ family: 'DM Sans', category: 'sans-serif' },
-	{ family: 'Geist', category: 'sans-serif' },
+	{ family: 'DM Sans', category: 'sans-serif', preloaded: true },
+	{ family: 'Geist', category: 'sans-serif', preloaded: true },
 	{ family: 'Figtree', category: 'sans-serif' },
 	{ family: 'Space Grotesk', category: 'sans-serif' },
 	{ family: 'Sora', category: 'sans-serif' },
 	{ family: 'Urbanist', category: 'sans-serif' },
 	{ family: 'Work Sans', category: 'sans-serif' },
-	{ family: 'IBM Plex Sans', category: 'sans-serif' },
+	{ family: 'IBM Plex Sans', category: 'sans-serif', preloaded: true },
 	{ family: 'Public Sans', category: 'sans-serif' },
 	{ family: 'Albert Sans', category: 'sans-serif' },
 	{ family: 'Onest', category: 'sans-serif' },
@@ -132,9 +121,9 @@ export const GOOGLE_FONTS_CATALOG: ReadonlyArray<GoogleFontEntryT> = [
 
 	// Popular Monospace (great for code & tabular numbers)
 	{ family: 'JetBrains Mono', category: 'monospace' },
-	{ family: 'Geist Mono', category: 'monospace' },
+	{ family: 'Geist Mono', category: 'monospace', preloaded: true },
 	{ family: 'Fira Code', category: 'monospace' },
-	{ family: 'Space Mono', category: 'monospace' },
+	{ family: 'Space Mono', category: 'monospace', preloaded: true },
 	{ family: 'Roboto Mono', category: 'monospace' },
 	{ family: 'Source Code Pro', category: 'monospace' },
 	{ family: 'Inconsolata', category: 'monospace' },
@@ -160,6 +149,12 @@ export const GOOGLE_FONTS_CATALOG: ReadonlyArray<GoogleFontEntryT> = [
 	{ family: 'Patrick Hand', category: 'handwriting' },
 	{ family: 'Shadows Into Light', category: 'handwriting' }
 ]
+
+const systemFamilies = new Set(['system-ui', 'ui-monospace'])
+const PRELOADED_FAMILIES = new Set([
+	...systemFamilies,
+	...GOOGLE_FONTS_CATALOG.filter((font) => font.preloaded).map((font) => font.family)
+])
 
 const loadedFullFonts = new Set<string>(PRELOADED_FAMILIES)
 const loadedPreviewFonts = new Set<string>(PRELOADED_FAMILIES)
@@ -225,7 +220,7 @@ export const buildGoogleFontsImportUrl = (families: Array<string | null | undefi
 		new Set(
 			families
 				.map((f) => (f ? f.trim() : ''))
-				.filter((f) => Boolean(f) && !PRELOADED_FAMILIES.has(f) && !f.startsWith('var('))
+				.filter((f) => Boolean(f) && !systemFamilies.has(f) && !f.startsWith('var('))
 		)
 	)
 	if (!custom.length) return null

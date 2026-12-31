@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'wouter'
 import { ArrowRight, List, MagnifyingGlass } from '@phosphor-icons/react'
 import zestPackage from '@tasteee/zest/package.json'
+import { usePreset } from '@app/docs/preset-storage'
 import { ColorPalette } from '@app/docs/ColorPalette'
 import { FRAMEWORK_LABELS, useFramework } from '@app/docs/frameworks/framework-storage'
 import { SECTIONS, pagesOf } from '@app/docs/nav'
+import { ALL_BLOCKS, getBlockUrl } from '@app/blocks/catalog'
 import { primeRoll } from '@app/site/Roll'
 import {
 	CategoryDirectory,
@@ -14,6 +16,8 @@ import {
 } from '@app/site/HomeSections'
 import '@app/docs/shell.css'
 import './home.css'
+import './artcraft.css'
+import { BrandHero } from './BrandHero'
 
 const GITHUB_URL = 'https://github.com/tasteee/zest'
 const NPM_URL = 'https://www.npmjs.com/package/@tasteee/zest'
@@ -56,7 +60,7 @@ const HomeSearch = ({
 		if (!el) return
 		const onSelect = (event: Event) => {
 			const val = (event as CustomEvent<{ value?: string }>).detail?.value
-			if (val) onNavigate(`/docs/${val}`)
+			if (val) onNavigate(val.startsWith('/') ? val : `/docs/${val}`)
 		}
 		const onClose = () => setIsOpen(false)
 		el.addEventListener('select', onSelect)
@@ -80,7 +84,7 @@ const HomeSearch = ({
 
 	return (
 		<z-command ref={ref as never} isOpen={isOpen} placeholder="Search docs and elements…">
-			{SECTIONS.flatMap((section) =>
+			{SECTIONS.filter((section) => section.id !== 'blocks').flatMap((section) =>
 				pagesOf(section).map((page) => (
 					<z-command-item
 						key={`${section.id}/${page.slug}`}
@@ -94,6 +98,18 @@ const HomeSearch = ({
 					</z-command-item>
 				))
 			)}
+			{ALL_BLOCKS.map((block) => (
+				<z-command-item
+					key={`block/${block.id}`}
+					value={getBlockUrl(block)}
+					label={block.title}
+					group="Blocks"
+					keywords={[block.domain, block.category, block.keywords, ...block.elements].filter(Boolean).join(' ')}
+				>
+					<span className="DocsSearchLabel">{block.title}</span>
+					<span className="DocsSearchGroup">{block.domain}</span>
+				</z-command-item>
+			))}
 			<span slot="footer" className="DocsSearchFooter">
 				<span>
 					<kbd>↑</kbd>
@@ -113,6 +129,8 @@ const HomeSearch = ({
 export const Home = () => {
 	const [, navigate] = useLocation()
 	const framework = useFramework()
+	const preset = usePreset()
+	const isArtCraft = preset === 'artcraft'
 	const [isSearchOpen, setIsSearchOpen] = useState(false)
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 	const sheetRef = useRef<HTMLElement>(null)
@@ -130,6 +148,21 @@ export const Home = () => {
 		setIsMobileMenuOpen(false)
 		navigate(path)
 	}
+
+	const actions = (
+		<div className="HeroActions">
+			<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
+				Install Zest
+				<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
+			</z-button>
+			<z-button size="lg" kind="outline" onClick={() => go('/studio')}>
+				Try Theme Studio
+			</z-button>
+			<div className="HeroInstall">
+				<z-copy-field value="pnpm add @tasteee/zest" />
+			</div>
+		</div>
+	)
 
 	return (
 		<div className="HomePage">
@@ -151,7 +184,7 @@ export const Home = () => {
 
 					<nav className="DocsSections HomeNavLinks" aria-label="Primary navigation">
 						{SECTIONS.map((section) => (
-							<Link key={section.id} href={`/docs/${section.id}`}>
+							<Link key={section.id} href={section.href ?? `/docs/${section.id}`}>
 								{section.label}
 							</Link>
 						))}
@@ -178,31 +211,37 @@ export const Home = () => {
 
 			<main className="HomeMain">
 				<section className="HomeHero" aria-labelledby="hero-heading">
-					<div className="HomeHeroGridBg" aria-hidden="true" />
-					<div className="HeroCopy">
-						<h1 id="hero-heading">
-							Web components that <br />
-							look like <em>you built them.</em>
-						</h1>
+					{preset === 'ink' || isArtCraft ? (
+						<>
+							<div className="HomeHeroGridBg" aria-hidden="true" />
+							<div className="HeroCopy">
+								{isArtCraft && <z-eyebrow>01/Zest · v{zestPackage.version}</z-eyebrow>}
+								<h1 id="hero-heading">
+									{isArtCraft ? <>Web components.<br />Your brand.</> : (
+										<>Web components that <br />look like <em>you built them.</em></>
+									)}
+								</h1>
 
-						<p className="HeroLede">
-							Zest works with any framework or plain HTML and has zero runtime dependencies.
-							Use our light and dark themes as they are, or make them yours with a few CSS variables.
-						</p>
+								<p className="HeroLede">
+									{isArtCraft
+										? 'Use Zest with any framework or plain HTML. Bring your own type, color, and layout with CSS.'
+										: 'Zest works with any framework or plain HTML and has zero runtime dependencies. Use our light and dark themes as they are, or make them yours with a few CSS variables.'}
+								</p>
 
-						<div className="HeroActions">
-							<z-button size="lg" kind="solid" tone="primary" onClick={() => go('/docs/guide/installation')}>
-								Install Zest
-								<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
-							</z-button>
-							<z-button size="lg" kind="outline" onClick={() => go('/studio')}>
-								Try Theme Studio
-							</z-button>
-							<div className="HeroInstall">
-								<z-copy-field value="pnpm add @tasteee/zest" />
+								{actions}
+								{isArtCraft && <p className="ArtCraftProof">Open source · MIT · Zero runtime dependencies</p>}
 							</div>
-						</div>
-					</div>
+							{isArtCraft && (
+								<figure className="ArtCraftCrop">
+									<figcaption>
+										<Link href="/docs/elements/z-image-cropper">z-image-cropper <ArrowRight size={14} aria-hidden="true" /></Link>
+										<span>dunes.jpg · 16:10</span>
+									</figcaption>
+									<z-image-cropper src={`${import.meta.env.BASE_URL}media/dunes.jpg`} alt="Sunset over dunes" aspect="16/10" zoom={1.25} />
+								</figure>
+							)}
+						</>
+					) : <BrandHero preset={preset}>{actions}</BrandHero>}
 				</section>
 
 				<LiveComponentShowcase />
@@ -215,7 +254,7 @@ export const Home = () => {
 
 				<section className="HomeClosing" aria-labelledby="closing-heading">
 					<div className="HomeClosingCopy">
-						<h2 id="closing-heading" className="HomeSectionHeading">
+						<h2 id="closing-heading" data-index="06/Blocks" className="HomeSectionHeading">
 							Borrow our settings panel.
 						</h2>
 						<p>
@@ -223,11 +262,11 @@ export const Home = () => {
 						</p>
 					</div>
 					<div className="HomeClosingActions">
-						<z-button size="lg" tone="primary" onClick={() => go('/docs/blocks/settings-panel')}>
+						<z-button size="lg" tone="primary" onClick={() => go('/blocks/settings/account-profile#settings-panel')}>
 							Try the settings panel
 							<ArrowRight slot="end" size={16} weight="bold" aria-hidden="true" />
 						</z-button>
-						<Link className="HomeTextLink" href="/docs/blocks">
+						<Link className="HomeTextLink" href="/blocks">
 							Browse all blocks <ArrowRight size={16} weight="bold" aria-hidden="true" />
 						</Link>
 					</div>
@@ -252,7 +291,7 @@ export const Home = () => {
 						<nav aria-label="Footer navigation">
 							<z-row alignsY="center" gap="5" doesWrap>
 								{SECTIONS.map((section) => (
-									<Link key={section.id} href={`/docs/${section.id}`} className="HomeFooterLink">
+									<Link key={section.id} href={section.href ?? `/docs/${section.id}`} className="HomeFooterLink">
 										{section.label}
 									</Link>
 								))}
@@ -270,7 +309,7 @@ export const Home = () => {
 			<z-sheet ref={sheetRef as never} side="left" isOpen={isMobileMenuOpen} heading="zest">
 				<nav className="HomeMobileDrawerNav" aria-label="Mobile navigation">
 					{SECTIONS.map((section) => (
-						<Link key={section.id} href={`/docs/${section.id}`} onClick={() => setIsMobileMenuOpen(false)}>
+						<Link key={section.id} href={section.href ?? `/docs/${section.id}`} onClick={() => setIsMobileMenuOpen(false)}>
 							{section.label}
 						</Link>
 					))}

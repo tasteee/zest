@@ -2,7 +2,20 @@ import { Link } from 'wouter'
 import { Article, Code } from '@app/docs/Prose'
 import { DocExample } from '@app/docs/DocExample'
 import { MarkupCode } from '@app/docs/frameworks/MarkupCode'
+import { THEME_PRESETS, usePreset } from '@app/docs/preset-storage'
+import { ThemePresetsGallery } from '@app/docs/setup/ThemePresetsGallery'
 import { TokenReference } from '@app/docs/setup/TokenReference'
+
+const BrandImports = () => {
+	const id = usePreset()
+	const brand = THEME_PRESETS.find((item) => item.id === id)
+	if (!brand?.importPath) return <Code language="css" filename="theme.css" code={'@import "@tasteee/zest/ink.css";'} />
+	return (
+		<Code language="css" filename="theme.css" code={`@import "@tasteee/zest/fonts/${brand.id}.css";
+@import "@tasteee/zest/ink.css";
+@import "${brand.importPath}";`} />
+	)
+}
 
 export const Theming = () => (
 	<Article
@@ -13,6 +26,20 @@ export const Theming = () => (
 		<z-callout>
 			Preview changes in <Link href={`~${import.meta.env.BASE_URL}studio`}>Theme Studio</Link> and export your settings as CSS or a Tailwind theme.
 		</z-callout>
+
+		<z-heading className="DocsHeading2" tag="h2" size="xs">One dashboard. Five identities.</z-heading>
+		<z-text>
+			Ink is the default. Try the same dashboard with a brand inspired by{' '}
+			<a href="https://getartcraft.com/">ArtCraft</a>, <a href="https://posthog.com/">PostHog</a>,{' '}
+			<a href="https://gumroad.com/">Gumroad</a> or{' '}
+			<a href="https://teenage.engineering/products/ep-133">Teenage Engineering</a>.
+			Choose a preset to apply it across the site. Switch modes in Settings.
+		</z-text>
+		<ThemePresetsGallery />
+		<z-text>
+			These imports follow your selection. Omit the font sheet if you host the fonts yourself.
+		</z-text>
+		<BrandImports />
 
 		<z-heading className="DocsHeading2" tag="h2" size="xs">Set the defaults</z-heading>
 		<z-text>Load your overrides after <code>ink.css</code>. Set base values on <code>:root</code> to adjust the scales that depend on them.</z-text>
@@ -84,6 +111,22 @@ z-input {
 </section>
 `}
 		/>
+
+		<z-text>
+			To mix brands, load <code>themes/presets.css</code> after Ink and use <code>fonts/presets.css</code>
+			for all font sets. Mark the section with <code>data-zest-preset</code>. Local mode changes still
+			work inside that section. Use <code>data-zest-preset="ink"</code> to return to the default.
+		</z-text>
+		<MarkupCode html={`
+<section data-zest-preset="artcraft" data-theme="light"
+         style="background: var(--surface-page); font-family: var(--font-sans)">
+  <z-column gap="2-5">
+    <z-eyebrow>01/Library</z-eyebrow>
+    <z-heading tag="h2">Your files. Your machine.</z-heading>
+    <z-button tone="primary">Open folder</z-button>
+  </z-column>
+</section>
+`} />
 
 		<z-heading className="DocsHeading2" tag="h2" size="xs">Dense regions</z-heading>
 		<z-text>

@@ -28,11 +28,11 @@ const styles = css`
 		position: relative;
 		width: 100%;
 		min-width: 0;
-		--tone: var(--accent-primary);
+		--tone: var(--accent-primary-text, var(--accent-primary));
 	}
 
 	:host([tone='secondary']) {
-		--tone: var(--accent-secondary);
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 
 	:host([tone='tertiary']) {
