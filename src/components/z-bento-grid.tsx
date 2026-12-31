@@ -19,6 +19,7 @@ const styles = css`
 
 	.base {
 		display: grid;
+		background: var(--z-bento-grid-bg, transparent);
 		grid-template-columns: repeat(var(--z-bento-grid-columns, 3), minmax(0, 1fr));
 		grid-auto-rows: var(--z-bento-grid-row-height, 14rem);
 		gap: inherit;

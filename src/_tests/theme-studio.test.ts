@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { loadGoogleFont } from '../../site/src/studio/google-fonts'
+import { applyPreset, PRESET_STORAGE_KEY, readStoredPreset, THEME_PRESETS } from '../../site/src/docs/preset-storage'
 import {
 	DEFAULT_STUDIO_STATE,
 	STUDIO_STORAGE_KEY,
@@ -12,6 +14,11 @@ import {
 	type ThemeStudioStateT
 } from '../../site/src/docs/theme-studio-storage'
 
+vi.mock(import('../../site/src/studio/google-fonts'), async (importOriginal) => ({
+	...await importOriginal(),
+	loadGoogleFont: vi.fn()
+}))
+
 describe('Theme Studio storage, DOM application, and CSS exporters', () => {
 	beforeEach(() => {
 		document.documentElement.removeAttribute('style')
@@ -20,6 +27,27 @@ describe('Theme Studio storage, DOM application, and CSS exporters', () => {
 		document.documentElement.removeAttribute('data-studio-neutral')
 		document.documentElement.removeAttribute('data-studio-custom')
 		window.localStorage.clear()
+	})
+
+	it('offers the current brands and ignores retired preset preferences', () => {
+		expect(THEME_PRESETS.map(({ id }) => id)).toEqual(['ink', 'artcraft', 'posthog', 'gumroad', 'teenage-engineering'])
+		window.localStorage.setItem(PRESET_STORAGE_KEY, 'haze')
+		expect(readStoredPreset()).toBe('ink')
+		expect(generateThemeCss(DEFAULT_STUDIO_STATE)).not.toContain('/themes/')
+		applyPreset('artcraft')
+		expect(readStoredPreset()).toBe('artcraft')
+		expect(document.documentElement.dataset.zestPreset).toBe('artcraft')
+		applyPreset('ink')
+		expect(window.localStorage.getItem(PRESET_STORAGE_KEY)).toBeNull()
+		expect(document.documentElement.hasAttribute('data-zest-preset')).toBe(false)
+	})
+
+	it.each(THEME_PRESETS.slice(1))('exports the matching CSS and font sheets for $name', (preset) => {
+		for (const generate of [generateThemeCss, generateTailwindThemeCss]) {
+			const css = generate(DEFAULT_STUDIO_STATE, preset.id, {})
+			expect(css).toContain(`@import "@tasteee/zest/fonts/${preset.id}.css";`)
+			expect(css).toContain(`@import "@tasteee/zest/themes/${preset.id}.css";`)
+		}
 	})
 
 	it('returns default state when storage is empty or malformed', () => {
@@ -65,6 +93,7 @@ describe('Theme Studio storage, DOM application, and CSS exporters', () => {
 			fontStack: 'editorial'
 		}
 		saveStudioState(custom)
+		expect(loadGoogleFont).toHaveBeenCalledWith('Manrope')
 
 		const root = document.documentElement
 		expect(root.hasAttribute('data-studio-neutral')).toBe(true)
@@ -96,13 +125,17 @@ describe('Theme Studio storage, DOM application, and CSS exporters', () => {
 				density: 'compact',
 				fontStack: 'outfit'
 			},
-			'studio',
+			'artcraft',
 			{ primary: '#2563eb' }
 		)
 
 		expect(css).toContain('@import "@tasteee/zest/ink.css";')
-		expect(css).toContain('@import "@tasteee/zest/themes/studio.css";')
+		expect(css).toContain('@import "@tasteee/zest/fonts/artcraft.css";')
+		expect(css).toContain('@import "@tasteee/zest/themes/artcraft.css";')
+		expect(css.indexOf('fonts/artcraft.css')).toBeLessThan(css.indexOf('zest/ink.css'))
+		expect(css).toContain('family=Outfit')
 		expect(css).toContain('--base-neutral-hue: 215;')
+		expect(css).toContain('--color-neutral-0: oklch(0.1609 0.018 215);')
 		expect(css).toContain('--base-radius: 6px;')
 		expect(css).toContain('--control-surface: var(--surface-default);')
 		expect(css).toContain('--base-sans-font-family: "Outfit";')
@@ -118,13 +151,14 @@ describe('Theme Studio storage, DOM application, and CSS exporters', () => {
 				surfaceMode: 'brutalist',
 				radiusPx: 4
 			},
-			'haze',
+			'artcraft',
 			{ secondary: '#e11d48' }
 		)
 
 		expect(css).toContain('@import "tailwindcss";')
 		expect(css).toContain('@import "@tasteee/zest/ink.css";')
-		expect(css).toContain('@import "@tasteee/zest/themes/haze.css";')
+		expect(css).toContain('@import "@tasteee/zest/fonts/artcraft.css";')
+		expect(css).toContain('@import "@tasteee/zest/themes/artcraft.css";')
 		expect(css).toContain('@import "@tasteee/zest/tailwind.css";')
 		expect(css).toContain('--control-border-width: 2px;')
 		expect(css).toContain('@theme inline {')

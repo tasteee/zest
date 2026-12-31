@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /*
@@ -162,14 +162,14 @@ describe('token contract', () => {
 		expect([...unresolved]).toEqual([])
 	})
 
-	it('components only use tokenized shadows (card, overlay, modal) or focus rings', () => {
+	it('components only use tokenized shadows or focus rings', () => {
 		const shadow = /box-shadow:\s*([^;]+);/g
 		const offenders: string[] = []
 		for (const file of libraryFiles) {
 			for (const match of (text.get(file) ?? '').matchAll(shadow)) {
 				const value = match[1].trim()
 				const isToken = /^var\(--(?:shadow-(?:card|overlay|modal)|card-shadow)\)$/.test(value)
-					|| /^var\(--z-[a-z0-9-]+-shadow,\s*var\(--(?:card-shadow|shadow-(?:card|overlay|modal))\)\)$/.test(value)
+					|| /^var\(--z-[a-z0-9-]+-shadow,\s*(?:none|var\(--(?:card-shadow|shadow-(?:card|overlay|modal))\))\)$/.test(value)
 				const isRing = /^(inset )?0 0 0 \d+px/.test(value)
 				const isReset = value === 'none'
 				if (!isToken && !isRing && !isReset) offenders.push(`${file.replace(srcRoot, 'src')}: ${value}`)
@@ -264,7 +264,7 @@ describe('token contract', () => {
 	})
 
 	it('theme presets stay inert (custom properties only) and declare both dark and light palettes', () => {
-		expect(themePresetFiles.length).toBeGreaterThanOrEqual(6)
+		expect(themePresetFiles.map((file) => basename(file)).sort()).toEqual(['artcraft.css', 'gumroad.css', 'posthog.css', 'teenage-engineering.css'])
 		for (const file of themePresetFiles) {
 			const stripped = (text.get(file) ?? '').replace(/\/\*[\s\S]*?\*\//g, '')
 			expect(stripped, `${file} must not contain element selectors`).not.toMatch(/(^|\})\s*(html|body|button|input|label|::)/m)

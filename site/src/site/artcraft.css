@@ -1,0 +1,262 @@
+/* Site compositions for the ArtCraft preset. The published theme supplies
+   the component styles. This layer owns the section order and shared rules. */
+:root[data-zest-preset='artcraft'] {
+	--base-font-size: 16px;
+
+	&[data-density='compact'] {
+		--base-font-size: 14px;
+	}
+
+	/* A flat masthead across the site. */
+	.DocsBrandOrb,
+	.HomeHeroGridBg,
+	.HomeTopbarBand::after,
+	.DocsTopbarBand::after {
+		display: none;
+	}
+
+	.DocsBrandWord {
+		font-size: 1.5rem;
+		letter-spacing: -0.045em;
+		color: var(--text-primary);
+		background: none;
+		animation: none;
+	}
+
+	.HomeTopbarBand,
+	.BlocksTopbarBand {
+		background: var(--surface-page);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border-block-end: 1px solid var(--border-default);
+	}
+
+	.HomeTopbarBand {
+		max-inline-size: none;
+		padding: 0;
+	}
+
+	.HomeTopbar {
+		max-inline-size: var(--home-max-w);
+		margin-inline: auto;
+		min-block-size: 4rem;
+		padding-inline: var(--home-gutter);
+		border: 0;
+	}
+
+	.HomePage {
+		--home-line: var(--border-default);
+	}
+
+	.HomeHero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2rem, 4vw, 4rem);
+		padding-block: clamp(2rem, 5vw, 4.5rem);
+	}
+
+	.HeroCopy h1 {
+		margin-block-start: var(--space-3);
+		font-size: clamp(2rem, 4.8vw, 4.15rem);
+		letter-spacing: var(--font-heading-tracking);
+		line-height: 1.05;
+	}
+
+	.HeroLede {
+		max-inline-size: 48ch;
+		font-size: var(--font-size-md);
+		line-height: var(--line-height-normal);
+	}
+
+	.ArtCraftProof,
+	.ArtCraftCrop figcaption,
+	.HomeSectionHeading::before,
+	.BlocksDomainTitle::before,
+	.PillarIndex,
+	.CrmMonoStat {
+		font: 500 0.75rem/1.5 var(--font-mono);
+		letter-spacing: var(--font-metadata-tracking);
+		color: var(--text-secondary);
+	}
+
+	.HeroInstall {
+		font: 500 0.8rem/1.5 var(--font-mono);
+		letter-spacing: var(--font-metadata-tracking);
+	}
+
+	.ArtCraftProof {
+		margin-block-start: var(--space-3);
+	}
+
+	.ArtCraftCrop {
+		margin: 0;
+		container-type: inline-size;
+	}
+
+	.ArtCraftCrop figcaption {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		flex-wrap: wrap;
+		margin-block-end: var(--space-3);
+	}
+
+	.ArtCraftCrop a,
+	.PillarLink,
+	.HomeTextLink,
+	.CatVisualTitle {
+		display: inline-flex;
+		gap: var(--space-1);
+		align-items: center;
+		color: var(--text-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+		text-decoration-thickness: 1px;
+	}
+
+	.ArtCraftCrop z-image-cropper {
+		--z-image-cropper-height: 62.5cqi;
+		--z-image-cropper-radius: var(--radius-md);
+	}
+
+	.HomeBand {
+		position: relative;
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.HomeBand::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: calc(50% - 50vw);
+		border-block-start: 1px solid var(--border-default);
+	}
+
+	.HomeSectionHeading::before {
+		content: attr(data-index);
+		display: block;
+		margin-block-end: var(--space-2-5);
+	}
+
+	/* The examples stay on fixed tracks, like plates in a printed manual. */
+
+	.DreamscapeCanvas,
+	.PillarsGrid,
+	.CategorySection z-grid::part(base),
+	.CrmMetrics::part(base),
+	.BlocksCategoryGrid {
+		gap: 1px;
+		padding: 1px;
+		box-sizing: border-box;
+		background: var(--border-default);
+	}
+
+	.DreamCluster,
+	.PillarBlock,
+	.CatVisualCard,
+	.BlocksCategoryCard {
+		min-inline-size: 0;
+		background: var(--surface-page);
+		border: 0;
+		border-radius: 0;
+		padding: var(--space-5);
+	}
+
+	.CatVisualStage,
+	.BlocksThumbWrap {
+		background: var(--surface-default);
+		border: 1px solid var(--border-default);
+		border-radius: var(--radius-sm);
+	}
+
+	.CatVisualMeta {
+		padding: 0;
+	}
+
+	.CatCardLink:hover .CatVisualTitle,
+	.ArtCraftCrop a:hover,
+	.PillarLink:hover,
+	.HomeTextLink:hover {
+		color: var(--accent-secondary);
+	}
+
+	.CatCardLink:hover .CatIllustSvg,
+	.BlocksCategoryCard:hover {
+		transform: none;
+	}
+
+	.BlocksCategoryCard:hover,
+	.CatCardLink:hover .CatVisualCard {
+		background: var(--surface-subtle);
+	}
+
+	.BlocksCategoryBody {
+		padding: var(--space-4) 0 0;
+	}
+
+	.BlocksContent {
+		counter-reset: domain;
+	}
+
+	.BlocksDomainSection {
+		counter-increment: domain;
+	}
+
+	.BlocksDomainTitle::before {
+		content: counter(domain, decimal-leading-zero) '/';
+		margin-inline-end: var(--space-2);
+	}
+
+	/* Studio keeps its filters and navigation, with a single ruled KPI strip. */
+	.CrmKpiCard {
+		border: 0;
+		border-radius: 0;
+	}
+
+	.CrmTable {
+		background: var(--surface-page);
+	}
+
+	.StudioDock {
+		--z-toolbar-bg: var(--surface-overlay);
+		--z-toolbar-radius: var(--radius-lg);
+		--z-button-radius: var(--radius-md);
+		--z-theme-switcher-radius: var(--radius-md);
+		background: var(--surface-overlay);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-lg);
+		transform: none;
+		animation: none;
+	}
+
+	.StudioDock,
+	.StudioSpotlight {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	.StudioWalkthroughBar span {
+		background: var(--accent-primary);
+	}
+
+	@media (max-width: 54rem) {
+		.HomeHero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.HeroCopy h1 {
+			font-size: clamp(1.95rem, 9.5vw, 4rem);
+		}
+	}
+
+	@media (max-width: 42rem) {
+		.HeroCopy h1 br {
+			display: revert;
+		}
+
+		.HeroActions z-button {
+			--z-button-padding-inline: clamp(0.75rem, 4vw, 1.5rem);
+		}
+	}
+}

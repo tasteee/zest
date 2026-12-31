@@ -1,80 +1,75 @@
-export type PresetIdT = 'ink' | 'haze' | 'editorial' | 'soft-elevated' | 'studio' | 'brutalist' | 'high-contrast'
+import { useSyncExternalStore } from 'react'
 
-export type PresetMetaT = {
-	id: PresetIdT
-	name: string
-	tagline: string
-	dials: string
-	importPath: string | null
-}
-
-export const THEME_PRESETS: readonly PresetMetaT[] = [
+export const THEME_PRESETS = [
 	{
 		id: 'ink',
 		name: 'Ink',
-		tagline: 'Zest default. Quiet sage neutrals, flat 1px hairlines, zero resting shadows.',
-		dials: '10px radius · 1px border · flat · Google Sans',
+		tagline: 'Zest’s default. Soft sage neutrals and rounded controls.',
+		dials: 'Google Sans · DM Mono',
 		importPath: null
 	},
 	{
-		id: 'haze',
-		name: 'Haze',
-		tagline: 'Recovered lavender paper & twilight ink with serif display headings and soft depth.',
-		dials: '14px radius · hue 292 · DM Serif Display · soft shadow',
-		importPath: '@tasteee/zest/themes/haze.css'
+		id: 'artcraft',
+		name: 'ArtCraft',
+		tagline: 'Warm paper by day. Carbon and precision blue by night.',
+		dials: 'Geist · Geist Mono',
+		importPath: '@tasteee/zest/themes/artcraft.css'
 	},
 	{
-		id: 'editorial',
-		name: 'Editorial',
-		tagline: 'Broadsheet print and publishing. Warm archival stone, razor 0px corners, vermilion accents.',
-		dials: '0px radius · 1px rule · flat · DM Serif Display',
-		importPath: '@tasteee/zest/themes/editorial.css'
+		id: 'posthog',
+		name: 'PostHog',
+		tagline: 'A desktop of pixel icons, striped windows and raised controls.',
+		dials: 'IBM Plex Sans · IBM Plex Mono',
+		importPath: '@tasteee/zest/themes/posthog.css'
 	},
 	{
-		id: 'soft-elevated',
-		name: 'Soft Elevated',
-		tagline: 'Airy consumer & SaaS aesthetic with floating shadowed cards, filled inputs, and cobalt accents.',
-		dials: '14px radius · filled inputs · elevated cards · Manrope',
-		importPath: '@tasteee/zest/themes/soft-elevated.css'
+		id: 'gumroad',
+		name: 'Gumroad',
+		tagline: 'Pink storefronts, punchy outlines and buttons that press flat.',
+		dials: 'DM Sans · Space Mono',
+		importPath: '@tasteee/zest/themes/gumroad.css'
 	},
 	{
-		id: 'studio',
-		name: 'Studio Pro',
-		tagline: 'Dense audio/CAD hardware console. Compact 14px scale, filled matte controls, amber LED.',
-		dials: '4px radius · compact heights · filled controls · Outfit',
-		importPath: '@tasteee/zest/themes/studio.css'
-	},
-	{
-		id: 'brutalist',
-		name: 'Brutalist',
-		tagline: 'Neo-brutalist graphic pop. Bold 2px ink borders, hard zero-blur offset shadows, electric accents.',
-		dials: '4px radius · 2px border · 4px hard shadow · Outfit',
-		importPath: '@tasteee/zest/themes/brutalist.css'
-	},
-	{
-		id: 'high-contrast',
-		name: 'High Contrast',
-		tagline: 'WCAG AAA legibility. Pure achromatic black/white, crisp 2px borders, 2px offset focus rings.',
-		dials: '6px radius · 2px border · 2px focus offset · AAA contrast',
-		importPath: '@tasteee/zest/themes/high-contrast.css'
+		id: 'teenage-engineering',
+		name: 'Teenage Engineering',
+		tagline: 'A modular instrument with molded keys and a signal-orange display.',
+		dials: 'Inter · IBM Plex Mono',
+		importPath: '@tasteee/zest/themes/teenage-engineering.css'
 	}
 ] as const
+
+export type PresetMetaT = (typeof THEME_PRESETS)[number]
+export type PresetIdT = PresetMetaT['id']
 
 export const PRESET_STORAGE_KEY = 'zest-preset-preference'
 export const PRESET_CHANGE_EVENT = 'zest-preset-change'
 
-const VALID_IDS = new Set<string>(THEME_PRESETS.map((preset) => preset.id))
+export const isPresetId = (value: string | null): value is PresetIdT =>
+	THEME_PRESETS.some((preset) => preset.id === value)
 
 export const readStoredPreset = (): PresetIdT => {
 	if (typeof window === 'undefined') return 'ink'
 	try {
 		const raw = window.localStorage.getItem(PRESET_STORAGE_KEY)
-		if (raw && VALID_IDS.has(raw)) return raw as PresetIdT
+		if (isPresetId(raw)) return raw
 	} catch {
 		// localStorage unavailable
 	}
 	return 'ink'
 }
+
+const subscribeToPreset = (notify: () => void) => {
+	window.addEventListener(PRESET_CHANGE_EVENT, notify)
+	return () => window.removeEventListener(PRESET_CHANGE_EVENT, notify)
+}
+
+// Read what is painted even when the browser blocks preference storage.
+const currentPreset = (): PresetIdT => {
+	const id = document.documentElement.getAttribute('data-zest-preset')
+	return isPresetId(id) ? id : 'ink'
+}
+
+export const usePreset = () => useSyncExternalStore(subscribeToPreset, currentPreset, readStoredPreset)
 
 export const applyPreset = (preset: PresetIdT): void => {
 	if (typeof document === 'undefined') return

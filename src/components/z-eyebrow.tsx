@@ -21,7 +21,7 @@ const styles = css`
 	}
 
 	:host([tone='secondary']) {
-		--eyebrow-tone: var(--accent-secondary);
+		--eyebrow-tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 	:host([tone='tertiary']) {
 		--eyebrow-tone: var(--accent-tertiary);
@@ -48,11 +48,11 @@ const styles = css`
 
 	.label {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-metadata-size, var(--font-size-sm));
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-none);
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
+		letter-spacing: var(--font-metadata-tracking, 0.2em);
+		text-transform: var(--font-metadata-transform, uppercase);
 		white-space: nowrap;
 		color: var(--z-eyebrow-color, var(--eyebrow-tone));
 	}

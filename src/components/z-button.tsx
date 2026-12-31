@@ -113,8 +113,16 @@ const styles = css`
 		--tone: var(--accent-primary);
 	}
 
+	button.is-primary:not(.is-solid) {
+		--tone: var(--accent-primary-text, var(--accent-primary));
+	}
+
 	button.is-secondary {
 		--tone: var(--accent-secondary);
+	}
+
+	button.is-secondary:not(.is-solid) {
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 
 	button.is-tertiary {
@@ -151,10 +159,15 @@ const styles = css`
 	}
 
 
-	/* The neutral tone is the one fill that flips with the theme — near-white
-	   on dark, near-black on light — so its label has to flip with it rather
-	   than being pinned to black. */
-	button.is-solid.is-neutral,
+	/* A brand may pair a light neutral fill with a saturated primary. */
+	button.is-solid.is-neutral {
+		color: var(--z-button-color, var(--on-neutral, var(--on-accent)));
+	}
+
+	button.is-solid.is-secondary {
+		color: var(--z-button-color, var(--on-secondary, var(--tone-on-color)));
+	}
+
 	button.is-solid.is-primary {
 		color: var(--z-button-color, var(--on-accent));
 	}
@@ -230,6 +243,20 @@ const styles = css`
 
 	button.is-plain:active {
 		opacity: 0.8;
+	}
+
+	button:is(.is-solid, .is-outline) {
+		box-shadow: var(--z-button-shadow, none);
+	}
+
+	button:is(.is-solid, .is-outline):active {
+		box-shadow: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		button:is(.is-solid, .is-outline):active {
+			translate: var(--z-button-press-offset, none);
+		}
 	}
 
 	/* states */

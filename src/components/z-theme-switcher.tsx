@@ -18,7 +18,7 @@ import { useLocale, type LocaleKeyT } from '../shared/locale'
 
 /*
  * z-theme-switcher — the control that decides whether the page is painted in
- * zest's dark ink or its light haze.
+ * the active preset’s dark or light palette.
  *
  * Two kinds, one state. `segmented` is the honest one: three explicit choices,
  * including following the OS, laid out as a single joined control. `icon` is
@@ -70,7 +70,7 @@ const styles = css`
 	   action; the tone attributes below opt into the accents. */
 	:host {
 		--switcher-accent: var(--text-primary);
-		--switcher-accent-foreground: var(--on-accent);
+		--switcher-accent-foreground: var(--on-neutral, var(--on-accent));
 	}
 
 	:host([tone='secondary']) {

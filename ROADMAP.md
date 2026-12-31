@@ -2,7 +2,9 @@
 
 > This is the element catalog for growing zest **after** 1.0. For the prioritized
 > execution roadmap across bugs, V2 architecture, theming, framework wrappers,
-> and polish, see [`docs/master-roadmap.md`](./docs/master-roadmap.md). For what
+> and polish, see [`docs/master-roadmap.md`](./docs/master-roadmap.md). For the
+> pre-built UI blocks catalog (~445 target blocks) and `/blocks` gallery
+> redesign, see [`docs/blocks-roadmap.md`](./docs/blocks-roadmap.md). For what
 > 1.0 needed, see [V1.md](./V1.md). Many elements checked off below are held back
 > from 1.0 (see `scripts/held-back.mjs`): they exist in source but are not
 > exported. A `[x]` below means "built", not "in 1.0".

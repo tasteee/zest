@@ -391,7 +391,7 @@
 	--border-focus: color-mix(in oklab, var(--text-primary) 80%, transparent);
 
 	/* Tones. accent-primary is neutral; secondary and tertiary are opt-in. */
-	--accent-primary: var(--color-neutral-8);
+	--accent-primary: var(--base-accent-primary, var(--color-neutral-8));
 	--tone: var(--accent-primary);
 
 	/* z-chart series */
@@ -499,7 +499,7 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 4. Light palette: "haze"
+ * 4. Light palette
  * A quiet paper canvas with opaque raised surfaces. Type and control geometry
  * match dark, so switching schemes never reflows the interface.
  *

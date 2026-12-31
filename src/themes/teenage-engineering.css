@@ -1,0 +1,88 @@
+/*
+ * Teenage Engineering study. Load after ink.css or tokens.css.
+ *
+ * The reference is the EP-133 K.O. II hardware, not the company website:
+ * a warm silver-grey chassis, near-black keycaps and display, shallow radii,
+ * thin industrial type, and signal orange kept for the commit action.
+ * So the primary tone is a keycap and the secondary tone is orange. Blue only
+ * appears as tiny data segments on the device, so no control uses it.
+ * Colours were sampled from the official product image. See DESIGN.md §7.
+ */
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "Inter";
+	--base-mono-font-family: "IBM Plex Mono";
+	--font-heading-weight: 300;
+	--font-heading-tracking-scale: 0.81;
+	--line-height-normal: 1.5;
+	--line-height-relaxed: 1.6;
+	--font-metadata-tracking: 0.035em;
+	--font-metadata-transform: uppercase;
+
+	--base-radius: 4px;
+	--control-border-width: 1px;
+	--card-surface: var(--surface-default);
+	--shadow-card: inset 0 1px 0 #ffffff52, 0 2px 0 #0003;
+	--card-shadow: var(--shadow-card);
+	--shadow-overlay: inset 0 1px 0 #ffffff52, 0 2px 0 #0003;
+	--shadow-modal: 0 8px 24px #0004;
+	--focus-ring-offset: 3px;
+	--icon-stroke-width: 2;
+	--accent-secondary-text: color-mix(in oklab, var(--accent-secondary) 55%, var(--text-primary));
+	/* orange is too light for a white legend, so it takes a black one */
+	--on-secondary: #181717;
+	--on-neutral: var(--color-neutral-0);
+	--text-selection: var(--color-neutral-9);
+
+	--z-button-radius: 3px;
+	--z-button-shadow: inset 0 1px 0 #ffffff50, 0 2px 0 #0006, 0 3px 3px #0003;
+	--z-button-press-offset: 0 2px;
+	--z-badge-radius: 2px;
+	--z-chip-radius: 2px;
+	--z-table-header-bg: var(--color-neutral-2);
+	--z-bento-grid-gap: var(--space-2);
+}
+
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #0c0c0c;
+	--color-neutral-1: #181717;
+	--color-neutral-2: #242323;
+	--color-neutral-3: #454443;
+	--color-neutral-4: #6e6d6b;
+	--color-neutral-5: #989694;
+	--color-neutral-6: #b4b1af;
+	--color-neutral-7: #dedbd7;
+	--color-neutral-8: #eceae6;
+	--color-neutral-9: #ffffff;
+	--control-surface: var(--color-neutral-0);
+	--accent-secondary: #fe5b16;
+	--accent-tertiary: #b4b1af;
+	--on-accent: #181717;
+	--status-success: #74d9ae;
+	--status-warning: #ffc64b;
+	--status-danger: #ff867a;
+	--surface-selection: #733410;
+}
+
+[data-theme="light"] {
+	--color-neutral-0: #d6d3cf;
+	--color-neutral-1: #e7e4e0;
+	--color-neutral-2: #dcd9d5;
+	--color-neutral-3: #b4b1af;
+	--color-neutral-4: #878684;
+	--color-neutral-5: #5a5957;
+	--color-neutral-6: #454443;
+	--color-neutral-7: #333334;
+	--color-neutral-8: #181717;
+	--color-neutral-9: #0c0c0c;
+	--control-surface: #f4f2ee;
+	--accent-secondary: #fe5b16;
+	--accent-tertiary: #545252;
+	--on-accent: #f4f2ee;
+	--status-success: #0a6548;
+	--status-warning: #7d3f00;
+	--status-danger: #a81f12;
+	--surface-selection: #ffc4a9;
+}

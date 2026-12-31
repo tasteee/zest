@@ -1,86 +1,75 @@
 .PresetGallery {
-	display: block;
-	margin: var(--space-6) 0;
-}
-.PresetGallery::part(base) {
-	grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
-	gap: var(--space-5);
+	container: brands / inline-size;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+	gap: 1px;
+	margin-block: var(--space-6);
+	background: var(--border-default);
+	border: 1px solid var(--border-default);
 }
 
 .PresetCard {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-4);
-	padding: var(--space-5);
+	min-inline-size: 0;
+	box-sizing: border-box;
+	gap: var(--space-3);
+	padding: clamp(1rem, 2vw, 1.5rem);
 	background: var(--surface-page);
 	color: var(--text-primary);
-	border: var(--control-border-width) solid var(--border-default);
-	border-radius: var(--radius-lg);
 	font-family: var(--font-sans);
-	transition: border-color var(--motion-fast) var(--ease-enter);
 }
 
-.PresetCard.isActive {
-	border-color: var(--accent-primary);
-}
-
-.PresetCardHeader {
+.PresetCard img {
 	display: block;
-}
-.PresetCardHeader::part(base) {
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: var(--space-3);
-}
-
-.PresetCardMeta {
-	display: block;
-	min-width: 0;
-}
-.PresetCardMeta::part(base) {
-	flex-direction: column;
-	gap: var(--space-1);
+	inline-size: 100%;
+	block-size: auto;
+	box-sizing: border-box;
+	aspect-ratio: 16 / 10;
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-md);
+	margin-block-end: var(--space-1);
 }
 
-.PresetCardMeta p {
-	margin: 0;
-	font-size: var(--font-size-xs);
-	line-height: var(--line-height-snug);
+/* The default preview anchors the comparison when there are two columns. */
+@container brands (36.1rem <= width < 54.1rem) {
+	.PresetCard:first-child:nth-last-child(odd) {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+	}
+	.PresetCard:first-child:nth-last-child(odd) img {
+		grid-area: 1 / 1 / 6 / 2;
+	}
+}
+
+.PresetType {
+	font: 400 var(--font-size-xs)/1.5 var(--font-mono);
+	letter-spacing: var(--font-metadata-tracking, normal);
 	color: var(--text-secondary);
 }
 
-.PresetCardDials {
-	font-family: var(--font-mono);
-	font-size: var(--font-size-2xs);
-	color: var(--text-tertiary);
+.PresetActions {
+	margin-block-start: auto;
+	padding-block-start: var(--space-2);
 }
 
-.PresetSpecimen {
-	display: block;
-}
-.PresetSpecimen::part(base) {
-	flex-direction: column;
-	gap: var(--space-3);
-}
-
-.PresetSpecimenRow {
-	display: block;
-}
-.PresetSpecimenRow::part(base) {
+.PresetExplore {
+	display: inline-flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-2);
-	flex-wrap: wrap;
+	gap: var(--space-1);
+	font-size: var(--font-size-sm);
+	font-weight: 500;
+	color: var(--text-primary);
+	text-underline-offset: 0.2em;
 }
 
-.PresetImport {
-	margin: 0;
-	padding: var(--space-2) var(--space-3);
-	border-radius: var(--radius-sm);
-	background: var(--surface-subtle);
-	color: var(--text-secondary);
-	font-family: var(--font-mono);
-	font-size: var(--font-size-2xs);
-	overflow-x: auto;
-	white-space: nowrap;
+.PresetExplore:hover {
+	color: var(--accent-secondary);
+}
+
+.PresetExplore:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: var(--focus-ring-offset);
 }

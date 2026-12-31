@@ -21,11 +21,11 @@ import { listOf, oneOf } from '../shared/prop-types'
 const styles = css`
 	:host {
 		display: contents;
-		--tone: var(--accent-primary);
+		--tone: var(--accent-primary-text, var(--accent-primary));
 	}
 
 	:host([tone='secondary']) {
-		--tone: var(--accent-secondary);
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 	:host([tone='tertiary']) {
 		--tone: var(--accent-tertiary);

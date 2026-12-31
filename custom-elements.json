@@ -1542,6 +1542,11 @@
               "default": "14rem"
             },
             {
+              "name": "--z-bento-grid-bg",
+              "description": "Grid background visible between cells. Pair a border color with a 1px gap for shared rules.",
+              "default": "transparent"
+            },
+            {
               "name": "--z-bento-grid-gap",
               "description": "Gap between grid cells.",
               "default": "var(--space-4)"
@@ -2576,6 +2581,16 @@
               "name": "--z-button-border-color",
               "description": "Resting border color of the button.",
               "default": "transparent"
+            },
+            {
+              "name": "--z-button-shadow",
+              "description": "Resting shadow of solid and outline buttons. Clears while pressed.",
+              "default": "none"
+            },
+            {
+              "name": "--z-button-press-offset",
+              "description": "CSS translate value for pressed solid and outline buttons when motion is enabled.",
+              "default": "none"
             },
             {
               "name": "--z-button-radius",

@@ -1,0 +1,78 @@
+/* PostHog study. Load after ink.css or tokens.css. */
+:root,
+[data-theme],
+[data-zest-scope] {
+	--base-sans-font-family: "IBM Plex Sans";
+	--base-mono-font-family: "IBM Plex Mono";
+	--font-heading-weight: 700;
+	--font-heading-tracking-scale: 0.76;
+	--line-height-normal: 1.5;
+	--line-height-relaxed: 1.6;
+	--font-metadata-tracking: 0.035em;
+	--font-metadata-transform: none;
+
+	--base-radius: 5px;
+	--control-border-width: 1px;
+	--control-surface: var(--surface-default);
+	--card-surface: var(--surface-default);
+	--shadow-card: 2px 2px 0 var(--text-primary);
+	--card-shadow: var(--shadow-card);
+	--shadow-overlay: 2px 2px 0 var(--text-primary);
+	--shadow-modal: 6px 6px 0 var(--text-primary);
+	--focus-ring-offset: 3px;
+	--icon-stroke-width: 2;
+	--accent-primary-text: color-mix(in oklab, var(--accent-primary) 40%, var(--text-primary));
+	--on-neutral: var(--color-neutral-0);
+	--text-selection: var(--color-neutral-9);
+
+	--z-button-radius: 4px;
+	--z-button-shadow: inset 1px 1px 0 #ffffff65, inset -1px -1px 0 #0002, 2px 2px 0 var(--text-primary);
+	--z-button-press-offset: 2px 2px;
+	--z-badge-radius: 3px;
+	--z-chip-radius: 3px;
+	--z-table-header-bg: var(--color-neutral-2);
+	--z-bento-grid-gap: var(--space-4);
+}
+
+:root,
+[data-theme="dark"] {
+	--color-neutral-0: #1b1b1a;
+	--color-neutral-1: #272725;
+	--color-neutral-2: #33332f;
+	--color-neutral-3: #4c4b45;
+	--color-neutral-4: #77766e;
+	--color-neutral-5: #959389;
+	--color-neutral-6: #b9b7ac;
+	--color-neutral-7: #dedad0;
+	--color-neutral-8: #f4f1e9;
+	--color-neutral-9: #ffffff;
+	--base-accent-primary: #ff793b;
+	--accent-secondary: #86baff;
+	--accent-tertiary: #e1a8ed;
+	--on-accent: #20170e;
+	--status-success: #68d59a;
+	--status-warning: #ffc156;
+	--status-danger: #ff877e;
+	--surface-selection: #59462c;
+}
+
+[data-theme="light"] {
+	--color-neutral-0: #faf9f5;
+	--color-neutral-1: #fffefa;
+	--color-neutral-2: #f0eee8;
+	--color-neutral-3: #c5c1b8;
+	--color-neutral-4: #958f85;
+	--color-neutral-5: #787469;
+	--color-neutral-6: #58544c;
+	--color-neutral-7: #403e39;
+	--color-neutral-8: #272520;
+	--color-neutral-9: #171510;
+	--base-accent-primary: #f54e00;
+	--accent-secondary: #175abb;
+	--accent-tertiary: #9945a5;
+	--on-accent: #170f09;
+	--status-success: #137450;
+	--status-warning: #925600;
+	--status-danger: #bd2428;
+	--surface-selection: #ffe39c;
+}

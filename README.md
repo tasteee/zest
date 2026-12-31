@@ -61,6 +61,35 @@ import '@tasteee/zest/ink.css'  // design tokens: CSS custom properties
   (`injectDeclarativeShadowDom`, `renderDeclarativeShadowDom`,
   `getFoucStyleTag`) for Node, Edge, Next.js, Remix, and Astro SSR.
 
+### Brand presets
+
+Ink is the default in light and dark. To use the [ArtCraft](https://getartcraft.com/)
+study across your app, load its tokens after Ink. The font sheet is optional
+if you serve Geist and Geist Mono yourself.
+
+```js
+import '@tasteee/zest/fonts/artcraft.css'
+import '@tasteee/zest/ink.css'
+import '@tasteee/zest/themes/artcraft.css'
+```
+
+To switch brands at runtime, load `themes/presets.css` and `fonts/presets.css`
+in place of the two ArtCraft imports. Set `data-zest-preset="artcraft"` on
+`<html>` or a section. Remove it to inherit the surrounding brand or set
+`data-zest-preset="ink"` to reset that section. Use the same
+`data-theme="light"` or `data-theme="dark"` with either preset.
+
+| Brand study | CSS and font sheet name | Component treatment |
+| --- | --- | --- |
+| [ArtCraft](https://getartcraft.com/) | `artcraft.css` | Numbered sections and hairline grids |
+| [PostHog](https://posthog.com/) | `posthog.css` | Beveled buttons and desktop windows |
+| [Gumroad](https://gumroad.com/) | `gumroad.css` | Heavy outlines, offset shadows and press feedback |
+| [Teenage Engineering](https://teenage.engineering/products/ep-133) | `teenage-engineering.css` | Raised keys and modular instrument panels |
+
+Use the filename without `.css` as the preset ID. The theme sheets style
+components. The homepage examples in `site/src/site/BrandHero.tsx` show
+how to pair each brand with a distinct layout and interaction.
+
 ### Bundle budgets
 
 | Entry | Gzipped | Notes |

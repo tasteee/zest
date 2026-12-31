@@ -16,6 +16,15 @@ export const DEFAULT_COLORS: Record<ColorRoleT, string> = {
 	danger: '#ef5555'
 }
 
+export const ROLE_TOKENS: Record<Exclude<ColorRoleT, 'neutral'>, string> = {
+	primary: '--accent-primary',
+	secondary: '--accent-secondary',
+	tertiary: '--accent-tertiary',
+	success: '--status-success',
+	warning: '--status-warning',
+	danger: '--status-danger'
+}
+
 const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i
 
 export const applyPaletteColor = (role: ColorRoleT, color: string): void => {

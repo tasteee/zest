@@ -51,7 +51,7 @@ const styles = css`
 
 	/* tones */
 	a.is-secondary {
-		--tone: var(--accent-secondary);
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 	a.is-tertiary {
 		--tone: var(--accent-tertiary);

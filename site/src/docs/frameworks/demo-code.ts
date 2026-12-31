@@ -30,16 +30,39 @@ const FRAMEWORK_FILES: Record<ComponentFrameworkT, FrameworkFileT> = {
 	solid: { suffix: '.solid.tsx', fileName: 'Example.tsx', language: 'tsx' }
 }
 
-const AUTHORED_FILES = import.meta.glob(
-	['../demos/**/*.react.tsx', '../demos/**/*.solid.tsx', '../demos/**/*.vue', '../demos/**/*.svelte'],
+const EAGER_AUTHORED_FILES = import.meta.glob(
+	[
+		'../demos/**/*.react.tsx',
+		'../demos/**/*.solid.tsx',
+		'../demos/**/*.vue',
+		'../demos/**/*.svelte',
+		'!../demos/blocks/**'
+	],
 	{ query: '?raw', import: 'default', eager: true }
 ) as Record<string, string>
 
+const LAZY_AUTHORED_FILES = import.meta.glob(
+	[
+		'../demos/blocks/*.react.tsx',
+		'../demos/blocks/*.solid.tsx',
+		'../demos/blocks/*.vue',
+		'../demos/blocks/*.svelte'
+	],
+	{ query: '?raw', import: 'default' }
+) as Record<string, () => Promise<string>>
+
 const cache = new Map<string, DemoCodeT>()
 
-const getAuthoredCode = (demoId: string, framework: ComponentFrameworkT): string | undefined => {
+const getEagerAuthoredCode = (demoId: string, framework: ComponentFrameworkT): string | undefined => {
 	const suffix = FRAMEWORK_FILES[framework].suffix
-	return AUTHORED_FILES[`../demos/${demoId}${suffix}`]
+	return EAGER_AUTHORED_FILES[`../demos/${demoId}${suffix}`]
+}
+
+const loadLazyAuthoredCode = async (demoId: string, framework: ComponentFrameworkT): Promise<string | undefined> => {
+	const suffix = FRAMEWORK_FILES[framework].suffix
+	const loader = LAZY_AUTHORED_FILES[`../demos/${demoId}${suffix}`]
+	if (!loader) return undefined
+	return loader()
 }
 
 const convertMarkup = (demo: DemoT, framework: ComponentFrameworkT): string => {
@@ -65,27 +88,39 @@ const buildComponentFiles = (demo: DemoT, framework: ComponentFrameworkT, code: 
 	return [componentFile, styleFile]
 }
 
-const resolveDemoCode = (demo: DemoT, framework: FrameworkT): DemoCodeT => {
-	const isPlainHtml = framework === 'html'
-	if (isPlainHtml) return { files: demo.files, isFallback: false }
-
-	const authoredCode = getAuthoredCode(demo.id, framework)
-	const hasAuthoredCode = authoredCode !== undefined
-	if (hasAuthoredCode) return { files: buildComponentFiles(demo, framework, authoredCode), isFallback: false }
-
-	const hasScript = Boolean(demo.js)
-	if (hasScript) return { files: demo.files, isFallback: true }
-
-	const convertedCode = convertMarkup(demo, framework)
-	return { files: buildComponentFiles(demo, framework, convertedCode), isFallback: false }
+const finalizeDemoCode = (demo: DemoT, framework: FrameworkT, authoredCode: string | undefined): DemoCodeT => {
+	if (framework === 'html') return { files: demo.files, isFallback: false }
+	if (authoredCode !== undefined) return { files: buildComponentFiles(demo, framework, authoredCode), isFallback: false }
+	if (demo.js) return { files: demo.files, isFallback: true }
+	return { files: buildComponentFiles(demo, framework, convertMarkup(demo, framework)), isFallback: false }
 }
 
+/** Synchronous code resolver for eager element demos (and already-cached block demos). */
 export const getDemoCode = (demo: DemoT, framework: FrameworkT): DemoCodeT => {
 	const cacheKey = `${demo.id}:${framework}`
 	const cachedCode = cache.get(cacheKey)
 	if (cachedCode) return cachedCode
 
-	const demoCode = resolveDemoCode(demo, framework)
+	const authoredCode = framework === 'html' ? undefined : getEagerAuthoredCode(demo.id, framework)
+	const demoCode = finalizeDemoCode(demo, framework, authoredCode)
+	cache.set(cacheKey, demoCode)
+	return demoCode
+}
+
+/** Async code resolver for lazy block demos (loads hand-written framework files on demand). */
+export const loadDemoCode = async (demo: DemoT, framework: FrameworkT): Promise<DemoCodeT> => {
+	const cacheKey = `${demo.id}:${framework}`
+	const cachedCode = cache.get(cacheKey)
+	if (cachedCode) return cachedCode
+
+	if (framework === 'html') {
+		const demoCode = { files: demo.files, isFallback: false }
+		cache.set(cacheKey, demoCode)
+		return demoCode
+	}
+
+	const authoredCode = getEagerAuthoredCode(demo.id, framework) ?? (await loadLazyAuthoredCode(demo.id, framework))
+	const demoCode = finalizeDemoCode(demo, framework, authoredCode)
 	cache.set(cacheKey, demoCode)
 	return demoCode
 }

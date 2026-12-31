@@ -13,13 +13,13 @@ import { useLocale } from '../shared/locale'
 const styles = css`
 	:host {
 		display: inline-flex;
-		--tone: var(--accent-primary);
+		--tone: var(--accent-primary-text, var(--accent-primary));
 		user-select: none;
 		-webkit-user-select: none;
 	}
 
 	:host([tone='secondary']) {
-		--tone: var(--accent-secondary);
+		--tone: var(--accent-secondary-text, var(--accent-secondary));
 	}
 
 	:host([tone='tertiary']) {

@@ -1,0 +1,1375 @@
+{
+  "domains": [
+    {
+      "id": "marketing",
+      "title": "Marketing & Landing",
+      "description": "Heroes, bento features, pricing tiers, social proof, CTAs, and footers built to adapt to any brand preset."
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation & App Shells",
+      "description": "Sidebar shells, top navbars, grouped navigation, page headers, and spotlight command palettes."
+    },
+    {
+      "id": "auth",
+      "title": "Auth & Onboarding",
+      "description": "Sign-in, registration, password recovery, magic links, two-factor codes, and email verification flows."
+    },
+    {
+      "id": "dashboards",
+      "title": "Dashboards & Analytics",
+      "description": "KPI stat rows, recent activity feeds, and ranked leaderboards."
+    },
+    {
+      "id": "tables",
+      "title": "Data Tables, Lists & CRUD",
+      "description": "Filterable tables, row action menus with confirmation dialogs, and faceted filter sheets."
+    },
+    {
+      "id": "settings",
+      "title": "Settings, Billing & Account",
+      "description": "Tabbed preferences, member management, billing plans, payment methods, API keys, and danger zones."
+    },
+    {
+      "id": "ecommerce",
+      "title": "Ecommerce & Storefront",
+      "description": "Shopping cart summaries and checkout forms with sticky order totals."
+    },
+    {
+      "id": "ai",
+      "title": "AI & Chat Interfaces",
+      "description": "Prompt composers, streaming threads, tool calls, and playgrounds (coming in Phase 5D)."
+    },
+    {
+      "id": "productivity",
+      "title": "Productivity, Collab & Studio Tools",
+      "description": "Drag-and-drop kanban boards, issue lists, split-pane inboxes, checklists, and release changelogs."
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback, Content, Docs & Utility",
+      "description": "Empty states, 404 screens, loading skeletons, upload progress toasts, and cookie consent bars."
+    }
+  ],
+  "categories": [
+    {
+      "id": "heroes",
+      "domain": "marketing",
+      "title": "Heroes",
+      "description": "Above-the-fold headlines, supporting copy, and primary calls to action."
+    },
+    {
+      "id": "features",
+      "domain": "marketing",
+      "title": "Feature Sections & Bento",
+      "description": "Bento grids and feature highlights that establish visual hierarchy."
+    },
+    {
+      "id": "pricing",
+      "domain": "marketing",
+      "title": "Pricing & Plans",
+      "description": "Tier cards and feature comparison tables for SaaS plans."
+    },
+    {
+      "id": "social-proof",
+      "domain": "marketing",
+      "title": "Social Proof & FAQ",
+      "description": "Logo marquees, customer quotes, and accordion FAQs."
+    },
+    {
+      "id": "ctas-contact",
+      "domain": "marketing",
+      "title": "CTAs & Contact",
+      "description": "Closing conversion banners, newsletter signups, and contact forms."
+    },
+    {
+      "id": "footers",
+      "domain": "marketing",
+      "title": "Footers",
+      "description": "Compact and multi-column site footers with newsletter signups."
+    },
+    {
+      "id": "app-shells",
+      "domain": "navigation",
+      "title": "App Shells",
+      "description": "Sidebar-led application frames combining pinned chrome with dynamic content."
+    },
+    {
+      "id": "sidebars",
+      "domain": "navigation",
+      "title": "Sidebars",
+      "description": "Grouped and inset sidebar layouts for dashboards and workspaces."
+    },
+    {
+      "id": "navbars",
+      "domain": "navigation",
+      "title": "Navbars",
+      "description": "Simple, dropdown mega-menu, and floating pill navigation bars."
+    },
+    {
+      "id": "headers-search",
+      "domain": "navigation",
+      "title": "Page Headers & Search",
+      "description": "Breadcrumb page headers and keyboard-driven command palettes."
+    },
+    {
+      "id": "sign-in-up",
+      "domain": "auth",
+      "title": "Sign In & Sign Up",
+      "description": "Authentication cards for email/password sign-in, registration, and OTP codes."
+    },
+    {
+      "id": "recovery-verification",
+      "domain": "auth",
+      "title": "Recovery & Verification",
+      "description": "Forgot/reset password, magic link, two-factor auth, and inbox verification."
+    },
+    {
+      "id": "metrics-feeds",
+      "domain": "dashboards",
+      "title": "Metrics & Activity",
+      "description": "KPI overview cards, recent event feeds, and ranked leaderboards."
+    },
+    {
+      "id": "data-tables",
+      "domain": "tables",
+      "title": "Data Tables & Actions",
+      "description": "Searchable data tables, row overflow menus, and side filter sheets."
+    },
+    {
+      "id": "account-profile",
+      "domain": "settings",
+      "title": "Account & Preferences",
+      "description": "Tabbed settings, profile forms, user headers, notification switches, and danger zones."
+    },
+    {
+      "id": "team-access",
+      "domain": "settings",
+      "title": "Team & Invitations",
+      "description": "Member tables, inline role selectors, and invite forms or dialogs."
+    },
+    {
+      "id": "billing-payments",
+      "domain": "settings",
+      "title": "Billing & Payments",
+      "description": "Current plan usage, invoice tables, saved cards, and payment entry forms."
+    },
+    {
+      "id": "integrations-api",
+      "domain": "settings",
+      "title": "Integrations & API Keys",
+      "description": "Connected app toggles and masked API keys with copy and revoke actions."
+    },
+    {
+      "id": "cart-checkout",
+      "domain": "ecommerce",
+      "title": "Cart & Checkout",
+      "description": "Line-item shopping cart summaries and shipping/order checkout flows."
+    },
+    {
+      "id": "boards-issues",
+      "domain": "productivity",
+      "title": "Boards, Issues & Notes",
+      "description": "Drag-and-drop kanban boards, issue tracker rows, and release changelogs."
+    },
+    {
+      "id": "inbox-tasks",
+      "domain": "productivity",
+      "title": "Inbox & Tasks",
+      "description": "Split-pane message readers and live-count todo checklists."
+    },
+    {
+      "id": "states-loading",
+      "domain": "feedback",
+      "title": "States & Skeletons",
+      "description": "First-run empty states, 404 screens, and layout-matched loading skeletons."
+    },
+    {
+      "id": "overlays-consent",
+      "domain": "feedback",
+      "title": "Progress & Consent",
+      "description": "In-place upload progress toasts and compact cookie consent banners."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "hero",
+      "domain": "marketing",
+      "category": "heroes",
+      "title": "Hero",
+      "summary": "A centered headline, supporting line, and two calls to action.",
+      "keywords": "landing headline cta",
+      "demo": "blocks/hero",
+      "demoTitle": "Centered hero",
+      "demoDescription": "Keep one primary action; the second is an outline.",
+      "elements": [
+        "z-badge",
+        "z-button",
+        "z-column",
+        "z-display",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "feature-grid",
+      "domain": "marketing",
+      "category": "features",
+      "title": "Feature grid",
+      "summary": "A bento of feature tiles, where spans signal what matters most.",
+      "keywords": "features bento grid landing",
+      "demo": "blocks/feature-grid",
+      "demoTitle": "Bento features",
+      "demoDescription": "Wide tiles carry the lead features.",
+      "elements": [
+        "z-bento-grid",
+        "z-bento-item",
+        "z-column",
+        "z-heading",
+        "z-text"
+      ]
+    },
+    {
+      "id": "pricing",
+      "domain": "marketing",
+      "category": "pricing",
+      "title": "Pricing",
+      "summary": "Three plan cards with the recommended one accented and badged.",
+      "keywords": "plans tiers price",
+      "demo": "blocks/pricing",
+      "demoTitle": "Three tiers",
+      "demoDescription": "Cards reflow from three columns to one with no media queries.",
+      "elements": [
+        "z-badge",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-grid",
+        "z-row",
+        "z-stat",
+        "z-text"
+      ]
+    },
+    {
+      "id": "compare-plans",
+      "domain": "marketing",
+      "category": "pricing",
+      "title": "Compare plans",
+      "summary": "Plans side by side in a table, one row per feature.",
+      "keywords": "compare table plans features",
+      "demo": "blocks/compare-plans",
+      "demoTitle": "Feature table",
+      "demoDescription": "Center-aligned columns make the checkmarks easy to scan.",
+      "elements": [
+        "z-table"
+      ]
+    },
+    {
+      "id": "logo-strip",
+      "domain": "marketing",
+      "category": "social-proof",
+      "title": "Logo strip",
+      "summary": "A slow marquee of customer names under a short lead-in.",
+      "keywords": "logos customers social proof marquee",
+      "demo": "blocks/logo-strip",
+      "demoTitle": "Trusted by",
+      "demoDescription": "Swap the headings for logos; has-fade softens the edges.",
+      "elements": [
+        "z-column",
+        "z-heading",
+        "z-marquee",
+        "z-text"
+      ]
+    },
+    {
+      "id": "testimonial-grid",
+      "domain": "marketing",
+      "category": "social-proof",
+      "title": "Testimonials",
+      "summary": "Quote cards with an avatar, a name, and a role.",
+      "keywords": "reviews quotes social proof",
+      "demo": "blocks/testimonial-grid",
+      "demoTitle": "Three quotes",
+      "demoDescription": "Each card is a quote above its author.",
+      "elements": [
+        "z-avatar",
+        "z-card",
+        "z-column",
+        "z-grid",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "faq",
+      "domain": "marketing",
+      "category": "social-proof",
+      "title": "FAQ",
+      "summary": "Questions in a single-open accordion.",
+      "keywords": "faq accordion questions",
+      "demo": "blocks/faq",
+      "demoTitle": "Accordion FAQ",
+      "demoDescription": "type=\"single\" keeps one answer in focus.",
+      "elements": [
+        "z-accordion",
+        "z-collapsible",
+        "z-column",
+        "z-heading"
+      ]
+    },
+    {
+      "id": "cta",
+      "domain": "marketing",
+      "category": "ctas-contact",
+      "title": "Call to action",
+      "summary": "A closing banner with one line, one sentence, and two actions.",
+      "keywords": "cta banner conversion",
+      "demo": "blocks/cta",
+      "demoTitle": "Closing banner",
+      "demoDescription": "Keep one primary action and one quieter alternative.",
+      "elements": [
+        "z-button",
+        "z-column",
+        "z-heading",
+        "z-row",
+        "z-surface",
+        "z-text"
+      ]
+    },
+    {
+      "id": "newsletter-signup",
+      "domain": "marketing",
+      "category": "ctas-contact",
+      "title": "Newsletter signup",
+      "summary": "A single-line email capture on a quiet surface.",
+      "keywords": "subscribe email footer",
+      "demo": "blocks/newsletter-signup",
+      "demoTitle": "Email and subscribe",
+      "demoDescription": "The input grows; the button keeps its size.",
+      "elements": [
+        "z-button",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-row",
+        "z-surface",
+        "z-text"
+      ]
+    },
+    {
+      "id": "contact-form",
+      "domain": "marketing",
+      "category": "ctas-contact",
+      "title": "Contact form",
+      "summary": "A form with a select, a textarea, and a pending submit that ends in a toast.",
+      "keywords": "contact support message form",
+      "demo": "blocks/contact-form",
+      "demoTitle": "Send a message",
+      "demoDescription": "Submit shows the loading state, then confirms.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-select",
+        "z-text",
+        "z-textarea"
+      ]
+    },
+    {
+      "id": "footer-basic",
+      "domain": "marketing",
+      "category": "footers",
+      "title": "Footer",
+      "summary": "A brand blurb, two link columns, and a legal row under a divider.",
+      "keywords": "footer links legal",
+      "demo": "blocks/footer-basic",
+      "demoTitle": "Basic footer",
+      "demoDescription": "Columns wrap on narrow screens; the divider sets off the legal row.",
+      "elements": [
+        "z-avatar",
+        "z-column",
+        "z-line",
+        "z-link",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "footer-mega",
+      "domain": "marketing",
+      "category": "footers",
+      "title": "Mega footer",
+      "summary": "Four link columns beside a newsletter signup.",
+      "keywords": "footer mega newsletter links",
+      "demo": "blocks/footer-mega",
+      "demoTitle": "Four columns and signup",
+      "demoDescription": "z-grid gives the columns equal width without media queries.",
+      "elements": [
+        "z-button",
+        "z-column",
+        "z-grid",
+        "z-input",
+        "z-line",
+        "z-link",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "app-shell",
+      "domain": "navigation",
+      "category": "app-shells",
+      "title": "App shell",
+      "summary": "A sidebar-led application frame: brand and account pinned in the sidebar’s header and footer, nested project groups, and a content region that follows the selection.",
+      "keywords": "layout sidebar navigation frame",
+      "demo": "blocks/app-shell",
+      "demoTitle": "Sidebar + content",
+      "demoDescription": "The sidebar fills the shell’s height and scrolls its own nav; the page decides what each value shows.",
+      "elements": [
+        "z-avatar",
+        "z-button",
+        "z-column",
+        "z-heading",
+        "z-row",
+        "z-sidebar",
+        "z-text"
+      ]
+    },
+    {
+      "id": "sidebar-groups",
+      "domain": "navigation",
+      "category": "sidebars",
+      "title": "Sidebar with groups",
+      "summary": "A sidebar with a pinned brand and account and nav items in labelled groups.",
+      "keywords": "sidebar navigation groups",
+      "demo": "blocks/sidebar-groups",
+      "demoTitle": "Grouped navigation",
+      "demoDescription": "Groups come from nesting items; badges ride on the item.",
+      "elements": [
+        "z-avatar",
+        "z-row",
+        "z-sidebar",
+        "z-text"
+      ]
+    },
+    {
+      "id": "sidebar-inset",
+      "domain": "navigation",
+      "category": "sidebars",
+      "title": "Inset sidebar",
+      "summary": "A sidebar beside a content area that sits on its own surface.",
+      "keywords": "sidebar inset layout",
+      "demo": "blocks/sidebar-inset",
+      "demoTitle": "Inset content",
+      "demoDescription": "The frame owns the border and radius; the sidebar owns selection.",
+      "elements": [
+        "z-column",
+        "z-heading",
+        "z-row",
+        "z-sidebar",
+        "z-text"
+      ]
+    },
+    {
+      "id": "navbar-simple",
+      "domain": "navigation",
+      "category": "navbars",
+      "title": "Simple navbar",
+      "summary": "Brand, three links, and two actions in a bordered bar.",
+      "keywords": "navbar header top nav",
+      "demo": "blocks/navbar-simple",
+      "demoTitle": "Brand, links, actions",
+      "demoDescription": "Plain z-link elements are enough when nothing opens.",
+      "elements": [
+        "z-avatar",
+        "z-button",
+        "z-link",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "navbar-dropdowns",
+      "domain": "navigation",
+      "category": "navbars",
+      "title": "Navbar with dropdowns",
+      "summary": "A navbar whose items open panels with a description under each destination.",
+      "keywords": "navbar mega menu dropdown nav-menu",
+      "demo": "blocks/navbar-dropdowns",
+      "demoTitle": "Menus with descriptions",
+      "demoDescription": "z-nav-menu takes the whole tree as one array.",
+      "elements": [
+        "z-button",
+        "z-nav-menu",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "navbar-floating",
+      "domain": "navigation",
+      "category": "navbars",
+      "title": "Floating navbar",
+      "summary": "A compact pill that floats centered above the page.",
+      "keywords": "navbar floating pill",
+      "demo": "blocks/navbar-floating",
+      "demoTitle": "Floating pill",
+      "demoDescription": "A rounded surface with a border replaces a full-width bar.",
+      "elements": [
+        "z-button",
+        "z-link",
+        "z-row",
+        "z-surface",
+        "z-text"
+      ]
+    },
+    {
+      "id": "page-header",
+      "domain": "navigation",
+      "category": "headers-search",
+      "title": "Page header",
+      "summary": "Breadcrumbs, a title with metadata, and the page’s primary actions.",
+      "keywords": "breadcrumbs title toolbar heading",
+      "demo": "blocks/page-header",
+      "demoTitle": "Breadcrumbs + actions",
+      "demoDescription": "Actions sit right and wrap below the title on narrow screens.",
+      "elements": [
+        "z-breadcrumbs",
+        "z-button",
+        "z-column",
+        "z-heading",
+        "z-line",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "command-palette",
+      "domain": "navigation",
+      "category": "headers-search",
+      "title": "Command palette",
+      "summary": "Rich, declarative command rows (avatars, badges, shortcuts), grouped results, a custom empty state, and a hint footer.",
+      "keywords": "search cmdk spotlight",
+      "demo": "blocks/command-palette",
+      "demoTitle": "Composed palette",
+      "demoDescription": "Each z-command-item’s own content becomes its row; filtering uses its label or text.",
+      "elements": [
+        "z-avatar",
+        "z-badge",
+        "z-button",
+        "z-column",
+        "z-command",
+        "z-command-item",
+        "z-kbd",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "sign-in",
+      "domain": "auth",
+      "category": "sign-in-up",
+      "title": "Sign in",
+      "summary": "A compact authentication card: labelled fields, a remember-me choice, a pending submit state, and a secondary provider.",
+      "keywords": "auth login authentication",
+      "demo": "blocks/sign-in",
+      "demoTitle": "Email and password",
+      "demoDescription": "Submitting shows the button’s loading state, then confirms with a toast.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-checkbox",
+        "z-column",
+        "z-field",
+        "z-heading",
+        "z-input",
+        "z-link",
+        "z-row",
+        "z-separator",
+        "z-text"
+      ]
+    },
+    {
+      "id": "sign-up",
+      "domain": "auth",
+      "category": "sign-in-up",
+      "title": "Sign up",
+      "summary": "An account-creation card with name, email, password, and a terms checkbox.",
+      "keywords": "register signup account auth",
+      "demo": "blocks/sign-up",
+      "demoTitle": "Create account",
+      "demoDescription": "Paired inputs share a row; the password field explains its rule.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-checkbox",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-link",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "otp-verification",
+      "domain": "auth",
+      "category": "sign-in-up",
+      "title": "Verification code",
+      "summary": "A six-digit code entry that unlocks its button only once complete.",
+      "keywords": "otp 2fa code verify",
+      "demo": "blocks/otp-verification",
+      "demoTitle": "Email code",
+      "demoDescription": "Listen for change and compare the value length to enable the button.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input-otp",
+        "z-link",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "forgot-password",
+      "domain": "auth",
+      "category": "recovery-verification",
+      "title": "Forgot password",
+      "summary": "Ask for an email, send a reset link, and confirm with a toast.",
+      "keywords": "auth reset recover email",
+      "demo": "blocks/forgot-password",
+      "demoTitle": "Request a reset",
+      "demoDescription": "Submit shows the loading state, then the toast confirms.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-link",
+        "z-text"
+      ]
+    },
+    {
+      "id": "reset-password",
+      "domain": "auth",
+      "category": "recovery-verification",
+      "title": "Reset password",
+      "summary": "New password and confirmation, with the mismatch shown once the second field is done.",
+      "keywords": "auth password reset validation",
+      "demo": "blocks/reset-password",
+      "demoTitle": "Choose a new password",
+      "demoDescription": "Validation waits for change, not every keystroke.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-field",
+        "z-heading",
+        "z-input",
+        "z-text"
+      ]
+    },
+    {
+      "id": "magic-link",
+      "domain": "auth",
+      "category": "recovery-verification",
+      "title": "Magic link",
+      "summary": "Passwordless sign-in by email, with a fallback to a password.",
+      "keywords": "auth passwordless email link",
+      "demo": "blocks/magic-link",
+      "demoTitle": "Email link",
+      "demoDescription": "The outline button keeps the fallback quieter than the main action.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-separator",
+        "z-text"
+      ]
+    },
+    {
+      "id": "two-factor",
+      "domain": "auth",
+      "category": "recovery-verification",
+      "title": "Two-factor",
+      "summary": "A code entry with a tab for backup codes.",
+      "keywords": "auth 2fa mfa otp",
+      "demo": "blocks/two-factor",
+      "demoTitle": "Authenticator or backup",
+      "demoDescription": "z-tabs holds both methods so the card never changes size.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-input-otp",
+        "z-row",
+        "z-tab",
+        "z-tabs",
+        "z-text"
+      ]
+    },
+    {
+      "id": "verify-email",
+      "domain": "auth",
+      "category": "recovery-verification",
+      "title": "Verify email",
+      "summary": "A confirmation screen with the two things people need next.",
+      "keywords": "auth verify email confirm",
+      "demo": "blocks/verify-email",
+      "demoTitle": "Check your inbox",
+      "demoDescription": "An empty state works as a status page.",
+      "elements": [
+        "z-button",
+        "z-empty-state",
+        "z-row"
+      ]
+    },
+    {
+      "id": "stats-overview",
+      "domain": "dashboards",
+      "category": "metrics-feeds",
+      "title": "Stats overview",
+      "summary": "A row of KPI cards: a label, a big number, and a badge for the trend.",
+      "keywords": "dashboard kpi metrics analytics cards",
+      "demo": "blocks/stats-overview",
+      "demoTitle": "Four KPI cards",
+      "demoDescription": "z-grid reflows the cards by min-column-width, so no breakpoints are needed.",
+      "elements": [
+        "z-badge",
+        "z-card",
+        "z-grid",
+        "z-stat",
+        "z-text"
+      ]
+    },
+    {
+      "id": "activity-feed",
+      "domain": "dashboards",
+      "category": "metrics-feeds",
+      "title": "Activity feed",
+      "summary": "A card of recent events: avatar, one sentence, and a relative time.",
+      "keywords": "feed timeline notifications log",
+      "demo": "blocks/activity-feed",
+      "demoTitle": "Recent activity",
+      "demoDescription": "Each z-list-row holds an avatar and two lines of text.",
+      "elements": [
+        "z-avatar",
+        "z-card",
+        "z-heading",
+        "z-link",
+        "z-list",
+        "z-list-row",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "domain": "dashboards",
+      "category": "metrics-feeds",
+      "title": "Leaderboard",
+      "summary": "A ranked list with a rank, an avatar, a name, and a score.",
+      "keywords": "ranking top list scores",
+      "demo": "blocks/leaderboard",
+      "demoTitle": "Top contributors",
+      "demoDescription": "Mono numerals keep ranks and scores aligned.",
+      "elements": [
+        "z-avatar",
+        "z-card",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "data-table",
+      "domain": "tables",
+      "category": "data-tables",
+      "title": "Data table",
+      "summary": "A filterable table with a search box, a status select, a live result count, and pagination.",
+      "keywords": "table filter search list pagination",
+      "demo": "blocks/data-table",
+      "demoTitle": "Search and filter",
+      "demoDescription": "Both controls re-render the table’s rows from the same source array.",
+      "elements": [
+        "z-card",
+        "z-input",
+        "z-pagination",
+        "z-row",
+        "z-select",
+        "z-table",
+        "z-text"
+      ]
+    },
+    {
+      "id": "row-actions",
+      "domain": "tables",
+      "category": "data-tables",
+      "title": "Row actions",
+      "summary": "An overflow menu on a list row that routes its destructive action through a confirmation dialog.",
+      "keywords": "menu dropdown delete confirm",
+      "demo": "blocks/row-actions",
+      "demoTitle": "Menu into confirmation",
+      "demoDescription": "The menu confirms the pick with a double flash, then the dialog takes over.",
+      "elements": [
+        "z-alert-dialog",
+        "z-avatar",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-menu",
+        "z-menu-item",
+        "z-menu-separator",
+        "z-text"
+      ]
+    },
+    {
+      "id": "filter-sheet",
+      "domain": "tables",
+      "category": "data-tables",
+      "title": "Filter sheet",
+      "summary": "A side sheet of filters with Reset and Show results.",
+      "keywords": "sheet drawer filters faceted",
+      "demo": "blocks/filter-sheet",
+      "demoTitle": "Filters",
+      "demoDescription": "Radio, slider, and switch cover most filter types.",
+      "elements": [
+        "z-button",
+        "z-column",
+        "z-field",
+        "z-radio",
+        "z-radio-group",
+        "z-row",
+        "z-sheet",
+        "z-slider",
+        "z-switch"
+      ]
+    },
+    {
+      "id": "settings-panel",
+      "domain": "settings",
+      "category": "account-profile",
+      "title": "Settings panel",
+      "summary": "Tabs as a pure controller: the panels live outside z-tabs and simply follow its value, with a sticky action row underneath.",
+      "keywords": "tabs form preferences",
+      "demo": "blocks/settings-panel",
+      "demoTitle": "Tabbed settings",
+      "demoDescription": "Listen for change on z-tabs and show the matching section, wherever it lives in the tree.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-field",
+        "z-input",
+        "z-row",
+        "z-switch",
+        "z-tab",
+        "z-tabs"
+      ]
+    },
+    {
+      "id": "profile-form",
+      "domain": "settings",
+      "category": "account-profile",
+      "title": "Profile form",
+      "summary": "Avatar controls, text fields, and a footer action row.",
+      "keywords": "profile account edit avatar form",
+      "demo": "blocks/profile-form",
+      "demoTitle": "Edit profile",
+      "demoDescription": "The footer is separated by a border, not a shadow.",
+      "elements": [
+        "z-avatar",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-input",
+        "z-row",
+        "z-text",
+        "z-textarea"
+      ]
+    },
+    {
+      "id": "user-profile",
+      "domain": "settings",
+      "category": "account-profile",
+      "title": "User profile",
+      "summary": "A profile header with status, badges, and a stat row.",
+      "keywords": "profile user account stats",
+      "demo": "blocks/user-profile",
+      "demoTitle": "Profile header",
+      "demoDescription": "Status shows on the avatar; the stat row sits under a border.",
+      "elements": [
+        "z-avatar",
+        "z-badge",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-row",
+        "z-stat",
+        "z-text"
+      ]
+    },
+    {
+      "id": "notification-prefs",
+      "domain": "settings",
+      "category": "account-profile",
+      "title": "Notification preferences",
+      "summary": "Switches with a label and a one-line description each.",
+      "keywords": "switch settings notifications email",
+      "demo": "blocks/notification-prefs",
+      "demoTitle": "Per-event switches",
+      "demoDescription": "The description says what each switch actually sends.",
+      "elements": [
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-switch",
+        "z-text"
+      ]
+    },
+    {
+      "id": "danger-zone",
+      "domain": "settings",
+      "category": "account-profile",
+      "title": "Danger zone",
+      "summary": "A destructive action isolated in its own card and gated by a confirm dialog.",
+      "keywords": "delete destructive confirm settings",
+      "demo": "blocks/danger-zone",
+      "demoTitle": "Delete workspace",
+      "demoDescription": "The button opens the alert dialog from a one-line script.",
+      "elements": [
+        "z-alert-dialog",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "team-members",
+      "domain": "settings",
+      "category": "team-access",
+      "title": "Team members",
+      "summary": "People with an inline role select on each row.",
+      "keywords": "users people roles permissions list",
+      "demo": "blocks/team-members",
+      "demoTitle": "Roles per person",
+      "demoDescription": "Options are assigned from JavaScript, since they are an array.",
+      "elements": [
+        "z-avatar",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-select",
+        "z-text"
+      ]
+    },
+    {
+      "id": "settings-members",
+      "domain": "settings",
+      "category": "team-access",
+      "title": "Members",
+      "summary": "A member table under a header with the invite action.",
+      "keywords": "settings members team table",
+      "demo": "blocks/settings-members",
+      "demoTitle": "Members table",
+      "demoDescription": "The header action sits right and the table fills the card.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-row",
+        "z-table",
+        "z-text"
+      ]
+    },
+    {
+      "id": "invite-user",
+      "domain": "settings",
+      "category": "team-access",
+      "title": "Invite user",
+      "summary": "An inline invite form: email, role, send.",
+      "keywords": "settings invite email role",
+      "demo": "blocks/invite-user",
+      "demoTitle": "Inline invite",
+      "demoDescription": "The input grows; the select and button keep their size.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-row",
+        "z-select",
+        "z-text"
+      ]
+    },
+    {
+      "id": "invite-dialog",
+      "domain": "settings",
+      "category": "team-access",
+      "title": "Invite dialog",
+      "summary": "A dialog with a field, a role select, and a footer action row.",
+      "keywords": "dialog modal invite share",
+      "demo": "blocks/invite-dialog",
+      "demoTitle": "Invite people",
+      "demoDescription": "The trigger lives inside the dialog, so no script opens it.",
+      "elements": [
+        "z-button",
+        "z-column",
+        "z-dialog",
+        "z-input",
+        "z-row",
+        "z-select"
+      ]
+    },
+    {
+      "id": "billing",
+      "domain": "settings",
+      "category": "billing-payments",
+      "title": "Billing",
+      "summary": "The current plan, seat usage, and an invoice table.",
+      "keywords": "settings billing plan invoices",
+      "demo": "blocks/billing",
+      "demoTitle": "Plan and invoices",
+      "demoDescription": "The progress bar shows usage without a chart.",
+      "elements": [
+        "z-badge",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-progress",
+        "z-row",
+        "z-table",
+        "z-text"
+      ]
+    },
+    {
+      "id": "payment-methods",
+      "domain": "settings",
+      "category": "billing-payments",
+      "title": "Payment methods",
+      "summary": "Saved cards with a default badge and per-row actions.",
+      "keywords": "settings payment card billing",
+      "demo": "blocks/payment-methods",
+      "demoTitle": "Saved cards",
+      "demoDescription": "Only the non-default card offers Make default.",
+      "elements": [
+        "z-badge",
+        "z-button",
+        "z-card",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "payment-form",
+      "domain": "settings",
+      "category": "billing-payments",
+      "title": "Payment form",
+      "summary": "A plan choice and card fields with the right autocomplete hints.",
+      "keywords": "checkout billing card payment",
+      "demo": "blocks/payment-form",
+      "demoTitle": "Card details",
+      "demoDescription": "autocomplete tokens let browsers fill every field.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-input",
+        "z-radio",
+        "z-radio-group",
+        "z-row"
+      ]
+    },
+    {
+      "id": "settings-integrations",
+      "domain": "settings",
+      "category": "integrations-api",
+      "title": "Integrations",
+      "summary": "Connected apps with an on/off switch per row.",
+      "keywords": "settings integrations apps connect",
+      "demo": "blocks/settings-integrations",
+      "demoTitle": "Connect and disconnect",
+      "demoDescription": "Every row is an avatar, a name with a line of context, and a switch.",
+      "elements": [
+        "z-avatar",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-switch",
+        "z-text"
+      ]
+    },
+    {
+      "id": "api-keys",
+      "domain": "settings",
+      "category": "integrations-api",
+      "title": "API keys",
+      "summary": "Masked keys with copy and revoke actions.",
+      "keywords": "settings api keys token copy",
+      "demo": "blocks/api-keys",
+      "demoTitle": "Key list",
+      "demoDescription": "Copy writes the full key to the clipboard and says so.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "shopping-cart",
+      "domain": "ecommerce",
+      "category": "cart-checkout",
+      "title": "Shopping cart",
+      "summary": "Line items with a name, a detail, and a price, then totals and a checkout button.",
+      "keywords": "cart ecommerce basket",
+      "demo": "blocks/shopping-cart",
+      "demoTitle": "Cart summary",
+      "demoDescription": "Mono numerals keep prices aligned.",
+      "elements": [
+        "z-avatar",
+        "z-button",
+        "z-card",
+        "z-column",
+        "z-heading",
+        "z-line",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "checkout",
+      "domain": "ecommerce",
+      "category": "cart-checkout",
+      "title": "Checkout",
+      "summary": "Shipping fields and delivery choice beside an order summary.",
+      "keywords": "checkout ecommerce order",
+      "demo": "blocks/checkout",
+      "demoTitle": "Shipping and summary",
+      "demoDescription": "The summary stays at the top of its column while the form grows.",
+      "elements": [
+        "z-button",
+        "z-card",
+        "z-grid",
+        "z-heading",
+        "z-input",
+        "z-line",
+        "z-radio",
+        "z-radio-group",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "kanban",
+      "domain": "productivity",
+      "category": "boards-issues",
+      "title": "Kanban",
+      "summary": "Three columns of cards you can reorder or drag between columns.",
+      "keywords": "board columns drag sortable tasks",
+      "demo": "blocks/kanban",
+      "demoTitle": "Drag within and across columns",
+      "demoDescription": "Each column is a vertical z-sortable sharing the same group.",
+      "elements": [
+        "z-badge",
+        "z-card",
+        "z-column",
+        "z-grid",
+        "z-row",
+        "z-sortable",
+        "z-text"
+      ]
+    },
+    {
+      "id": "issue-list",
+      "domain": "productivity",
+      "category": "boards-issues",
+      "title": "Issue list",
+      "summary": "Rows with a status dot, a title, a line of context, and a label.",
+      "keywords": "issues bugs tracker list",
+      "demo": "blocks/issue-list",
+      "demoTitle": "Issues with status",
+      "demoDescription": "The dot carries state; the badge carries the kind.",
+      "elements": [
+        "z-badge",
+        "z-button",
+        "z-card",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-row",
+        "z-status-dot",
+        "z-text"
+      ]
+    },
+    {
+      "id": "changelog",
+      "domain": "productivity",
+      "category": "boards-issues",
+      "title": "Changelog",
+      "summary": "Versions in reverse order, each with a date and a short summary.",
+      "keywords": "releases versions notes updates",
+      "demo": "blocks/changelog",
+      "demoTitle": "Release notes",
+      "demoDescription": "A line between entries is enough; no timeline needed.",
+      "elements": [
+        "z-badge",
+        "z-column",
+        "z-heading",
+        "z-line",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "inbox",
+      "domain": "productivity",
+      "category": "inbox-tasks",
+      "title": "Inbox",
+      "summary": "A message list beside a reading pane that follows the selection.",
+      "keywords": "mail messages list detail",
+      "demo": "blocks/inbox",
+      "demoTitle": "List and detail",
+      "demoDescription": "Rows are created from data; clicking one fills the pane.",
+      "elements": [
+        "z-column",
+        "z-heading",
+        "z-list",
+        "z-list-row",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "todo-list",
+      "domain": "productivity",
+      "category": "inbox-tasks",
+      "title": "Todo list",
+      "summary": "Checkboxes with a live count of what’s left.",
+      "keywords": "tasks checklist checkbox",
+      "demo": "blocks/todo-list",
+      "demoTitle": "Live remaining count",
+      "demoDescription": "One change listener on the container covers every checkbox.",
+      "elements": [
+        "z-card",
+        "z-checkbox",
+        "z-column",
+        "z-heading",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "empty-state",
+      "domain": "feedback",
+      "category": "states-loading",
+      "title": "Empty state",
+      "summary": "The first-run screen for a collection: what belongs here, and the one or two ways to start.",
+      "keywords": "blank zero first run",
+      "demo": "blocks/empty-state",
+      "demoTitle": "No projects yet",
+      "demoDescription": "",
+      "elements": [
+        "z-button",
+        "z-empty-state",
+        "z-row"
+      ]
+    },
+    {
+      "id": "not-found",
+      "domain": "feedback",
+      "category": "states-loading",
+      "title": "Not found",
+      "summary": "A 404 screen that says what happened and offers two ways out.",
+      "keywords": "404 error missing",
+      "demo": "blocks/not-found",
+      "demoTitle": "Missing page",
+      "demoDescription": "An empty state doubles as an error page.",
+      "elements": [
+        "z-button",
+        "z-empty-state",
+        "z-row"
+      ]
+    },
+    {
+      "id": "loading-skeleton",
+      "domain": "feedback",
+      "category": "states-loading",
+      "title": "Loading skeleton",
+      "summary": "Placeholder shapes that match the content they stand in for.",
+      "keywords": "skeleton loading placeholder",
+      "demo": "blocks/loading-skeleton",
+      "demoTitle": "Profile row",
+      "demoDescription": "Same layout as the loaded card, so nothing jumps.",
+      "elements": [
+        "z-card",
+        "z-column",
+        "z-skeleton"
+      ]
+    },
+    {
+      "id": "upload-progress",
+      "domain": "feedback",
+      "category": "overlays-consent",
+      "title": "Upload progress",
+      "summary": "One toast id per job, updated in place from progress to outcome, so a long task never floods the stack.",
+      "keywords": "toast toaster notification",
+      "demo": "blocks/upload-progress",
+      "demoTitle": "Progress to result",
+      "demoDescription": "Re-showing an active id updates that toast and restarts its countdown.",
+      "elements": [
+        "z-button",
+        "z-column",
+        "z-row",
+        "z-text"
+      ]
+    },
+    {
+      "id": "cookie-banner",
+      "domain": "feedback",
+      "category": "overlays-consent",
+      "title": "Cookie banner",
+      "summary": "A compact consent bar with a clear accept and reject.",
+      "keywords": "cookies consent privacy banner",
+      "demo": "blocks/cookie-banner",
+      "demoTitle": "Consent bar",
+      "demoDescription": "Both actions get equal weight except for the tone.",
+      "elements": [
+        "z-button",
+        "z-link",
+        "z-row",
+        "z-surface",
+        "z-text"
+      ]
+    }
+  ]
+}

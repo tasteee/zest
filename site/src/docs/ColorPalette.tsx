@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'wouter'
 import { ScaleControl } from '@app/docs/ScaleControl'
 import { FrameworkSelect } from '@app/docs/frameworks/FrameworkPicker'
-import { applyPreset, PRESET_CHANGE_EVENT, readStoredPreset, THEME_PRESETS, type PresetIdT } from '@app/docs/preset-storage'
+import { applyPreset, usePreset, THEME_PRESETS, type PresetIdT } from '@app/docs/preset-storage'
 import { STUDIO_CHANGE_EVENT, readStoredStudio, saveStudioState, type StudioDensityT } from '@app/docs/theme-studio-storage'
 import './ColorPalette.css'
 
@@ -14,13 +14,12 @@ const SettingsIcon = () => (
 )
 
 export const ColorPalette = () => {
-	const [preset, setPreset] = useState(readStoredPreset)
+	const preset = usePreset()
 	const [density, setDensity] = useState(() => readStoredStudio().density)
 	const detailsRef = useRef<HTMLDetailsElement>(null)
 
 	useEffect(() => {
 		const details = detailsRef.current!
-		const onPresetChange = () => setPreset(readStoredPreset())
 		const onStudioChange = () => setDensity(readStoredStudio().density)
 		const onOutside = (event: Event) => {
 			if (details.open && !event.composedPath().includes(details)) details.open = false
@@ -31,13 +30,11 @@ export const ColorPalette = () => {
 			details.open = false
 			details.querySelector('summary')?.focus()
 		}
-		window.addEventListener(PRESET_CHANGE_EVENT, onPresetChange)
 		window.addEventListener(STUDIO_CHANGE_EVENT, onStudioChange)
 		document.addEventListener('pointerdown', onOutside)
 		document.addEventListener('focusin', onOutside)
 		document.addEventListener('keydown', onKeyDown)
 		return () => {
-			window.removeEventListener(PRESET_CHANGE_EVENT, onPresetChange)
 			window.removeEventListener(STUDIO_CHANGE_EVENT, onStudioChange)
 			document.removeEventListener('pointerdown', onOutside)
 			document.removeEventListener('focusin', onOutside)

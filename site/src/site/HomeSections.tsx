@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'wouter'
 import { ArrowRight, ArrowUpRight, FastForward } from '@phosphor-icons/react'
 import { toaster, type NestedOptionT, type RangeValueT } from '@tasteee/zest'
-import { BLOCKS } from '@app/docs/blocks/blocks'
+import { usePreset } from '@app/docs/preset-storage'
+import { ALL_BLOCKS } from '@app/blocks/catalog'
 import { ELEMENT_PART_PARENTS, isGroup, sectionById, type DocGroupT, type DocPageT } from '@app/docs/nav'
 import { elementCategorySlug } from '@app/docs/ElementsIndex'
 import {
@@ -28,6 +29,7 @@ const SPARK_DATA = [22, 28, 25, 36, 44, 41, 56, 62, 74]
 
 type DreamClusterT = {
 	id: string
+	label: string
 	width: string
 	render: () => React.ReactNode
 }
@@ -35,6 +37,7 @@ type DreamClusterT = {
 const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	{
 		id: 'calendar-status',
+		label: 'Calendar',
 		width: '19.5rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
@@ -48,6 +51,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'sliders-meters',
+		label: 'Audio controls',
 		width: '20.5rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
@@ -87,6 +91,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'form-actions',
+		label: 'Project settings',
 		width: '21rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
@@ -114,6 +119,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'telemetry-alert',
+		label: 'Traffic',
 		width: '21.5rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
@@ -132,6 +138,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'selection-presence',
+		label: 'Sharing',
 		width: '20.5rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
@@ -167,6 +174,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'tabs-otp-studio',
+		label: 'Session',
 		width: '21rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
@@ -192,6 +200,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'tree-attachments',
+		label: 'Files',
 		width: '20rem',
 		render: () => (
 			<z-column gap="4" isFullWidth>
@@ -210,6 +219,7 @@ const DREAM_CLUSTERS: readonly DreamClusterT[] = [
 	},
 	{
 		id: 'timeline-accordion',
+		label: 'Activity',
 		width: '20.5rem',
 		render: () => (
 			<z-column gap="5" isFullWidth>
@@ -238,6 +248,8 @@ const DREAM_COL_GAP = 40
 const DREAM_BASE_PX_PER_SEC = 34
 
 export const LiveComponentShowcase = () => {
+	const preset = usePreset()
+	const hasGrid = preset !== 'ink'
 	const [speedIndex, setSpeedIndex] = useState(0)
 	const speed = SPEED_STEPS[speedIndex]
 	const [isStaticMode, setIsStaticMode] = useState(() =>
@@ -276,7 +288,7 @@ export const LiveComponentShowcase = () => {
 
 	useEffect(() => {
 		const canvas = canvasRef.current
-		if (!canvas || isStaticMode) {
+		if (!canvas || isStaticMode || hasGrid) {
 			for (const el of colRefs.current) {
 				if (el) el.style.transform = ''
 			}
@@ -349,7 +361,7 @@ export const LiveComponentShowcase = () => {
 			window.cancelAnimationFrame(rafId)
 			ro.disconnect()
 		}
-	}, [isStaticMode])
+	}, [isStaticMode, hasGrid])
 
 	const cycleSpeed = () => {
 		setSpeedIndex((prev) => (prev + 1) % SPEED_STEPS.length)
@@ -358,28 +370,32 @@ export const LiveComponentShowcase = () => {
 	return (
 		<section className="HomeBand DreamscapeSection" aria-labelledby="showcase-heading">
 			<header className="HomeSectionBar">
-				<h2 id="showcase-heading" className="HomeSectionHeading">
+				<h2 id="showcase-heading" data-index="02/Live examples" className="HomeSectionHeading">
 					Go ahead, click around.
 				</h2>
 
-				<z-button
-					kind="outline"
-					size="sm"
-					className="DreamSpeedBtn"
-					title="Cycle through 1×, 2×, and 5× speed"
-					onClick={cycleSpeed}
-				>
-					<FastForward slot="start" size={15} weight="bold" aria-hidden="true" />
-					<span>Scroll speed</span>
-					<z-badge slot="end" kind="soft" tone="secondary" size="sm">
-						{speed}×
-					</z-badge>
-				</z-button>
+				{hasGrid ? (
+					<Link className="HomeTextLink" href="/docs/elements">All components <ArrowRight size={16} aria-hidden="true" /></Link>
+				) : (
+					<z-button
+						kind="outline"
+						size="sm"
+						className="DreamSpeedBtn"
+						title="Cycle through 1×, 2×, and 5× speed"
+						onClick={cycleSpeed}
+					>
+						<FastForward slot="start" size={15} weight="bold" aria-hidden="true" />
+						<span>Scroll speed</span>
+						<z-badge slot="end" kind="soft" tone="secondary" size="sm">
+							{speed}×
+						</z-badge>
+					</z-button>
+				)}
 			</header>
 
 			<div
 				ref={stageRef}
-				className={`DreamscapeStage${isStaticMode ? ' is-static' : ''}`}
+				className={`DreamscapeStage${isStaticMode && !hasGrid ? ' is-static' : ''}`}
 				role="region"
 				aria-label="Interactive component examples"
 				onPointerEnter={() => {
@@ -408,8 +424,9 @@ export const LiveComponentShowcase = () => {
 								colRefs.current[index] = el
 							}}
 							className="DreamCluster"
-							style={{ inlineSize: cluster.width }}
+							style={hasGrid ? undefined : { inlineSize: cluster.width }}
 						>
+							{hasGrid && <z-eyebrow>{preset === 'artcraft' && String(index + 1).padStart(2, '0') + ' / '}{cluster.label}</z-eyebrow>}
 							{cluster.render()}
 						</div>
 					))}
@@ -443,11 +460,12 @@ type CategoryCardItemT = {
 }
 
 export const CategoryDirectory = () => {
+	const isArtCraft = usePreset() === 'artcraft'
 	const elementsSection = sectionById('elements')!
 	const groups = elementsSection.nav.filter(isGroup)
 	const pageCount = flattenPages(elementsSection.nav).length
 	const totalElements = pageCount + Object.keys(ELEMENT_PART_PARENTS).length
-	const totalBlocks = BLOCKS.reduce((sum, group) => sum + group.items.length, 0)
+	const totalBlocks = ALL_BLOCKS.length
 
 	const categoryCards: CategoryCardItemT[] = [
 		...groups.map((group) => {
@@ -463,7 +481,7 @@ export const CategoryDirectory = () => {
 			key: 'Blocks',
 			title: 'Blocks',
 			subtitle: `${totalBlocks} examples to copy`,
-			href: '/docs/blocks'
+			href: '/blocks'
 		},
 		{
 			key: 'All elements',
@@ -475,19 +493,20 @@ export const CategoryDirectory = () => {
 
 	return (
 		<section className="HomeBand CategorySection" aria-labelledby="categories-heading">
-			<h2 id="categories-heading" className="HomeSectionHeading CategoryHeading">
+			<h2 id="categories-heading" data-index="03/Catalog" className="HomeSectionHeading CategoryHeading">
 				Find a component
 			</h2>
 
 			<z-grid columns="1" smallColumns="2" largeColumns="4" gap="5" isFullWidth>
-				{categoryCards.map((item) => (
+				{categoryCards.map((item, index) => (
 					<Link key={item.key} href={item.href} className="CatCardLink">
-						<z-card gap="0" isReactive className="CatVisualCard">
+						<z-card gap={isArtCraft ? '4' : '0'} isReactive className="CatVisualCard">
+							{isArtCraft && <z-eyebrow>{String(index + 1).padStart(2, '0')} / {item.title}</z-eyebrow>}
 							<div className="CatVisualStage">
 								<CategoryIllustration category={item.key} />
 							</div>
-							<z-column gap="1" padding="4" className="CatVisualMeta">
-								<span className="CatVisualTitle">{item.title}</span>
+							<z-column gap="1" padding={isArtCraft ? '0' : '4'} className="CatVisualMeta">
+								<span className="CatVisualTitle">{isArtCraft ? <>Explore {item.title.toLowerCase()} <ArrowUpRight size={16} aria-hidden="true" /></> : item.title}</span>
 								<span className="CatVisualSubtitle">{item.subtitle}</span>
 							</z-column>
 						</z-card>
@@ -541,7 +560,7 @@ const SELLING_POINTS: readonly PillarT[] = [
 
 export const SellingPointsBand = () => (
 	<section className="HomeBand PillarsSection" aria-labelledby="pillars-heading">
-		<h2 id="pillars-heading" className="HomeSectionHeading PillarsHeading">
+		<h2 id="pillars-heading" data-index="05/Principles" className="HomeSectionHeading PillarsHeading">
 			Why Zest?
 		</h2>
 
@@ -642,7 +661,7 @@ export const FrameworkBand = () => {
 		<section className="HomeBand FrameworkSection" aria-labelledby="stack-heading">
 			<div className="FrameworkGrid">
 				<div className="FrameworkCopy">
-					<h2 id="stack-heading" className="HomeSectionHeading">
+					<h2 id="stack-heading" data-index="04/Frameworks" className="HomeSectionHeading">
 						A signup form in {FRAMEWORK_LABELS[framework]}
 					</h2>
 					<p className="FrameworkLede">

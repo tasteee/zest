@@ -195,6 +195,8 @@ const styles = css`
 	.day.is-selected.is-today::after { background: var(--on-accent); }
 	.day.is-disabled { opacity: 0.35; cursor: not-allowed; }
 	.day.is-selected.is-outside { color: var(--on-accent); }
+	:host([tone='secondary']) .day.is-selected { color: var(--on-secondary, oklch(from var(--tone) var(--on-tone-lightness) calc(c * var(--on-tone-chroma)) h)); }
+	:host([tone='tertiary']) .day.is-selected { color: oklch(from var(--tone) var(--on-tone-lightness) calc(c * var(--on-tone-chroma)) h); }
 `
 
 type CalendarCellT = {

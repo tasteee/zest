@@ -9,6 +9,7 @@ import {
 	Plus,
 	Users
 } from '@phosphor-icons/react'
+import { usePreset } from '@app/docs/preset-storage'
 import { toaster } from '@tasteee/zest'
 import {
 	DEAL_STAGE_SELECT_OPTIONS,
@@ -78,6 +79,7 @@ const useElementEvent = <T = unknown>(
 }
 
 export const CrmScene = () => {
+	const isArtCraft = usePreset() === 'artcraft'
 	const [activeNav, setActiveNav] = useState<CrmNavIdT>('pipeline')
 	const [savedView, setSavedView] = useState<SavedViewIdT>('all')
 	const [stageFilter, setStageFilter] = useState<string>('all')
@@ -388,8 +390,9 @@ export const CrmScene = () => {
 					<z-column gap="5">
 						{/* Page title bar */}
 						<z-row alignsX="between" alignsY="end" gap="4" doesWrap>
-							<z-column gap="1">
-								<z-heading tag="h1" size="sm">{NAV_LABELS[activeNav]}</z-heading>
+							<z-column gap={isArtCraft ? '2-5' : '1'}>
+								{isArtCraft && <z-eyebrow>{String(NAV_ITEMS.findIndex((item) => item.id === activeNav) + 1).padStart(2, '0')}/Fieldline</z-eyebrow>}
+								<z-heading tag="h1" size={isArtCraft ? 'lg' : 'sm'}>{NAV_LABELS[activeNav]}</z-heading>
 								<z-text size="xs" color="muted">
 									Q4 2026 · Next 30 days · {deals.length} active opportunities
 								</z-text>
@@ -418,6 +421,7 @@ export const CrmScene = () => {
 							smallColumns="2"
 							largeColumns="4"
 							gap="4"
+							className="CrmMetrics"
 							aria-label="Pipeline key metrics"
 						>
 							<z-card className="CrmKpiCard" gap="1-5">

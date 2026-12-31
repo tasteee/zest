@@ -13,7 +13,7 @@ const apiNotes = JSON.parse(readFileSync(join(root, 'api-notes.json'), 'utf8'))
 const architectureMd = readFileSync(join(root, 'docs', 'architecture.md'), 'utf8')
 const tokensCss = readFileSync(join(root, 'src', 'tokens.css'), 'utf8')
 const navSource = readFileSync(join(root, 'site', 'src', 'docs', 'nav.ts'), 'utf8')
-const blocksSource = readFileSync(join(root, 'site', 'src', 'docs', 'blocks', 'blocks.tsx'), 'utf8')
+const blocksCatalog = JSON.parse(readFileSync(join(root, 'site', 'src', 'blocks', 'catalog.json'), 'utf8'))
 
 const declarations = manifest.modules
 	.flatMap((mod) => mod.declarations ?? [])
@@ -206,46 +206,28 @@ const parseComponentDocFile = (tag) => {
 	return { tag, category, description, partTags, examples }
 }
 
-// ── parse blocks.tsx ──────────────────────────────────────────
+// ── load structured blocks catalog ────────────────────────────
 
 const parseBlocks = () => {
 	const groups = []
-	// Split by top-level group objects in BLOCKS = [ ... ]
-	const arrayStart = blocksSource.indexOf('export const BLOCKS: BlockGroupT[] = [')
-	if (arrayStart < 0) return groups
-	const body = blocksSource.slice(arrayStart)
-
-	const groupRe = /\t\{\s*\n\t\tlabel:\s*'([^']+)',\s*\n\t\titems:\s*\[([\s\S]*?)\n\t\t\]\s*\n\t\}/g
-	for (const gMatch of body.matchAll(groupRe)) {
-		const groupLabel = gMatch[1]
-		const itemsText = gMatch[2]
-		const items = []
-
-		// Match each block(...) invocation
-		const blockRe = /block\(\s*'([^']+)',\s*'((?:\\'|[^'])*)',\s*'((?:\\'|[^'])*)',\s*\[([\s\S]*?)\](?:,\s*'((?:\\'|[^'])*)')?\s*\)/g
-		for (const bMatch of itemsText.matchAll(blockRe)) {
-			const slug = bMatch[1]
-			const title = bMatch[2].replace(/\\'/g, "'")
-			const summary = bMatch[3].replace(/\\'/g, "'")
-			const demosText = bMatch[4]
-			const keywords = (bMatch[5] ?? '').replace(/\\'/g, "'")
-
-			const demos = []
-			for (const dMatch of demosText.matchAll(/\{([\s\S]*?)\}/g)) {
-				const dBody = dMatch[1]
-				const demoId = dBody.match(/demo:\s*'([^']+)'/)?.[1]
-				const dTitle = dBody.match(/title:\s*'((?:\\'|[^'])*)'/)?.[1]?.replace(/\\'/g, "'") ?? ''
-				const dDesc = dBody.match(/description:\s*\n?\s*'((?:\\'|[^'])*)'/)?.[1]?.replace(/\\'/g, "'") ?? ''
-				if (demoId) {
-					const demo = readDemo(demoId)
-					if (demo) demos.push({ demo, title: dTitle, description: dDesc })
+	for (const domain of blocksCatalog.domains ?? []) {
+		const items = (blocksCatalog.blocks ?? [])
+			.filter((b) => b.domain === domain.id)
+			.map((b) => {
+				const demo = readDemo(b.demo)
+				const demos = demo ? [{ demo, title: b.demoTitle || b.title, description: b.demoDescription || '' }] : []
+				return {
+					slug: b.id,
+					domain: b.domain,
+					category: b.category,
+					title: b.title,
+					summary: b.summary,
+					keywords: b.keywords || '',
+					demos,
+					group: domain.title
 				}
-			}
-
-			items.push({ slug, title, summary, keywords, demos, group: groupLabel })
-		}
-
-		if (items.length) groups.push({ label: groupLabel, items })
+			})
+		if (items.length) groups.push({ label: domain.title, items })
 	}
 	return groups
 }
@@ -480,6 +462,8 @@ Without a bundler, add these tags to the document head:
 		'.solid.tsx', 'tsx'),
 	guide('theming', 'Theming', 'Override global, scoped and component tokens.',
 		`Load overrides after ink.css. Set base values on :root. Add data-zest-scope to a container to recompute derived scales there. Use data-theme="light" or "dark" to switch palettes and data-density="compact" to reduce control heights.
+
+Ink is the default. For the ArtCraft brand, import @tasteee/zest/fonts/artcraft.css (optional), @tasteee/zest/ink.css, then @tasteee/zest/themes/artcraft.css. The other studies use the same import order with posthog, gumroad or teenage-engineering in place of artcraft. All presets support light and dark modes. For a switchable brand or a scoped preview, use @tasteee/zest/themes/presets.css instead of the standalone ArtCraft sheet and set data-zest-preset="artcraft" on the document or container.
 
 \`\`\`css
 :root {
@@ -727,8 +711,8 @@ const buildBlockPageMarkdown = (block) => {
 		'',
 		`> ${block.summary}`,
 		'',
-		`- **Category:** ${block.group}`,
-		`- **Docs route:** \`/docs/blocks/${block.slug}\``
+		`- **Category:** ${block.group} / ${block.category}`,
+		`- **Gallery route:** \`/blocks/${block.domain}/${block.category}#${block.slug}\``
 	]
 	if (block.keywords) lines.push(`- **Keywords:** ${block.keywords}`)
 

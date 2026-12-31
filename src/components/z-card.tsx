@@ -91,7 +91,8 @@ const styles = css`
 		margin: 0;
 		font-size: var(--font-size-xl);
 		font-weight: var(--font-weight-semibold);
-		line-height: var(--line-height-snug);
+		line-height: var(--line-height-heading, var(--line-height-snug));
+		letter-spacing: var(--font-heading-tracking, inherit);
 		color: var(--text-primary);
 	}
 

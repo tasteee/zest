@@ -162,7 +162,7 @@ const styles = css`
 
 	.item.is-active {
 		background: color-mix(in oklch, var(--tone, var(--accent-primary)) 14%, transparent);
-		color: var(--tone, var(--accent-primary));
+		color: var(--tone, var(--accent-primary-text, var(--accent-primary)));
 	}
 
 	.item.is-disabled {
@@ -194,7 +194,7 @@ const styles = css`
 		padding: 2px var(--space-2);
 		border-radius: var(--radius-sm);
 		background: color-mix(in oklch, var(--accent-primary) 12%, transparent);
-		color: var(--accent-primary);
+		color: var(--accent-primary-text, var(--accent-primary));
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-medium);
 		border: 0;
