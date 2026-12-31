@@ -1,4 +1,4 @@
-name: Theme switcher screenshots (temporary)
+name: Home headline screenshots (temporary)
 on:
   push:
     branches: [scratch/theme-switcher-shots]
@@ -15,20 +15,17 @@ jobs:
         with:
           playwright: 'true'
       - run: |
-          pnpm build && pnpm build:site
-          mkdir -p /tmp/after /tmp/before && cp -r dist /tmp/after/dist && cp -r site/dist /tmp/after/site
-          git checkout 56d3e4160a6af84a5ea91df752ac9941093a4261 -- src site
-          pnpm build && pnpm build:site
-          cp -r dist /tmp/before/dist && cp -r site/dist /tmp/before/site
+          pnpm build && pnpm build:site && cp -r site/dist /tmp/after
+          git checkout 101d549 -- site/src/site/Home.tsx
+          pnpm build:site && cp -r site/dist /tmp/before
       - run: node .shots/shoot.mjs
-      # Only the pictures, in their own folder on the existing pictures branch.
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git clone -q --depth 1 -b assets/theme-switcher-xs "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/assets
           cd /tmp/assets
-          rm -rf sizes && cp -r /tmp/shots sizes
+          rm -rf home-headline && cp -r /tmp/shots home-headline
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Screenshots for the theme switcher heights"
+          git add -A && git commit -q -m "Screenshots for the home page headline"
           git push origin assets/theme-switcher-xs
