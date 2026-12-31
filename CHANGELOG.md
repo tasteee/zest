@@ -10,6 +10,12 @@ version and a prior deprecation. See `SUPPORT.md`.
 ### Changed
 
 - `z-theme-switcher` is now exactly as tall as a `z-button` of the same size at `sm`, `md` and `lg`, for both kinds, as it already was at `xs`. The segmented kind gets 8px shorter (`sm` 40px to 32px, `md` 48px to 40px, `lg` 56px to 48px) and the icon kind 4px smaller. `md` is the default, so a switcher with no `size` shrinks too.
+- `z-select kind="ghost"` always shows its dropdown arrow. It was hidden until hover or focus, which left an empty gap and showed nothing on touch. Hide it with `z-select::part(icon) { display: none }`.
+
+### Fixed
+
+- The `--z-toggle-button-*` properties now win on `z-toggle-button-group` items for every kind, tone and size. Eight of them were overwritten inside the item.
+- A pressed `kind="soft"` item in a `z-toggle-button-group` no longer has a label in the color of its own fill. Pressed items without a tone are readable in the ArtCraft dark, Gumroad light and PostHog light themes.
 
 ## [2.0.0-rc.3] - 2026-12-30
 

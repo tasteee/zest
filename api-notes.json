@@ -8316,7 +8316,7 @@
 				"default": "false"
 			},
 			"kind": {
-				"description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost.",
+				"description": "Surface treatment of the select trigger: outline (default), filled, subtle, soft accent tint, or ghost. Ghost has no resting fill or border; its dropdown arrow always shows.",
 				"values": [
 					"outline",
 					"filled",
@@ -11193,6 +11193,10 @@
 			{
 				"title": "Variant props",
 				"text": "Supports outlined and tone variants shared with its items."
+			},
+			{
+				"title": "Styling the selected item",
+				"text": "Set the --z-toggle-button-* properties of z-toggle-button-group-item on the group to restyle every item. They win over the kind, tone and size. A tint alone is faint: add --z-toggle-button-on-border so the selected item does not rely on a small color difference."
 			}
 		],
 		"cssParts": {

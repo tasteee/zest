@@ -585,7 +585,9 @@ this.
 A control with `kind="ghost"` has a transparent surface and border at rest.
 Hover, press, and open or focused editing states use a background fill and
 keep the border transparent. Preserve a visible focus indicator for
-keyboard navigation and make validation feedback visible.
+keyboard navigation and make validation feedback visible. An icon that tells
+people what the control is, such as a dropdown arrow, shows at rest: never
+only on hover, which touch does not have.
 
 ### Rule 28 — Badge, chip, and button have distinct roles
 
@@ -663,6 +665,11 @@ style internal shadow-DOM regions without hacks or private selectors (Rules
   single-line form or button controls (Rule 22).
 - Every public consumer-facing `--z-<component>-*` hook is documented in
   `api-notes.json` with its description and default.
+- A component reads its own documented hooks and never assigns them on an
+  internal element. A value declared inside the shadow root beats the one
+  inherited from the host, so the consumer's value would be ignored. Kind,
+  tone and size rules set a private property, and the hook falls back to it:
+  `var(--z-toggle-button-on-bg, var(--toggle-on-bg, ...))`.
 
 ### Rule 33 — Structural visual-identity dials & opt-in surface variants
 
@@ -863,3 +870,5 @@ component.
 | 32 Component tokens (`--z-*`) & `--layer-*` stacking | 2026-11-29 | Phase 2A: reserve `--z-*` exclusively for documented `--z-<component>-*` hooks; move z-index vars to `--layer-*`. |
 | 33 Structural visual-identity dials & surface variants | 2026-11-29 | Phase 2A: `--control-surface`, `--control-border-width`, `--card-surface`, `--card-shadow`, `--focus-ring-offset`, `--icon-stroke-width`, plus `filled`/`subtle`/`elevated` surface variants. |
 | Rule 33 flat selection | 2026-12-30 | The active pill in `z-tabs` cast a shadow inside its track. |
+| Rule 25 identifying icons show at rest | 2026-12-31 | The ghost `z-select` hid its arrow until hover, which left a gap and showed nothing on touch. |
+| Rule 32 hooks are read, never assigned | 2026-12-31 | Toggle group items overwrote eight documented hooks, so a consumer's value was ignored. |
